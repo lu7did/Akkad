@@ -309,7 +309,7 @@ LICHESS_BOT="/home/pi/chess/lichess-bot/lichess-bot.py"
 PS_LICHESS="$PYTHON $LICHESS_BOT --config $ETC/lichess_config.yml"
 PICOPIXIE_FICS="$PYTHON $FICS_UCI --json $FICS_PATH/data/picoPixie.json $FICS_ARGS --config $ETC/config_picoPixie.yml"
 PS_FICS="$PYTHON $FICS_UCI --json $FICS_PATH/data/picoSargon.json $FICS_ARGS --config $ETC/config_picoSargon.yml"
-AZ_LICHESS="$PYTHON $LICHESS_BOT --config $ETC/AlphaZero_config.yml"
+AZ_LICHESS="$PYTHON $LICHESS_BOT --config $ETC/config_AlphaZero.yml"
 
 echo "/usr/bin/screen -d -m -S \"picoSargon_lichess\" $PS_LICHESS"
 /usr/bin/screen -d -m -S picoSargon_lichess $PS_LICHESS
