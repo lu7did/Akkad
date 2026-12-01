@@ -2,6 +2,8 @@
 # .git/ es metadato interno de Git y no pertenece a esta lista.
 .git
 Sargon-NNUE
+fics-uci/data
+hive/data
 nurse/bullet
 picoBit/assets
 picoBit/data
@@ -14,7 +16,10 @@ picoGen/assets
 picoKeras/assets
 picoKeras/debian/third-party
 picoKeras/macOS/third-party
+picoKerase/debian/TensorFlow
+picoSargon/data
 picoSargon/assets
+tools/lichess_bot_auto_logs
 AlphaZero/assets
 picoGen/X86/build
 picoAlpha/x86/build
