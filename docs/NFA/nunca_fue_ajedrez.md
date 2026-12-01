@@ -1,12 +1,96 @@
 
 ![Portada NFA](images/NFA_Cover_tittle_Red.jpg)
-$\newcommand{\operatorname}[1]{\text{#1}}$
 
-# Prefacio
+$$
+\newcommand{\operatorname}[1]{\text{#1}}
+$$
 
-Planteo outline de "Nunca fue ajedrez"
-Libro de experiencias de investigación de Dr. Pedro E. Colla
-Es un manual anotado,un journal de actividades
+<div style="page-break-after: always;"></div>
+
+Published by  
+**Dr. Pedro E. Colla**  
+Buenos Aires - Argentina  
+[pedro.colla@gmail.com](mailto:pedro.colla@gmail.com)
+
+Copyright © 2026 by Dr. Pedro E. Colla 
+Creative Commons BY-AS 4.0
+
+No part of this publication may be reproduced, stored in a retrieval system or transmitted in any form or by any means, electronic, mechanical, photocopying, recording, scanning or otherwise, except as permitted under Sections 107 or 108 of the 1976 United States Copyright Act, without the prior written permission of the Publisher. Requests to the Publisher for permission should be addressed to the attached e-mal.
+
+**LIMIT OF LIABILITY/DISCLAIMER OF WARRANTY:** WHILE THE PUBLISHER AND AUTHORS HAVE USED THEIR BEST EFFORTS IN PREPARING THIS WORK, THEY MAKE NO REPRESENTATIONS OR WARRANTIES WITH RESPECT TO THE ACCURACY OR COMPLETENESS OF THE CONTENTS OF THIS WORK AND SPECIFICALLY DISCLAIM ALL WARRANTIES, INCLUDING WITHOUT LIMITATION ANY IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. NO WARRANTY MAY BE CREATED OR EXTENDED BY SALES REPRESENTATIVES, WRITTEN SALES MATERIALS OR PROMOTIONAL STATEMENTS FOR THIS WORK. THE FACT THAT AN ORGANIZATION, WEBSITE, OR PRODUCT IS REFERRED TO IN THIS WORK AS A CITATION AND/OR POTENTIAL SOURCE OF FURTHER INFORMATION DOES NOT MEAN THAT THE PUBLISHER AND AUTHORS ENDORSE THE INFORMATION OR SERVICES THE ORGANIZATION, WEBSITE, OR PRODUCT MAY PROVIDE OR RECOMMENDATIONS IT MAY MAKE. THIS WORK IS SOLD WITH THE UNDERSTANDING THAT THE PUBLISHER IS NOT ENGAGED IN RENDERING PROFESSIONAL SERVICES. THE ADVICE AND STRATEGIES CONTAINED HEREIN MAY NOT BE SUITABLE FOR YOUR SITUATION. YOU SHOULD CONSULT WITH A SPECIALIST WHERE APPROPRIATE. FURTHER, READERS SHOULD BE AWARE THAT WEBSITES LISTED IN THIS WORK MAY HAVE CHANGED OR DISAPPEARED BETWEEN WHEN THIS WORK WAS WRITTEN AND WHEN IT IS READ. NEITHER THE PUBLISHER NOR AUTHORS SHALL BE LIABLE FOR ANY LOSS OF PROFIT OR ANY OTHER COMMERCIAL DAMAGES, INCLUDING BUT NOT LIMITED TO SPECIAL, INCIDENTAL, CONSEQUENTIAL, OR OTHER DAMAGES.
+
+ISBN 999-1-999-9999-9 (ebk)
+
+### Publisher’s Acknowledgments
+Some of the people who helped bring this book to market include the following:
+
+<div style="page-break-after: always;"></div>
+
+# Prólogo
+
+El prólogo es una sección del libro donde se trata de describir quien es el autor y que intenta hacer con el libro.
+
+Eso es un doble problema, encuentro dificultades para describirme a mi mismo y en realidad tampoco es un libro.
+
+No se trata de un trabajo de ficción o una novela, no hay personajes, trama ni resultado. Tampoco de no-ficción o documental, pues no se trata de describir un nuevo hallazgo.
+
+No se trata de un tutorial, pues no se trata de hacer las cosas particularmente fáciles para que alguien aprenda algo, 
+y de hecho la secuencia es bastante errática, reflejando los giros en la linea de trabajo motivados por el aprendizaje
+de la materia.
+
+No se trata, tampoco, de un artículo de investigación. No hay hipótesis que sostener o falsificar y no hay hallazgo que aportar.
+
+Se trata de una bitácora de trabajo reflejando un tiempo insumido en profundizar sobre un aspecto muy angosto del conocimiento sobre el cual tenía particular interés en construir un mejor entendimiento. El uso de instrumentos de inteligencia artificial en la solución de problemas.
+
+Pero, no se me dá estudiar temas en abstracto, necesito poder visualizarlos en aplicaciones prácticas, poder comprobar si algo que parece una teoría bonita sobrevive la prueba práctica y, al revés, algo que por ahi no es tan elegante como se quisiera quizás tiene un buen desempeño práctico.
+
+Usualmente utilizo el dominio de las telecomunicaciones o la electrónica para éste tipo de experimentos, pero ésta vez estaba destinado a ser distinto.
+
+El avance de la inteligencia artificial es, al momento de la escritura de éste material a fines de 2026, un proceso imparable, irreversible y con una arrolladora consecuencia práctica.
+
+Hemos pasado desde replicadores mecánicos con enormes dificultades para mantener un hilo de conversación ha motores de generación de lenguaje (LLM Large Linguistic Models) virtualmente indistinguibles de una persona, una persona intelectualmente muy avanzada.
+
+Hay pocos dominios donde estas plataformas no esten generando una revolución, y quizás no pasará demasiado tiempo antes que su performance supere al ser humano en prácticamente cualquier aspecto. Las consecuencias prácticas y filosóficas de éste estadío, llamado en ocasiones *Inteligencia Artificial General*, está fuera del alcance de éste trabajo. Ya correrán a su tiempo rios de tinta (rios de tinta digital, en todo caso) sobre el particular.
+
+Pero hay dos eventos en el pasado que me conducen aqui.
+
+El primero ocurrió en algún momento de la década del 80, por entonces un programa que corría en una computadora **TRS-80** de Radio-Shack (legendaria plataforma) llamado **Sargón** , me ganó limpia, clara y contundentemente tres veces seguidas a un juego de ajedrez. No es que fuera un gran jugador, era simplemente un aficionado entusiasta capaz de no hacer el ridículo en un torneo escolar, aunque tampoco ganarlo. Nunca medí mi *ELO* (veremos luego que es eso), pero posiblemente estuviera en el orden de 800. 
+
+Era por entonces un profesional en ciernes de ciencias de computación y me intrigó profundamente como era posibl tal maravilla. 
+Un amigo, *Daniel Mischelejis*, mucho mejor jugador que yo podía batirlo con algún esfuerzo pero consistentemente. Tampoco se que *ELO* tendría Daniel por entonces, quizás arriba de 1000. Lei por entonces lo que se podía conseguir (era pre-Internet) y estando escrito en Assembler Z-80, del cual era un experto por entonces, fue como encontrar un manual detallado de como construir un cerebro, al menos uno especializado en ajedrez. 
+
+Nunca propeperé como jugador de ajedrez, pero debo confesar que mantuve mi interés y algún que otro truco de juego derivado de pensar tácticamente el juego como lo haría *Sargón*. Por eso en éste trabajo lo llamo *The Old Buddy* (el viejo compañero), un viejo amigo con el que nos conocemos desde hace casi 50 años y que aún, como veremos, puede aportar algún espacio para la sorpresa.
+
+El segundo hito vino casi dos décadas despues, cuando en un evento con mucho de publicitario el entonces campeón mundial Garry Kaspárov tuvo una serie de encuentros con un nuevo y muy extraño oponente, *Deep Blue*, un motor almacenado en una máquina de nueva generación con procesamiento paralelo, buque insignia de la transformación tecnológica de *IBM* hacia las tecnologías CMOS. La computadora jugaba con un motor basado en fuerza  bruta, luego veremos algunos detalles, y con acceso a gigantescas bases de información sobre las partidas registradas en la historia del ajedrez.
+
+El primer encuentro (10 al 17 de febrero de 1996, Filadelfia): Deep Blue ganó la primera partida el 10 de febrero, pero Kaspárov ganó el match 4–2 (cerrando el 17 de febrero). Posteriormente en un segundo encuentro / revancha (mayo de 1997, Nueva York): Deep Blue ganó el match 3½–2½, con la sexta y última partida decisiva disputada el 11 de mayo de 1997. Garry, uno de los mejores jugadores de la historia hasta ese momento, tardó años en asimilar el golpe y aún hoy, retirado de los torneos profesionales, no puede evitar referirse al evento a menudo.
+
+Para mi fue un antes y un después, trabajaba en *IBM* por entonces, así que las partidas tuvieron amplia difusión en el ambiente en que me movía. En mi ambiente de trabajo también teníamos acceso a una computadora de esa tecnología, un cubo negro que era capaz de ser mas potente que todas las máquinas de tecnologías anteriores que las rodeaban (en la escala de tiempos un servidor modesto actual posiblemente sea mas potente que esa máquina), por ese entonces era capaz de entregar *11,38* GFLOPS (decenas de miles de millones de operaciones de punto flotante por segundo). 
+
+Como referencia, un computador doméstico potente (quizás como el que estoy usando para escribir éste manerial) puede entregar con sus 8 núcleos entre *400 y 1.000 GFLOPS* en precisión simple (FP32), mientras que una GPU moderna entrega entre *20.000 y más de 100.000 GFLOPS* (20 a 100+ TFLOPS), es decir la potencia actual es entre decenas de veces superior (CPU) a miles de veces superior (GPU).
+
+Mas allá de esas consideraciones, tecnológicas si se quiere, el hito estaba desnudo sobre la mesa. Las computadoras habían alcanzado *superioridad* en un área estrecha, pero inabordable hasta ese momento, del conocimiento humano.
+
+Nunca he jugado *Go*, juego que sistemácamente se atribuye ser mas complejo que el ajedrez, y fue cuando AlphaGo venció a Lee Sedol por 4–1 en marzo de 2016 utilizando un clúster distribuido con 48 TPUs de primera generación (junto con 1.202 a 1.920 CPUs), alcanzando una potencia de cómputo estimada en torno a 1.000 a 4.000 TFLOPS (millones de GFLOPS) para operaciones de redes neuronales, es decir no solo alcanzó supremacía, en un juego donde generalmente se estimaba que eso no sería posible sino que lo hizo por amplia mayoría compitiendo con el jugador mas grande de todos los tiempos. No solo se trataba de potencia enorme, también se trataba del germen para un algoritmo muy novedoso (Monte Carlo Tree Search) sobre el que además se aplicaban tecnologías de redes neuronales.
+
+Hoy hay programas que superan rutinariamente a cualquier jugador humano, de hecho proveen una calibración sobre con que 
+*ELO* se desea que jueguen para poder servir de entrenamiento para jugadores humanos de nivel similar que intentan aprender.
+Muchos años después, en el presente, mi interés encontró la oportunidad para desarrollarse, no solo seguir con atención las generalidades de la tecnología que hacía esas cosas posibles. 
+
+Y eso me embarcó en un hilo de actividades, mayormente con el espíritu del investigador, la formación de un profesional, la experiencia de un académico y el tiempo de un hobbista. Ese hilo me llevó a recorrer la utilización de técnicas de *inteligencia artificial* y como las mismas podrían, y son, utilizadas para desarrollar jugadores autómatas (*motores*) de ajedrez.
+
+Esa hoja de ruta, reflejada en éstos apuntes de estudio, empiezan por relevar lo mejor posible las caracteristicas del juego. Luego relevar los algoritmos dominantes utilizados para implementar jugadores. Repasar, con una cierta perspectiva histórica, que no deja de ser sorprendente al mirarla como una "película", la evolución de los motores y finalmente desarrollar una plataforma de evaluación para distintos experimentos que incluye un protocolo para determinar aproximadamente sus habilidades.
+
+Mas allá del aprendizaje, valioso por si mismo, es dificil tener un objetivo de mejora del estado del arte, condimento necesario para todo esfuerzo de investigación, aunque sea un esfuerzo relajado de investigación. Solo basta empezar a explorar los algoritmos utilizados por los motores modernos, mayormente disponibles en modo source, para entender que son increiblemente sofisticados y que los recursos necesarios para hacerlos funcionar quedan fuera de escala de cualquier persona trabajando con recursos modestos de computación.
+
+Para entrenar redes neurales de alta gama se requieren procesar millones de partidas, en procesadores capaces de entregar cantidades inimaginables de potencia de procesamiento, nada que tenga cerca.
+
+El objetivo pasa entonces a cambiar sutilmente, estudiar los algoritmos para encontrar formas de implementarlos en plataformas muy pequeñas de procesamiento, con memoria y potencia de CPU severamente restringidas.
+
+Una placa Raspberry Pi Pico 2 (0.6 GFLOPS) tiene un procesador de 220 MHz y una memoria RAM de unos cientos de KBytes y sin ninguna habilidad en particular para operaciones matemáticas y una placa Raspberry Pi 4 (10 a 13 GFLOPS en condiciones especiales) tiene un clock de 1.8 GHz y memoria RAM de 4 GBytes sin disponibilidad de GPU. Si se pudiera extraer un rendimiento aceptable de ellas, quizás, se puede aprender un poco mas sobre los algoritmos. Y eso promete ser entretenido, porque después de todo "Nunca fue ajedrez".
+
+
+<div style="page-break-after: always;"></div>
 
 # CAP 1 Introducción
 
@@ -67,13 +151,15 @@ de ($V_i$) y  $\pi_{i}$ dada por una combinación de posiciones recordadas y com
 
 Pero estaba claro que el enfoque de *Deep Blue* ponía el sendero de la fuerza bruta muy lejos de la disponibilidad habitual de experimentadores con menos recursos.
 
-La evolución progresó hasta la disponibilidad moderna de programas como *stockfish* [LINK] que puede mostrar niveles de juego que solo los grandes maestros puede batir, a veces.
+La evolución progresó hasta la disponibilidad moderna de programas como [*stockfish*](https://github.com/official-stockfish/stockfish) que puede mostrar niveles de juego que solo los grandes maestros puede batir, a veces.
 
 Este programa, y algunos similares, pueden funcionar en computadores modernos, los que de por si son bastante mas poderosos que en la época de *Deep Blue* vs. Kasparov, con algoritmos muy especializados para reducir el espacio de exploración y con
 heurísticas mas sofisticadas para evaluar las movidas. El resultado es que *stockfish* puede evaluar el equivalente a 20 o 30 jugadas hacia adelante en sus versiones mas extremas (las hay menos potentes). Recientemente, luego de la irrupción de
 algoritmos como *AlphaZero* basado en redes neuronales *stockfish* también abraza el uso de técnicas de inteligencia artificial para mejorar sus capacidades de exploración y valoración de jugadas. 
 
-Pero todos los métodos explorados, y algunos mas no mencionados, se caracterizan por ser pertenecientes a la familia de *fuerza bruta*, pero que hay de la otra familia los de *busqueda selectiva*?
+Pero todos los métodos explorados, y algunos mas no mencionados, se caracterizan por ser pertenecientes a la familia de *fuerza bruta*
+
+¿pero que hay de la otra familia los de *busqueda selectiva*?
 
 Por cierto que tambien hay exponentes en ésta familia, algunos muy famosos.
 
@@ -118,7 +204,9 @@ Se explorarán algunos de los algoritmos involucrados en la medida que se discut
 
 Carece de sentido tratar de emular o superar a *stockfish* (o por caso a *AlphaZero*), es un esfuerzo de muchas personas, con enormes recursos materiales, de tiempo y tecnológicos por lo que tratar de conseguir algo distinto es un desafío que requiere calibrar los recursos disponibles.
 
-![Stockfish image](images/stockfish.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/stockfish.png" alt="Stockfish image" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 El epítome actual de los motores está representado por *stockfish*, y eso lleva a preguntarse si hay espacio para que otro proyecto, sin replicarlo, realice alguna
 contribución al estado del arte.
@@ -426,6 +514,7 @@ se describen en el resto de éste material y de hecho se constituye en la "refer
 - Computer History Museum, [Dan y Kathe Spracklen en el campeonato ACM de 1978](https://www.computerhistory.org/chess/stl-431f4cc14ba4b/).
 
 
+<div style="page-break-after: always;"></div>
 
 # CAP 2 Las reglas del ajedrez
 
@@ -717,7 +806,7 @@ cuando compiten.
 Antes de actualizar los puntos de un jugador, el sistema necesita calcular la expectativa de puntuación (probabilidad de victoria) de un Jugador A frente a un Jugador B.
 Un resultado de 1 representa una victoria, 0.5 un empate y 0 una derrota. La fórmula matemática para hallar la expectativa del Jugador A ($E_{A}$) es:
 
-$E_{A}=\frac{1}{1+10^{\frac{R_{B}-R_{A}}{400}}}$
+$$E_{A}=\frac{1}{1+10^{\frac{R_{B}-R_{A}}{400}}}$$
 
 Donde:
 * $R_{A}$: Elo actual del Jugador A.
@@ -736,7 +825,7 @@ Resultado: El Jugador A tiene una expectativa del 76% (0.76 puntos esperados). E
 
 Cuando dos jugadores terminan una partida, sus puntuaciones se actualizan según la diferencia entre el resultado real y el resultado esperado. La fórmula es:
 
-$R_{A}^{\prime }=R_{A}+K\times (S_{A}-E_{A})$
+$$R_{A}^{\prime }=R_{A}+K\times (S_{A}-E_{A})$$
 
 Donde:
 * $R_{A}^{\prime }$: El nuevo Elo del Jugador A.
@@ -752,7 +841,12 @@ Donde:
 
 Siguiendo el caso anterior donde Jugador A (1800) 
 
-$E_{A} = 0.76$ juega contra Jugador B (1600) $E_{B} = 0.24$ :
+$$E_{A} = 0.76$$ 
+
+juega contra Jugador B (1600) 
+
+$$E_{B} = 0.24$$
+
 
 * Escenario 1: Gana el Jugador A (el favorito).
 	* Nuevo Elo de A: $1800 + 20 \times (1 - 0.76) = 1800 + 20 \times (0.24) = \mathbf{1804.8}$(+4.8 puntos).
@@ -768,7 +862,7 @@ $E_{A} = 0.76$ juega contra Jugador B (1600) $E_{B} = 0.24$ :
 Si dos jugadores disputan un bloque o match largo de muchas partidas (lo suficientemente grande para mitigar la varianza), podemos usar la proporción de puntos obtenidos para calcular la diferencia exacta de Elo ($\Delta R$) que existe entre ellos.
 La fórmula matemática para despejar la diferencia de Elo a partir del porcentaje de puntos ganados o proporción ($P$) es la inversa de la fórmula logística:
 
-$\Delta{R}=400\times \log _{10}\left(\frac{P}{1-P}\right)$
+$$\Delta{R}=400\times \log _{10}\left(\frac{P}{1-P}\right)$$
 
 Donde $P$ es la proporción de puntos obtenidos (Puntos ganados / Puntos totales disputados).
 
@@ -803,6 +897,7 @@ A continuación, se detalla la comparativa entre los picos humanos y las version
 
 * Elo Máximo Histórico (Ritmo Clásico): 2882 puntos (alcanzado por [Magnus Carlsen](https://www.google.com/search?kgmid=%2Fm%2F0291j3&q=Magnus+Carlsen) en mayo de 2014 y replicado en agosto de 2019). 
 [1](https://www.guinnessworldrecords.es/world-records/68289-highest-chess-rating-men)
+
 * Contexto: Este es el Elo oficial de la FIDE más alto jamás registrado en la historia del ajedrez (superando el pico de 2851 de Garry Kasparov). 
 Ningún ser humano ha logrado romper la barrera de los 2900 puntos en ajedrez clásico presencial. 
 [1](https://en.wikipedia.org/wiki/Magnus_Carlsen), 
@@ -810,6 +905,7 @@ Ningún ser humano ha logrado romper la barrera de los 2900 puntos en ajedrez cl
 [3](https://www.chess.com/forum/view/chess-players/magnus-carlsen-70)
 
 Aunque Carlsen ha rozado los 3340 puntos de Elo en plataformas de internet para ritmos ultra rápidos (Blitz), ese es un ecosistema cerrado inflado y no comparable con el Elo de torneo internacional. 
+
 [1](https://www.youtube.com/watch?v=4YzYk0shhn0&t=447)
 
 #### 💻 Las Bestias de Silicio: Motores Actuales
@@ -858,11 +954,14 @@ Su estilo es famoso por tener una "intuición posicional" más parecida a la hum
 La diferencia de más de 750 puntos de Elo entre [Magnus Carlsen](https://www.google.com/search?kgmid=%2Fm%2F0291j3&q=Magnus+Carlsen) y Stockfish 19 se traduce, matemáticamente,
 en una disparidad abismal utilizando la fórmula de expectativa de Arpad Elo: 
 [1](https://chessnextmove.ai/blog/stockfish-18)
+
 * Probabilidad de victoria: La probabilidad de que [Magnus Carlsen](https://www.google.com/search?kgmid=%2Fm%2F0291j3&q=Magnus+Carlsen) le gane una sola partida a Stockfish 19 es prácticamente del 0%. 
 [1](https://www.quora.com/What-kind-of-ELO-rating-would-a-computer-bot-like-Stockfish-need-to-beat-Magnus-Carlson-everytime)
+
 * Un Match de 100 partidas: Si Carlsen jugara un match a 100 partidas contra el Stockfish actual, el resultado
 más probable sería de 95 a 98 derrotas para el humano y apenas 2 o 4 empates (tablas). [Carlsen](https://www.google.com/search?kgmid=%2Fm%2F0291j3&q=Carlsen) no ganaría un solo juego. Las únicas tablas ocurrirían si el motor entra de forma forzada en una línea teórica donde el juego esté matemáticamente simplificado ("muerto") desde la apertura. 
 [1](https://www.quora.com/What-kind-of-ELO-rating-would-a-computer-bot-like-Stockfish-need-to-beat-Magnus-Carlson-everytime)
+
 * Ventajas insalvables: Las computadoras no cometen errores tácticos de un solo movimiento, tienen acceso a "tablabases" de finales (saben perfectamente cómo ganar o empatar cualquier posición si quedan 7 piezas o menos en el tablero) y no sufren de cansancio, nervios ni presión psicológica. 
 [1](https://vocal.media/education/can-a-human-beat-the-best-chess-computer)
 En el ajedrez moderno, la IA ya no compite contra el ser humano; los grandes maestros humanos ahora
@@ -881,13 +980,13 @@ utilizará un algoritmo de normalización matemática llamado *Algoritmo de Elo 
 
 El objetivo del algoritmo es calcular un Elo Base de Software ($Elo_{Base}$). Este indicador representa la fuerza táctica intrínseca del código del motor si todos compitieran exactamente sobre la misma máquina de referencia.
 
-Paso 1️⃣: Obtener el Factor de Rendimiento Bruto (NPS)
+* Paso 1️⃣: Obtener el Factor de Rendimiento Bruto (NPS)
 
 En lugar de multiplicar GHz por RAM por núcleos, dejamos que el motor corra en su máquina objetivo un set estandarizado de posiciones complejas (por ejemplo, el test suite *Colditz* o *Arasan*) durante 3 minutos y extraemos el NPS promedio reportado por el motor mediante el protocolo UCI.
-* Para motores tradicionales (CPU): El NPS mide posiciones tradicionales evaluadas por segundo.
-* Para motores de redes neuronales puras (GPU como Lc0): El NPS suele medir "Nodos de Búsqueda" o evaluaciones de la red por segundo.
+  * Para motores tradicionales (CPU): El NPS mide posiciones tradicionales evaluadas por segundo.
+    * Para motores de redes neuronales puras (GPU como Lc0): El NPS suele medir "Nodos de Búsqueda" o evaluaciones de la red por segundo.
 
-Paso 2️⃣: Calcular el Factor de Penalización/Bonificación por Hardware ($F_{H}$)
+* Paso 2️⃣: Calcular el Factor de Penalización/Bonificación por Hardware ($F_{H}$)
 
 Definimos una Máquina de Referencia Estándar (por ejemplo: 1 CPU de 4 núcleos a 3.0 GHz, sin GPU, 8 GB RAM). 
 Esta máquina produce un número de nodos de referencia conocido como $NPS_{Ref}$ para un motor base.
@@ -895,26 +994,30 @@ Calculamos el coeficiente de ventaja de hardware ($F_{H}$mediante la siguiente
 fórmula logarítmica (el logaritmo es crucial porque en ajedrez, duplicar la velocidad del hardware no duplica
 la fuerza, sino que ofrece retornos decrecientes):
 
-$F_{H}=\log _{2}(\frac{NPS_{Motor}}{NPS_{Ref}}$
+$$F_{H}=\log _{2}(\frac{NPS_{Motor}}{NPS_{Ref}}$$
 
 Si un motor corre en una supercomputadora y genera 16 veces más NPS que la máquina de referencia, su
 
- $F_{H}$ será $\log_{2}(16) = 4$
+$$F_{H}$$
 
-Paso 3️⃣: Aplicar la Equivalencia de Elo por Duplicación de Velocidad 
+será 
 
-$\Delta Elo_{NPS}$
+$$\log_{2}(16) = 4$$
+
+* Paso 3️⃣: Aplicar la Equivalencia de Elo por Duplicación de Velocidad 
+
+$$\Delta Elo_{NPS}$$
 
 Históricamente, en el desarrollo de motores como Stockfish, se ha demostrado una regla empírica constante: Duplicar la velocidad de cálculo (nodos por segundo) equivale a un aumento de aproximadamente entre 50 y 70 puntos de Elo reales (utilizaremos el estándar de la industria de 60 puntos de Elo).
 El factor de corrección por hardware en puntos de Elo $C_{Elo}$es:
 
-$C_{Elo}=F_{H}\times 60$
+$$C_{Elo}=F_{H}\times 60$$
 
-Paso 4: Calcular el Elo Neto de Software ($Elo_{Base}$)
+* Paso 4️⃣: Calcular el Elo Neto de Software ($Elo_{Base}$)
 
 Finalmente, tomamos el Elo observado en las partidas del torneo $Elo_{Medido}$y le restamos la ventaja otorgada por la potencia de su computadora:
 
-$Elo_{Base}=Elo_{Medido}-C_{Elo}$
+$$Elo_{Base}=Elo_{Medido}-C_{Elo}$$
 
 📝 Ejemplo Práctico de Aplicación
 
@@ -953,31 +1056,35 @@ A continuación, actualizamos el algoritmo para transformarlo en el Algoritmo EC
 
 Añadiremos un nuevo factor independiente de penalización por el tamaño de las tablas de Hash asignadas en la memoria RAM.
 
-Paso 1: Definir los Parámetros de la RAM de Referencia
+* Paso 1️⃣: Definir los Parámetros de la RAM de Referencia
 
 Establecemos un tamaño estándar de Tablas de Hash en RAM para la comunidad informática como base neutra:
-* $Hash_{Ref} = 1024 \text{ MB}$ (1 GB asignado exclusivamente al motor).
 
-Paso 2: Calcular el Coeficiente de Ventaja por Hash $F_{Hash}$
+$$Hash_{Ref} = 1024 \text{ MB}$$
+
+ (1 GB asignado exclusivamente al motor).
+
+* Paso 2️⃣: Calcular el Coeficiente de Ventaja por Hash $F_{Hash}$
 
 De acuerdo con las pruebas empíricas acumuladas en torneos informáticos como el TCEC (Top Chess Engine Championship), duplicar de forma constante el tamaño del Hash ofrece un retorno decreciente que equivale a un aumento de entre 8 y 12 puntos de Elo (fijaremos el estándar de la industria en 10 puntos de Elo por cada duplicación).
 Calculamos el factor logarítmico de ventaja por memoria:
 
 
-$F_{Hash}=\log _{2}(\frac{Hash_{Motor}}{Hash_{Ref}})$
+$$F_{Hash}=\log _{2}(\frac{Hash_{Motor}}{Hash_{Ref}})$$
 
 El factor de corrección por RAM en puntos de Elo ($C_{RAM}$) es:
 
-$C_{RAM}=F_{Hash}\times 10$
+$$C_{RAM}=F_{Hash}\times 10$$
 
-Paso 3: Combinar los Factores en la Fórmula Final de Elo Base
+* Paso 3️⃣: Combinar los Factores en la Fórmula Final de Elo Base
 
 Ahora, el cálculo del Elo Neto de Software $Elo_{Base}$ restará tanto la potencia bruta de procesamiento $C_{Elo}$ calculada previamente, como la ventaja táctica de memoria caché $C_{RAM}$:
 
-$Elo_{Base}=Elo_{Medido}-C_{Elo}-C_{RAM}$
+$$Elo_{Base}=Elo_{Medido}-C_{Elo}-C_{RAM}$$
 
 Donde (recordando el paso anterior):
-$C_{Elo} = \log_{2}\left(\frac{NPS_{Motor}}{NPS_{Ref}}\right) \times 60$
+
+$$C_{Elo} = \log_{2}\left(\frac{NPS_{Motor}}{NPS_{Ref}}\right) \times 60$$
 
 📝 Ejemplo Práctico con Corrección de RAM
 
@@ -1089,21 +1196,31 @@ El sistema de puntuación funciona de la siguiente manera: [1](http://www.kopecc
 • Si la primera opción elegida es la jugada correcta, se obtienen 1.00 punto.
 • Si es la segunda opción, se asignan 0.50 puntos.
 • Si es la tercera opción, se asignan 0.33 puntos.
-• Si es la cuarta opción, se asignan 0.25 puntos. [1](http://www.kopecchess.com/Kopec_Chess_Services/Bratko_Kopec_Test.html)
-Dado que el test cuenta con un total de 24 posiciones, la puntuación máxima absoluta es de 24 puntos. [1](https://chessprogramming.org/Bratko-Kopec_Test), [2](http://www.kopecchess.com/Kopec_Chess_Services/Bratko_Kopec_Test.html)
+• Si es la cuarta opción, se asignan 0.25 puntos. 
 
-### Tabla de equivalencia de Elo estimado
+[1](http://www.kopecchess.com/Kopec_Chess_Services/Bratko_Kopec_Test.html)
 
-La puntuación acumulada se correlaciona de forma directa con un nivel de fuerza de juego o Elo estimado aproximado: [1](https://www.sci.brooklyn.cuny.edu/~kopec/Publications/THE%20BRATKO-KOPEC%20TEST%20RECALIBRATED.htm), [2](http://www.kopecchess.com/Kopec_Chess_Services/Bratko_Kopec_Test.html)
+Dado que el test cuenta con un total de 24 posiciones, la puntuación máxima absoluta es de 24 puntos. 
+
+[1](https://chessprogramming.org/Bratko-Kopec_Test), [2](http://www.kopecchess.com/Kopec_Chess_Services/Bratko_Kopec_Test.html)
+
+### Tabla de equivalencia de ELO estimado
+
+La puntuación acumulada se correlaciona de forma directa con un nivel de fuerza de juego o Elo estimado aproximado: 
+
+[1](https://www.sci.brooklyn.cuny.edu/~kopec/Publications/THE%20BRATKO-KOPEC%20TEST%20RECALIBRATED.htm), [2](http://www.kopecchess.com/Kopec_Chess_Services/Bratko_Kopec_Test.html)
 
 Puntuación final	Nivel de juego / Rango de Elo estimado
+| Rango           |   Nivel                | Rango ELO                |
+| --------------- | ---------------------- | ------------------------ |
+|0 a 4 puntos	  |Novato / Aficionado bajo| (< 1300 a 1599 Elo)      |
+|5 a 6 puntos	  |Jugador de club / Clase B o C | (1600 - 1799 Elo)  |
+|7 a 8 puntos	  |Experto / Clase A | (1800 - 1999 Elo)              |
+|9 a 12 puntos	  |Candidato a Maestro | (2000 - 2199 Elo)            |
+|13 a 16 puntos	  |Maestro Nacional / Maestro FIDE | (2200 - 2399 Elo)|
+|17 a 24 puntos	  |Maestro Internacional / Gran Maestro | (2400+ Elo) |
 
-0 a 4 puntos	Novato / Aficionado bajo (< 1300 a 1599 Elo)
-5 a 6 puntos	Jugador de club / Clase B o C (1600 - 1799 Elo)
-7 a 8 puntos	Experto / Clase A (1800 - 1999 Elo)
-9 a 12 puntos	Candidato a Maestro (2000 - 2199 Elo)
-13 a 16 puntos	Maestro Nacional / Maestro FIDE (2200 - 2399 Elo)
-17 a 24 puntos	Maestro Internacional / Gran Maestro (2400+ Elo)
+
 
 
 ### Posiciones más famosas del test
@@ -1140,14 +1257,14 @@ La fórmula matemática exacta se define como:
 
 [1](https://www.sci.brooklyn.cuny.edu/~kopec/Publications/THE%20BRATKO-KOPEC%20TEST%20RECALIBRATED.htm)
 
-$\(B=\frac{12\times (T-L)}{S}\)$
+$$B=\frac{12\times (T-L)}{S}$$
 
 Los componentes de la fórmula son:
 
-• $\(T\)$: Puntuación obtenida exclusivamente en las 12 posiciones tácticas.
-• $\(L\)$: Puntuación obtenida exclusivamente en las 12 posiciones posicionales (denominadas Lever o "palanca" de peones).
-• $\(S\)$: Puntuación total acumulada en el test (\(T + L\)).
-• $\(12\)$: Un factor constante multiplicador para normalizar y escalar el resultado final. 
+* $T$: Puntuación obtenida exclusivamente en las 12 posiciones tácticas.
+* $L$: Puntuación obtenida exclusivamente en las 12 posiciones posicionales (denominadas Lever o "palanca" de peones).
+* $S$: Puntuación total acumulada en el test (\(T + L\)).
+* $12$: Un factor constante multiplicador para normalizar y escalar el resultado final. 
 
 [1](https://www.chess.com/blog/B1ZMARK/bratko-kopec-test)
 [2](https://www.sci.brooklyn.cuny.edu/~kopec/Publications/THE%20BRATKO-KOPEC%20TEST%20RECALIBRATED.htm)
@@ -1158,21 +1275,21 @@ Para interpretar los resultados se toma el valor del factor $\(B\)$  que oscilar
 
 [1](https://www.sci.brooklyn.cuny.edu/~kopec/Publications/THE%20BRATKO-KOPEC%20TEST%20RECALIBRATED.htm)
 
-* Factor $\(B\)$ significativamente positivo (\(B > 0\)): Indica un perfil netamente táctico. El evaluado resuelve mucho mejor los problemas de cálculo, mates y combinaciones forzadas que los de comprensión posicional profunda. 
+* Factor $B$ significativamente positivo ($B > 0$): Indica un perfil netamente táctico. El evaluado resuelve mucho mejor los problemas de cálculo, mates y combinaciones forzadas que los de comprensión posicional profunda. 
 
 [1](https://www.chess.com/blog/B1ZMARK/bratko-kopec-test)
 [2](https://www.sci.brooklyn.cuny.edu/~kopec/Publications/THE%20BRATKO-KOPEC%20TEST%20RECALIBRATED.htm)
 
-* Factor $\(B\)$ significativamente negativo $(\(B < 0\))$: Indica un perfil netamente posicional / estratégico. El evaluado muestra una fuerte intuición para mejorar sus piezas y comprender las estructuras de peones, pero flaquea bajo presión combinatoria. 
+* Factor $B$ significativamente negativo $(B < 0)$: Indica un perfil netamente posicional / estratégico. El evaluado muestra una fuerte intuición para mejorar sus piezas y comprender las estructuras de peones, pero flaquea bajo presión combinatoria. 
 
 [1](https://www.chess.com/blog/B1ZMARK/bratko-kopec-test)
 [2](https://www.sci.brooklyn.cuny.edu/~kopec/Publications/THE%20BRATKO-KOPEC%20TEST%20RECALIBRATED.htm)
 
-Factor $\(B\)$ cercano a cero ($\(B \approx 0\)$) indicará un perfil equilibrado (universal). Las habilidades de cálculo y los conceptos estratégicos se encuentran al mismo nivel, que es el rasgo ideal de los jugadores de élite modernos.
+Factor $B$ cercano a cero ($B \approx 0$) indicará un perfil equilibrado (universal). Las habilidades de cálculo y los conceptos estratégicos se encuentran al mismo nivel, que es el rasgo ideal de los jugadores de élite modernos.
 
-Si se obtienen 7 puntos en el bloque táctico $(\(T = 7\))$ y 4 puntos en el bloque posicional $(\(L = 4\))$, tu puntuación total será de *11 puntos* $(\(S = 11\))$. Aplicando la fórmula:
+Si se obtienen 7 puntos en el bloque táctico $(T = 7)$ y 4 puntos en el bloque posicional $(L = 4)$, tu puntuación total será de *11 puntos* $(S = 11)$. Aplicando la fórmula:
 
-$\(B=\frac{12\times (7-4)}{11}=\frac{12\times 3}{11}=\frac{36}{11}\approx +3.27\)$
+$$B=\frac{12\times (7-4)}{11}=\frac{12\times 3}{11}=\frac{36}{11}\approx +3.27$$
 
 Al arrojar un resultado de *+3.27*, el test concluye que posees un estilo de juego predominantemente táctico y que tu principal área de mejora radica en la estrategia posicional. 
 
@@ -1199,6 +1316,7 @@ Las computadoras de los 80 dependían casi exclusivamente de la "fuerza bruta" (
 2. Sesgo extremo hacia las capturas (Codicia algorítmica)
 
 Para optimizar el tiempo de procesamiento, los programadores ordenaban las listas de jugadas candidatas priorizando los intercambios materiales. 
+
 [1](https://www.sci.brooklyn.cuny.edu/~kopec/Publications/THE%20BRATKO-KOPEC%20TEST%20RECALIBRATED.htm)
 
 * La debilidad: Esto generaba una ansiedad por capturar piezas (eagerness for capture). El factor B penalizaba esto con dureza porque, en las posiciones estratégicas del test, la mejor jugada solía ser mantener la tensión o realizar una sutil jugada de profilaxis. Las computadoras preferían capturar inmediatamente o iniciar líneas tácticas estériles solo porque ganaban un peón temporalmente, destruyendo su propia estructura en el proceso. 
@@ -1215,9 +1333,9 @@ Las funciones de evaluación de los años 80 asignaban valores numéricos rígid
 
 El test demostró que las máquinas fallaban en resolver ciertas posiciones de ataque donde el bando fuerte sacrificaba una pieza sin una variante forzada de mate a la vista. Un humano maestro encontraba la jugada de sacrificio por intuición y conceptos tácticos generales. La computadora, al no ver un mate en 5 o 6 jugadas forzadas, asumía erróneamente que perder material la dejaba en desventaja y decidía no sacrificar, perdiendo la oportunidad de ganar la partida.
 
-Gracias a los hallazgos del factor B en el set de Bratko-Kopec, la informática de los años 90 dio un vuelco. Los programadores entendieron que no bastaba con hacer procesadores más rápidos; tenían que reescribir las funciones de evaluación para enseñarle "conceptos estratégicos" a las computadoras, logrando eventualmente que el factor B de las máquinas bajara hasta un nivel equilibrado y universal $(\(B \approx 0\))$, tal como juegan los motores modernos hoy en día. 
+Gracias a los hallazgos del factor B en el set de Bratko-Kopec, la informática de los años 90 dio un vuelco. Los programadores entendieron que no bastaba con hacer procesadores más rápidos; tenían que reescribir las funciones de evaluación para enseñarle "conceptos estratégicos" a las computadoras, logrando eventualmente que el factor B de las máquinas bajara hasta un nivel equilibrado y universal $(B \approx 0)$, tal como juegan los motores modernos hoy en día. 
 
-[1] (https://chessprogramming.org/Bratko-Kopec_Test)
+[1](https://chessprogramming.org/Bratko-Kopec_Test)
 
 
 ## Métodos de aprendizaje
@@ -1350,7 +1468,11 @@ Para aplicarlo en partida real, sigue este bucle mental:
 5. Calculo variantes y verifico seguridad. (Ejecución)
 
 
-# CAP 3 Algoritmo Minimax con poda Alfa-Beta
+
+
+<div style="page-break-after: always;"></div>
+
+# CAP 3 Algoritmo Minimax con poda $\alpha-\beta$
 
 Se abordó previamente en forma superficial que para que un algoritmo pueda jugar al
 ajedrez, dejando de lado cuestiones de conectividad e infraestructura, es necesario
@@ -1377,7 +1499,7 @@ La ventaja consiste en reducir considerablemente la cantidad de posiciones que e
 
 Un juego de ajedrez puede modelarse mediante un conjunto de estados:
 
-$S=\{s_0,s_1,s_2,\ldots\}$
+$$S=\{s_0,s_1,s_2,\ldots\}$$
 
 Cada estado $s$contiene toda la información necesaria para representar una posición y determinar las jugadas
 legales, incluyendo:
@@ -1393,21 +1515,21 @@ Una posición de ajedrez no queda necesariamente determinada por la ubicación d
 
 Definimos:
 
-$A(s)=\{a_1,a_2,\ldots,a_n}$
+$$A(s)={a_1,a_2,\ldots,a_n}$$
 
 como el conjunto de jugadas legales disponibles en el estado $s$.
 
 Una función de transición:
 
-$T:S\times A\rightarrow S $
+$$T:S\times A\rightarrow S $$
 
 representa el resultado de ejecutar una jugada:
 
-$s'=T(s,a) $
+$$s'=T(s,a) $$
 
 Por ejemplo, desde la posición inicial, una de las transiciones posibles es:
 
-$s_1=T(s_0,\text{e2e4}) $
+$$s_1=T(s_0,\text{e2e4}) $$
 
 La posición resultante tendrá un peón blanco en e4, corresponderá mover a las negras y se actualizarán los demás componentes del estado.
 
@@ -1422,11 +1544,11 @@ El ajedrez es un juego:
 
 Podemos definir una utilidad terminal desde la perspectiva de las blancas:
 
-$U(s)= \begin{cases} +1 & \text{si ganan las blancas}\\ 0 & \text{si la partida termina en tablas}\\ -1 & \text{si ganan las negras} \end{cases}$
+$$U(s)= \begin{cases} +1 & \text{si ganan las blancas}\\  0 & \text{si la partida termina en tablas}\\ -1 & \text{si ganan las negras} \end{cases}$$
 
 Por lo tanto, si $U_B(s)$ representa la utilidad para las blancas y $U_N(s)$ la de las negras:
 
-$U_N(s)=-U_B(s)$
+$$U_N(s)=-U_B(s)$$
 
 Esto permite representar las decisiones de ambos jugadores mediante una única función de valor.
 
@@ -1461,11 +1583,11 @@ Una profundidad de búsqueda de $d=6$significa que se examinan seis medias jugad
 
 Si una posición tiene, en promedio, $b$movimientos legales y analizamos una profundidad $d$, el número aproximado de posiciones terminales del árbol es:
 
-$N(d)\approx b^d$
+$$N(d)\approx b^d$$
 
 Para un factor de ramificación típico:
 
-$b=35$
+$$b=35$$
 
 obtenemos:
 
@@ -1494,21 +1616,21 @@ Si definimos que MAX representa las blancas y MIN las negras, una puntuación po
 
 Para un estado terminal:
 
-$V(s)=U(s)$
+$$V(s)=U(s)$$
 
 Para un estado no terminal en el que mueve MAX:
 
-$\boxed{ V(s)=\max\_{a\in A(s)} V(T(s,a)) } $
+$$\boxed{ V(s)=\max\_{a\in A(s)} V(T(s,a)) } $$
 
 Para un estado no terminal en el que mueve MIN:
 
-$\boxed{ V(s)=\min\_{a\in A(s)} V(T(s,a)) } $
+$$\boxed{ V(s)=\min\_{a\in A(s)} V(T(s,a)) } $$
 
 Estas ecuaciones constituyen el núcleo del algoritmo.
 
 La decisión óptima para MAX se define mediante:
 
-$\boxed{ a^\*=\arg\max\_{a\in A(s)}V(T(s,a)) } $
+$$\boxed{ a^\*=\arg\max\_{a\in A(s)}V(T(s,a)) } $$
 
 Si corresponde jugar a MIN, se utiliza `argmin` en lugar de `argmax`.
 
@@ -1522,42 +1644,42 @@ Cada jugada conduce a una posición donde MIN dispone de dos respuestas. Los nú
 
 Para la alternativa A:
 
-$V(A)=\min(3,5)=3 $
+$$V(A)=\min(3,5)=3 $$
 
 Para la alternativa B:
 
-$V(B)=\min(2,9)=2 $
+$$V(B)=\min(2,9)=2 $$
 
 Para la alternativa C:
 
-$V(C)=\min(4,6)=4 $
+$$V(C)=\min(4,6)=4 $$
 
 En la raíz, MAX selecciona:
 
-$V(s)=\max(3,2,4)=4 $
+$$V(s)=\max(3,2,4)=4 $$
 
 Por lo tanto:
 
-$\boxed{a^\*=C} $
+$$\boxed{a^\*=C} $$
 
 Aunque B ofrece la posibilidad de obtener una puntuación de 9, MAX no puede suponer que su adversario elegirá
 voluntariamente esa respuesta. MIN escogerá la respuesta que limita el resultado a 2.
 
-Esta es una distinción fundamental entre la evaluación optimista de una jugada y su evaluación Minimax.
+Esta es una distinción fundamental entre la evaluación optimista de una jugada y su evaluación *Minimax*.
 
 ## Minimax con profundidad limitada
 
 En ajedrez real, el árbol completo de la partida resulta demasiado grande para explorarlo exhaustivamente, por lo tanto, los motores utilizan una profundidad máxima de búsqueda:
 
-$d\_{\max} $
+$$d_{max} $$
 
 Al alcanzar esa profundidad, en lugar de conocer el resultado definitivo de la partida, se aplica una función heurística de evaluación:
 
-$E(s) $
+$$E(s) $$
 
 De este modo:
 
-$V(s,d)= \begin{cases} U(s) & \text{si }s\text{ es terminal}\\ E(s) & \text{si }d=0\\ \max\limits\_{a\in A(s)}V(T(s,a),d-1) & \text{si mueve MAX}\\ \min\limits\_{a\in A(s)}V(T(s,a),d-1) & \text{si mueve MIN} \end{cases}$
+$$V(s,d)= \begin{cases} U(s) & \text{si }s\text{ es terminal}\\ E(s) & \text{si }d=0\\ \max\limits\_{a\in A(s)}V(T(s,a),d-1) & \text{si mueve MAX}\\ \min\limits\_{a\in A(s)}V(T(s,a),d-1) & \text{si mueve MIN} \end{cases}$$
 
 Esto convierte Minimax en una búsqueda heurística de horizonte finito.
 
@@ -1567,7 +1689,7 @@ La conclusión importante es que el algoritmo ya no determina necesariamente la 
 
 Una evaluación clásica puede construirse mediante una combinación ponderada de características de la posición:
 
-$E(s)=w_m M(s)+w_p P(s)+w_k K(s)+w_c C(s)+w_t T(s)$
+$$E(s)=w_m M(s)+w_p P(s)+w_k K(s)+w_c C(s)+w_t T(s)$$
 
 Donde:
 
@@ -1594,7 +1716,7 @@ Por ejemplo, si las blancas disponen de una torre y las negras de un alfil como 
 
 En general:
 
-$M(s)=\sum\_{p\in B}v(p)-\sum\_{p\in N}v(p)$
+$$M(s)=\sum\_{p\in B}v(p)-\sum\_{p\in N}v(p)$$
 
 La evaluación material aislada no contempla situaciones como clavadas, ataques descubiertos, amenazas de mate o piezas atrapadas, por lo que necesita complementarse con otros criterios.
 
@@ -1604,7 +1726,7 @@ Las funciones de evaluación son heurísticas que corresponden a una determinada
 Pero el algoritmo Minimax no exige una función de evaluación diseñada manualmente, simplemente algún método que con algún criterio devuelva el valor estimado de la posición. 
 Un criterio crecientemente utilizado, y posteriormente desarrollado es ntonces reemplazarla por una red neuronal, mecanismo que será crucial en algunos algoritmos a desarrollar posteriormente.
 
-$E\_\theta(s)=f\_\theta(\phi(s))$
+$$E\_\theta(s)=f\_\theta(\phi(s))$$
 
 Donde:
 
@@ -1633,35 +1755,35 @@ Supongamos que analizamos dos jugadas, A y B.
 
 Ya hemos determinado que A garantiza una evaluación de:
 
-$V(A)=+300$
+$$V(A)=+300$$
 
 es decir, aproximadamente tres peones de ventaja para MAX.
 
 Durante el análisis de B descubrimos que el adversario puede responder de manera que el valor de B no supere:
 
-$V(B)\leq +100$
+$$V(B)\leq +100$$
 
 Por lo tanto:
 
-$V(B)\<V(A)$
+$$V(B)\<V(A)$$
 
 No resulta necesario continuar explorando B, independientemente de las demás respuestas posibles, MAX nunca preferirá esa jugada frente a A.
 
 La poda Alfa-Beta formaliza matemáticamente este razonamiento. Para implementarlo se mantienen dos parámetros:
 
-* $\boxed{\alpha}$
+* $\alpha$
 
 Es el mejor valor que MAX puede garantizar hasta ese momento, considerando las alternativas ya examinadas en el contexto de la búsqueda y actúa como una cota inferior.
 
-* $\boxed{\beta}$*
+* $\beta$
 
 Es el mejor límite superior impuesto por MIN en el contexto de los nodos ancestros y actúa como una cota superior.
 
 Inicialmente se establece:
 
-$\alpha=-\infty$
+$$\alpha=-\infty$$
 
-$\beta=+\infty$
+$$\beta=+\infty$$
 
 Durante el recorrido del árbol:
 
@@ -1671,7 +1793,7 @@ Durante el recorrido del árbol:
 
 La condición fundamental de poda es:
 
-$\boxed{\alpha\geq\beta}$
+$$\boxed{\alpha\geq\beta}$$
 
 Cuando se cumple, los nodos restantes de la rama actual pueden descartarse sin alterar el resultado Minimax de la raíz.
 Es importante distinguir las cotas del valor exacto de una posición. Alfa y Beta no representan necesariamente la evaluación definitiva del nodo: describen el intervalo de valores que todavía puede ser relevante para sus ancestros.
@@ -1680,15 +1802,15 @@ Es importante distinguir las cotas del valor exacto de una posición. Alfa y Bet
 
 En un nodo MAX, cada hijo aporta un valor $v_i$. El mejor valor local después de examinar $k$hijos es:
 
-$v\_{\text{MAX}}^{(k)}=\max\_{1\leq i\leq k}v_i$
+$$v\_{\text{MAX}}^{(k)}=\max\_{1\leq i\leq k}v_i$$
 
 La cota alfa se actualiza:
 
-$\boxed{\alpha\leftarrow\max(\alpha,v_i)}$
+$$\boxed{\alpha\leftarrow\max(\alpha,v_i)}$$
 
 Al incorporar más hijos, el máximo parcial nunca disminuye:
 
-$v\_{\text{MAX}}^{(k+1)}\geq v\_{\text{MAX}}^{(k)}$
+$$v\_{\text{MAX}}^{(k+1)}\geq v\_{\text{MAX}}^{(k)}$$
 
 Esto permite comprender por qué es seguro interrumpir el análisis cuando el valor ya es demasiado alto para un ancestro MIN.
 
@@ -1697,15 +1819,15 @@ Esto permite comprender por qué es seguro interrumpir el análisis cuando el va
 En un nodo MIN, la situación es simétrica, el valor local después de examinar
  $k$ hijos es:
 
-$v\_{\text{MIN}}^{(k)}=\min\_{1\leq i\leq k}v_i$
+$$v\_{\text{MIN}}^{(k)}=\min\_{1\leq i\leq k}v_i$$
 
 La cota beta se actualiza:
 
-$\boxed{\beta\leftarrow\min(\beta,v_i)}$
+$$\boxed{\beta\leftarrow\min(\beta,v_i)}$$
 
 Al examinar más alternativas, el mínimo parcial nunca aumenta:
 
-$v\_{\text{MIN}}^{(k+1)}\leq v\_{\text{MIN}}^{(k)}$
+$$v\_{\text{MIN}}^{(k+1)}\leq v\_{\text{MIN}}^{(k)}$$
 
 Por eso, si MIN ya encontró una respuesta suficientemente mala para MAX, las demás respuestas pueden resultar irrelevantes para la decisión de un MAX ancestro.
 
@@ -1717,43 +1839,43 @@ La rama B se interrumpe después de examinar la hoja de valor 2. La hoja de valo
 
 Al examinar la alternativa A MAX inicia con:
 
-$\alpha=-\infty,\qquad\beta=+\infty$
+$$\alpha=-\infty,\qquad\beta=+\infty$$
 
 La alternativa A conduce a un nodo MIN con dos respuestas evaluadas en 3 y 5.
 
 Primera respuesta:
 
-$\beta_A=\min(+\infty,3)=3$
+$$\beta_A=\min(+\infty,3)=3$$
 
 Segunda respuesta:
 
-$\beta_A=\min(3,5)=3$
+$$\beta_A=\min(3,5)=3$$
 
 Se obtiene:
 
-$V(A)=3$
+$$V(A)=3$$
 
 Al regresar a la raíz MAX:
 
-$\alpha=\max(-\infty,3)=3$
+$$\alpha=\max(-\infty,3)=3$$
 
 A partir de este instante, MAX sabe que dispone de una jugada capaz de garantizar una puntuación de al menos 3.
 
 Entramos entonces en el nodo MIN correspondiente a B, el que recibe los límites:
 
-$\alpha=3,\qquad\beta=+\infty$
+$$\alpha=3,\qquad\beta=+\infty$$
 
 Su primera respuesta tiene evaluación 2.
 
 Por lo tanto:
 
-$\beta_B=\min(+\infty,2)=2$
+$$\beta_B=\min(+\infty,2)=2$$
 
 Comprobamos:
 
-$\alpha\geq\beta_B$
+$$\alpha\geq\beta_B$$
 
-$3\geq2$
+$$3\geq2$$
 
 La condición de poda se cumple.
 
@@ -1761,11 +1883,11 @@ Esto significa que MIN ya dispone de una respuesta que limita B a un resultado d
 
 Aunque existieran otras respuestas, no podrían aumentar el mínimo:
 
-$V(B)=\min(2,v_2,v_3,\ldots)\leq 2$
+$$V(B)=\min(2,v_2,v_3,\ldots)\leq 2$$
 
 Y, dado que:
 
-$2<3$
+$$2<3$$
 
 MAX no seleccionará B mientras conserve A como alternativa.
 
@@ -1773,46 +1895,46 @@ La segunda hoja de B no necesita examinarse.
 
 Obsérvese que no afirmamos haber calculado exactamente $V(B)$. Sabemos únicamente que:
 
-$V(B)\leq 2$
+$$V(B)\leq 2$$
 
 Esta información resulta suficiente para descartarla.
 
 El nodo MIN correspondiente a C recibe:
 
-$\alpha=3,\qquad\beta=+\infty$
+$$\alpha=3,\qquad\beta=+\infty$$
 
 Su primera respuesta produce un valor de 4:
 
-$\beta_C=\min(+\infty,4)=4$
+$$\beta_C=\min(+\infty,4)=4$$
 
 Como:
 
-$3<4$
+$$3<4$$
 
 no puede realizarse la poda. La segunda respuesta tiene valor 6:
 
-$\beta_C=\min(4,6)=4$
+$$\beta_C=\min(4,6)=4$$
 
 Por lo tanto:
 
-$V(C)=4$
+$$V(C)=4$$
 
 De regreso en MAX:
 
-$\alpha=\max(3,4)=4$
+$$\alpha=\max(3,4)=4$$
 
 
 La decisión final hecha con la información disponible es:
 
-$V(A)=3$
+$$V(A)=3$$
 
-$V(B)\leq 2$
+$$V(B)\leq 2$$
 
-$V(C)=4$
+$$V(C)=4$$
 
 Por lo tanto:
 
-$\boxed{V(s)=4,\qquad a^\*=C}$
+$$\boxed{V(s)=4,\qquad a^\*=C}$$
 
 El resultado es idéntico al obtenido con Minimax completo, pero una hoja no fue evaluada.
 
@@ -1828,7 +1950,7 @@ Tradicionalmente se distinguen dos situaciones simétricas:
 
 En ambas situaciones se aplica la condición general:
 
-$\alpha\geq\beta$
+$$\alpha\geq\beta$$
 
 La diferencia consiste en cuál de los límites provoca el corte.
 
@@ -1836,29 +1958,29 @@ La diferencia consiste en cuál de los límites provoca el corte.
 
 La poda Alfa-Beta puede justificarse mediante el carácter monótono de los operadores mínimo y máximo. Para tener en cuenta la propiedad de los nodos MIN consideremos un nodo MIN con hijos:
 
-$v_1,v_2,\ldots,v_n$
+$$v_1,v_2,\ldots,v_n$$
 
 Su valor exacto es:
 
-$V\_{\text{MIN}}=\min(v_1,v_2,\ldots,v_n)$
+$$V\_{\text{MIN}}=\min(v_1,v_2,\ldots,v_n)$$
 
 Después de examinar únicamente los primeros $k$hijos:
 
-$m_k=\min(v_1,\ldots,v_k)$
+$$m_k=\min(v_1,\ldots,v_k)$$
 
 Necesariamente:
 
-$V\_{\text{MIN}}\leq m_k$
+$$V\_{\text{MIN}}\leq m_k$$
 
 porque incorporar nuevos valores a un mínimo nunca puede aumentarlo.
 
 Si un ancestro MAX ya dispone de un valor garantizado $\alpha$y:
 
-$m_k\leq\alpha$
+$$m_k\leq\alpha$$
 
 entonces:
 
-$V\_{\text{MIN}}\leq m_k\leq\alpha$
+$$V\_{\text{MIN}}\leq m_k\leq\alpha$$
 
 En consecuencia, ese nodo MIN nunca permitirá mejorar la alternativa que MAX ya conoce.
 
@@ -1866,25 +1988,25 @@ Los hijos restantes son irrelevantes para la decisión de ese ancestro.
 
 Por su parte para un nodo MAX:
 
-$V\_{\text{MAX}}=\max(v_1,v_2,\ldots,v_n)$
+$$V_{\text{MAX}}=\max(v_1,v_2,\ldots,v_n)$$
 
 Después de analizar $k$hijos:
 
-$M_k=\max(v_1,\ldots,v_k)$
+$$M_k=\max(v_1,\ldots,v_k)$$
 
 Necesariamente:
 
-$V\_{\text{MAX}}\geq M_k$
+$$V_{\text{MAX}}\geq M_k$$
 
-Si el nodo MAX está subordinado a un ancestro MIN con límite superior $\beta$y:
+Si el nodo MAX está subordinado a un ancestro MIN con límite superior $\beta$ y:
 
-$M_k\geq\beta$
+$$M_k\geq\beta$$
 
 entonces:
 
-$V\_{\text{MAX}}\geq M_k\geq\beta$
+$$V_{\text{MAX}}\geq M_k\geq\beta$$
 
-MIN dispone de otra alternativa que no supera $\beta$, de modo que nunca necesitará elegir esta rama para mejorar su decisión.
+MIN dispone de otra alternativa que no supera $\beta$ , de modo que nunca necesitará elegir esta rama para mejorar su decisión.
 
 Los demás hijos del nodo MAX pueden descartarse.
 
@@ -1900,7 +2022,7 @@ correspondientes. Los nodos podados se reemplazan por información de cotas que 
 
 Por ello, al ejecutar una búsqueda exacta dentro del horizonte elegido:
 
-$\boxed{ V\_{\text{Alfa-Beta}}(s,d)=V\_{\text{Minimax}}(s,d) }$
+$$\boxed{ V\_{\text{Alfa-Beta}}(s,d)=V\_{\text{Minimax}}(s,d) }$$
 
 para la raíz de la búsqueda realizada con una ventana inicial completa.
 
@@ -1929,7 +2051,10 @@ def minimax(position, depth, maximizing):
 ```
 
 Esta implementación refleja directamente la formulación matemática, aunque presupone que
-`evaluate()` y `terminal_score()` utilizan una escala fija favorable a MAX.
+
+`evaluate()` y `terminal_score()` utilizan una escala fija favorable a 
+
+MAX.
 
 Sus principales limitaciones son:
 
@@ -2016,11 +2141,11 @@ $M=100000$
 
 Desde una perspectiva fija de las blancas:
 
-$U(s)= \begin{cases} +M & \text{mate favorable a blancas}\\ -M & \text{mate favorable a negras}\\ 0 & \text{tablas} \end{cases}$
+$$U(s)= \begin{cases} +M & \text{mate favorable a blancas}\\ -M & \text{mate favorable a negras}\\ 0 & \text{tablas} \end{cases}$$
 
 Para priorizar los mates más rápidos y retrasar las derrotas inevitables, puede incorporarse la distancia al mate en medias jugadas:
 
-$U(s)= \begin{cases} M-p & \text{mate de las blancas}\\ -M+p & \text{mate de las negras}\\ 0 & \text{tablas} \end{cases}$
+$$U(s)= \begin{cases} M-p & \text{mate de las blancas}\\ -M+p & \text{mate de las negras}\\ 0 & \text{tablas} \end{cases}$$
 
 donde $p$ es la distancia desde la raíz hasta el estado terminal.
 
@@ -2071,18 +2196,19 @@ Estos valores son exclusivamente ilustrativos; no corresponden a la salida medid
 
 Desde la perspectiva de las blancas:
 
-$V(\text{e4})=35$
+$$V(\text{e4})=35$$
 
-$V(\text{d4})=24$
+$$V(\text{d4})=24$$
 
-$V(\text{Nf3})=18$
+$$V(\text{Nf3})=18$$
 
-$V(\text{c4})=28$
+$$V(\text{c4})=28$$
 
 La jugada seleccionada es:
 
-$a^\*=\arg\max(35,24,18,28)$
-$\boxed{a^\*=\text{e4}}$
+$$a^\*=\arg\max(35,24,18,28)$$
+
+$$\boxed{a^\*=\text{e4}}$$
 
 Es esencial interpretar correctamente el resultado: el motor no asegura que e4 gane la partida, ni que sea la mejor jugada en términos absolutos. 
 Afirma que, dentro de su horizonte de búsqueda y según su evaluador, e4 resulta preferible a las demás alternativas.
@@ -2095,13 +2221,13 @@ al que corresponde mover.
 
 Sea:
 
-$V(s,d)$
+$$V(s,d)$$
 
 la utilidad de la posición para el jugador activo.
 
 Entonces:
 
-$\boxed{ V(s,d)=\max\_{a\in A(s)} \left[-V(T(s,a),d-1)\right] }$
+$$\boxed{ V(s,d)=\max\_{a\in A(s)} \left[-V(T(s,a),d-1)\right] }$$
 
 La negación aparece porque la evaluación del hijo está expresada desde la perspectiva del adversario.
 
@@ -2129,17 +2255,17 @@ def negamax(position, depth, alpha, beta):
 
 Obsérvese el cambio de límites en la llamada recursiva:
 
-$\boxed{ (\alpha,\beta)\rightarrow(-\beta,-\alpha) }$
+$$\boxed{ (\alpha,\beta)\rightarrow(-\beta,-\alpha) }$$
 
 Esta transformación resulta de cambiar la perspectiva del jugador activo.
 
 Si un valor $v$pertenece al intervalo:
 
-$\alpha\<v<\beta$
+$$\alpha<v<\beta$$
 
 entonces:
 
-$-\beta<-v<-\alpha$
+$$-\beta<-v<-\alpha$$
 
 Por eso, al negar los valores también deben intercambiarse y negarse las cotas.
 
@@ -2151,7 +2277,7 @@ En el peor caso si las jugadas se examinan en un orden desfavorable, Alfa-Beta p
 
 Su complejidad temporal en el peor caso sigue siendo:
 
-$\boxed{O(b^d)}$
+$$\boxed{O(b^d)}$$
 
 donde:
 
@@ -2163,7 +2289,7 @@ Por lo tanto, Alfa-Beta no elimina el carácter exponencial del problema.
 En el mejor caso en un árbol uniforme, con ordenación perfecta de movimientos y condiciones ideales de búsqueda,
 Alfa-Beta puede reducir el número de hojas examinadas a un orden de:
 
-$\boxed{O(b^{d/2})}$
+$$\boxed{O(b^{d/2})}$$
 
 Una forma habitual de expresar esta mejora es que la búsqueda puede alcanzar aproximadamente el doble de profundidad
 con un presupuesto comparable de evaluación de hojas, respecto de Minimax sin poda.
@@ -2172,19 +2298,19 @@ La cantidad exacta de hojas depende de la paridad de la profundidad y de las car
 
 Si:
 
-$b=35,\qquad d=6$
+$$b=35,\qquad d=6$$
 
 Minimax completo examinaría aproximadamente:
 
-$N\_{\text{Minimax}}=35^6$
+$$N\_{\text{Minimax}}=35^6$$
 
-$N\_{\text{Minimax}}=1.838.265.625$
+$$N\_{\text{Minimax}}=1.838.265.625$$
 
 En un caso idealizado de Alfa-Beta:
 
-$N\_{\text{AB}}\sim35^3$
+$$N\_{\text{AB}}\sim35^3$$
 
-$N\_{\text{AB}}\sim42.875$
+$$N\_{\text{AB}}\sim42.875$$
 
 Evaluaciones de hojas: modelo teórico
 
@@ -2195,13 +2321,13 @@ El número de nodos internos también contribuye al tiempo total, no solamente l
 
 En una búsqueda recursiva en profundidad, la memoria necesaria para mantener la pila de llamadas es proporcional a:
 
-$O(d)$
+$$O(d)$$
 
 si la generación y exploración de movimientos se realiza de forma incremental y el almacenamiento por nivel es acotado.
 
 Si se materializan y almacenan explícitamente hasta $b$movimientos en cada nivel, la memoria auxiliar puede aproximarse por:
 
-$O(bd)$
+$$O(bd)$$
 
 Esto es muy inferior a almacenar el árbol completo, que requeriría memoria exponencial.
 
@@ -2209,25 +2335,25 @@ Una propiedad extraordinariamente importante de Alfa-Beta es que su eficiencia d
 
 Considérese un nodo MIN con valores:
 
-$[2,9,6,5]$
+$$[2,9,6,5]$$
 
 y un alfa heredado de:
 
-$\alpha=3$
+$$\alpha=3$$
 
 Si examinamos primero el valor 2:
 
-$\beta=2$
+$$\beta=2$$
 
 Como:
 
-$\beta\leq\alpha$
+$$\beta\leq\alpha$$
 
 podamos inmediatamente las otras tres ramas.
 
 En cambio, si examinamos:
 
-$[9,6,5,2]$
+$$[9,6,5,2]$$
 
 necesitamos recorrer las cuatro respuestas para descubrir que el nodo puede reducirse a 2.
 El resultado Minimax es idéntico, pero el esfuerzo de búsqueda es diferente.
@@ -2252,11 +2378,11 @@ Una optimización central de los motores de ajedrez consiste en ejecutar búsque
 
 En lugar de comenzar directamente con profundidad 8:
 
-$d=8$
+$$d=8$$
 
 se realizan búsquedas:
 
-$d=1,2,3,\ldots,8$
+$$d=1,2,3,\ldots,8$$
 
 Este procedimiento se denomina Iterative Deepening.
 
@@ -2298,17 +2424,17 @@ En particular, el ordenamiento mejorado puede producir suficientes podas adicion
 
 Si en profundidad $d-1$se obtuvo una evaluación $v$, puede intentarse la siguiente búsqueda con una ventana estrecha:
 
-$\alpha=v-\delta$
+$$\alpha=v-\delta$$
 
-$\beta=v+\delta$
+$$\beta=v+\delta$$
 
 Por ejemplo:
 
-$v=+45,\qquad\delta=30$
+$$v=+45,\qquad\delta=30$$
 
 resulta:
 
-$\alpha=15,\qquad\beta=75$
+$$\alpha=15,\qquad\beta=75$$
 
 Una ventana estrecha puede aumentar las posibilidades de poda.
 Sin embargo, si el valor verdadero queda fuera de la ventana, la búsqueda produce un resultado de tipo fail-low o fail-high y normalmente debe repetirse con límites más amplios.
@@ -2347,11 +2473,11 @@ Esta distinción resulta necesaria porque los cortes Alfa-Beta pueden devolver i
 
 Por ejemplo, un resultado de tipo LOWERBOUND:
 
-$V(s) \geq 120$
+$$V(s) \geq 120$$
 
 no significa necesariamente:
 
-$V(s)=120$
+$$V(s)=120$$
 
 Usarlo como valor exacto podría producir decisiones incorrectas.
 
@@ -2392,29 +2518,29 @@ Habitualmente se consideran capturas, ciertas promociones y, según la implement
 
 La formulación básica desde Negamax puede expresarse mediante:
 
-$q(s,\alpha,\beta)$
+$$q(s,\alpha,\beta)$$
 
 En una posición tranquila, donde no es obligatorio responder a un jaque, se calcula primero la evaluación estática:
 
-$v_0=E(s)$
+$$v_0=E(s)$$
 
 Si:
 
-$v_0\geq\beta$
+$$v_0\geq\beta$$
 
 puede producirse un corte.
 
 En caso contrario:
 
-$\alpha\leftarrow\max(\alpha,v_0)$
+$$\alpha\leftarrow\max(\alpha,v_0)$$
 
 y se exploran los movimientos tácticos seleccionados:
 
-$v_a=-q(T(s,a),-\beta,-\alpha)$
+$$v_a=-q(T(s,a),-\beta,-\alpha)$$
 
 actualizando:
 
-$\alpha\leftarrow\max(\alpha,v_a)$
+$$\alpha\leftarrow\max(\alpha,v_a)$$
 
 La búsqueda continúa hasta alcanzar una posición suficientemente estable o algún límite de seguridad establecido por el motor.
 
@@ -2429,6 +2555,7 @@ Un motor competitivo raramente utiliza Alfa-Beta aislado.
 Normalmente implementa una arquitectura de búsqueda con varios componentes complementarios.
 
 Arquitectura conceptual simplificada de un motor de ajedrez basado en Alfa-Beta. 
+
 La interacción real entre los componentes es recursiva, y no estrictamente secuencial.
 
 ## Otras optimizaciones frecuentes
@@ -2454,7 +2581,7 @@ Es importante diferenciar tres conceptos.
 
 Es aquella que maximiza el valor calculado por el motor a una determinada profundidad:
 
-$a^\*=\arg\max_a V(T(s,a),d-1)$
+$$a^\*=\arg\max_a V(T(s,a),d-1)$$
 
 No implica necesariamente que la posición sea ganadora.
 
@@ -2487,7 +2614,7 @@ Para abordar la segunda pregunta se necesitaría un modelo adicional del comport
 
 La calidad de un motor basado en Alfa-Beta depende de varias dimensiones:
 
-$Q\approx F(d,E,O,R)$
+$$Q\approx F(d,E,O,R)$$
 
 donde:
 
@@ -2498,8 +2625,7 @@ donde:
 
 Esta expresión es conceptual, no una fórmula empírica que permita evaluar la "*fuerza ajedrecística*" de un determinado algoritmo o motor.
 
-De hecho el evaluarlo no es un problema resuelto, por lo que debe desarrollarse un protocolo de evaluación que permita obtener cierta introspectiva estadística sobre el comportamiento de un motor frente a otros, de manera
-de poder evaluar su fuerza relativa.
+De hecho el evaluarlo no es un problema resuelto, por lo que debe desarrollarse un protocolo de evaluación que permita obtener cierta introspectiva estadística sobre el comportamiento de un motor frente a otros, de manera de poder evaluar su fuerza relativa.
 
 Dos motores con idéntico evaluador pueden ofrecer resultados distintos si uno alcanza mayor profundidad o consigue ordenar mejor sus movimientos. Por eso dos motores iguales con diferente potencia de procesamiento pueden obtener diferencias vastas de resultados, aunque objetivamente usen el mismo algoritmo.
 
@@ -2523,11 +2649,11 @@ Al usar Alfa-Beta, la decisión no puede tomarse solamente comparando la calidad
 
 Debe medirse el rendimiento completo:
 
-$NPS=\frac{N\_{\text{nodos}}}{t\_{\text{segundos}}}$
+$$NPS=\frac{N_{\text{nodos}}}{t_{\text{segundos}}}$$
 
 y también:
 
-$D(t)=\text{profundidad alcanzada en tiempo }t$
+$$D(t)=\text{profundidad alcanzada en tiempo }t$$
 
 Una red pequeña y eficiente puede permitir búsquedas más profundas; una red más grande puede proporcionar evaluaciones más precisas pero reducir la profundidad alcanzable.
 
@@ -2578,7 +2704,7 @@ Incluso con poda eficaz, el crecimiento del árbol continúa siendo un desafío.
 
 El mejor caso idealizado:
 
-$O(b^{d/2})$
+$$O(b^{d/2})$$
 
 sigue siendo exponencial respecto de la profundidad.
 Un ordenamiento deficiente reduce las oportunidades de poda y puede producir diferencias importantes en el número de nodos examinados.
@@ -2591,24 +2717,29 @@ Minimax con poda Alfa-Beta constituye un ejemplo fundamental de cómo el razonam
 
 Minimax modela el comportamiento adversarial mediante operaciones alternadas de máximo y mínimo:
 
-$V\_{\text{MAX}}(s)=\max\_{a\in A(s)}V(T(s,a))$
+$$V\_{\text{MAX}}(s)=\max\_{a\in A(s)}V(T(s,a))$$
 
-$V\_{\text{MIN}}(s)=\min\_{a\in A(s)}V(T(s,a))$
+$$V\_{\text{MIN}}(s)=\min\_{a\in A(s)}V(T(s,a))$$
 
 La poda Alfa-Beta incorpora información sobre los límites de utilidad relevantes:
 
-$\alpha=\text{cota inferior relevante para MAX}$
-$\beta=\text{cota superior relevante impuesta por MIN}$
+$$\alpha=\text{cota inferior relevante para MAX}$$
+$$\beta=\text{cota superior relevante impuesta por MIN}$$
 
 y descarta ramas cuando:
 
-$\boxed{\alpha\geq\beta}$
+$$\boxed{\alpha\geq\beta}$$
 
 La importancia de este mecanismo reside en que evita cálculos cuyo resultado no puede alterar la decisión de los ancestros.
+
 Bajo las condiciones de una búsqueda exacta a profundidad fija, Alfa-Beta no modifica la respuesta de Minimax: solamente reduce el esfuerzo necesario para obtenerla.
+
 En el ajedrez, esta técnica se combina con evaluación heurística o neuronal, búsqueda iterativa, tablas de transposiciones, ordenamiento de movimientos y búsqueda de quiescencia.
+
 El resultado es una arquitectura capaz de explorar millones de posiciones y seleccionar jugadas mediante el análisis de sus consecuencias, incluso cuando no resulta posible resolver completamente el árbol de la partida.
+
 La idea central es que un motor de ajedrez no necesita examinar todas las continuaciones posibles para descartar una jugada: necesita demostrar que esa jugada no puede superar a otra alternativa ya conocida.
+
 Esta distinción entre conocer el valor exacto de una alternativa y conocer lo suficiente para descartarla es el fundamento matemático y computacional de la poda Alfa-Beta.
 
 1. Knuth, D. E., & Moore, R. W. (1975). An Analysis of Alpha-Beta Pruning. Artificial Intelligence, 6(4), 293–326.
@@ -2619,6 +2750,7 @@ Esta distinción entre conocer el valor exacto de una alternativa y conocer lo s
 6. [Chessprogramming Wiki — Alpha-Beta](https://www.chessprogramming.org/Alpha-Beta?utm_source=chatgpt.com). Recurso técnico sobre los fundamentos, las variantes y las técnicas de implementación de Alfa-Beta.
 7. [Chessprogramming Wiki — Negamax](https://www.chessprogramming.org/Negamax?utm_source=chatgpt.com). Formulación Negamax y relación con la búsqueda Alfa-Beta.
 
+<div style="page-break-after: always;"></div>
 
 # CAP 4 Aprendizaje profundo, la ecuacion de Bellman
 
@@ -2655,7 +2787,7 @@ El objetivo es estudiar qué podría aprender un sistema de estas característic
 
 Sea el *estado*:
 
-$s_t\in S$
+$$s_t\in S$$
 
 el estado del juego en el instante $t$.
 
@@ -2663,7 +2795,7 @@ El estado debe incluir suficiente información para que las transiciones futuras
 
 Para el ajedrez, una representación completa debe contemplar:
 
-$s_t=(B_t,c_t,C_t,e_t,h_t,H_t)$
+$$s_t=(B_t,c_t,C_t,e_t,h_t,H_t)$$
 
 donde:
 
@@ -2678,13 +2810,13 @@ La inclusión de información histórica es importante. Una representación limi
 
 En términos de un proceso de decisión de Markov:
 
-$P(s\_{t+1}\mid s_0,a_0,\ldots,s_t,a_t) = P(s\_{t+1}\mid s_t,a_t)$
+$$P(s\_{t+1}\mid s_0,a_0,\ldots,s_t,a_t) = P(s\_{t+1}\mid s_t,a_t)$$
 
 La igualdad significa que, conocido el estado actual completo y la acción seleccionada, la historia anterior ya no aporta información adicional para determinar la transición siguiente.
 
 Se define el *espacio de acciones* como:
 
-$A(s)=\\{a_1,a_2,\ldots,a_n\\}$
+$$A(s)={a_1,a_2,\ldots,a_n\\}$$
 
 como el conjunto de movimientos legales en la posición $s$.
 
@@ -2694,13 +2826,13 @@ Desde la posición inicial existen 20 jugadas legales. En posiciones posteriores
 
 El agente debe elegir exclusivamente entre acciones legales:
 
-$a_t\in A(s_t)$
+$$a_t\in A(s_t)$$
 
 Esto constituye una restricción fundamental para las redes neuronales de política, porque una red puede producir una salida para un conjunto fijo de movimientos posibles, pero no todos serán legales en una posición determinada.
 
 El ajedrez es determinista respecto de las jugadas:
 
-$s\_{t+1}=T(s_t,a_t)$
+$$s_{t+1}=T(s_t,a_t)$$
 
 Una vez conocido el estado y la jugada legal, el estado siguiente está determinado.
 
@@ -2712,15 +2844,15 @@ Una formulación posible es utilizar las recompensas únicamente al finalizar la
 
 Desde la perspectiva de las blancas:
 
-$z= \begin{cases} +1 & \text{victoria de las blancas}\\ 0 & \text{tablas}\\ -1 & \text{victoria de las negras} \end{cases}$
+$$z= \begin{cases} +1 & \text{victoria de las blancas}\\ 0 & \text{tablas}\\ -1 & \text{victoria de las negras} \end{cases}$$
 
 Para las negras, el resultado tiene signo opuesto:
 
-$z_N=-z_B$
+$$z_N=-z_B$$
 
 La recompensa inmediata puede definirse como:
 
-$r_t= \begin{cases} 0 & \text{si la jugada no finaliza la partida}\\\ z & \text{si la jugada finaliza la partida} \end{cases}$
+$$r_t= \begin{cases} 0 & \text{si la jugada no finaliza la partida}\\\ z & \text{si la jugada finaliza la partida} \end{cases}$$
 
 La escala anterior es un ejemplo de recompensa escasa (sparse reward).
 
@@ -2732,7 +2864,7 @@ Esta característica tendrá consecuencias importantes sobre la velocidad y la e
 
 En un problema de aprendizaje por refuerzo, el retorno desde un instante $t$se define como:
 
-$\boxed{ G_t=\sum\_{k=0}^{T-t-1}\gamma^k r\_{t+k+1} }$
+$$\boxed{ G_t=\sum\_{k=0}^{T-t-1}\gamma^k r\_{t+k+1} }$$
 
 donde:
 
@@ -2748,7 +2880,7 @@ En el ajedrez, la interpretación es distinta.
 
 Si el objetivo consiste exclusivamente en ganar, empatar o perder, puede elegirse:
 
-$\boxed{\gamma=1}$
+$$\boxed{\gamma=1}$$
 
 De ese modo, una victoria no pierde valor solamente por requerir más movimientos.
 
@@ -2760,41 +2892,41 @@ Para determinar la función de valor de una política
 
 Sea:
 
-$\pi(a\mid s)$
+$$\pi(a\mid s)$$
 
 la probabilidad de seleccionar la acción $a$cuando el agente se encuentra en $s$.
 
 La función de valor de una política se define como:
 
-$\boxed{ V^\pi(s)= E\_\pi[G_t\mid s_t=s] }$
+$$\boxed{ V^\pi(s)= E\_\pi[G_t\mid s_t=s] }$$
 
 Representa el retorno esperado si el agente comienza en el estado $s$y posteriormente sigue la política $\pi$.
 
 La ecuación de Bellman de evaluación de una política es:
 
-$\boxed{ V^\pi(s)= \sum\_{a\in A(s)} \pi(a\mid s) \sum\_{s'} P(s'\mid s,a) \left[ r(s,a,s')+\gamma V^\pi(s') \right] }$
+$$\boxed{ V^\pi(s)= \sum\_{a\in A(s)} \pi(a\mid s) \sum\_{s'} P(s'\mid s,a) \left[ r(s,a,s')+\gamma V^\pi(s') \right] }$$
 
 Esta relación se obtiene separando la primera recompensa del retorno restante:
 
-$G_t=r\_{t+1}+\gamma G\_{t+1}$
+$$G_t=r\_{t+1}+\gamma G\_{t+1}$$
 
 Tomando esperanza condicional:
 
-$V^\pi(s_t) = E\_\pi \left[ r\_{t+1}+\gamma V^\pi(s\_{t+1}) \mid s_t \right]$
+$$V^\pi(s_t) = E\_\pi \left[ r\_{t+1}+\gamma V^\pi(s\_{t+1}) \mid s_t \right]$$
 
 La ecuación es recursiva: el valor de una posición está determinado por las recompensas inmediatas y los valores de las posiciones que pueden alcanzarse desde ella.
 
 Como el ajedrez tiene transiciones deterministas, para cada acción legal existe un único sucesor:
 
-$s'=T(s,a)$
+$$s'=T(s,a)$$
 
 Por lo tanto:
 
-$P(s'\mid s,a)= \begin{cases} 1 & s'=T(s,a)\\\ 0 & \text{en otro caso} \end{cases}$
+$$P(s'\mid s,a)= \begin{cases} 1 & s'=T(s,a)\\\ 0 & \text{en otro caso} \end{cases}$$
 
 La ecuación se simplifica a:
 
-$\boxed{ V^\pi(s)= \sum\_{a\in A(s)} \pi(a\mid s) \left[ r(s,a)+\gamma V^\pi(T(s,a)) \right] }$
+$$\boxed{ V^\pi(s)= \sum\_{a\in A(s)} \pi(a\mid s) \left[ r(s,a)+\gamma V^\pi(T(s,a)) \right] }$$
 
 Pero aquí aparece una particularidad esencial: en el ajedrez los jugadores tienen intereses opuestos.
 
@@ -2804,27 +2936,27 @@ No puede aplicarse la ecuación de optimalidad de un único agente que maximiza 
 
 Dado que el ajedrez es un juego adversarial de suma cero (lo que gana un jugador lo pierde el otro), definamos:
 
-$V(s)$
+$$V(s)$$
 
 como el valor de una posición desde la perspectiva de las blancas.
 
 Cuando mueven las blancas, buscan maximizar ese valor:
 
-$\boxed{ V^\*(s)= \max\_{a\in A(s)} \left[ r_B(s,a)+\gamma V^\*(T(s,a)) \right] }$
+$$\boxed{ V^\*(s)= \max\_{a\in A(s)} \left[ r_B(s,a)+\gamma V^\*(T(s,a)) \right] }$$
 
 Cuando mueven las negras, buscan minimizar el valor de las blancas:
 
-$\boxed{ V^\*(s)= \min\_{a\in A(s)} \left[ r_B(s,a)+\gamma V^\*(T(s,a)) \right] }$
+$$\boxed{ V^\*(s)= \min\_{a\in A(s)} \left[ r_B(s,a)+\gamma V^\*(T(s,a)) \right] }$$
 
 Por lo tanto:
 
-$\boxed{ V^\*(s)= \begin{cases} \max\limits\_{a\in A(s)} [r_B(s,a)+\gamma V^\*(T(s,a))] & \text{turno blanco}\\$6pt] \min\limits\_{a\in A(s)} [r_B(s,a)+\gamma V^\*(T(s,a))] & \text{turno negro} \end{cases} }$
+$$\boxed{ V^\*(s)= \begin{cases} \max\limits\_{a\in A(s)} [r_B(s,a)+\gamma V^\*(T(s,a))] & \text{turno blanco}\\$6pt] \min\limits\_{a\in A(s)} [r_B(s,a)+\gamma V^\*(T(s,a))] & \text{turno negro} \end{cases} }$$
 
 Esta es la versión adversarial de la ecuación de optimalidad.
 
 Cuando $\gamma=1$ y las recompensas no terminales son nulas, la formulación coincide con la recurrencia básica de Minimax:
 
-$V^\*(s)= \begin{cases} \max_a V^\*(T(s,a)) & \text{blancas}\\ \min_a V^\*(T(s,a)) & \text{negras} \end{cases}$
+$$V^\*(s)= \begin{cases} \max_a V^\*(T(s,a)) & \text{blancas}\\ \min_a V^\*(T(s,a)) & \text{negras} \end{cases}$$
 
 Así, Minimax y Bellman no son principios incompatibles.
 
@@ -2834,7 +2966,7 @@ La diferencia está en cómo se obtiene el valor de las posiciones. Minimax con 
 
 Para trabajar con una sola red neuronal es conveniente definir:
 
-$V(s)$
+$$V(s)$$
 
 como el valor de la posición desde la perspectiva del jugador al que corresponde mover.
 
@@ -2842,31 +2974,31 @@ En ese caso, después de ejecutar una jugada, el turno cambia y la evaluación d
 
 Si todas las recompensas intermedias son cero:
 
-$\boxed{ V^\*(s)= \max\_{a\in A(s)} \left[ -\gamma V^\*(T(s,a)) \right] }$
+$$\boxed{ V^*(s)= \max\_{a\in A(s)} \left[ -\gamma V^*(T(s,a)) \right] }$$
 
 para transiciones no terminales, con:
 
-$V^\*(s_T)=z_T$
+$$V^*(s_T)=z_T$$
 
 en estados terminales evaluados desde la perspectiva que se haya definido para ellos.
 
 Una formulación especialmente clara utiliza:
 
-$Q^\*(s,a)=r(s,a)-\gamma V^\*(s')$
+$$Q^*(s,a)=r(s,a)-\gamma V^*(s')$$
 
 para una transición no terminal, y la recompensa final directamente cuando la acción termina la partida.
 
 Entonces:
 
-$\boxed{ V^\*(s)=\max\_{a\in A(s)}Q^\*(s,a) }$
+$$\boxed{ V^*(s)=\max\_{a\in A(s)}Q^*(s,a) }$$
 
 Esta expresión muestra que el agente no necesita distinguir explícitamente entre blancas y negras en su regla de selección: ambos jugadores maximizan su propio valor, cambiando el signo del valor adversario.
 
-Si se conoce $Q^\*(s,a)$, la política óptima determinista puede establecerse mediante:
+Si se conoce $Q^*(s,a)$, la política óptima determinista puede establecerse mediante:
 
-$\boxed{ \pi^\*(s)=\arg\max\_{a\in A(s)}Q^\*(s,a) }$
+$$\boxed{ \pi^*(s)=\arg\max\_{a\in A(s)}Q^*(s,a) }$$
 
-La función $Q^\*$proporciona una valoración de las acciones.
+La función $Q^*$ proporciona una valoración de las acciones.
 
 La política determina cuál de ellas ejecutar.
 
@@ -2874,7 +3006,7 @@ Esta distinción será fundamental cuando incorporemos redes neuronales.
 
 Supongamos una posición en la cual juegan las blancas y existen tres movimientos relevantes:
 
-$A(s)=\{a_1,a_2,a_3\}$
+$$A(s)={a_1,a_2,a_3}$$
 
 Los movimientos conducen a posiciones donde corresponde jugar a las negras.
 
@@ -2888,45 +3020,45 @@ Una red neuronal devuelve las siguientes estimaciones desde la perspectiva del j
 
 Tomemos:
 
-$\gamma=1$
+$$\gamma=1$$
 
 y recompensas intermedias nulas.
 
 Aplicando Bellman con cambio de perspectiva:
 
-$Q(s,a_1)=-(-0,40)=+0,40$
+$$Q(s,a_1)=-(-0,40)=+0,40$$
 
-$Q(s,a_2)=-(+0,25)=-0,25$
+$$Q(s,a_2)=-(+0,25)=-0,25$$
 
-$Q(s,a_3)=-(-0,10)=+0,10$
+$$Q(s,a_3)=-(-0,10)=+0,10$$
 
 La política codiciosa seleccionará:
 
-$a^\*=\arg\max(0,40,-0,25,0,10)$
-$\boxed{a^\*=a_1}$
+$$a^*=\arg\max(0,40,-0,25,0,10)$$
 
-Valor de las acciones desde la perspectiva blanca
-Valores hipotéticos obtenidos cambiando el signo de las evaluaciones de los estados sucesores.
+$$\boxed{a^*=a_1}$$
 
-$-0.3 -0.1 +0.1 +0.3 +0.5 a_{1} a_{2} ... a_{n}$
+Valor de las acciones desde la perspectiva blanca obtenidos cambiando el signo de las evaluaciones de los estados sucesores.
+
+$$-0.3 -0.1 +0.1 +0.3 +0.5 a_{1} a_{2} ... a_{n}$$
 
 La interpretación importante es que $a_1$no se selecciona por ser visualmente atractiva ni por obtener una ventaja material inmediata, sino porque conduce a una posición que, según el evaluador, resulta desfavorable para el adversario.
 
-No obstante, los valores son estimaciones. Si la red se equivoca al asignar $-0,40$a la primera posición sucesora, la selección también puede ser equivocada.
+No obstante, los valores son estimaciones. Si la red se equivoca al asignar $-0,40$ a la primera posición sucesora, la selección también puede ser equivocada.
 
 El mecanismo de aprendizaje intentará corregir precisamente esas estimaciones.
 
-La formulación anterior presupone que conocemos $V^\*(s)$, lo que en realidad constituye el problema que deseamos resolver.
+La formulación anterior presupone que conocemos $V^*(s)$, lo que en realidad constituye el problema que deseamos resolver.
 
 El espacio de posiciones de ajedrez es demasiado grande para almacenar explícitamente el valor de cada estado.
 
 Por lo tanto, se propone utilizar una red neuronal parametrizada:
 
-$\boxed{ V\_\theta(s)\approx V^\*(s) }$
+$$\boxed{ V_{\theta}(s)\approx V^\*(s) }$$
 
 donde:
 
-$\theta=\\{W_1,b_1,W_2,b_2,\ldots,W_L,b_L\\}$
+$$\theta={W_1,b_1,W_2,b_2,\ldots,W_L,b_L}$$
 
 representa los pesos y sesgos de una red de $L$capas.
 
@@ -2939,7 +3071,7 @@ de juego en un momento dado, ana posibilidad consiste en representar el tablero 
 
 Para las seis clases de piezas de cada jugador:
 
-$6\times2=12$
+$$6\times2=12$$
 
 se utilizan doce matrices de dimensión $8\times8$.
 
@@ -2947,15 +3079,15 @@ Cada elemento indica la presencia o ausencia de una determinada pieza en una cas
 
 Por ejemplo, el plano correspondiente a los peones blancos puede representarse como:
 
-$X_{\text{peones blancos}}\in\\{0,1\\}^{8\times8}$
+$$X_{\text{peones blancos}}\in{0,1}^{8\times8}$$
 
 donde:
 
-$X_{ij}= \begin{cases} 1 & \text{si existe un peón blanco en }(i,j) \\ 0 & \text{en otro caso} \end{cases}$
+$$X_{ij}= \begin{cases} 1 & \text{si existe un peón blanco en }(i,j) \\ 0 & \text{en otro caso} \end{cases}$$
 
 La representación básica tiene:
 
-$12\times8\times8=768$
+$$12\times8\times8=768$$
 
 características binarias.
 
@@ -2965,9 +3097,9 @@ Se necesitan características adicionales para identificar, entre otras cosas, e
 
 Puede construirse un tensor más amplio:
 
-$X(s)\in R^{C\times8\times8}$
+$$X(s)\in R^{C\times8\times8}$$
 
-donde $C$representa la cantidad total de canales.
+donde $C$ representa la cantidad total de canales.
 
 También es posible representar las piezas desde la perspectiva del jugador activo, intercambiando los colores y orientando el tablero de manera canónica.
 
@@ -2977,27 +3109,27 @@ Esa decisión reduce ciertas simetrías que la red tendría que aprender, pero e
 
 Una red simple completamente conectada puede expresarse mediante:
 
-$h_1=\sigma(W_1x+b_1)$
+$$h_1=\sigma(W_1x+b_1)$$
 
-$h_2=\sigma(W_2h_1+b_2)$
+$$h_2=\sigma(W_2h_1+b_2)$$
 
-$\vdots$
+$$\vdots$$
 
-$h_L=\sigma(W_Lh\_{L-1}+b_L)$
+$$h_L=\sigma(W_Lh\_{L-1}+b_L)$$
 
 por lo tanto 
 
-$\boxed{ V\_\theta(s)=\tanh(w_v^\top h_L+b_v) }$
+$$\boxed{ V_\theta(s)=\tanh(w_v^\top h_L+b_v) }$$
 
 La función tangente hiperbólica limita la salida al intervalo:
 
-$V\_\theta(s)\in[-1,1]$
+$$V_\theta(s)\in[-1,1]$$
 
 Esto resulta coherente con el objetivo de aprender resultados de victoria, tablas o derrota.
 
 Por ejemplo:
 
-$V\_\theta(s)=+0,70$
+$$V_\theta(s)=+0,70$$
 
 significa que la red estima una posición favorable para el jugador activo, de acuerdo con la escala de entrenamiento.
 
@@ -3005,25 +3137,25 @@ No debe interpretarse automáticamente como un 70 % de probabilidad de victoria.
 
 Si se utiliza la codificación $+1,0,-1$, la esperanza del resultado es:
 
-$V(s)=P(W\mid s)-P(L\mid s)$
+$$V(s)=P(W\mid s)-P(L\mid s)$$
 
 porque las tablas tienen contribución nula.
 
 Y como:
 
-$P(W\mid s)+P(D\mid s)+P(L\mid s)=1$
+$$P(W\mid s)+P(D\mid s)+P(L\mid s)=1$$
 
 un único valor escalar no permite reconstruir por separado las tres probabilidades.
 
 Para obtener probabilidades de victoria, tablas y derrota resulta más apropiado utilizar una cabeza de salida WDL (Win–Draw–Loss):
 
-$\mathbf p\_\theta(s)= \begin{bmatrix} P\_\theta(W\mid s)\\\ P\_\theta(D\mid s)\\\ P\_\theta(L\mid s) \end{bmatrix}$
+$$\mathbf p\_\theta(s)= \begin{bmatrix} P\_\theta(W\mid s)\\\ P\_\theta(D\mid s)\\\ P\_\theta(L\mid s) \end{bmatrix}$$
 
 mediante una función *Softmax*.
 
 Entonces, el valor esperado puede obtenerse como:
 
-$\boxed{ V\_\theta(s)=P\_\theta(W\mid s)-P\_\theta(L\mid s) }$
+$$\boxed{ V_\theta(s)=P_\theta(W\mid s)-P_\theta(L\mid s) }$$
 
 Esta representación conserva más información que un único escalar.
 
@@ -3031,7 +3163,7 @@ Esta representación conserva más información que un único escalar.
 
 El problema fundamental es determinar los parámetros:
 
-$\theta^\*$
+$$\theta^\*$$
 
 que permitan aproximar correctamente el valor de las posiciones.
 
@@ -3041,25 +3173,25 @@ Existen varias formas de generar los objetivos de entrenamiento.
 
 Consideremos una partida completa:
 
-$s_0,a_0,s_1,a_1,\ldots,s_T$
+$$s_0,a_0,s_1,a_1,\ldots,s_T$$
 
 Al terminar, conocemos el resultado:
 
-$z\in\\{-1,0,+1\\}$
+$$z\in{-1,0,+1}$$
 
 Si $z$se expresa desde la perspectiva de las blancas y la red evalúa desde el jugador activo, el objetivo de cada posición será:
 
-$z_t= \begin{cases} z & \text{si mueven las blancas en }s_t\\\ -z & \text{si mueven las negras en }s_t \end{cases}$
+$$z_t= \begin{cases} z & \text{si mueven las blancas en }s_t\\\ -z & \text{si mueven las negras en }s_t \end{cases}$$
 
 Se intenta minimizar:
 
-$\boxed{ L_V(\theta)= \frac{1}{N} \sum\_{i=1}^{N} \left[ V\_\theta(s_i)-z_i \right]^2 }$
+$$\boxed{ L_V(\theta)= \frac{1}{N} \sum\_{i=1}^{N} \left[ V\_\theta(s_i)-z_i \right]^2 }$$
 
 La función de pérdida mide el error cuadrático entre la predicción neuronal y el resultado observado.
 
 El entrenamiento ajusta los pesos mediante descenso por gradiente:
 
-$\boxed{ \theta\_{k+1} = \theta_k-\eta\nabla\_\theta L_V(\theta_k) }$
+$$\boxed{ \theta\_{k+1} = \theta_k-\eta\nabla\_\theta L_V(\theta_k) }$$
 
 donde $\eta$ es la tasa de aprendizaje.
 
@@ -3079,35 +3211,35 @@ Este mecanismo se denomina *Temporal Difference Learning (TD)*.
 
 Para una transición no terminal:
 
-$s_t\xrightarrow{a_t}s\_{t+1}$
+$$s_t\xrightarrow{a_t}s_{t+1}$$
 
 desde la perspectiva alternada de los jugadores, se define el objetivo:
 
-$\boxed{ y_t=r_t-\gamma V\_{\bar\theta}(s\_{t+1}) }$
+$$\boxed{ y_t=r_t-\gamma V\_{\bar\theta}(s\_{t+1}) }$$
 
-donde $\bar\theta$son los parámetros de una red de referencia, que puede mantenerse temporalmente fija.
+donde $\bar\theta$ son los parámetros de una red de referencia, que puede mantenerse temporalmente fija.
 
 El signo negativo aparece porque después del movimiento corresponde jugar al adversario.
 
 Si la acción termina la partida, se utiliza simplemente la recompensa terminal desde la perspectiva del jugador que ejecutó la acción:
 
-$y_t=r_t$
+$$y_t=r_t$$
 
 Así, una expresión completa es:
 
-$\boxed{ y_t= \begin{cases} r_t & \text{si }s\_{t+1}\text{ es terminal}\\ r_t-\gamma V\_{\bar\theta}(s\_{t+1}) & \text{en otro caso} \end{cases} }$
+$$\boxed{ y_t= \begin{cases} r_t & \text{si }s\_{t+1}\text{ es terminal}\\ r_t-\gamma V\_{\bar\theta}(s\_{t+1}) & \text{en otro caso} \end{cases} }$$
 
 El error TD es:
 
-$\boxed{ \delta_t=y_t-V\_\theta(s_t) }$
+$$\boxed{ \delta_t=y_t-V\_\theta(s_t) }$$
 
 El objetivo de aprendizaje consiste en reducir ese error:
 
-$L\_{\text{TD}}(\theta)= \frac12 \left[ V\_\theta(s_t)-y_t \right]^2$
+$$L_{\text{TD}}(\theta)= \frac12 \left[ V_\theta(s_t)-y_t \right]^2$$
 
 Para una actualización TD semigradiente, manteniendo fijo el objetivo $y_t$durante el paso de entrenamiento:
 
-$\boxed{ \theta\_{t+1} = \theta_t+ \eta\delta_t\nabla\_\theta V\_\theta(s_t) }$
+$$\boxed{ \theta_{t+1} = \theta_t+ \eta\delta_t\nabla\_\theta V_\theta(s_t) }$$
 
 Esta ecuación es fundamental.
 
@@ -3117,25 +3249,25 @@ Supongamos una posición en la que juegan las blancas.
 
 La red estima:
 
-$V\_\theta(s_t)=0,20$
+$$V_\theta(s_t)=0,20$$
 
 Las blancas realizan una jugada no terminal, y la red de referencia evalúa la nueva posición desde la perspectiva negra:
 
-$V\_{\bar\theta}(s\_{t+1})=-0,50$
+$$V_{\bar\theta}(s\_{t+1})=-0,50$$
 
 Con:
 
-$r_t=0,\qquad\gamma=1$
+$$r_t=0,\qquad\gamma=1$$
 
 el objetivo TD es:
 
-$y_t=0-(-0,50)=+0,50$
+$$y_t=0-(-0,50)=+0,50$$
 
 El error:
 
-$\delta_t=0,50-0,20$
+$$\delta_t=0,50-0,20$$
 
-$\boxed{\delta_t=+0,30}$
+$$\boxed{\delta_t=+0,30}$$
 
 La red había asignado a la posición inicial un valor de $0,20$, pero la evaluación posterior sugiere que debería acercarse a $0,50$.
 
@@ -3151,7 +3283,7 @@ La importancia del aprendizaje temporal se comprende mejor observando cómo una 
 
 Supongamos que un agente comienza sin conocimiento y asigna valor cero a todas las posiciones:
 
-$V\_\theta(s)=0$
+$$V_\theta(s)=0$$
 
 Luego juega una partida que termina en victoria de las blancas.
 
@@ -3161,11 +3293,11 @@ Para simplificar la explicación, utilizaremos inicialmente un valor definido de
 
 Supongamos que:
 
-$s_0\rightarrow s_1\rightarrow s_2\rightarrow s_3\rightarrow s_T$
+$$s_0\rightarrow s_1\rightarrow s_2\rightarrow s_3\rightarrow s_T$$
 
 y que la última transición produce:
 
-$r=+1$
+$$r=+1$$
 
 Con una actualización tabular TD(0), tasa de aprendizaje:
 
@@ -3173,21 +3305,21 @@ $\eta=0,5$
 
 y valor inicial cero, la transición final produce:
 
-$V\_{\text{nuevo}}(s_3) = V(s_3)+\eta[1-V(s_3)]$
+$$V_{\text{nuevo}}(s_3) = V(s_3)+\eta[1-V(s_3)]$$
 
-$V\_{\text{nuevo}}(s_3)=0,5$
+$$V_{\text{nuevo}}(s_3)=0,5$$
 
 En una revisión posterior de la transición anterior:
 
-$V\_{\text{nuevo}}(s_2) = 0+0,5[0,5-0]$
+$$V_{\text{nuevo}}(s_2) = 0+0,5[0,5-0]$$
 
-$V\_{\text{nuevo}}(s_2)=0,25$
+$$V_{\text{nuevo}}(s_2)=0,25$$
 
 Continuando retrospectivamente:
 
-$V\_{\text{nuevo}}(s_1)=0,125$
+$$V_{\text{nuevo}}(s_1)=0,125$$
 
-$V\_{\text{nuevo}}(s_0)=0,0625$
+$$V_{\text{nuevo}}(s_0)=0,0625$$
 
 Los valores obtenidos son:
 
@@ -3199,7 +3331,7 @@ Los valores obtenidos son:
 | $s_3$| 0,5000                                     |
 | Final     | 1,0000                                     |
 
-Esta demostración supone actualizaciones tabulares retrospectivas, con $\gamma=1$, y no representa directamente el resultado de una sola pasada TD(0) en orden cronológico.
+Esta demostración supone actualizaciones tabulares retrospectivas, con $\gamma=1$ , y no representa directamente el resultado de una sola pasada TD(0) en orden cronológico.
 
 En una red neuronal, modificar los pesos para mejorar un estado también puede alterar los valores de otros estados, debido a la generalización entre posiciones.
 
@@ -3215,45 +3347,49 @@ Una forma de acelerar ese proceso consiste en utilizar retornos de varios pasos.
 
 Para una transición de $n$medias jugadas, y suponiendo que ninguna finaliza la partida antes del último estado, un objetivo consistente con la perspectiva alternada es:
 
-$\boxed{ G_t^{(n)} = \sum\_{k=0}^{n-1} (-\gamma)^k r\_{t+k} + (-\gamma)^n V\_{\bar\theta}(s\_{t+n}) }$
+$$\boxed{ G_t^{(n)} = \sum\_{k=0}^{n-1} (-\gamma)^k r\_{t+k} + (-\gamma)^n V\_{\bar\theta}(s\_{t+n}) }$$
 
-Aquí cada recompensa $r\_{t+k}$está expresada desde la perspectiva del jugador que actúa en ese paso.
+Aquí cada recompensa $r\_{t+k}$ está expresada desde la perspectiva del jugador que actúa en ese paso.
 
-El factor $(-1)^k$permite trasladar las recompensas sucesivas a la perspectiva del jugador inicial.
+El factor $(-1)^k$ permite trasladar las recompensas sucesivas a la perspectiva del jugador inicial.
 
 En una implementación que utilice una perspectiva fija para un jugador, resulta más sencillo emplear las ecuaciones habituales de retornos descontados sin alternancia de signos, siempre que todas las recompensas y valores se expresen en esa misma perspectiva.
 
-También pueden utilizarse métodos TD$(\lambda)$o trazas de elegibilidad, que combinan información de varios horizontes.
+También pueden utilizarse métodos TD$(\lambda)$ o trazas de elegibilidad, que combinan información de varios horizontes.
 
 ## Aprender el valor de las acciones: Deep Q-Learning
 
 Hasta aquí hemos considerado una red que estima:
 
-$V\_\theta(s)$
+$$V_\theta(s)$$
 
 Pero también puede entrenarse una red que evalúe directamente cada par estado-acción:
 
-$\boxed{ Q\_\theta(s,a) }$
+$$\boxed{ Q_\theta(s,a) }$$
 
 En este caso, el agente intenta aprender el valor de ejecutar la jugada $a$en la posición $s$, seguido de decisiones posteriores.
 
 La principal ventaja es que una política puede derivarse directamente de:
 
-$\boxed{ \pi\_\theta(s)= \arg\max\_{a\in A(s)}Q\_\theta(s,a) }$
+$$\boxed{ \pi_\theta(s)= \arg\max\_{a\in A(s)}Q_\theta(s,a) }$$
 
 sin necesitar evaluar por separado todas las posiciones sucesoras con una red de valor de estados.
 
 En ajedrez, usando valores desde la perspectiva del jugador activo, definimos:
 
-$Q^\*(s,a)= \begin{cases} r(s,a) & \text{si la transición es terminal}\\\$4pt] r(s,a)-\gamma\max\limits\_{a'\in A(s')} Q^\*(s',a') & \text{si no es terminal} \end{cases}$
+$$Q^*(s,a)= \begin{cases} 
+r(s,a) & \text{si la transición es terminal} \\[4pt] 
+r(s,a)-\gamma\max\limits_{a'\in A(s')} Q^*(s',a') & \text{si no es terminal} 
+\end{cases}$$
+
 
 donde:
 
-$s'=T(s,a)$
+$$s'=T(s,a)$$
 
 Por lo tanto:
 
-$\boxed{ Q^\*(s,a)= r(s,a)-\gamma\max\_{a'}Q^\*(s',a') }$
+$$\boxed{ Q^*(s,a)= r(s,a)-\gamma\max\_{a'}Q^*(s',a') }$$
 
 para una transición no terminal.
 
@@ -3265,7 +3401,7 @@ En ajedrez, después de la jugada corresponde decidir al oponente.
 
 Si se utilizara incorrectamente:
 
-$r+\gamma\max Q(s',a')$
+$$r+\gamma\max Q(s',a')$$
 
 sin controlar la perspectiva, el agente podría aprender a seleccionar posiciones favorables para su adversario.
 
@@ -3273,11 +3409,11 @@ sin controlar la perspectiva, el agente podría aprender a seleccionar posicione
 
 Definimos:
 
-$y_t= \begin{cases} r_t & \text{si termina la partida}\\\$4pt] r_t-\gamma\max\limits\_{a'\in A(s\_{t+1})} Q\_{\bar\theta}(s\_{t+1},a') & \text{en otro caso} \end{cases}$
+$$y_t= \begin{cases} r_t & \text{si termina la partida}\\\$4pt] r_t-\gamma\max\limits\_{a'\in A(s\_{t+1})} Q\_{\bar\theta}(s\_{t+1},a') & \text{en otro caso} \end{cases}$$
 
 La pérdida puede calcularse como:
 
-$\boxed{ L_Q(\theta)=  E\_{(s,a,r,s')\sim D} \left[ \left( Q\_\theta(s,a)-y \right)^2 \right] }$
+$$\boxed{ L_Q(\theta)=  E_{(s,a,r,s')\sim D} \left[ \left( Q_\theta(s,a)-y \right)^2 \right] }$$
 
 donde $D$es un conjunto de experiencias anteriores.
 
@@ -3287,9 +3423,9 @@ En la práctica, puede preferirse una pérdida Huber para reducir la sensibilida
 
 Las experiencias pueden almacenarse en una memoria:
 
-$D=\\{(s_t,a_t,r_t,s\_{t+1},d_t)\\}$
+$$D={(s_t,a_t,r_t,s\_{t+1},d_t)}$$
 
-donde $d_t$indica si el episodio terminó.
+donde $d_t$ indica si el episodio terminó.
 
 Durante el entrenamiento se seleccionan lotes aleatorios de experiencias almacenadas.
 
@@ -3306,11 +3442,11 @@ Sin embargo, almacenar experiencias generadas por políticas anteriores introduc
 
 Otra técnica consiste en utilizar dos redes:
 
-$Q\_\theta$
+$$Q_\theta$$
 
 y:
 
-$Q\_{\bar\theta}$
+$$Q_{\bar\theta}$$
 
 La primera es la red que se entrena.
 
@@ -3318,11 +3454,11 @@ La segunda se mantiene relativamente estable y se utiliza para calcular los obje
 
 Cada cierto número de pasos, sus parámetros se actualizan mediante:
 
-$\bar\theta\leftarrow\theta$
+$$\bar\theta\leftarrow\theta$$
 
 O bien mediante una actualización gradual:
 
-$\boxed{ \bar\theta\leftarrow \tau\theta+(1-\tau)\bar\theta }$
+$$\boxed{ \bar\theta\leftarrow \tau\theta+(1-\tau)\bar\theta }$$
 
 con:
 
@@ -3336,27 +3472,27 @@ La función de valor permite estimar qué tan favorable es una posición. La pol
 
 Una política estocástica se define mediante:
 
-$\boxed{ \pi\_\phi(a\mid s) = P(a_t=a\mid s_t=s;\phi) }$
+$$\boxed{ \pi_\phi(a\mid s) = P(a_t=a\mid s_t=s;\phi) }$$
 
 donde $\phi$representa los parámetros de una red neuronal.
 
 La política debe satisfacer:
 
-$\sum\_{a\in A(s)}\pi\_\phi(a\mid s)=1$
+$$\sum_{a\in A(s)}\pi_\phi(a\mid s)=1$$
 
 y:
 
-$\pi\_\phi(a\mid s)\geq0$
+$$\pi\_\phi(a\mid s)\geq0$$
 
 En ajedrez, la red puede producir preferencias para todas las acciones representables, aunque solamente las legales deberán participar en la normalización.
 
 Supongamos que la red produce una puntuación o logit para cada acción:
 
-$\ell\_\phi(s,a)$
+$$\ell\_\phi(s,a)$$
 
 Entonces:
 
-$\boxed{ \pi\_\phi(a\mid s)= \frac{ \exp(\ell\_\phi(s,a)/\tau) }{ \sum\_{b\in A(s)} \exp(\ell\_\phi(s,b)/\tau) } }$
+$$\boxed{ \pi_\phi(a\mid s)= \frac{ \exp(\ell_\phi(s,a)/\tau) }{ \sum_{b\in A(s)} \exp(\ell_\phi(s,b)/\tau) } }$$
 
 donde $\tau>0$ es un parámetro de temperatura.
 
@@ -3366,7 +3502,7 @@ Si $\tau$ es pequeña, se concentra alrededor de las jugadas con mayor puntuaci�
 
 Para una política determinista de evaluación, puede seleccionarse:
 
-$a^\*=\arg\max_a\pi\_\phi(a\mid s)$
+$$a^*=\arg\max_a\pi\_\phi(a\mid s)$$
 
 En entrenamiento, elegir movimientos mediante muestreo favorece la exploración.
 
@@ -3397,9 +3533,9 @@ Una arquitectura especialmente interesante utiliza una red neuronal compartida c
 
 Matemáticamente:
 
-$h=f\_{\theta_s}(s)$
+$$h=f_{\theta_s}(s)$$
 
-$\boxed{ (\mathbf p,v)=f\_{\theta_s,\phi,\theta_v}(s) }$
+$$\boxed{ (\mathbf p,v)=f_{\theta_s,\phi,\theta_v}(s) }$$
 
 donde:
 
@@ -3419,29 +3555,29 @@ Una posibilidad es utilizar una arquitectura Actor-Critic.
 
 El componente Actor aprende la política:
 
-$\pi\_\phi(a\mid s)$
+$$\pi_\phi(a\mid s)$$
 
 El componente Critic estima el valor:
 
-$V\_\theta(s)$
+$$V_\theta(s)$$
 
 La función de valor permite evaluar si las decisiones tomadas por el actor producen resultados mejores o peores que los esperados.
 
 Para estudiar la ventaja de una acción definimos:
 
-$\boxed{ A^\pi(s,a)=Q^\pi(s,a)-V^\pi(s) }$
+$$\boxed{ A^\pi(s,a)=Q^\pi(s,a)-V^\pi(s) }$$
 
 Esta magnitud se denomina Advantage.
 
 Si:
 
-$A^\pi(s,a)>0$
+$$A^\pi(s,a)>0$$
 
 la acción tiene un valor superior al promedio esperado bajo la política considerada.
 
 Si:
 
-$A^\pi(s,a)<0$
+$$A^\pi(s,a)<0$$
 
 su resultado esperado es inferior al valor de referencia.
 
@@ -3451,13 +3587,13 @@ El Actor puede aprender a aumentar la probabilidad de acciones con ventaja posit
 
 Utilizando la perspectiva del jugador activo:
 
-$\boxed{ \hat A_t= r_t-\gamma V\_{\bar\theta}(s\_{t+1})-V\_\theta(s_t) }$
+$$\boxed{ \hat A_t= r_t-\gamma V\_{\bar\theta}(s_{t+1})-V_\theta(s_t) }$$
 
 para transiciones no terminales.
 
 En estados terminales:
 
-$\hat A_t=r_t-V\_\theta(s_t)$
+$$\hat A_t=r_t-V_\theta(s_t)$$
 
 Esto coincide con el error TD definido anteriormente.
 
@@ -3465,13 +3601,13 @@ La coincidencia no es accidental: el error de predicción de valor puede utiliza
 
 El gradiente de política tiene la forma:
 
-$\boxed{ \nabla\_\phi J(\phi) =  E \left[ \nabla\_\phi\log\pi\_\phi(a_t\mid s_t) A^\pi(s_t,a_t) \right] }$
+$$\boxed{ \nabla_\phi J(\phi) =  E \left[ \nabla_\phi\log\pi_\phi(a_t\mid s_t) A^\pi(s_t,a_t) \right] }$$
 
 Esta expresión corresponde al marco de gradientes de política, bajo los supuestos apropiados sobre la distribución de trayectorias y el retorno.
 
 Para minimizar una pérdida:
 
-$\boxed{ L\_{\text{Actor}}(\phi)= - E \left[ \log\pi\_\phi(a_t\mid s_t) \hat A_t \right] }$
+$$\boxed{ L_{\text{Actor}}(\phi)= - E \left[ \log\pi_\phi(a_t\mid s_t) \hat A_t \right] }$$
 
 Cuando la ventaja es positiva, el entrenamiento tiende a aumentar la probabilidad de la acción ejecutada.
 
@@ -3479,15 +3615,15 @@ Cuando es negativa, tiende a disminuirla.
 
 El evaluador intenta reducir el error de predicción:
 
-$\boxed{ L\_{\text{Critic}}(\theta)= \frac12  E \left[ V\_\theta(s_t)-y_t \right]^2 }$
+$$\boxed{ L_{\text{Critic}}(\theta)= \frac12  E \left[ V_\theta(s_t)-y_t \right]^2 }$$
 
 Una función objetivo combinada puede ser:
 
-$\boxed{ L= L\_{\text{Actor}} + \lambda_v L\_{\text{Critic}} - \lambda_H H(\pi) }$
+$$\boxed{ L= L_{\text{Actor}} + \lambda_v L_{\text{Critic}} - \lambda_H H(\pi) }$$
 
 donde:
 
-$H(\pi)= -\sum\_{a\in A(s)} \pi(a\mid s)\log\pi(a\mid s)$
+$$H(\pi)= -\sum_{a\in A(s)} \pi(a\mid s)\log\pi(a\mid s)$$
 
 es la entropía de la política.
 
@@ -3495,27 +3631,27 @@ El término de entropía favorece que la política no se concentre demasiado pro
 
 Los coeficientes:
 
-$\lambda_v,\lambda_H$
+$$\lambda_v,\lambda_H$$
 
 controlan la influencia relativa de los distintos objetivos.
 
 Supongamos que el Actor asigna:
 
-$\pi\_\phi(a_1\mid s)=0,20$
+$$\pi_\phi(a_1\mid s)=0,20$$
 
 El Critic estima:
 
-$V\_\theta(s)=+0,10$
+$$V_\theta(s)=+0,10$$
 
 Después de ejecutar la jugada, la estimación respaldada por la transición es:
 
-$y=+0,45$
+$$y=+0,45$$
 
 La ventaja estimada es:
 
-$\hat A=0,45-0,10$
+$$\hat A=0,45-0,10$$
 
-$\boxed{\hat A=+0,35}$
+$$\boxed{\hat A=+0,35}$$
 
 La jugada fue mejor de lo esperado por el Critic.
 
@@ -3533,11 +3669,11 @@ El procedimiento ideal contiene dos etapas.
 
 Para realizar una evaluación dada una política:
 
-$\pi_k$
+$$\pi_k$$
 
 se calcula su función de valor:
 
-$V^{\pi_k}(s)$
+$$V^{\pi_k}(s)$$
 
 mediante la ecuación de Bellman correspondiente.
 
@@ -3549,7 +3685,7 @@ Una vez conocida la función de valor, puede construirse una política mejorada.
 
 Idealmente:
 
-$\boxed{ \pi\_{k+1}(s) = \arg\max\_{a\in A(s)} \left[ r(s,a)-\gamma V^{\pi_k}(T(s,a)) \right] }$
+$$\boxed{ \pi_{k+1}(s) = \arg\max_{a\in A(s)} \left[ r(s,a)-\gamma V^{\pi_k}(T(s,a)) \right] }$$
 
 con la convención terminal correspondiente.
 
@@ -3590,11 +3726,11 @@ Las reglas son conocidas y permiten generar una cantidad ilimitada de partidas s
 
 El agente puede jugar contra sí mismo:
 
-$\pi\_{\phi_k}\quad\text{versus}\quad\pi\_{\phi_k}$
+$$\pi_{\phi_k}\quad\text{versus}\quad\pi_{\phi_k}$$
 
 Cada partida produce una trayectoria:
 
-$\tau_i= (s_0,a_0,s_1,a_1,\ldots,s_T,z)$
+$$\tau_i= (s_0,a_0,s_1,a_1,\ldots,s_T,z)$$
 
 Las trayectorias se almacenan y se utilizan para entrenar la función de valor y la política.
 
@@ -3612,10 +3748,10 @@ Esto no contradice el uso de Bellman: modifica la inicialización y la distribuc
 
 Para evitar que el sistema repita exclusivamente las jugadas consideradas mejores, puede utilizarse una política $\varepsilon$ -greedy:
 
-$\pi_\varepsilon(a \mid s) = \begin{cases} 
+$$\pi_\varepsilon(a \mid s) = \begin{cases} 
 \text{acción óptima estimada} & \text{con probabilidad } 1-\varepsilon \\ 
 \text{acción legal aleatoria} & \text{con probabilidad } \varepsilon 
-\end{cases}$
+\end{cases}$$
 
 En caso de empates entre acciones, puede establecerse una regla de desempate aleatoria.
 
@@ -3629,61 +3765,61 @@ Por eso conviene separar el comportamiento de entrenamiento del comportamiento d
 
 Consideremos una posición hipotética donde el agente dispone de tres acciones:
 
-$a_1,a_2,a_3$
+$$a_1,a_2,a_3$$
 
 Inicialmente, la política asigna:
 
-$\pi(a_1\mid s)=0,40$
+$$\pi(a_1\mid s)=0,40$$
 
-$\pi(a_2\mid s)=0,35$
+$$\pi(a_2\mid s)=0,35$$
 
-$\pi(a_3\mid s)=0,25$
+$$\pi(a_3\mid s)=0,25$$
 
 La función de valor estima:
 
-$V\_\theta(s)=0,10$
+$$V\_\theta(s)=0,10$$
 
 El agente ejecuta $a_2$.
 
 Después de esa jugada, el valor de la posición sucesora desde la perspectiva adversaria es:
 
-$V\_{\bar\theta}(s')=-0,50$
+$$V_{\bar\theta}(s')=-0,50$$
 
 Con recompensa inmediata nula y $\gamma=1$:
 
-$y=0-(-0,50)=0,50$
+$$y=0-(-0,50)=0,50$$
 
 La ventaja estimada es:
 
-$\hat A=0,50-0,10=0,40$
+$$\hat A=0,50-0,10=0,40$$
 
 Como la ventaja es positiva, el Actor aumenta la preferencia por $a_2$.
 
 Supongamos que después de numerosas actualizaciones se obtiene:
 
-$\pi\_{\text{nueva}}(a_1\mid s)=0,25$
+$$\pi_{\text{nueva}}(a_1\mid s)=0,25$$
 
-$\pi\_{\text{nueva}}(a_2\mid s)=0,60$
+$$\pi_{\text{nueva}}(a_2\mid s)=0,60$$
 
-$\pi\_{\text{nueva}}(a_3\mid s)=0,15$
+$$\pi_{\text{nueva}}(a_3\mid s)=0,15$$
 
 La política ha modificado su comportamiento:
 
 Antes del aprendizaje
 
-a₁ = 40%
+$$a_1 = 40%$$
 
-a₂ = 35%
+$$a_2 = 35%$$
 
-a₃ = 25%
+$$a_3 = 25%$$
 
 Después del aprendizaje
 
-a₁ = 25%
+$$a_1 = 25%$$
 
-a₂ = 60%
+$$a_2 = 60%$$
 
-a₃ = 15%
+$$a_3 = 15%$$
 
 Los números son ilustrativos y no implican una regla fija de actualización entre ventaja y probabilidades.
 
@@ -3705,15 +3841,15 @@ Este es el principio general de los sistemas que combinan redes de política y v
 
 La red calcula:
 
-$\boxed{ (\mathbf p,v)=f\_\theta(s) }$
+$$\boxed{ (\mathbf p,v)=f_\theta(s) }$$
 
 donde:
 
-$p_a=\pi\_\theta(a\mid s)$
+$$p_a=\pi_\theta(a\mid s)$$
 
 es la probabilidad previa asignada a cada movimiento y:
 
-$v=V\_\theta(s)$
+$$v=V_\theta(s)$$
 
 es la estimación de valor.
 
@@ -3728,11 +3864,11 @@ En una implementación de MCTS puede mantenerse, para cada acción:
 
 Una regla frecuente, denominada PUCT, selecciona movimientos utilizando:
 
-$\boxed{ a^\*=\arg\max\_{a\in A(s)} \left[ Q(s,a)+U(s,a) \right] }$
+$$\boxed{ a^*=\arg\max_{a\in A(s)} \left[ Q(s,a)+U(s,a) \right] }$$
 
 donde un término de exploración puede ser:
 
-$\boxed{ U(s,a)= c\_{\text{puct}} P(s,a) \frac{ \sqrt{\sum_b N(s,b)} }{ 1+N(s,a) } }$
+$$\boxed{ U(s,a)= c{\text{puct}} P(s,a) \frac{ \sqrt{\sum_b N(s,b)} }{ 1+N(s,a) } }$$
 
 El término $Q$ favorece movimientos que han obtenido evaluaciones elevadas.
 
@@ -3742,11 +3878,11 @@ Esta expresión presupone que $Q$ está representado desde la perspectiva del ju
 
 Supongamos que una simulación alcanza una posición hoja:
 
-$s_L$
+$$s_L$$
 
 La red devuelve:
 
-$v_L=V\_\theta(s_L)$
+$$v_L=V_\theta(s_L)$$
 
 Ese valor se propaga hacia los nodos anteriores.
 
@@ -3754,11 +3890,11 @@ Como los jugadores alternan, debe cambiarse el signo al atravesar cada media jug
 
 Para una trayectoria:
 
-$s_0\rightarrow s_1\rightarrow \cdots\rightarrow s_L$
+$$s_0\rightarrow s_1\rightarrow \cdots\rightarrow s_L$$
 
 con recompensas intermedias cero y $\gamma=1$, el valor de la hoja desde la perspectiva del jugador activo en $s_t$ es:
 
-$\boxed{ v_t=(-1)^{L-t}v_L }$
+$$\boxed{ v_t=(-1)^{L-t}v_L }$$
 
 La búsqueda puede acumular esos valores en las aristas de su árbol.
 
@@ -3776,13 +3912,13 @@ Esto no garantiza eliminar los errores de evaluación, pero permite contrastar l
 
 Después de realizar $K$simulaciones, puede obtenerse una nueva distribución de política a partir de los conteos de visitas:
 
-$\boxed{ \pi\_{\text{MCTS}}(a\mid s)= \frac{ N(s,a)^{1/\tau} }{ \sum_b N(s,b)^{1/\tau} } }$
+$$\boxed{ \pi_{\text{MCTS}}(a\mid s)= \frac{ N(s,a)^{1/\tau} }{ \sum_b N(s,b)^{1/\tau} } }$$
 
 Esta distribución puede servir para seleccionar la jugada ejecutada y también como objetivo para entrenar la cabeza de política de la red.
 
 Una función de pérdida inspirada en el procedimiento publicado para AlphaZero es:
 
-$\boxed{ L(\theta)= (z-V\_\theta(s))^2 - \sum_a \pi\_{\text{MCTS}}(a\mid s) \log p\_\theta(a\mid s) + \lambda\\|\theta\\|\_2^2 }$
+$$\boxed{ L(\theta)= (z-V_\theta(s))^2 - \sum_a \pi_{\text{MCTS}}(a\mid s) \log p_\theta(a\mid s) + \lambda\\|\theta\\|\_2^2 }$$
 
 El primer término entrena el valor frente al resultado final.
 
@@ -3790,7 +3926,7 @@ El segundo entrena la política para aproximar la distribución de visitas produ
 
 El tercero introduce regularización.
 
-De esta forma, la red intenta aprender a reproducir parte del comportamiento de una búsqueda mucho más costosa, permitiendo orientar mejor búsquedas futuras.&#x20;
+De esta forma, la red intenta aprender a reproducir parte del comportamiento de una búsqueda mucho más costosa, permitiendo orientar mejor búsquedas futuras
 
 Existen tres estrategias que conviene distinguir:
 
@@ -3804,7 +3940,7 @@ Las tres pueden considerarse dentro de una familia más amplia de aprendizaje po
 
 Pero no son equivalentes desde el punto de vista de las funciones de pérdida, la estabilidad o el costo computacional.
 
-## Una propuesta de aprendizaje profundo guiado explícitamente por Bellman
+## Una propuesta de aprendizaje profundo basado en Bellman
 
 Podemos construir ahora una arquitectura que utilice directamente la ecuación de Bellman para mejorar tanto el valor como la política.
 
@@ -3812,31 +3948,35 @@ La idea consiste en utilizar una red de doble salida y entrenarla mediante un pr
 
 Definimos:
 
-$f\_\theta(s)= \left( V\_\theta(s),\pi\_\theta(\cdot\mid s) \right)$
+$$f_\theta(s)= \left( V_\theta(s),\pi_\theta(\cdot\mid s) \right)$$
 
 Para cada estado $s$, se generan sus movimientos legales:
 
-$A(s)$
+$$A(s)$$
 
 Después de aplicar cada jugada:
 
-$s'\_a=T(s,a)$
+$$s'_a=T(s,a)$$
 
 calculamos un valor aproximado de acción:
 
-$\boxed{ \hat Q(s,a)= \begin{cases} r(s,a) & \text{si la jugada termina la partida}\\$4pt] r(s,a)-\gamma V\_{\bar\theta}(s'\_a) & \text{en otro caso} \end{cases} }$
+$$\boxed{ \hat Q(s,a)= \begin{cases} 
+r(s,a) & \text{si la jugada termina la partida} \\[4pt] 
+r(s,a)-\gamma V_{\bar\theta}(s'_a) & \text{en otro caso} 
+\end{cases} }$$
+
 
 Esta expresión genera una estimación del valor de cada jugada sin realizar una búsqueda extensa.
 
 Podemos construir un objetivo de optimalidad Bellman:
 
-$\boxed{ y_V(s)= \max\_{a\in A(s)}\hat Q(s,a) }$
+$$\boxed{ y_V(s)= \max_{a\in A(s)}\hat Q(s,a) }$$
 
 La pérdida de valor será:
 
-$\boxed{ L_V= \left[ V\_\theta(s)-\text{stopgrad}(y_V(s)) \right]^2 }$
+$$\boxed{ L_V= \left[ V_\theta(s)-\text{stopgrad}(y_V(s)) \right]^2 }$$
 
-La operación $\text{stopgrad}$indica que el objetivo se considera constante durante la actualización.
+La operación $\text{stopgrad}$ indica que el objetivo se considera constante durante la actualización.
 
 Con ello se evita propagar el gradiente a través del propio cálculo del objetivo Bellman.
 
@@ -3846,9 +3986,9 @@ No debe confundirse con TD sobre la jugada realmente ejecutada: en el objetivo a
 
 Para la política puede utilizarse una distribución derivada de los valores de acción:
 
-$\boxed{ \pi_B(a\mid s)= \frac{ \exp(\hat Q(s,a)/\tau) }{ \sum\_{b\in A(s)} \exp(\hat Q(s,b)/\tau) } }$
+$$\boxed{ \pi_B(a\mid s)= \frac{ \exp(\hat Q(s,a)/\tau) }{ \sum\_{b\in A(s)} \exp(\hat Q(s,b)/\tau) } }$$
 
-La distribución $\pi_B$constituye una política mejorada aproximadamente por Bellman.
+La distribución $\pi_B$ constituye una política mejorada aproximadamente por Bellman.
 
 A temperaturas bajas, se concentra en los movimientos con mayor valor estimado.
 
@@ -3856,11 +3996,11 @@ A temperaturas altas, conserva mayor diversidad.
 
 La red de política se entrena para aproximar esa distribución mediante entropía cruzada:
 
-$\boxed{ L\_\pi= -\sum\_{a\in A(s)} \pi_B(a\mid s) \log\pi\_\theta(a\mid s) }$
+$$\boxed{ L_\pi= -\sum_{a\in A(s)} \pi_B(a\mid s) \log\pi_\theta(a\mid s) }$$
 
 La función de pérdida combinada puede escribirse:
 
-$\boxed{ L(\theta)= \lambda_V L_V+ \lambda\_\pi L\_\pi+ \lambda_R\\|\theta\\|\_2^2 }$
+$$\boxed{ L(\theta)= \lambda_V L_V+ \lambda_\pi L_\pi+ \lambda_R\\|\theta\\|\_2^2 }$$
 
 El objetivo es que la cabeza de valor aprenda a estimar el valor Bellman de las posiciones y que la cabeza de política aprenda a seleccionar las acciones que maximizan esos valores.
 
@@ -3868,13 +4008,13 @@ La arquitectura intenta aproximar simultáneamente dos relaciones.
 
 Consistencia de valor:
 
-$\boxed{ V\_\theta(s)\approx \max\_{a\in A(s)} \left[ r(s,a)-\gamma V\_{\bar\theta}(T(s,a)) \right] }$
+$$\boxed{ V_\theta(s)\approx \max_{a\in A(s)} \left[ r(s,a)-\gamma V_{\bar\theta}(T(s,a)) \right] }$$
 
 con tratamiento terminal especial.
 
 Consistencia de política:
 
-$\boxed{ \pi\_\theta(a\mid s)\approx \text{Softmax} \left( \hat Q(s,a)/\tau \right) }$
+$$\boxed{ \pi_\theta(a\mid s)\approx \text{Softmax} \left( \hat Q(s,a)/\tau \right) }$$
 
 La primera relación busca que el valor de una posición sea coherente con las consecuencias de sus jugadas.
 
@@ -3898,23 +4038,23 @@ El pseudocódigo describe la estructura del método y omite detalles como el tra
 
 Si el entrenamiento funcionara idealmente, la red aprendería una función:
 
-$V\_\theta(s)$
+$$V_\theta(s)$$
 
 que satisficiera aproximadamente:
 
-$V\_\theta(s)\approx T V\_\theta(s)$
+$$V_\theta(s)\approx T V\_\theta(s)$$
 
 donde $T$es el operador de optimalidad Bellman adversarial.
 
 En el caso de recompensas finales y transiciones no terminales:
 
-$( T V)(s)= \max\_{a\in A(s)} \left[-\gamma V(T(s,a))\right]$
+$$( T V)(s)= \max_{a\in A(s)} \left[-\gamma V(T(s,a))\right]$$
 
 con las condiciones terminales correspondientes.
 
 Un punto fijo del operador satisface:
 
-$\boxed{ V= T V }$
+$$\boxed{ V= T V }$$
 
 En un juego finito adecuadamente formulado, la función óptima cumple esa relación.
 
@@ -3945,13 +4085,13 @@ En un juego como el ajedrez, si el valor exacto de todas las posiciones fuera co
 
 Con utilidad terminal:
 
-$z\in\\{-1,0,+1\\}$
+$$z\in{-1,0,+1}$$
 
 la función de valor óptimo tendría, para estados deterministas completamente resueltos, valores correspondientes a victoria, tablas o derrota bajo juego perfecto.
 
 En tal escenario:
 
-$V^\*(s)\in\\{-1,0,+1\\}$
+$$V^\*(s)\in\\{-1,0,+1\\}$$
 
 cuando el estado incluye toda la información relevante y el juego se resuelve con reglas terminales bien definidas.
 
@@ -3979,11 +4119,11 @@ El primer problema es que el resultado relevante de una partida aparece normalme
 
 Una partida puede contener decenas o cientos de medias jugadas, pero solamente proporciona una recompensa final:
 
-$r_T\in\\{-1,0,+1\\}$
+$$r_T\in{-1,0,+1}$$
 
 Durante el resto de la partida:
 
-$r_t=0$
+$$r_t=0$$
 
 Esto dificulta determinar qué decisiones fueron responsables del resultado.
 
@@ -4007,7 +4147,7 @@ En el autojuego, el adversario también está aprendiendo.
 
 Por lo tanto:
 
-$\pi\_{\text{oponente}}^{(k)} \neq \pi\_{\text{oponente}}^{(k+1)}$
+$$\pi_{\text{oponente}}^{(k)} \neq \pi_{\text{oponente}}^{(k+1)}$$
 
 La distribución de experiencias cambia a lo largo del entrenamiento.
 
@@ -4025,11 +4165,11 @@ Este es uno de los problemas más importantes de un enfoque Bellman directo.
 
 Supongamos que la red asigna incorrectamente a una posición:
 
-$V\_\theta(s')=-0,80$
+$$V_\theta(s')=-0,80$$
 
 El agente que puede conducir a esa posición calcula:
 
-$Q(s,a)=-V\_\theta(s')=+0,80$
+$$Q(s,a)=-V_\theta(s')=+0,80$$
 
 y considera que la jugada es excelente.
 
@@ -4071,7 +4211,7 @@ El problema surge porque los valores objetivo dependen de estimaciones realizada
 
 En particular:
 
-$y=r-\gamma\max\_{a'}Q\_{\bar\theta}(s',a')$
+$$y=r-\gamma\max_{a'}Q_{\bar\theta}(s',a')$$
 
 puede variar considerablemente cuando se modifican los pesos de la red.
 
@@ -4103,7 +4243,7 @@ Por ejemplo, una combinación de sacrificio puede requerir diez medias jugadas p
 
 Una evaluación directa:
 
-$V\_\theta(s)$
+$$V\_\theta(s)$$
 
 debe inferir esas consecuencias sin explorarlas explícitamente.
 
@@ -4113,13 +4253,13 @@ La búsqueda, en cambio, puede verificar concretamente una secuencia de movimien
 
 Por ello, una arquitectura puramente neuronal sin búsqueda tiene una limitación importante cuando se enfrenta a problemas tácticos que requieren razonamiento combinatorio preciso.
 
-La existencia de sistemas eficaces que combinan redes de valor y política con búsqueda ofrece evidencia de la utilidad de esta complementariedad, pero no demuestra que toda arquitectura híbrida supere a cualquier sistema neuronal directo.&#x20;
+La existencia de sistemas eficaces que combinan redes de valor y política con búsqueda ofrece evidencia de la utilidad de esta complementariedad, pero no demuestra que toda arquitectura híbrida supere a cualquier sistema neuronal directo.
 
 El ajedrez presenta una dificultad adicional: muchas posiciones permiten obtener tablas mediante juego correcto.
 
 La recompensa:
 
-$z=0$
+$$z=0$$
 
 es idéntica tanto para una posición completamente equilibrada como para una posición materialmente desfavorable en la que existe una defensa forzada que preserva las tablas.
 
@@ -4135,17 +4275,17 @@ Una cabeza WDL permite distinguir probabilidades de victoria, tablas y derrota, 
 
 En muchas aplicaciones de aprendizaje por refuerzo se utiliza:
 
-$0<\gamma<1$
+$$0<\gamma<1$$
 
 porque ese descuento proporciona propiedades matemáticas convenientes.
 
 Para operadores Bellman estándar, el descuento puede hacer que el operador sea contractivo en la norma supremo:
 
-$\\| TV- TW\\|\_\infty \leq \gamma\\|V-W\\|\_\infty$
+$$| TV- TW|_\infty \leq \gamma|V-W|_\infty$$
 
 En particular, si:
 
-$\gamma<1$
+$$\gamma<1$$
 
 la contracción facilita ciertos resultados de existencia, unicidad y convergencia en formulaciones tabulares exactas.
 
@@ -4153,11 +4293,11 @@ La propiedad puede extenderse al operador adversarial de máximo y mínimo bajo 
 
 Pero en ajedrez suele interesar:
 
-$\gamma=1$
+$$\gamma=1$$
 
 porque el objetivo es ganar, independientemente del tiempo que requiera conseguirlo.
 
-Con $\gamma=1$, ya no se dispone de la contracción estricta basada únicamente en el descuento.
+Con $$\gamma=1$$, ya no se dispone de la contracción estricta basada únicamente en el descuento.
 
 En juegos episódicos finitos o adecuadamente terminantes pueden existir otros argumentos que garanticen una solución, pero no deben confundirse con la contracción descontada.
 
@@ -4169,11 +4309,11 @@ Este problema merece especial atención.
 
 Supongamos que una red obtiene un residuo Bellman pequeño:
 
-$\epsilon_B(s)= V\_\theta(s)-( TV\_\theta)(s)$
+$$\epsilon_B(s)= V_\theta(s)-( TV_\theta)(s)$$
 
 y que:
 
-$|\epsilon_B(s)|\approx0$
+$$|\epsilon_B(s)|\approx0$$
 
 para las posiciones observadas durante el entrenamiento.
 
@@ -4181,13 +4321,13 @@ Esto indica consistencia local con las predicciones utilizadas.
 
 Pero no demuestra que:
 
-$V\_\theta(s)\approx V^\*(s)$
+$$V_\theta(s)\approx V^*(s)$$
 
 para todas las posiciones relevantes.
 
-Con $\gamma<1$, en un modelo tabular exacto y cuando el residuo está acotado uniformemente sobre todo el espacio de estados, puede obtenerse una relación del tipo:
+Con $$\gamma<1$$, en un modelo tabular exacto y cuando el residuo está acotado uniformemente sobre todo el espacio de estados, puede obtenerse una relación del tipo:
 
-$\boxed{ \\|V-V^\*\\|\_\infty \leq \frac{ \\|V- TV\\|\_\infty }{ 1-\gamma } }$
+$$\boxed{ |V-V^*|_\infty \leq \frac{|V- TV|_\infty }{ 1-\gamma } }$$
 
 Esta cota requiere las hipótesis de contracción y control uniforme del residuo.
 
@@ -4199,27 +4339,27 @@ Por lo tanto, un error Bellman pequeño medido sobre partidas de autojuego no ce
 
 En la propuesta de Bellman de un paso, para obtener:
 
-$y_V(s)=\max_a\hat Q(s,a)$
+$$y_V(s)=\max_a\hat Q(s,a)$$
 
 es necesario evaluar los estados sucesores de todas las jugadas legales.
 
 Si una posición dispone de $b$movimientos:
 
-$N\_{\text{eval}}\approx b$
+$$N_{\text{eval}}\approx b$$
 
 por cada posición de entrenamiento.
 
 Si se procesan $N$posiciones:
 
-$N\_{\text{eval,total}}\approx Nb$
+$$N_{\text{eval,total}}\approx Nb$$
 
 Para:
 
-$N=10^7,\qquad b=35$
+$$N=10^7,\qquad b=35$$
 
 se necesitarían aproximadamente:
 
-$3,5\times10^8$
+$$3,5\times10^8$$
 
 evaluaciones de posiciones sucesoras.
 
@@ -4250,7 +4390,7 @@ No resulta obligatorio elegir entre aprender una función de valor y ejecutar Mi
 
 Por ejemplo:
 
-$V\_\theta(s)$
+$$V_\theta(s)$$
 
 puede actuar como evaluación de hoja de un árbol Alfa-Beta.
 
@@ -4284,11 +4424,11 @@ Se deberían registrar:
 
 Error de valor:
 
-$MSE= \frac1N \sum\_{i=1}^N (V\_\theta(s_i)-z_i)^2$
+$$MSE= \frac1N \sum_{i=1}^N (V_\theta(s_i)-z_i)^2$$
 
 Error Bellman:
 
-$BE= \frac1N \sum\_{i=1}^N \left[ V\_\theta(s_i)-( TV\_{\bar\theta})(s_i) \right]^2$
+$$BE= \frac1N \sum\_{i=1}^N \left[ V_\theta(s_i)-( TV_{\bar\theta})(s_i) \right]^2$$
 
 Calidad de política: porcentaje de coincidencia con jugadas de referencia, cuando existan, o medidas de concordancia entre distribuciones de política.
 
@@ -4316,17 +4456,17 @@ La ecuación de Bellman ofrece una formulación rigurosa para describir cómo de
 
 Desde la perspectiva del jugador activo, su formulación adversarial fundamental es:
 
-$\boxed{ V^\*(s)= \max\_{a\in A(s)} \left[ -\gamma V^\*(T(s,a)) \right] }$
+$$\boxed{ V^*(s)= \max_{a\in A(s)} \left[ -\gamma V^*(T(s,a)) \right]}$$
 
 para movimientos no terminales con recompensa inmediata nula, utilizando las condiciones de frontera apropiadas para los resultados finales.
 
 El aprendizaje profundo propone aproximar esa función mediante:
 
-$\boxed{ V\_\theta(s)\approx V^\*(s) }$
+$$\boxed{ V_\theta(s)\approx V^*(s) }$$
 
 y aprender una política:
 
-$\boxed{ \pi\_\phi(a\mid s) }$
+$$\boxed{ \pi_\phi(a\mid s) }$$
 
 capaz de seleccionar las jugadas con mayor valor estimado.
 
@@ -4357,6 +4497,7 @@ Esa separación permitiría determinar qué conocimiento adquirió realmente la 
 9. [Acquisition of chess knowledge in AlphaZero](https://pmc.ncbi.nlm.nih.gov/articles/PMC9704706/?utm_source=chatgpt.com). Estudio sobre el conocimiento ajedrecístico adquirido mediante redes de valor y política entrenadas con autojuego.
 
 
+<div style="page-break-after: always;"></div>
 
 # CAP 5 Redes neuronales
 
@@ -7354,6 +7495,8 @@ ReLU es una función sencilla, pero constituye una de las decisiones arquitectó
 6. Keras, [Getting Started](https://keras.io/getting_started/).
 7. Vaswani et al. (2017), [*Attention Is All You Need*](https://arxiv.org/abs/1706.03762).
 
+<div style="page-break-after: always;"></div>
+
 # CAP 6 Algoritmos genéticos
 
 En ajedrez, una **posición** $s$ describe las piezas, el turno, el derecho a enrocar, la posibilidad de captura al paso y los relojes reglamentarios. Un motor debe tomar decisiones en un espacio de acciones legales $A(s)$. Para ordenar esas acciones necesita una medida de la conveniencia de las posiciones alcanzadas.
@@ -7807,7 +7950,423 @@ Se pueden entonces plantear estudiar dos formas complementarias de aproximar una
 - David, E. (O.), van den Herik, H. J., Koppel, M. y Netanyahu, N. S. *Genetic Algorithms for Evolving Computer Chess Programs*. IEEE Transactions on Evolutionary Computation, 18(5), 779–789, 2014. Copia adjunta `1711.08337v1.pdf` (arXiv:1711.08337, versión de 2017). Método de imitación de jugadas y parámetros de inspiración; **no debe atribuirse al artículo la combinación de fitness implementada por picoGenus**.
 
 
-# CAP 7 Microchess (1976)
+<div style="page-break-after: always;"></div>
+
+# CAP 7 Arquitecturas cooperativas
+
+Las arquitecturas anteriores expresan potencias variadas para la resolución del problema
+
+>¿Cual es la mejor jugada para una determinada situación?
+
+Para lograrlo apelan a la implementación de algoritmos que requieren distintas magnitudes de recursos de procesamiento, en particular velocidad de procesador y memoria.
+
+Por ejemplo, evaluar una red neural como la requerida por *Leela chess Zero (lc0)* requiere enormes cantidades de
+memoria para albergar la red misma y el cálculo de decenas o centenares de millones de operaciones matemáticas para
+resolver una posición dada.
+
+Cuando se intenta ejecutar en plataformas pequeñas podemos encontrar que hay límites para poder entregar una 
+posición de respuesta en tiempos razonables o incluso poder hacerlo.
+
+Por ejemplo, un algoritmo como el implementado por *AlphaZero* requerirá una red lo suficientemente grande como para que no entre con facilidad en una placa pequeña por la Raspberry Pi Pico (RP2350) con solo 4 MBytes de memoria 
+flash, 500K de memoria RAM y 220 MHz clock de procesador. Es posible intentar realizar reducciones en la 
+memoria necesaria, como por ejemplo realizar un proceso de *destilado cuantización* que pase los *pesos* o *coeficientes* de la red neural de formatos extensos como *fp32* o *flotantes de 16 bits* a formatos mas modestos como enteros de 8 bits (*INT8*) o incluso 4 bits (*INT4*). 
+Si bien matemáticamente posible al realizar las reducciones la red neuronal pierde precisión en su resultado y por lo tanto las jugadas elegidas mediante ellas pierde calidad ajedrecística. Pero adicionalmente los resultados tienen que presentarse dentro de ventanas de tiempo razonables. 
+Por ejemplo, una partida blitz tiene que resolverse en *3 minutos* de juego, si tomamos una duración de 100 plies resulta que el tiempo máximo para cada jugador será de unos 1800 msecs, para una partida *clasica* que puede durar 30 minutos tendrá un máximo de 18000 msecs. Algo menos en ambos casos si se agrega un margen por latencia de red y otros tipos de procesamiento. Digamos, conservadoramente, que el límite práctico será alrededor de 1500 y 15000 msecs respectivamente. Pasado ese tiempo por mas que el motor tenga caracteristicas ajedrecísticas virtuosas perderá por
+tiempo.
+
+Entonces eso establece una cota bastante severa y un techo específico al tipo de procesador que se puede utilizar para cada algoritmo. En general procesadores avanzados con arquitecturas X86 o ARM corriendo sobre múltiples núcleos (8 o mas), posiblmente con una GPU disponible, podrán ejecutar todos los algoritmos con eficiencia marcada, una laptop Wintel o Mac modernas entran en ésta categoría.
+
+En placas mas modestas, por ejemplo una Raspberry Pi 4 o 5, con 4 núcleos, podrá correr casi todos los algoritmos pero la profundidad del análisis tendrá que ser limitada.
+
+En placas mas pequeñás aún, como la mencionada Raspberry Pi Pico con un ARM 2350 podrá con mucha optimización correr algoritmos de búsqueda minimax con optimizaciones e incluso redes neurales NNUE pequeñás, pero físicamente no podrá implementar algoritmos tipo AlphaZero, Stockfish, Leela Chess Zero u otros sin un deterioro muy marcado.
+
+Surge entonces una duda, como lograr implementar motores potentes aún en esa gama extremadamente pequeña de procesadores.
+
+Y una interesante posibilidad es apelar al procesamiento distribuido.
+
+## Concepto de motor cooperativo
+
+Un motor cooperativo combina la **representación y control local de una partida** con una **fuente remota de análisis**. El dispositivo sigue siendo el motor UCI visible para su contrincante, pero delega parte de su decisión de juego a un servicio externo, normalmente mediante una API montada sobre protocolo HTTP. Dado que por múltiples razones el servicio puede no estar disponible o ser capaz de producir una jugada utilizable y la política lo permite, recurre al evaluador y buscador local.
+
+Los roles se separan:
+
+1. **Interlocutor UCI:** entrega posiciones, pide búsqueda (`go`) y recibe información de análisis y `bestmove`.
+2. **Controlador local:** interpreta los comandos, mantiene el tablero, genera un FEN y gestiona cancelaciones.
+3. **Evaluador remoto:** aporta una evaluación preexistente (Lichess) o ejecuta una búsqueda Stockfish (Chess-API).
+4. **Validador local:** comprueba que la jugada propuesta sea legal en *esa* posición.
+5. **Motor de respaldo:** calcula una jugada con la búsqueda local NNUE cuando se activa un fallback autorizado.
+
+No es un motor distribuido que sume nodos de búsqueda locales y remotos en un mismo árbol: son **estrategias alternativas de obtención de la jugada**, coordinadas por un único controlador UCI. Tampoco es una plataforma que juegue directamente en Lichess: utiliza el endpoint público de evaluación, no la API de partidas ni de bots de Lichess.
+
+```mermaid
+sequenceDiagram
+    participant R as Rival / cliente UCI
+    participant P as picoPixie (control)
+    participant A as API HTTPS
+    participant N as picoSargon NNUE local
+    R->>P: position ...
+    R->>P: go ...
+    P->>P: Construir tablero, legal moves y FEN
+    P->>P: Esperar hasta cumplir THROTTLE
+    P->>A: GET Lichess o POST Chess-API
+    A-->>P: HTTP + cuerpo JSON (o fallo)
+    alt Hay jugada final y legal
+      P-->>R: info ... / bestmove ...
+    else Condición de fallback reconocida
+      P->>N: Buscar sobre el tablero local
+      N-->>P: Mejor jugada local
+      P-->>R: info ... / bestmove ...
+    else Error recuperable de red
+      P->>P: Reintentar según política
+    end
+```
+
+El **estado de partida** debe proceder de UCI. No debe reutilizarse una jugada remota de una posición anterior: cada respuesta corresponde a su propio FEN y debe superar una nueva validación local. En cambio, el control de cadencia puede mantenerse globalmente entre sesiones para evitar ráfagas de peticiones al servicio.
+
+| Aspecto | Beneficio | Limitación o riesgo |
+|---|---|---|
+| Cómputo | Usa análisis remoto sin reservar la RAM o CPU equivalente en la Pico | Dependencia de conectividad, latencia y disponibilidad externa |
+| Calidad | Puede disponer de Stockfish profundo o evaluaciones históricas | La calidad depende de profundidad, tiempo y cobertura |
+| Continuidad | El buscador NNUE permite jugar cuando la API no ofrece resultado adecuado | Salto de fuerza y consumo local de tiempo de búsqueda |
+| Seguridad de la jugada | Validación local de legalidad | Una respuesta mal delimitada o un FEN incorrecto todavía deben diagnosticarse |
+| Cadencia | Control explícito de tasa de consultas | Esperar un mínimo no garantiza una respuesta en tiempo real |
+
+## Contratos comunes: FEN, UCI y puntuaciones
+
+Forsyth–Edwards Notation describe una posición mediante seis campos:
+
+```text
+<piezas> <turno> <enroques> <al-paso> <semimovidas> <número-de-jugada>
+```
+
+Ejemplo inicial:
+
+```text
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+```
+
+- **Piezas:** ocho filas de rango 8 a 1; mayúsculas blancas, minúsculas negras, dígitos para casillas vacías.
+- **Turno:** `w` o `b`.
+- **Enroques:** `KQkq` o sus subconjuntos; `-` si no quedan derechos.
+- **Al paso:** casilla objetivo o `-`.
+- **Semimovidas:** contador desde la última captura o avance de peón.
+- **Número de jugada:** comienza en 1 y aumenta tras la jugada de negras.
+
+**Punto de interoperabilidad:** el tablero local puede registrar una casilla al paso tras cualquier avance doble. El código vigente aplica una canonicalización específica de Chess-API, usando `board.position_key().ep` cuando corresponde, para evitar enviar una casilla que no sea capturable según la representación de claves del motor. El FEN destinado a Lichess sigue usando `board.ep`. No debe confundirse esta transformación con una garantía completa de que un tercero acepte cualquier posición.
+
+| Campo | Ejemplo | Uso |
+|---|---|---|
+| SAN | `Nf3` | Notación algebraica corta legible; admite desambiguación, captura, jaque y mate |
+| LAN | Según proveedor, `Ng1-f3` o `g1f3` | Notación larga; **verificar el formato real del proveedor**, no asumir que equivale siempre a UCI |
+| UCI | `g1f3`, `b7b8q` | Casillas origen/destino, más promoción opcional; formato requerido en `bestmove` |
+
+Chess-API muestra en su ejemplo `lan: "b7b8q"`, igual a `move: "b7b8q"`; por lo tanto, **su campo `lan` no tiene necesariamente la notación con letra de pieza y guion** de otros sistemas. picoPixie extrae **`move`**; `san` y `lan` no intervienen en la selección.
+
+Una puntuación `cp` de +100 representa aproximadamente una ventaja de un peón, aunque los motores modernos no garantizan una equivalencia material literal. En las dos fuentes aquí consideradas las puntuaciones documentadas son desde la **perspectiva de las blancas**: positivo favorece blancas; negativo, negras. Esto debe diferenciarse de la perspectiva del bando al turno en algunos usos UCI.
+
+El campo `mate`, cuando el proveedor lo ofrece, expresa una secuencia forzada de mate y su signo. No debe transformarse en una puntuación centipeón arbitraria: UCI admite `score mate N`. picoPixie **interpreta** un campo `mate` en su estructura interna `CloudPV`, pero el camino de respuesta UCI inspeccionado transmite `score cp`, sin trasladar `mate`; constituye una limitación actual, no una evaluación de mate hecha por la Pico.
+
+## Servicio Lichess Cloud Evaluation
+
+Lichess expone una **base de evaluaciones previamente calculadas**, no un servidor que necesariamente busque una posición nueva cuando llega cada consulta. La evaluación se obtiene de cálculos realizados anteriormente. Si el FEN no tiene una entrada disponible, el resultado normal puede ser HTTP **404**. Por ello una sucesión de 404 en posiciones poco frecuentes **no demuestra por sí misma una avería ni un estado retenido**.
+
+El catálogo de evaluaciones públicas de Lichess declara resultados a distintas profundidades y cantidades de variantes; su cobertura es extensa pero no exhaustiva. La documentación recomienda, cuando solo interesa una variante, preferir la evaluación de mayor profundidad y su primera PV. [L1][L2]
+
+```http
+GET /api/cloud-eval?fen=<FEN_codificado_para_URL>&multiPv=5 HTTP/1.1
+Host: lichess.org
+Accept: application/json
+Connection: close
+```
+
+URL base: `https://lichess.org/api/cloud-eval`.
+
+| Parámetro | Función | Uso en picoPixie |
+|---|---|---|
+| `fen` | Posición a consultar, percent-encoded en la URL | Generado desde el tablero local |
+| `multiPv` | Cantidad solicitada de líneas principales | Fijo en `5` |
+| `variant` | Variante de ajedrez cuando el servicio la admite | No se envía: el proyecto opera con ajedrez estándar |
+
+La petición del código es HTTPS GET sin cuerpo, con `User-Agent` y `Accept-Encoding: identity`. El cliente no depende de una sesión de usuario ni de que Lichess recuerde anteriores consultas.
+
+**Ejemplo ilustrativo, no transcripción de una consulta real:**
+
+```json
+{
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "knodes": 1000,
+  "depth": 25,
+  "pvs": [
+    { "moves": "e2e4 e7e5 g1f3", "cp": 25 },
+    { "moves": "d2d4 d7d5", "cp": 20 },
+    { "moves": "g1f3 g8f6", "cp": 18 }
+  ]
+}
+```
+
+| Campo | Tipo conceptual | Interpretación |
+|---|---|---|
+| `fen` | cadena | Posición consultada |
+| `knodes` | entero | Miles de nodos procesados para la evaluación almacenada |
+| `depth` | entero | Profundidad alcanzada |
+| `pvs` | arreglo | Variantes principales disponibles |
+| `pvs[].moves` | cadena | Secuencia de jugadas UCI separadas por espacios; la **primera** es la candidata inmediata |
+| `pvs[].cp` | entero | Evaluación en centipeones; puede faltar si hay mate |
+| `pvs[].mate` | entero | Distancia de mate; alternativa a `cp` |
+
+Que se pida `multiPv=5` **no obliga** a que el servidor devuelva cinco variantes: puede devolver menos. El contenido puede incluir jugadas similares en puntuación. [L1][L2]
+
+- **200:** hay una respuesta HTTP satisfactoria; todavía debe comprobarse que existan PV válidas, legales y analizables.
+- **404:** evaluación no encontrada para esa posición; distinto de «FEN ilegal» salvo que el cuerpo señale lo contrario.
+- **429:** límite de frecuencia; Lichess recomienda esperar **al menos un minuto** y no realizar peticiones concurrentes. [L3]
+- **Otras respuestas o fallo TLS/DNS:** no constituyen una evaluación utilizable y requieren tratamiento explícito.
+
+El código del proyecto distingue 429/426 y aplica suspensión temporizada con retardo aleatorio y `Retry-After` si puede interpretarlo en segundos. El estatus **426** pertenece a la política interna implementada; no se documenta aquí como una obligación particular del endpoint Lichess.
+
+El parser `parse_cloud_pvs()` toma hasta 32 elementos dentro del arreglo `pvs`, extrae la primera jugada de cada `moves` y los campos `cp` o `mate`. El adaptador descarta las candidatas que no figuran entre las jugadas legales del tablero actual. Entre las restantes calcula la mejor puntuación **para el turno del bando que juega**; si hay igualdad exacta utiliza `get_rand_32()` para elegir una candidata empatada. Por tanto, la política no es «tomar a ciegas la primera PV». La notación UCI final sale de la jugada validada.
+
+## Servicio Chess-API (Stockfish remoto)
+
+Chess-API proporciona acceso remoto al motor **Stockfish**: el servicio analiza la posición solicitada, en vez de limitarse a buscar una evaluación previamente almacenada. Su sitio anuncia Stockfish 18 y ofrece REST POST y WebSocket; picoPixie **elige exclusivamente REST**. El nivel de cómputo, el rendimiento máximo y las condiciones gratuitas son ofertas del proveedor, no garantías de latencia o disponibilidad para el dispositivo. [C1]
+
+```http
+POST /v1 HTTP/1.1
+Host: chess-api.com
+Content-Type: application/json
+Accept: application/json
+Connection: close
+Content-Length: <cantidad de bytes del JSON>
+
+{
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "variants": 5,
+  "depth": 18,
+  "maxThinkingTime": 100,
+  "searchmoves": ""
+}
+```
+
+Destino completo: `https://chess-api.com/v1`. No utiliza GET para este modo. `Content-Length` se calcula con el tamaño del payload realmente serializado.
+
+| Atributo de petición | Significado | Límite anunciado | Configuración vigente |
+|---|---|---|---|
+| `fen` | Posición a analizar | Debe describir una posición aceptada por el servicio | FEN dinámico canonicalizado |
+| `variants` | Número de alternativas de análisis | 1–5 (predeterminado 1) | **5** |
+| `depth` | Objetivo/límite de profundidad anunciado | Máximo público 18 (predeterminado 12) | **18** |
+| `maxThinkingTime` | Presupuesto de análisis solicitado al servidor en **ms** | Máximo público 100 (predeterminado 50) | **100** |
+| `searchmoves` | Restringe búsqueda a jugadas específicas separadas por espacios | Cadena vacía = sin restricción | **`""`** |
+| `input` | Alternativa a `fen`: texto o HTML con movimientos para intentar reconstruir posición | No utilizado en el firmware | No enviado |
+
+Estos límites se muestran en la documentación pública del proveedor y pueden ser distintos para usuarios que lo apoyan. `maxThinkingTime=100` **no equivale** a un plazo de 100 ms para completar DNS + TLS + HTTP: la transacción total puede tardar mucho más. [C1]
+
+El proveedor también permite `wss://chess-api.com/v1`, que puede emitir mensajes de progreso. Su documentación distingue `type="move"` (hallazgo intermedio), `type="bestmove"` (propuesta final) y `type="info"` (información complementaria). En la integración de picoPixie se exige **`type="bestmove"`**, junto con un campo `move` de formato UCI válido. Las respuestas intermedias no gobiernan una jugada. [C1]
+
+En los ejemplos documentados aparece también `type="move"`, y en la práctica se observó un cuerpo `type="error"` con HTTP 200. Es importante distinguir **éxito del transporte HTTP** de **éxito semántico del análisis**. En REST la aplicación interpreta el JSON devuelto y solo acepta el tipo final autorizado.
+
+La respuesta puede incluir, según la situación, los siguientes campos descritos o ejemplificados por Chess-API. **No todos son obligatorios ni necesariamente están presentes juntos**.
+
+| Campo | Significado | Uso actual en picoPixie |
+|---|---|---|
+| `type` | Naturaleza del mensaje (`move`, `bestmove`, `info`; se observó `error`) | Debe ser `bestmove` para aceptar jugada |
+| `move` | Movimiento elegido, normalmente coordenadas UCI | **Fuente primaria de la jugada** |
+| `fen` | Posición analizada | Visible en JSON; no se coteja explícitamente con la solicitud en el parser |
+| `depth` | Profundidad informada por el motor | Se almacena e informa |
+| `eval` | Evaluación expresada en peones (blancas positivas) | Respaldo para cálculo de `cp` si no existe `centipawns` |
+| `centipawns` | Evaluación en centipeones, número o cadena en ejemplos | Preferida para `cp` |
+| `mate` | Mate forzado, o `null` si no se declara | Se extrae si es entero o cadena convertible; **no se emite como `score mate` UCI** |
+| `text` | Descripción legible del análisis o del error | Se vuelca en VERBOSE y se extrae en caso de `type=error` |
+| `san` | Notación algebraica corta | Solo queda en JSON de telemetría |
+| `lan` | Notación larga usada por el proveedor; ejemplo `b7b8q` | Solo queda en JSON de telemetría |
+| `turn`, `color` | Indicadores del lado/turno | No gobiernan selección |
+| `piece` | Pieza que mueve | No utilizado |
+| `flags` | Indicadores de características de la jugada | No utilizado |
+| `isCapture` | Si hay captura | No utilizado |
+| `isCastling` | Si hay enroque | No utilizado |
+| `isPromotion` | Si hay promoción | No utilizado |
+| `from`, `to` | Casillas origen/destino | No utilizadas para reconstruir `move` |
+| `fromNumeric`, `toNumeric` | Representaciones numéricas de coordenadas | No utilizadas |
+| `continuationArr` | Secuencia sugerida de jugadas de continuación | Solo en JSON de telemetría |
+| `winChance` | Probabilidad/índice de ventaja expresada como porcentaje conforme a fórmula del sitio | No utilizada para escoger |
+| `taskId` | Identificador del trabajo remoto | Solo en JSON de telemetría |
+| `time` | Tiempo informado por el servicio | Solo en JSON de telemetría |
+| `error` | Código de error semántico | Se extrae cuando `type=error` |
+
+Chess-API publica la transformación de centipeones en `winChance` mediante una función logística inspirada en Lichess; **no equivale** a una probabilidad de victoria calibrada para cualquier control de tiempo ni forma parte de la decisión actual de picoPixie. [C1]
+
+Un posible ejemplo de respuesta recibida será: 
+
+```json
+{
+  "type": "bestmove",
+  "move": "g1f3",
+  "san": "Nf3",
+  "lan": "g1f3",
+  "depth": 18,
+  "eval": 0.23,
+  "centipawns": "23",
+  "mate": null,
+  "continuationArr": ["g1f3", "g8f6"],
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+}
+```
+
+**Ejemplo** para ilustrar tipos y flujo, no copia de una respuesta real. En particular, no se presume que `lan` conserve idéntico formato para todos los movimientos.
+
+En los registros aportados se observó:
+
+```json
+{
+  "type": "error",
+  "error": "INVALID_FEN_VALIDATION_ERROR",
+  "text": "Cannot evaluate given position - wrong FEN."
+}
+```
+
+>El servidor *chess-API* tiende a rechazar posiciones FEN que involucren movidas *on pass* por lo que cuando se detectan se entrega la jugada al siguiente motor disponible.
+
+- **[L1]** Lichess API: https://lichess.org/api (operación `GET /api/cloud-eval`).
+- **[L2]** Lichess Open Database, esquema de evaluaciones: https://database.lichess.org/.
+- **[L3]** Lichess API Tips, solicitudes concurrentes y HTTP 429: https://lichess.org/page/api-tips.
+- **[C1]** Chess-API, documentación de REST, WebSocket, argumentos y campos de respuesta: https://chess-api.com/.
+
+## API Stockfish Online
+
+**Stockfish Online** es un servicio externo que permite obtener evaluaciones de posiciones de ajedrez mediante una API REST accesible por HTTPS, sin necesidad de ejecutar localmente el motor Stockfish.
+
+Su utilización permite delegar el análisis computacional a un servidor externo, reduciendo las necesidades de procesamiento y memoria del microcontrolador Raspberry Pi Pico.
+
+El servicio utilizado es:
+
+**Servidor:** `stockfish.online`
+
+**Endpoint:**
+
+```text
+https://stockfish.online/api/s/v2.php
+```
+
+**Método HTTP:** `GET`
+
+**Protocolo:** HTTPS sobre TCP, puerto 443.
+
+La API recibe los parámetros de evaluación mediante la cadena de consulta de la URL.
+
+| Parámetro | Descripción |
+|---|---|
+| `fen` | Posición del tablero expresada en notación Forsyth–Edwards (FEN). |
+| `depth` | Profundidad máxima solicitada para el análisis. |
+| `key` | Clave de acceso configurada para el servicio. |
+
+Ejemplo:
+
+```http
+GET /api/s/v2.php?fen=<FEN_URL_ENCODED>&depth=15&key=<API_KEY> HTTP/1.1
+Host: stockfish.online
+Accept: application/json
+Connection: close
+```
+
+La profundidad máxima permitida por la configuración es 15, y ese es también el valor predeterminado.
+
+La clave, de existir, se incorpora como parámetro de consulta, utilizando codificación URL. La implementación actual la configura mediante una constante en el catálogo de motores.
+
+La transmisión utiliza TLS para proteger la comunicación.
+
+El servicio responde con un documento JSON que contiene el resultado de la evaluación.
+
+Ejemplo de evaluación convencional:
+
+```json
+{
+  "success": true,
+  "evaluation": 1.36,
+  "mate": null,
+  "bestmove": "bestmove b7b6 ponder f3e5",
+  "continuation": "b7b6 f3e5"
+}
+```
+
+Los principales campos interpretados por picoPixie son:
+
+| Campo | Significado |
+|---|---|
+| `success` | Indica si la solicitud fue procesada satisfactoriamente. |
+| `evaluation` | Evaluación numérica de la posición, expresada en peones. |
+| `mate` | Distancia de mate informada por el servicio, cuando corresponde. |
+| `bestmove` | Mejor jugada seleccionada, en formato UCI. |
+| `continuation` | Variante de continuación, cuando está disponible. |
+
+La evaluación se convierte a centipeones multiplicando su valor por 100.
+
+Por ejemplo, `evaluation = 1.36` produce `score cp 136`.
+
+Cuando se identifica un mate, la API puede devolver una evaluación nula y un valor de mate:
+
+```json
+{
+  "success": true,
+  "evaluation": null,
+  "mate": "2",
+  "bestmove": "bestmove g5f6 ponder e7f6"
+}
+```
+
+Por una cuestión de consistencia con otros motores se admiten tanto enteros como cadenas que representen enteros válidos.
+
+### Implementación
+
+El acceso al servicio está implementado directamente en C++, utilizando la infraestructura de conectividad del Raspberry Pi Pico.
+
+Los componentes principales son:
+
+| Archivo | Responsabilidad |
+|---|---|
+| `ARM/include/config.hpp` | Configuración de URL, profundidad, clave, temporización y prioridad. |
+| `ARM/src/cloud_https.cpp` | Comunicación HTTPS, construcción de solicitudes y recepción de respuestas. |
+| `ARM/include/cloud_pv.hpp` | Interpretación del JSON y extracción de evaluaciones y jugadas. |
+| `ARM/src/picolichess_adapter.cpp` | Integración con el tablero, selección de motores y validación de jugadas. |
+| `ARM/include/cloud_policy.hpp` | Control de solicitudes simultáneas del transporte. |
+| `ARM/include/slot_timing.hpp` | Control de frecuencia de acceso y períodos de inhibición. |
+
+La implementación utiliza las bibliotecas:
+
+- **lwIP:** pila TCP/IP, resolución DNS y conexiones de red.
+- **mbedTLS:** establecimiento de conexiones TLS.
+- **Pico SDK:** integración con la plataforma Raspberry Pi Pico.
+
+El procedimiento consiste en resolver el dominio, establecer una conexión TLS al puerto 443, construir la solicitud HTTP GET, transmitirla y recibir la respuesta.
+
+La comunicación es asíncrona mediante callbacks de lwIP. El procesamiento del resultado ocurre una vez completada la recepción.
+
+Las respuestas HTTP se reconstruyen antes de interpretar el documento JSON.
+
+La implementación limita a 12.288 bytes el tamaño máximo de la respuesta recibida.
+
+### Validación de resultados
+
+Antes de aceptar una jugada, se comprueba que:
+
+1. La respuesta HTTP sea satisfactoria (`200`).
+2. El cuerpo contenga un objeto JSON válido y completo.
+3. El campo `success` sea verdadero.
+4. Exista una jugada `bestmove` con sintaxis UCI válida.
+5. Exista una evaluación numérica válida o una indicación de mate.
+6. La jugada recibida pertenezca al conjunto de jugadas legales calculadas localmente.
+
+**La validación local de legalidad es fundamental:** una respuesta remota nunca se acepta automáticamente como una jugada ejecutable.
+
+El servicio Stockfish Online v2 no devuelve el FEN de la posición analizada. Por ello, picoPixie asocia la respuesta con la solicitud activa y valida la jugada contra una copia de las jugadas legales de esa posición.
+
+También se utilizan identificadores de generación para evitar que respuestas o callbacks tardíos afecten solicitudes posteriores.
+
+<div style="page-break-after: always;"></div>
+
+# CAP 8 Arquitecturas distribuidas (Hive)
+
+
+<div style="page-break-after: always;"></div>
+
+# CAP 9 Microchess (1976)
 
 **Autor:** Peter Jennings  
 **Año:** 1976  
@@ -8251,8 +8810,9 @@ La incorporación de sus ideas a Akkad permite estudiar experimentalmente las di
 **[6] Computer History Museum (2005).** *Oral History of Peter Jennings.* Entrevista sobre el desarrollo de Microchess, las limitaciones del KIM-1 y las decisiones de diseño.  
 [6](https://archive.computerhistory.org/projects/chess/related_materials/oral-history/jennings.oral_history.2005.102630656/jennings.oral_history_transcrit.2005.102630656.pdf)
 
+<div style="page-break-after: always;"></div>
 
-# CAP 8 SARGON (1978) the **old buddy** 
+# CAP 10 SARGON (1978) the **old buddy** 
 
 **Autores:** Dan Spracklen y Kathe Spracklen  
 **Año de creación:** 1978  
@@ -9046,7 +9606,9 @@ La importancia de SARGON consiste precisamente en haber alcanzado un equilibrio 
 
 [6]https://en.chessbase.com/post/sargon-a-che-program-from-the-past/820
 
-# CAP 9 Belle *El poder de la fuerza bruta*
+<div style="page-break-after: always;"></div>
+
+# CAP 11 Belle *El poder de la fuerza bruta*
 
 El algoritmo de la computadora Belle se basó en un enfoque híbrido pionero de *"fuerza bruta"* que combinaba software y circuitos integrados diseñados a medida. Su núcleo lógico seguía la filosofía clásica del estilo de Chess 4.5 (el programa dominante de la época), pero trasladando las operaciones más lentas directamente a la arquitectura física (hardware) para ganar velocidad. 
 [1](https://www2.seas.gwu.edu/~simhaweb/champalg/chess/chess), [2](https://chessprogramming.org/Belle)
@@ -9131,7 +9693,9 @@ Belle tenía una ventaja masiva para realizar esto gracias a sus circuitos de ge
 En resumen, la búsqueda de quietud convertía el horizonte rígido de Belle en un horizonte elástico. Si la posición en la capa 8 estaba en medio de un intercambio masivo de piezas, Belle seguía buscando en la capa 9, 10 o la que hiciera falta, deteniéndose únicamente cuando el tablero quedaba en paz ("quieto"), garantizando que la evaluación final fuera matemáticamente sólida.
 
 
-# CAP 10 Monte Carlo Tree Search (MCTS) *the latest*
+<div style="page-break-after: always;"></div>
+
+# CAP 12 Monte Carlo Tree Search (MCTS) *the latest*
 
 **Antecedentes:** Monte Carlo Tree Search (MCTS), 2006; AlphaGo, 2015–2016; AlphaGo Zero y AlphaZero, 2017–2018.  
 **Autores de referencia:** Rémi Coulom; Levente Kocsis y Csaba Szepesvári; David Silver, Demis Hassabis y colaboradores de DeepMind.  
@@ -10923,9 +11487,9 @@ Con recursos finitos, no existe garantía de que el movimiento más visitado sea
 
 **[12] Chaslot, Guillaume, et al. (2008).** *Parallel Monte-Carlo Tree Search.* Computers and Games. Trabajo sobre paralelización de MCTS.
 
+<div style="page-break-after: always;"></div>
 
-
-# CAP 11 Stockfish: the "*beast*"
+# CAP 13 Stockfish: the "*beast*"
 
 **Autores originales:** Tord Romstad, Marco Costalba y Joona Kiiski  
 **Año de creación:** 2008  
@@ -12344,8 +12908,9 @@ Stockfish no intenta conocer perfectamente todas las ramas, Intenta invertir el 
 **[12] Romstad, Tord; Costalba, Marco; Kiiski, Joona, y colaboradores.** *Stockfish Project History.* Historia del proyecto y evolución desde Glaurung.  
 [12](https://stockfishchess.org/about/)
 
+<div style="page-break-after: always;"></div>
 
-# CAP 12 Leela Chess Zero (LC0)
+# CAP 14 Leela Chess Zero (LC0)
 
 **Alcance:** historia del proyecto, modelo computacional y formulación matemática, familias de redes, catálogo público verificable, entrenamiento y experimentos externos, evolución de `lc0.exe` e integración de evaluación en otros programas.  
 **Criterio de evidencia:** se distinguen datos publicados, aproximaciones matemáticas generales e inferencias de ingeniería. El catálogo es un **inventario curado de familias y modelos nombrados**, no un volcado exhaustivo de todos los checkpoints: el proyecto declara cientos de miles de redes históricas.
@@ -12826,417 +13391,9 @@ Una interfaz separada por TCP o proceso conserva aislamiento, permite reiniciar 
 
 [32] Lin et al., **Tracing the Thought of a Grandmaster-level Chess-Playing Transformer** (2026): https://arxiv.org/abs/2604.10158
 
+<div style="page-break-after: always;"></div>
 
-
-# CAP 13 Arquitecturas cooperativas
-
-Las arquitecturas anteriores expresan potencias variadas para la resolución del problema
-
->¿Cual es la mejor jugada para una determinada situación?
-
-Para lograrlo apelan a la implementación de algoritmos que requieren distintas magnitudes de recursos de procesamiento, en particular velocidad de procesador y memoria.
-
-Por ejemplo, evaluar una red neural como la requerida por *Leela chess Zero (lc0)* requiere enormes cantidades de
-memoria para albergar la red misma y el cálculo de decenas o centenares de millones de operaciones matemáticas para
-resolver una posición dada.
-
-Cuando se intenta ejecutar en plataformas pequeñas podemos encontrar que hay límites para poder entregar una 
-posición de respuesta en tiempos razonables o incluso poder hacerlo.
-
-Por ejemplo, un algoritmo como el implementado por *AlphaZero* requerirá una red lo suficientemente grande como para que no entre con facilidad en una placa pequeña por la Raspberry Pi Pico (RP2350) con solo 4 MBytes de memoria 
-flash, 500K de memoria RAM y 220 MHz clock de procesador. Es posible intentar realizar reducciones en la 
-memoria necesaria, como por ejemplo realizar un proceso de *destilado cuantización* que pase los *pesos* o *coeficientes* de la red neural de formatos extensos como *fp32* o *flotantes de 16 bits* a formatos mas modestos como enteros de 8 bits (*INT8*) o incluso 4 bits (*INT4*). 
-Si bien matemáticamente posible al realizar las reducciones la red neuronal pierde precisión en su resultado y por lo tanto las jugadas elegidas mediante ellas pierde calidad ajedrecística. Pero adicionalmente los resultados tienen que presentarse dentro de ventanas de tiempo razonables. 
-Por ejemplo, una partida blitz tiene que resolverse en *3 minutos* de juego, si tomamos una duración de 100 plies resulta que el tiempo máximo para cada jugador será de unos 1800 msecs, para una partida *clasica* que puede durar 30 minutos tendrá un máximo de 18000 msecs. Algo menos en ambos casos si se agrega un margen por latencia de red y otros tipos de procesamiento. Digamos, conservadoramente, que el límite práctico será alrededor de 1500 y 15000 msecs respectivamente. Pasado ese tiempo por mas que el motor tenga caracteristicas ajedrecísticas virtuosas perderá por
-tiempo.
-
-Entonces eso establece una cota bastante severa y un techo específico al tipo de procesador que se puede utilizar para cada algoritmo. En general procesadores avanzados con arquitecturas X86 o ARM corriendo sobre múltiples núcleos (8 o mas), posiblmente con una GPU disponible, podrán ejecutar todos los algoritmos con eficiencia marcada, una laptop Wintel o Mac modernas entran en ésta categoría.
-
-En placas mas modestas, por ejemplo una Raspberry Pi 4 o 5, con 4 núcleos, podrá correr casi todos los algoritmos pero la profundidad del análisis tendrá que ser limitada.
-
-En placas mas pequeñás aún, como la mencionada Raspberry Pi Pico con un ARM 2350 podrá con mucha optimización correr algoritmos de búsqueda minimax con optimizaciones e incluso redes neurales NNUE pequeñás, pero físicamente no podrá implementar algoritmos tipo AlphaZero, Stockfish, Leela Chess Zero u otros sin un deterioro muy marcado.
-
-Surge entonces una duda, como lograr implementar motores potentes aún en esa gama extremadamente pequeña de procesadores.
-
-Y una interesante posibilidad es apelar al procesamiento distribuido.
-
-## Concepto de motor cooperativo
-
-Un motor cooperativo combina la **representación y control local de una partida** con una **fuente remota de análisis**. El dispositivo sigue siendo el motor UCI visible para su contrincante, pero delega parte de su decisión de juego a un servicio externo, normalmente mediante una API montada sobre protocolo HTTP. Dado que por múltiples razones el servicio puede no estar disponible o ser capaz de producir una jugada utilizable y la política lo permite, recurre al evaluador y buscador local.
-
-Los roles se separan:
-
-1. **Interlocutor UCI:** entrega posiciones, pide búsqueda (`go`) y recibe información de análisis y `bestmove`.
-2. **Controlador local:** interpreta los comandos, mantiene el tablero, genera un FEN y gestiona cancelaciones.
-3. **Evaluador remoto:** aporta una evaluación preexistente (Lichess) o ejecuta una búsqueda Stockfish (Chess-API).
-4. **Validador local:** comprueba que la jugada propuesta sea legal en *esa* posición.
-5. **Motor de respaldo:** calcula una jugada con la búsqueda local NNUE cuando se activa un fallback autorizado.
-
-No es un motor distribuido que sume nodos de búsqueda locales y remotos en un mismo árbol: son **estrategias alternativas de obtención de la jugada**, coordinadas por un único controlador UCI. Tampoco es una plataforma que juegue directamente en Lichess: utiliza el endpoint público de evaluación, no la API de partidas ni de bots de Lichess.
-
-```mermaid
-sequenceDiagram
-    participant R as Rival / cliente UCI
-    participant P as picoPixie (control)
-    participant A as API HTTPS
-    participant N as picoSargon NNUE local
-    R->>P: position ...
-    R->>P: go ...
-    P->>P: Construir tablero, legal moves y FEN
-    P->>P: Esperar hasta cumplir THROTTLE
-    P->>A: GET Lichess o POST Chess-API
-    A-->>P: HTTP + cuerpo JSON (o fallo)
-    alt Hay jugada final y legal
-      P-->>R: info ... / bestmove ...
-    else Condición de fallback reconocida
-      P->>N: Buscar sobre el tablero local
-      N-->>P: Mejor jugada local
-      P-->>R: info ... / bestmove ...
-    else Error recuperable de red
-      P->>P: Reintentar según política
-    end
-```
-
-El **estado de partida** debe proceder de UCI. No debe reutilizarse una jugada remota de una posición anterior: cada respuesta corresponde a su propio FEN y debe superar una nueva validación local. En cambio, el control de cadencia puede mantenerse globalmente entre sesiones para evitar ráfagas de peticiones al servicio.
-
-| Aspecto | Beneficio | Limitación o riesgo |
-|---|---|---|
-| Cómputo | Usa análisis remoto sin reservar la RAM o CPU equivalente en la Pico | Dependencia de conectividad, latencia y disponibilidad externa |
-| Calidad | Puede disponer de Stockfish profundo o evaluaciones históricas | La calidad depende de profundidad, tiempo y cobertura |
-| Continuidad | El buscador NNUE permite jugar cuando la API no ofrece resultado adecuado | Salto de fuerza y consumo local de tiempo de búsqueda |
-| Seguridad de la jugada | Validación local de legalidad | Una respuesta mal delimitada o un FEN incorrecto todavía deben diagnosticarse |
-| Cadencia | Control explícito de tasa de consultas | Esperar un mínimo no garantiza una respuesta en tiempo real |
-
-## Contratos comunes: FEN, UCI y puntuaciones
-
-Forsyth–Edwards Notation describe una posición mediante seis campos:
-
-```text
-<piezas> <turno> <enroques> <al-paso> <semimovidas> <número-de-jugada>
-```
-
-Ejemplo inicial:
-
-```text
-rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
-```
-
-- **Piezas:** ocho filas de rango 8 a 1; mayúsculas blancas, minúsculas negras, dígitos para casillas vacías.
-- **Turno:** `w` o `b`.
-- **Enroques:** `KQkq` o sus subconjuntos; `-` si no quedan derechos.
-- **Al paso:** casilla objetivo o `-`.
-- **Semimovidas:** contador desde la última captura o avance de peón.
-- **Número de jugada:** comienza en 1 y aumenta tras la jugada de negras.
-
-**Punto de interoperabilidad:** el tablero local puede registrar una casilla al paso tras cualquier avance doble. El código vigente aplica una canonicalización específica de Chess-API, usando `board.position_key().ep` cuando corresponde, para evitar enviar una casilla que no sea capturable según la representación de claves del motor. El FEN destinado a Lichess sigue usando `board.ep`. No debe confundirse esta transformación con una garantía completa de que un tercero acepte cualquier posición.
-
-| Campo | Ejemplo | Uso |
-|---|---|---|
-| SAN | `Nf3` | Notación algebraica corta legible; admite desambiguación, captura, jaque y mate |
-| LAN | Según proveedor, `Ng1-f3` o `g1f3` | Notación larga; **verificar el formato real del proveedor**, no asumir que equivale siempre a UCI |
-| UCI | `g1f3`, `b7b8q` | Casillas origen/destino, más promoción opcional; formato requerido en `bestmove` |
-
-Chess-API muestra en su ejemplo `lan: "b7b8q"`, igual a `move: "b7b8q"`; por lo tanto, **su campo `lan` no tiene necesariamente la notación con letra de pieza y guion** de otros sistemas. picoPixie extrae **`move`**; `san` y `lan` no intervienen en la selección.
-
-Una puntuación `cp` de +100 representa aproximadamente una ventaja de un peón, aunque los motores modernos no garantizan una equivalencia material literal. En las dos fuentes aquí consideradas las puntuaciones documentadas son desde la **perspectiva de las blancas**: positivo favorece blancas; negativo, negras. Esto debe diferenciarse de la perspectiva del bando al turno en algunos usos UCI.
-
-El campo `mate`, cuando el proveedor lo ofrece, expresa una secuencia forzada de mate y su signo. No debe transformarse en una puntuación centipeón arbitraria: UCI admite `score mate N`. picoPixie **interpreta** un campo `mate` en su estructura interna `CloudPV`, pero el camino de respuesta UCI inspeccionado transmite `score cp`, sin trasladar `mate`; constituye una limitación actual, no una evaluación de mate hecha por la Pico.
-
-## Servicio Lichess Cloud Evaluation
-
-Lichess expone una **base de evaluaciones previamente calculadas**, no un servidor que necesariamente busque una posición nueva cuando llega cada consulta. La evaluación se obtiene de cálculos realizados anteriormente. Si el FEN no tiene una entrada disponible, el resultado normal puede ser HTTP **404**. Por ello una sucesión de 404 en posiciones poco frecuentes **no demuestra por sí misma una avería ni un estado retenido**.
-
-El catálogo de evaluaciones públicas de Lichess declara resultados a distintas profundidades y cantidades de variantes; su cobertura es extensa pero no exhaustiva. La documentación recomienda, cuando solo interesa una variante, preferir la evaluación de mayor profundidad y su primera PV. [L1][L2]
-
-```http
-GET /api/cloud-eval?fen=<FEN_codificado_para_URL>&multiPv=5 HTTP/1.1
-Host: lichess.org
-Accept: application/json
-Connection: close
-```
-
-URL base: `https://lichess.org/api/cloud-eval`.
-
-| Parámetro | Función | Uso en picoPixie |
-|---|---|---|
-| `fen` | Posición a consultar, percent-encoded en la URL | Generado desde el tablero local |
-| `multiPv` | Cantidad solicitada de líneas principales | Fijo en `5` |
-| `variant` | Variante de ajedrez cuando el servicio la admite | No se envía: el proyecto opera con ajedrez estándar |
-
-La petición del código es HTTPS GET sin cuerpo, con `User-Agent` y `Accept-Encoding: identity`. El cliente no depende de una sesión de usuario ni de que Lichess recuerde anteriores consultas.
-
-**Ejemplo ilustrativo, no transcripción de una consulta real:**
-
-```json
-{
-  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-  "knodes": 1000,
-  "depth": 25,
-  "pvs": [
-    { "moves": "e2e4 e7e5 g1f3", "cp": 25 },
-    { "moves": "d2d4 d7d5", "cp": 20 },
-    { "moves": "g1f3 g8f6", "cp": 18 }
-  ]
-}
-```
-
-| Campo | Tipo conceptual | Interpretación |
-|---|---|---|
-| `fen` | cadena | Posición consultada |
-| `knodes` | entero | Miles de nodos procesados para la evaluación almacenada |
-| `depth` | entero | Profundidad alcanzada |
-| `pvs` | arreglo | Variantes principales disponibles |
-| `pvs[].moves` | cadena | Secuencia de jugadas UCI separadas por espacios; la **primera** es la candidata inmediata |
-| `pvs[].cp` | entero | Evaluación en centipeones; puede faltar si hay mate |
-| `pvs[].mate` | entero | Distancia de mate; alternativa a `cp` |
-
-Que se pida `multiPv=5` **no obliga** a que el servidor devuelva cinco variantes: puede devolver menos. El contenido puede incluir jugadas similares en puntuación. [L1][L2]
-
-- **200:** hay una respuesta HTTP satisfactoria; todavía debe comprobarse que existan PV válidas, legales y analizables.
-- **404:** evaluación no encontrada para esa posición; distinto de «FEN ilegal» salvo que el cuerpo señale lo contrario.
-- **429:** límite de frecuencia; Lichess recomienda esperar **al menos un minuto** y no realizar peticiones concurrentes. [L3]
-- **Otras respuestas o fallo TLS/DNS:** no constituyen una evaluación utilizable y requieren tratamiento explícito.
-
-El código del proyecto distingue 429/426 y aplica suspensión temporizada con retardo aleatorio y `Retry-After` si puede interpretarlo en segundos. El estatus **426** pertenece a la política interna implementada; no se documenta aquí como una obligación particular del endpoint Lichess.
-
-El parser `parse_cloud_pvs()` toma hasta 32 elementos dentro del arreglo `pvs`, extrae la primera jugada de cada `moves` y los campos `cp` o `mate`. El adaptador descarta las candidatas que no figuran entre las jugadas legales del tablero actual. Entre las restantes calcula la mejor puntuación **para el turno del bando que juega**; si hay igualdad exacta utiliza `get_rand_32()` para elegir una candidata empatada. Por tanto, la política no es «tomar a ciegas la primera PV». La notación UCI final sale de la jugada validada.
-
-## Servicio Chess-API (Stockfish remoto)
-
-Chess-API proporciona acceso remoto al motor **Stockfish**: el servicio analiza la posición solicitada, en vez de limitarse a buscar una evaluación previamente almacenada. Su sitio anuncia Stockfish 18 y ofrece REST POST y WebSocket; picoPixie **elige exclusivamente REST**. El nivel de cómputo, el rendimiento máximo y las condiciones gratuitas son ofertas del proveedor, no garantías de latencia o disponibilidad para el dispositivo. [C1]
-
-```http
-POST /v1 HTTP/1.1
-Host: chess-api.com
-Content-Type: application/json
-Accept: application/json
-Connection: close
-Content-Length: <cantidad de bytes del JSON>
-
-{
-  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-  "variants": 5,
-  "depth": 18,
-  "maxThinkingTime": 100,
-  "searchmoves": ""
-}
-```
-
-Destino completo: `https://chess-api.com/v1`. No utiliza GET para este modo. `Content-Length` se calcula con el tamaño del payload realmente serializado.
-
-| Atributo de petición | Significado | Límite anunciado | Configuración vigente |
-|---|---|---|---|
-| `fen` | Posición a analizar | Debe describir una posición aceptada por el servicio | FEN dinámico canonicalizado |
-| `variants` | Número de alternativas de análisis | 1–5 (predeterminado 1) | **5** |
-| `depth` | Objetivo/límite de profundidad anunciado | Máximo público 18 (predeterminado 12) | **18** |
-| `maxThinkingTime` | Presupuesto de análisis solicitado al servidor en **ms** | Máximo público 100 (predeterminado 50) | **100** |
-| `searchmoves` | Restringe búsqueda a jugadas específicas separadas por espacios | Cadena vacía = sin restricción | **`""`** |
-| `input` | Alternativa a `fen`: texto o HTML con movimientos para intentar reconstruir posición | No utilizado en el firmware | No enviado |
-
-Estos límites se muestran en la documentación pública del proveedor y pueden ser distintos para usuarios que lo apoyan. `maxThinkingTime=100` **no equivale** a un plazo de 100 ms para completar DNS + TLS + HTTP: la transacción total puede tardar mucho más. [C1]
-
-El proveedor también permite `wss://chess-api.com/v1`, que puede emitir mensajes de progreso. Su documentación distingue `type="move"` (hallazgo intermedio), `type="bestmove"` (propuesta final) y `type="info"` (información complementaria). En la integración de picoPixie se exige **`type="bestmove"`**, junto con un campo `move` de formato UCI válido. Las respuestas intermedias no gobiernan una jugada. [C1]
-
-En los ejemplos documentados aparece también `type="move"`, y en la práctica se observó un cuerpo `type="error"` con HTTP 200. Es importante distinguir **éxito del transporte HTTP** de **éxito semántico del análisis**. En REST la aplicación interpreta el JSON devuelto y solo acepta el tipo final autorizado.
-
-La respuesta puede incluir, según la situación, los siguientes campos descritos o ejemplificados por Chess-API. **No todos son obligatorios ni necesariamente están presentes juntos**.
-
-| Campo | Significado | Uso actual en picoPixie |
-|---|---|---|
-| `type` | Naturaleza del mensaje (`move`, `bestmove`, `info`; se observó `error`) | Debe ser `bestmove` para aceptar jugada |
-| `move` | Movimiento elegido, normalmente coordenadas UCI | **Fuente primaria de la jugada** |
-| `fen` | Posición analizada | Visible en JSON; no se coteja explícitamente con la solicitud en el parser |
-| `depth` | Profundidad informada por el motor | Se almacena e informa |
-| `eval` | Evaluación expresada en peones (blancas positivas) | Respaldo para cálculo de `cp` si no existe `centipawns` |
-| `centipawns` | Evaluación en centipeones, número o cadena en ejemplos | Preferida para `cp` |
-| `mate` | Mate forzado, o `null` si no se declara | Se extrae si es entero o cadena convertible; **no se emite como `score mate` UCI** |
-| `text` | Descripción legible del análisis o del error | Se vuelca en VERBOSE y se extrae en caso de `type=error` |
-| `san` | Notación algebraica corta | Solo queda en JSON de telemetría |
-| `lan` | Notación larga usada por el proveedor; ejemplo `b7b8q` | Solo queda en JSON de telemetría |
-| `turn`, `color` | Indicadores del lado/turno | No gobiernan selección |
-| `piece` | Pieza que mueve | No utilizado |
-| `flags` | Indicadores de características de la jugada | No utilizado |
-| `isCapture` | Si hay captura | No utilizado |
-| `isCastling` | Si hay enroque | No utilizado |
-| `isPromotion` | Si hay promoción | No utilizado |
-| `from`, `to` | Casillas origen/destino | No utilizadas para reconstruir `move` |
-| `fromNumeric`, `toNumeric` | Representaciones numéricas de coordenadas | No utilizadas |
-| `continuationArr` | Secuencia sugerida de jugadas de continuación | Solo en JSON de telemetría |
-| `winChance` | Probabilidad/índice de ventaja expresada como porcentaje conforme a fórmula del sitio | No utilizada para escoger |
-| `taskId` | Identificador del trabajo remoto | Solo en JSON de telemetría |
-| `time` | Tiempo informado por el servicio | Solo en JSON de telemetría |
-| `error` | Código de error semántico | Se extrae cuando `type=error` |
-
-Chess-API publica la transformación de centipeones en `winChance` mediante una función logística inspirada en Lichess; **no equivale** a una probabilidad de victoria calibrada para cualquier control de tiempo ni forma parte de la decisión actual de picoPixie. [C1]
-
-Un posible ejemplo de respuesta recibida será: 
-
-```json
-{
-  "type": "bestmove",
-  "move": "g1f3",
-  "san": "Nf3",
-  "lan": "g1f3",
-  "depth": 18,
-  "eval": 0.23,
-  "centipawns": "23",
-  "mate": null,
-  "continuationArr": ["g1f3", "g8f6"],
-  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
-}
-```
-
-**Ejemplo** para ilustrar tipos y flujo, no copia de una respuesta real. En particular, no se presume que `lan` conserve idéntico formato para todos los movimientos.
-
-En los registros aportados se observó:
-
-```json
-{
-  "type": "error",
-  "error": "INVALID_FEN_VALIDATION_ERROR",
-  "text": "Cannot evaluate given position - wrong FEN."
-}
-```
-
->El servidor *chess-API* tiende a rechazar posiciones FEN que involucren movidas *on pass* por lo que cuando se detectan se entrega la jugada al siguiente motor disponible.
-
-- **[L1]** Lichess API: https://lichess.org/api (operación `GET /api/cloud-eval`).
-- **[L2]** Lichess Open Database, esquema de evaluaciones: https://database.lichess.org/.
-- **[L3]** Lichess API Tips, solicitudes concurrentes y HTTP 429: https://lichess.org/page/api-tips.
-- **[C1]** Chess-API, documentación de REST, WebSocket, argumentos y campos de respuesta: https://chess-api.com/.
-
-## API Stockfish Online
-
-**Stockfish Online** es un servicio externo que permite obtener evaluaciones de posiciones de ajedrez mediante una API REST accesible por HTTPS, sin necesidad de ejecutar localmente el motor Stockfish.
-
-Su utilización permite delegar el análisis computacional a un servidor externo, reduciendo las necesidades de procesamiento y memoria del microcontrolador Raspberry Pi Pico.
-
-El servicio utilizado es:
-
-**Servidor:** `stockfish.online`
-
-**Endpoint:**
-
-```text
-https://stockfish.online/api/s/v2.php
-```
-
-**Método HTTP:** `GET`
-
-**Protocolo:** HTTPS sobre TCP, puerto 443.
-
-La API recibe los parámetros de evaluación mediante la cadena de consulta de la URL.
-
-| Parámetro | Descripción |
-|---|---|
-| `fen` | Posición del tablero expresada en notación Forsyth–Edwards (FEN). |
-| `depth` | Profundidad máxima solicitada para el análisis. |
-| `key` | Clave de acceso configurada para el servicio. |
-
-Ejemplo:
-
-```http
-GET /api/s/v2.php?fen=<FEN_URL_ENCODED>&depth=15&key=<API_KEY> HTTP/1.1
-Host: stockfish.online
-Accept: application/json
-Connection: close
-```
-
-La profundidad máxima permitida por la configuración es 15, y ese es también el valor predeterminado.
-
-La clave, de existir, se incorpora como parámetro de consulta, utilizando codificación URL. La implementación actual la configura mediante una constante en el catálogo de motores.
-
-La transmisión utiliza TLS para proteger la comunicación.
-
-El servicio responde con un documento JSON que contiene el resultado de la evaluación.
-
-Ejemplo de evaluación convencional:
-
-```json
-{
-  "success": true,
-  "evaluation": 1.36,
-  "mate": null,
-  "bestmove": "bestmove b7b6 ponder f3e5",
-  "continuation": "b7b6 f3e5"
-}
-```
-
-Los principales campos interpretados por picoPixie son:
-
-| Campo | Significado |
-|---|---|
-| `success` | Indica si la solicitud fue procesada satisfactoriamente. |
-| `evaluation` | Evaluación numérica de la posición, expresada en peones. |
-| `mate` | Distancia de mate informada por el servicio, cuando corresponde. |
-| `bestmove` | Mejor jugada seleccionada, en formato UCI. |
-| `continuation` | Variante de continuación, cuando está disponible. |
-
-La evaluación se convierte a centipeones multiplicando su valor por 100.
-
-Por ejemplo, `evaluation = 1.36` produce `score cp 136`.
-
-Cuando se identifica un mate, la API puede devolver una evaluación nula y un valor de mate:
-
-```json
-{
-  "success": true,
-  "evaluation": null,
-  "mate": "2",
-  "bestmove": "bestmove g5f6 ponder e7f6"
-}
-```
-
-Por una cuestión de consistencia con otros motores se admiten tanto enteros como cadenas que representen enteros válidos.
-
-### Implementación
-
-El acceso al servicio está implementado directamente en C++, utilizando la infraestructura de conectividad del Raspberry Pi Pico.
-
-Los componentes principales son:
-
-| Archivo | Responsabilidad |
-|---|---|
-| `ARM/include/config.hpp` | Configuración de URL, profundidad, clave, temporización y prioridad. |
-| `ARM/src/cloud_https.cpp` | Comunicación HTTPS, construcción de solicitudes y recepción de respuestas. |
-| `ARM/include/cloud_pv.hpp` | Interpretación del JSON y extracción de evaluaciones y jugadas. |
-| `ARM/src/picolichess_adapter.cpp` | Integración con el tablero, selección de motores y validación de jugadas. |
-| `ARM/include/cloud_policy.hpp` | Control de solicitudes simultáneas del transporte. |
-| `ARM/include/slot_timing.hpp` | Control de frecuencia de acceso y períodos de inhibición. |
-
-La implementación utiliza las bibliotecas:
-
-- **lwIP:** pila TCP/IP, resolución DNS y conexiones de red.
-- **mbedTLS:** establecimiento de conexiones TLS.
-- **Pico SDK:** integración con la plataforma Raspberry Pi Pico.
-
-El procedimiento consiste en resolver el dominio, establecer una conexión TLS al puerto 443, construir la solicitud HTTP GET, transmitirla y recibir la respuesta.
-
-La comunicación es asíncrona mediante callbacks de lwIP. El procesamiento del resultado ocurre una vez completada la recepción.
-
-Las respuestas HTTP se reconstruyen antes de interpretar el documento JSON.
-
-La implementación limita a 12.288 bytes el tamaño máximo de la respuesta recibida.
-
-### Validación de resultados
-
-Antes de aceptar una jugada, se comprueba que:
-
-1. La respuesta HTTP sea satisfactoria (`200`).
-2. El cuerpo contenga un objeto JSON válido y completo.
-3. El campo `success` sea verdadero.
-4. Exista una jugada `bestmove` con sintaxis UCI válida.
-5. Exista una evaluación numérica válida o una indicación de mate.
-6. La jugada recibida pertenezca al conjunto de jugadas legales calculadas localmente.
-
-**La validación local de legalidad es fundamental:** una respuesta remota nunca se acepta automáticamente como una jugada ejecutable.
-
-El servicio Stockfish Online v2 no devuelve el FEN de la posición analizada. Por ello, picoPixie asocia la respuesta con la solicitud activa y valida la jugada contra una copia de las jugadas legales de esa posición.
-
-También se utilizan identificadores de generación para evitar que respuestas o callbacks tardíos afecten solicitudes posteriores.
-
-
-# CAP 14 La arquitectura Akkad
+# CAP 15 La arquitectura Akkad
 
 [Arquitectura Akkad](images/sargon-nnue.png)
 
@@ -14214,7 +14371,131 @@ python genAudit.py --pst "..\..\assets\genus_pst.json" --nnue "..\..\assets\genu
 Para experimentos rápidos, los dos entrenadores aceptan `--max-positions 100` o `--max-positions 500`, sin modificar la base original. Sus valores de `--poblacion` y `--generaciones` por defecto son 100 y 500, respectivamente.
 
 
-# CAP 15 Evaluación
+## Inventario de redes neuronales del proyecto Akkad
+
+Las principales topologías utilizadas se resumen en el siguiente cuadro
+
+| Programa | Red | Tipo | Arquitectura | Parámetros | Volumen | Origen |
+|---|---|---|---|---:|---|---|
+| picoSargon | Bashful | NNUE compacta | Dos perspectivas, 8 unidades por perspectiva, 8 buckets de salida | 1.680 | 1.304 B, 6 bits | GRMP0001; pesos incluidos |
+| picoSargon / Nurse | Grumpy | NNUE compacta | Igual a Bashful | 1.680 | 1.304 B, 6 bits | GRMP0001; pesos incluidos |
+| picoGen / Nurse | Grumpy FP32 | NNUE compacta | Equivalente a GRMP0001 | 1.680 | 6.720 B FP32 | Entrenamiento propio PGPE |
+| picoGen / Nurse | Genus-NNUE | NNUE simple | 768 → 16 → 1 | 12.321 | 49.284 B FP32 | Entrenamiento genético propio |
+| picoAlpha / Nurse MCTSE | Dalia / Dalma | NNUE de valor y política | 780 → 16 → (1 + 64 + 64) | 14.544 | 14.580 B binario INT8 | Desarrollo propio |
+| Nurse | Luminex | NNUE simple | 768 → 32 → 1 | 24.641 | 49.307 B binario INT16 | Hugging Face, changcheng967 |
+| Nurse | Sargon-NNUE NPZ | MLP de evaluación | 781 → 64 → 1, más coeficiente halfmove | 50.114 | 403.020 B FP64; 53.228 B INT8 | Entrenamiento propio, Stockfish como teacher |
+| picoBit | NNUE-FP32 | MLP con Batch Normalization | 781 → 64 → 64 → 1 | 54.401 | 217.604 B FP32 | Entrenamiento propio |
+| picoBit / Nurse | Bullet | NNUE de doble perspectiva | 2 × (768 → 128) → 256 → 1 | 98.689 | 394.756 B FP32 | Bullet; entrenamiento propio |
+| picoBit / Nurse | picoBit-BNN | CNN binarizada residual | 8×8×13 → Conv64 → Conv64 → Dense256 → 1 | ≈ 1,09 millones | Según representación y exportación | Desarrollo propio |
+| picoKeras / Nurse | Chess-ViT-Optimized | Vision Transformer | 64 tokens, dimensión 256, 4 cabezas, FFN 512, 5 bloques | 2.655.745 | 2.871.888 B TFLite cuantizado | Keras/TFLite; autor no confirmado |
+| AlphaZero / Hive / Nurse | T1-256x10-distilled | Transformer de política y valor | 256×10 según identificador | No verificado | .pb.gz externo | Leela Chess Zero |
+
+
+Lagunas redes adicionales también utilizadas en distintos experimentos
+
+| Programa | Red | Tipo | Arquitectura | Parámetros | Volumen | Origen |
+|---|---|---|---|---:|---|---|
+| Nurse | Cerebrum 1.1 | NNUE doble perspectiva | 2 × (768 → 128) → 32 → 2 | 106.722 | Variable; texto cuantizado | Cerebrum |
+| Nurse | Cerebrum 2.0 | NNUE doble perspectiva | 2 × (768 → 256) → 32 → 1 | 213.313 | 410.689 B INT16/INT8, sin padding | Cerebrum |
+| Nurse | TinyGyal-8 | CNN residual con Squeeze-and-Excitation | 112×8×8, 16 filtros, 2 bloques residuales, política y valor | No verificado | .pb.gz LINEAR16 | LCZero |
+| Nurse | Sargon-AZ histórico | MLP política y valor | 782 → 128 → 64 → (4.672 + 1) | 412.225 | 1.648.900 B teóricos FP32 | Sargon-NNUE propio |
+| Nurse | Keras genérico | Configurable | 8×8×12 → escalar | Variable | Variable | TensorFlow externo |
+| Nurse / motores UCI | Stockfish NNUE | NNUE configurable | Según versión | Variable | Externo o embebido | Stockfish |
+| Nurse / motores UCI | LCZero genérico | CNN residual o Transformer | Según modelo | Variable | .pb.gz externo | Leela Chess Zero |
+
+Los checkpoints con idéntica topología son instancias de una misma arquitectura. La presencia de un evaluador histórico no implica su utilización en los perfiles actuales.
+
+### Archivos neuronales presentes según el inventario
+
+| Archivo | Localización | Volumen |
+|---|---|---:|
+| bashful.bin | `picoSargon/ARM/assets/` | 1.304 B |
+| grumpy.bin | `picoSargon/ARM/assets/` | 1.304 B |
+| model.tflite | `picoKeras/ARM/assets/` | 2.871.888 B |
+| best.npz | `nurse/assets/` | 403.020 B |
+| best_int8.npz | `nurse/assets/` | 53.228 B |
+| luminex-nnue-32.bin | `nurse/assets/luminex/` | 49.307 B |
+| luminex-nnue-32.pt | `nurse/assets/luminex/` | 101.357 B |
+| epoch_0001.npz a epoch_0010.npz | `nurse/assets/` | 403.012–403.080 B por checkpoint |
+
+![Volumen de archivos neuronales](images/volumen_archivos.png)
+
+Los pesos de Dalia, Bullet, picoBit-BNN y AlphaZero aparecen referenciados pero no incluidos, según el inventario anterior.
+
+### Correspondencia entre programas y arquitecturas
+
+| Programa | Redes | Función |
+|---|---|---|
+| picoSargon | Grumpy, Bashful | Evaluación en alfa-beta |
+| picoGen | Genus-NNUE, Grumpy FP32 e INT8 | Optimización genética, PGPE, exportación |
+| picoBit | BNN, NNUE-FP32, Bullet | Experimentación neuronal |
+| picoAlpha | Dalia / Dalma | Valor y política para MCTS |
+| picoKeras | Chess-ViT y TensorFlow compatibles | Evaluación de posiciones |
+| picoPixie | Grumpy/Bashful | Evaluación local, alternativa a motores remotos |
+| AlphaZero | Redes compatibles con LCZero | Política y valor para MCTS |
+| Nurse | Redes anteriores, Luminex y Cerebrum | Experimentación y evaluadores intercambiables |
+| Hive | Redes de motores subordinados | Distribución cooperativa, sin red propia |
+| Challenger | Redes de jugadores participantes | Comparación de motores |
+| FICS-UCI | Red del motor UCI conectado | Interfaz de juego, sin inferencia propia |
+
+### Aspectos técnicos relevantes
+
+La red tipo Grumpy tiene tres representaciones posibles dependiendo del nivel de cuantización
+
+| Representación | Pesos | Formato completo |
+|---|---:|---:|
+| 6 bits empaquetados | 1.260 B | 1.304 B |
+| INT8 | 1.680 B | 1.840 B |
+| FP32 | 6.720 B | Según contenedor |
+
+El formato INT8 exportado por picoGen v0.1.59 tiene un contrato binario diferente del cargador GRMP0001 de picoSargon y escalas de cuantización por grupos. Reemplazar directamente `bashful.bin` por `best.int8.bin` no basta: se requiere adaptar el evaluador.
+
+### picoKeras: Transformer
+
+El inventario identifica `Chess-ViT-Optimized`, con entrada 8×8×12, 64 tokens, embedding 256, cuatro cabezas de atención de dimensión 64, cinco bloques, feed-forward 256 → 512 → 256, normalización por capas, Global Average Pooling y salida escalar. Pesos predominantemente INT8 y determinados biases INT32.
+
+### BNN y NNUE
+
+La BNN emplea convoluciones y pesos binarizados. NNUE-FP32 utiliza capas densas y ClippedReLU; Bullet usa acumuladores de doble perspectiva y SCReLU. `ResidualNNUE` aprende el residuo respecto de Sargon clásico, sin que ello implique conexiones residuales entre capas.
+
+### Dalia: política factorizada
+
+La política utiliza 64 valores de casilla de origen y 64 de destino, además de la estimación de valor. Reduce la cantidad de parámetros respecto de una política que representa directamente miles de acciones, a costa de limitar su expresividad.
+
+### Referencias internas
+
+| Red | Archivo de referencia indicado en el inventario |
+|---|---|
+| Grumpy / Bashful | `picoSargon/tools/train/network.py` |
+| Grumpy FP32 | `picoGen/tools/train/gen_grumpy_pgpe_core.py` |
+| Grumpy INT8 | `picoGen/tools/train/exportGrumpyInt8.py` |
+| Genus-NNUE | `nurse/src/nurse/_genus_core/nnue.py` |
+| Dalia | `picoAlpha/src/nnue.hpp` |
+| Dalia / MCTSE | `nurse/src/nurse/mcts_nnue.py` |
+| Luminex | `nurse/src/nurse/luminex_eval.py` |
+| Bullet | `nurse/src/nurse/bullet_eval.py` |
+| Sargon-NPZ | `nurse/train/train.py` |
+| picoBit NNUE | `picoBit/tools/train/train.py` |
+| picoBit BNN | `picoBit/tools/train/bnn_core.py` |
+| Chess-ViT | `picoKeras/ARM/assets/model.tflite` |
+| Cerebrum 1.1 | `nurse/src/nurse/_legacy/evaluators/cerebrum_v11.py` |
+| Cerebrum 2.0 | `nurse/src/nurse/_legacy/evaluators/cerebrum.py` |
+| TinyGyal | `nurse/src/nurse/_legacy/evaluators/tinygyal_core.py` |
+| Sargon-AZ histórico | `nurse/src/nurse/_legacy/az_model.py` |
+
+### Conclusión arquitectónica
+
+![Comparación de parámetros en escala logarítmica](images/parametros_redes.png)
+
+Akkad reúne arquitecturas heterogéneas, desde NNUE muy compactas hasta Transformers. Según los recuentos del inventario, Chess-ViT tiene aproximadamente 1.581 veces más parámetros que Grumpy, sin considerar las redes externas de LCZero.
+
+Se propone un catálogo centralizado `akkad/etc/networks.json` que registre arquitectura, origen, formato, precisión, número de parámetros, SHA-256, compatibilidad y métricas de validación. Esto separaría la identidad de la red de la identidad del motor, especialmente en Nurse y Hive. No constituye una modificación autorizada del código.
+
+
+
+<div style="page-break-after: always;"></div>
+
+# CAP 16 Evaluación
 
 Está claro que la plataforma *Sargón-NNUE* provee la flexibilidad necesaria para
 explorar y experimentar en las distintas etapas de formación de un jugador automatizado
@@ -14555,7 +14836,9 @@ Dentro de esta comunicación, existen elementos técnicos clave a destacar:
 Ese protocolo es implementado por otro *adapter/proxy* denominado *fics-uci.py* quien configuración de la cuenta mediante establece la conexión *telnet* con el servidor e interactúa con una instancia accesible de un *brain* utilizando TCP/IP y protocolo UCI, hacia el servidor FICS se utiliza el protocolo *Style 12* que requiere.
 
 
-# CAP 16 Portabilidad
+<div style="page-break-after: always;"></div>
+
+# CAP 17 Portabilidad
 
 El ambiente *Sargon-NNUE* opera como una *nursery* donde se evalúan algoritmos, principalmente en forma relativa entre si.
 
@@ -16158,8 +16441,9 @@ Puesto a competir en la plataforma *lichess.org* alcanza una performance promedi
 
 ![lichess-picoSargon](images/lichess_picoSargon.png)
 
+<div style="page-break-after: always;"></div>
 
-# CAP 17 Entrenamiento
+# CAP 18 Entrenamiento
 
 
 - **AlphaZero-X86:** ejecutable C++ del proyecto Akkad que recibe red y backend. El nombre es histórico: la configuración también contiene rutas Debian. No se debe suponer compatibilidad binaria entre plataformas.
@@ -16705,32 +16989,6 @@ La decisión técnica más importante fue **separar el aprendizaje de una funci�
 
 También se incluyen versiones vectoriales `.svg` de las cuatro figuras y `picoSargon_grumpy_evolucion_mse.json` con los puntos de la curva extraídos de la telemetría aportada.
 
-
-# CAP 18 Implementación
-
-## Entrenamiento
-
-### Preparación
-
-#### Lectura de PGN
-#### Extracción de muestra
-#### Valuación
-#### Entrenamiento (PyTorch)
-#### Auditoría
-
-## Servidor (TCP/IP)
-
-## Servidor (E/S Estándar)
-
-## Challenger
-
-## Bridges
-
-### lichess-bot
-
-### fics-uci
-#### fics-stat
-
 ## Motores optimizados 
 
 ### picoSargon (X86)
@@ -16759,14 +17017,19 @@ También se incluyen versiones vectoriales `.svg` de las cuatro figuras y `picoS
 ### Quantum
 ### Genetic
 
-## Infraestructura
+<div style="page-break-after: always;"></div>
 
-### UCI Interface
+# CAP 19 Infraestructura
 
-### FICS Interface
 
-## Comunicación
+## Challenger
 
+## Bridges
+
+### lichess-bot
+
+### fics-uci
+#### fics-stat
 
 
 # Apéndice A Plataforma Sargon-NNUE
