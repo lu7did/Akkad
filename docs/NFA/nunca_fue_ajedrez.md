@@ -54,20 +54,20 @@ Hay pocos dominios donde estas plataformas no esten generando una revolución, y
 
 Pero hay dos eventos en el pasado que me conducen aqui.
 
-El primero ocurrió en algún momento de la década del 80, por entonces un programa que corría en una computadora **TRS-80** de Radio-Shack (legendaria plataforma) llamado **Sargón** , me ganó limpia, clara y contundentemente tres veces seguidas a un juego de ajedrez. No es que fuera un gran jugador, era simplemente un aficionado entusiasta capaz de no hacer el ridículo en un torneo escolar, aunque tampoco ganarlo. Nunca medí mi *ELO* (veremos luego que es eso), pero posiblemente estuviera en el orden de 800. 
+El primero ocurrió en algún momento de la década del 80, por entonces un programa que corría en una computadora **TRS-80** de Radio-Shack, plataforma legendaria si las hubo,  llamado **Sargón** , me ganó limpia, clara y contundentemente tres veces seguidas a un juego de ajedrez. No es que fuera un gran jugador, era simplemente un aficionado entusiasta capaz de no hacer el ridículo en un torneo escolar, aunque tampoco ganarlo. Nunca medí mi *ELO* (veremos luego que es eso), pero posiblemente estuviera en el orden de 800, hoy sería bastante facil medirlo, bastaría con jugar una docena de partidas en algúna plataforma online como [lichess](http://www.lichess.org) o [FICS](http://freechess.org) para tener una buena idea del valor concreto. Quizás tampoco tengo tanto interés en conocerlo.
 
-Era por entonces un profesional en ciernes de ciencias de computación y me intrigó profundamente como era posibl tal maravilla. 
+Era por entonces un profesional en ciernes de ciencias de computación y me intrigó profundamente como era posible tal maravilla. 
 Un amigo, *Daniel Mischelejis*, mucho mejor jugador que yo podía batirlo con algún esfuerzo pero consistentemente. Tampoco se que *ELO* tendría Daniel por entonces, quizás arriba de 1000. Lei por entonces lo que se podía conseguir (era pre-Internet) y estando escrito en Assembler Z-80, del cual era un experto por entonces, fue como encontrar un manual detallado de como construir un cerebro, al menos uno especializado en ajedrez. 
 
-Nunca propeperé como jugador de ajedrez, pero debo confesar que mantuve mi interés y algún que otro truco de juego derivado de pensar tácticamente el juego como lo haría *Sargón*. Por eso en éste trabajo lo llamo *The Old Buddy* (el viejo compañero), un viejo amigo con el que nos conocemos desde hace casi 50 años y que aún, como veremos, puede aportar algún espacio para la sorpresa.
+Nunca prosperé como jugador de ajedrez, pero debo confesar que mantuve mi interés y algún que otro truco de juego derivado de pensar tácticamente como lo haría *Sargón*. Por eso en éste trabajo lo llamo *The Old Buddy* (el viejo compañero), un viejo amigo con el que nos conocemos desde hace casi 50 años y que aún, del que aprendí mucho y ,como veremos, puede aportar algún espacio para la sorpresa.
 
-El segundo hito vino casi dos décadas despues, cuando en un evento con mucho de publicitario el entonces campeón mundial Garry Kaspárov tuvo una serie de encuentros con un nuevo y muy extraño oponente, *Deep Blue*, un motor almacenado en una máquina de nueva generación con procesamiento paralelo, buque insignia de la transformación tecnológica de *IBM* hacia las tecnologías CMOS. La computadora jugaba con un motor basado en fuerza  bruta, luego veremos algunos detalles, y con acceso a gigantescas bases de información sobre las partidas registradas en la historia del ajedrez.
+El segundo hito vino casi dos décadas despues, cuando en un evento con mucho de publicitario el entonces campeón mundial Garry Kaspárov tuvo una serie de encuentros con un nuevo y muy extraño oponente, [*Deep Blue*](https://es.wikipedia.org/wiki/Deep_Blue_(computadora)), un motor almacenado en una máquina de nueva generación con procesamiento paralelo, buque insignia de la transformación tecnológica de *IBM* hacia las tecnologías CMOS. La computadora jugaba con un motor basado en fuerza  bruta, luego veremos algunos detalles, y con acceso a gigantescas bases de información sobre las partidas registradas en la historia del ajedrez.
 
 El primer encuentro (10 al 17 de febrero de 1996, Filadelfia): Deep Blue ganó la primera partida el 10 de febrero, pero Kaspárov ganó el match 4–2 (cerrando el 17 de febrero). Posteriormente en un segundo encuentro / revancha (mayo de 1997, Nueva York): Deep Blue ganó el match 3½–2½, con la sexta y última partida decisiva disputada el 11 de mayo de 1997. Garry, uno de los mejores jugadores de la historia hasta ese momento, tardó años en asimilar el golpe y aún hoy, retirado de los torneos profesionales, no puede evitar referirse al evento a menudo.
 
 Para mi fue un antes y un después, trabajaba en *IBM* por entonces, así que las partidas tuvieron amplia difusión en el ambiente en que me movía. En mi ambiente de trabajo también teníamos acceso a una computadora de esa tecnología, un cubo negro que era capaz de ser mas potente que todas las máquinas de tecnologías anteriores que las rodeaban (en la escala de tiempos un servidor modesto actual posiblemente sea mas potente que esa máquina), por ese entonces era capaz de entregar *11,38* GFLOPS (decenas de miles de millones de operaciones de punto flotante por segundo). 
 
-Como referencia, un computador doméstico potente (quizás como el que estoy usando para escribir éste manerial) puede entregar con sus 8 núcleos entre *400 y 1.000 GFLOPS* en precisión simple (FP32), mientras que una GPU moderna entrega entre *20.000 y más de 100.000 GFLOPS* (20 a 100+ TFLOPS), es decir la potencia actual es entre decenas de veces superior (CPU) a miles de veces superior (GPU).
+Como referencia, un computador doméstico potente (quizás como el que estoy usando para escribir éste manerial) puede entregar con sus 8 núcleos entre *400 y 1.000 GFLOPS* en precisión simple (FP32), mientras que una GPU moderna entrega entre *20.000 y más de 100.000 GFLOPS* (20 a 100+ TFLOPS), es decir la potencia actual es entre decenas de veces superior (CPU) a miles de veces superior (GPU) a la que por entonces detentaba *Deep Blue*.
 
 Mas allá de esas consideraciones, tecnológicas si se quiere, el hito estaba desnudo sobre la mesa. Las computadoras habían alcanzado *superioridad* en un área estrecha, pero inabordable hasta ese momento, del conocimiento humano.
 
@@ -77,7 +77,7 @@ Hoy hay programas que superan rutinariamente a cualquier jugador humano, de hech
 *ELO* se desea que jueguen para poder servir de entrenamiento para jugadores humanos de nivel similar que intentan aprender.
 Muchos años después, en el presente, mi interés encontró la oportunidad para desarrollarse, no solo seguir con atención las generalidades de la tecnología que hacía esas cosas posibles. 
 
-Y eso me embarcó en un hilo de actividades, mayormente con el espíritu del investigador, la formación de un profesional, la experiencia de un académico y el tiempo de un hobbista. Ese hilo me llevó a recorrer la utilización de técnicas de *inteligencia artificial* y como las mismas podrían, y son, utilizadas para desarrollar jugadores autómatas (*motores*) de ajedrez.
+Y eso me embarcó en una aventura de exploración, mayormente con el espíritu del investigador, la formación de un profesional, la experiencia del académico y el tiempo de un hobbista. Ese hilo me llevó a recorrer la utilización de técnicas de *inteligencia artificial* y como las mismas podrían, y son, utilizadas para desarrollar jugadores autómatas (*motores*) de ajedrez.
 
 Esa hoja de ruta, reflejada en éstos apuntes de estudio, empiezan por relevar lo mejor posible las caracteristicas del juego. Luego relevar los algoritmos dominantes utilizados para implementar jugadores. Repasar, con una cierta perspectiva histórica, que no deja de ser sorprendente al mirarla como una "película", la evolución de los motores y finalmente desarrollar una plataforma de evaluación para distintos experimentos que incluye un protocolo para determinar aproximadamente sus habilidades.
 
@@ -87,14 +87,12 @@ Para entrenar redes neurales de alta gama se requieren procesar millones de part
 
 El objetivo pasa entonces a cambiar sutilmente, estudiar los algoritmos para encontrar formas de implementarlos en plataformas muy pequeñas de procesamiento, con memoria y potencia de CPU severamente restringidas.
 
-Una placa Raspberry Pi Pico 2 (0.6 GFLOPS) tiene un procesador de 220 MHz y una memoria RAM de unos cientos de KBytes y sin ninguna habilidad en particular para operaciones matemáticas y una placa Raspberry Pi 4 (10 a 13 GFLOPS en condiciones especiales) tiene un clock de 1.8 GHz y memoria RAM de 4 GBytes sin disponibilidad de GPU. Si se pudiera extraer un rendimiento aceptable de ellas, quizás, se puede aprender un poco mas sobre los algoritmos. Y eso promete ser entretenido, porque después de todo "Nunca fue ajedrez".
+Una placa Raspberry Pi Pico 2 (0.6 GFLOPS) tiene un procesador de 220 MHz y una memoria RAM de unos cientos de KBytes y sin ninguna habilidad en particular para operaciones matemáticas y una placa Raspberry Pi 4 (10 a 13 GFLOPS en condiciones especiales) tiene un clock de 1.8 GHz y memoria RAM de 4 GBytes sin disponibilidad de GPU. Si se pudiera extraer un rendimiento aceptable de ellas,sería quizás un buen desafío de aplicación de los aprendizajes sobre los algoritmos, y quizás poder explorar algún aspecto no demasiado cubierto hasta el presente.  Y eso promete ser entretenido, porque después de todo **"Nunca fue ajedrez"**.
 
 
 <div style="page-break-after: always;"></div>
 
 # CAP 1 Introducción
-
-## Motivaciones
 
 Para abordar el tema de explorar algoritmos y estrategias automáticas hay que, primero, 
 entender las caracteristicas del juego. Su estructura, sus reglas, sus modos, sus convenciones y la infraestructura que rodea la forma de interpretar una partida.
@@ -8361,12 +8359,246 @@ También se utilizan identificadores de generación para evitar que respuestas o
 
 <div style="page-break-after: always;"></div>
 
-# CAP 8 Arquitecturas distribuidas (Hive)
+# CAP 8 Arquitecturas en colmena (Hive)
+
+Un motor de ajedrez suele concebirse como un programa que recibe una posición, explora sus posibles continuaciones y elige la que considera más favorable. 
+
+Durante décadas, el esfuerzo por mejorar estos programas se concentró en dos cuestiones: cómo examinar más posiciones en menos tiempo y cómo comprender mejor las posiciones examinadas. Un enfoque de colmena propone una tercera: cómo organizar varios motores para que jueguen como uno solo.
+
+Como parte de la creación de motores implementando distintos algoritmos, en distintas plataformas, con distinta potencia  surgió la apareción de motores con capacidades muy diferentes. 
+
+Algunos se apoyan en algoritmos clásicos de búsqueda y evaluación; otros incorporan pequeñas redes neuronales; otros utilizan búsqueda de Monte Carlo y redes mucho más complejas. 
+
+También son diferentes las máquinas sobre las cuales pueden ejecutarse. 
+
+Una computadora puede tener una GPU y utilizarla, una Raspberry Pi o incluso un pequeño microcontrolador Raspberry Pi Pico representan recursos computacionales de naturaleza muy distinta. ¿Por qué limitar la decisión de una jugada a uno solo de ellos?
+
+La estrategia de *colmena* (Hive —colmena en inglés—)  pone esos recursos a trabajar conjuntamente. 
+
+La idea es partir de motores que individualmente resulten satisfactorios y que hayan finalizado su proceso de entrenamiento en forma
+satisfactoria. Ese entrenamiento puede incluso lograr que un motor actúe como *teacher* de otro, pero a los efectos de la integración
+de ésta arquitectura se parte de motores ya estables y la idea es aprovechar las capacidades de los que ya existen. 
+
+La inteligencia de la colmena reside tanto en sus integrantes como en la forma en que se organiza su trabajo.
+
+## Muchos motores, un solo jugador
+
+Para quien juega contra una arquitectura de colmena es simplemente un adversario. 
+
+Recibe la posición del tablero, dispone de un tiempo para pensar y devuelve una jugada. 
+
+La interfaz es UCI, el protocolo habitual de comunicación entre los motores de ajedrez y los programas que los utilizan. 
+
+Por eso puede ocupar el mismo lugar que Stockfish o cualquier otro motor compatible, sin que el programa que dirige la partida tenga que conocer su organización interna.
+
+Dentro de la colmena, sin embargo, no existe un único procedimiento de búsqueda. 
+
+Hay un coordinador que conoce los motores disponibles, determina cómo distribuir el trabajo, pone en marcha las búsquedas y recoge los resultados. 
+
+Cada motor conserva sus propios algoritmos, su representación del tablero, sus heurísticas y sus redes neuronales. 
+
+Un motor no necesita saber qué están haciendo los demás ni cómo están implementados, ese rol lo tiene solo el nodo organizador.
+
+![Organización de la colmena](images/01-colmena.png)
+
+*Figura 1. Un único jugador hacia el exterior; una organización de motores y computadoras hacia el interior.*
+
+Esta separación permite utilizar simultáneamente motores que se ejecutan en la misma computadora y otros que residen en equipos conectados por la red. 
+
+La arquitectura puede implementarse también como *re-entrante* y *re-usable* pudiendo incorporar otra colmena como recurso de cálculo.
+
+El coordinador principal le entrega una parte del problema y la colmena subordinada organiza a su vez los motores que tiene a disposición. Desde el punto de vista del primero, todo ese conjunto se comporta como un motor más.
+
+El descubrimiento de estas colmenas puede realizarse automáticamente. Los nodos anuncian periódicamente su presencia y su capacidad a la red. 
+
+El nodo coordinador establece conexiones TCP para enviarles trabajo mediante UCI. 
+
+Los nodos subordinados no se organizan espontáneamente entre sí: existe una jerarquía de coordinación, aunque el cálculo se encuentre distribuido. 
+
+Una computadora puede aportar sus recursos durante una sesión y dejar de hacerlo posteriormente; la composición de la colmena no tiene por qué ser permanente.
+
+Esta característica resulta especialmente atractiva donde conviven motores diseñados para computadoras convencionales y otros desarrollados para dispositivos de recursos muy limitados. 
+
+Por ejemplo, un motor Sargón aumentado con heurísticas y basado en una red Neuronal NNUE corriendo en una plataforma muy limitada como Raspberry Pi Pico puede progresar una determinada cantidad de niveles en tiempos razonables para contestar, sin embargo si solo explora una jugada puede llegar a niveles comparativamente mas profundos, lo que mejora substancialmente la calidad de su respuesta. De esa manera es posible hacerlo participar junto con motores inherentemente mas potentes.
+
+La arquitectura permite que todos participen en un mismo proceso de decisión sin exigir que todos se conviertan en el mismo programa.
+
+## Dividir el problema
+
+Imaginemos una posición con treinta movimientos legales. Un motor convencional tiene que decidir cómo emplear su tiempo entre esas treinta posibilidades. Explorar una puede revelar una combinación táctica; explorar otra puede descubrir una ventaja posicional que no era evidente al comienzo. El árbol de continuaciones que nace de cada movimiento constituye un problema de búsqueda en sí mismo.
+
+La arquitectura de colmena aprovecha esa estructura para distribuir el esfuerzo. 
+
+En lugar de pedir a todos sus motores que resuelvan independientemente la posición completa, asigna a cada uno un conjunto de movimientos iniciales. 
+
+Mientras un motor estudia ciertas alternativas, otro estudia las restantes. 
+
+Todos trabajan simultáneamente y cada uno puede profundizar en sus ramas con sus propios procedimientos.
+
+![División de los movimientos iniciales](images/02-reparto.png)
+
+*Figura 2. Ejemplo de una posición con doce alternativas iniciales distribuidas entre tres recursos de cálculo. Cada recurso explora los árboles que nacen de sus movimientos.*
+
+El reparto se realiza en la raíz del árbol. Mediante la orden UCI `searchmoves`, el coordinador de la colmena indica a cada motor cuáles son las jugadas que debe considerar. 
+
+Una vez dentro de la rama asignada, el motor conserva plena autonomía para explorar respuestas, refutaciones y nuevas continuaciones. 
+
+No necesita enviar cada posición examinada al coordinador ni compartir continuamente sus estructuras de memoria.
+
+Esta decisión de diseño mantiene reducido el tráfico entre computadoras. 
+
+Se transmiten posiciones, listas de movimientos y resultados, mientras que el grueso del esfuerzo permanece en las máquinas que lo realizan. 
+
+También simplifica la integración de motores cuyos algoritmos de búsqueda tienen poco en común. 
+
+Stockfish puede recorrer un árbol utilizando poda alfa-beta, mientras AlphaZero desarrolla su búsqueda mediante Monte Carlo. 
+
+El controlador de la colmena no necesita traducir los nodos de uno al lenguaje del otro, pues el resultado final o recomndación de cada motor (*bestmove*) se expresa en un sistema de referencia compartido que permite armonizarlos.
+
+El precio de esta autonomía es que el conocimiento adquirido por un motor durante la búsqueda no se convierte automáticamente en conocimiento de todos. 
+
+Dos ramas pueden llegar a una misma posición mediante distinto orden de jugadas y repetir cálculos. 
+
+Además, al distribuir las alternativas no es posible saber con certeza cuáles requerirán más esfuerzo: una rama aparentemente sencilla puede esconder una secuencia táctica extraordinariamente compleja. 
+
+La distribución en la raíz es una forma práctica de paralelismo, pero no una división perfecta del trabajo.
+
+## Dar a cada integrante un trabajo acorde con su capacidad
+
+Si los motores fueran idénticos y sus computadoras igualmente rápidas, repartir las jugadas en cantidades semejantes sería una primera solución razonable. Cada estado del tablero tiene una cantidad de jugadas legítimas posibles a ser distribuidas entre los motores
+participantes. 
+
+
+En realidad, un motor muy veloz debería poder encargarse de más alternativas que otro que necesita más tiempo para resolver un problema equivalente.
+
+Para estimar esas diferencias, el coordinador hace una prueba de admisión a cada motor candidato a ser incorporado: una posición conocida, un movimiento determinado y condiciones de búsqueda configurables. El dato fundamental es el tiempo que tarda en llegar una respuesta utilizable. Medir ese tiempo desde el coordinador permite tener en cuenta tanto la velocidad de cálculo como los costes de comunicación.
+
+Supongamos que tres motores resuelven la prueba en 10, 20 y 40 milisegundos. Sus capacidades relativas pueden estimarse mediante la inversa de esos tiempos. El primero representa cuatro unidades de capacidad, el segundo dos y el tercero una. En ausencia de otras restricciones, el reparto sería de cuatro séptimos, dos séptimos y un séptimo del trabajo. Para una posición con 28 movimientos, eso significa asignar 16, 8 y 4 movimientos respectivamente.
+
+Pero velocidad y calidad de juicio no son lo mismo. Puede interesar garantizar una participación a un motor experimental, aun cuando sea lento, o impedir que un motor particularmente rápido absorba casi todas las alternativas. La colmena debe poder incorporar coeficientes de configuración por recurso: $K_{min}$ y $K_{max}$ , que establecen la participación mínima y máxima en el reparto proporcional.
+
+El algoritmo comienza reservando las participaciones mínimas. El esfuerzo restante se distribuye en proporción a la inversa de los tiempos de calibración. Si algún integrante alcanza su máximo, deja de recibir nuevas cuotas y el excedente se reparte entre los demás. Los límites deben ser coherentes: los mínimos no pueden sumar más del cien por ciento y los máximos deben permitir cubrirlo.
+
+![Ponderación del esfuerzo computacional](images/03-capacidad.png)
+
+*Figura 3. En una posición con 28 movimientos, la distribución según velocidad puede modificarse para reservar un 25 % del esfuerzo al tercer motor y limitar al primero al 50 %.*
+
+Como las jugadas no pueden fraccionarse, las cuotas se convierten en cantidades enteras mediante el método de los mayores restos: primero se asignan las partes enteras y luego los movimientos sobrantes a las cuotas con mayores fracciones pendientes. Las jugadas se intercalan entre los motores para evitar concentrar en uno solo un bloque consecutivo de la lista. En posiciones con pocas alternativas, la indivisibilidad de las jugadas puede dejar incluso a un recurso con cuota positiva sin trabajo.
+
+La calibración se renueva al cambiar la composición de la colmena y también periódicamente. La arquitectura de colmena puede aprovechar momentos de inactividad para volver a medir los recursos, y dispone de un intervalo máximo de recalibración. En el caso de otro motor en arquitectura de colmena subordinado, el controlador maestro utiliza la capacidad anunciada por ese nodo, que resume la de sus motores integrantes. De esta forma el reparto puede evolucionar con la disponibilidad y el rendimiento de las máquinas.
+
+## La diversidad como recurso intelectual
+
+Hasta aquí la arquitectura de colmena podría entenderse solamente como una estrategia para disponer de más capacidad de cálculo, una
+forma menor de *high performance computing* o computación paralela. Pero hay otra motivación, quizá más interesante: los motores no tienen necesariamente la misma manera de interpretar el ajedrez.
+
+Un algoritmo de búsqueda muy eficaz en el examen de combinaciones forzadas puede convivir con otro que utiliza una red neuronal para orientar su exploración hacia posiciones prometedoras. Dos motores pueden valorar de manera distinta la actividad de las piezas, la seguridad del rey o una compensación por material sacrificado. Incluso dos redes de arquitectura semejante, entrenadas con experiencias distintas, pueden producir evaluaciones diferentes.
+
+Es necesario entonces permite convertir esa diversidad en una propiedad explícita del motor. Además de asignar trabajos distintos a motores individuales, permite construir equipos de motores (*teams*) que estudian conjuntamente un mismo movimiento. El equipo se presenta al coordinador como un único recurso, pero internamente todos sus integrantes reciben la misma alternativa y elaboran en paralelo sus respectivas evaluaciones.
+
+Se trata de dos formas complementarias de cooperación. En la primera, cada motor responde a una pregunta diferente: ¿qué sucede si juego esta alternativa? En la segunda, varios motores responden a la misma pregunta desde perspectivas distintas. Una amplía la cobertura del espacio de búsqueda; la otra procura enriquecer el juicio sobre una posibilidad concreta.
+
+## Ponderar opiniones, no contar votos
+
+Supongamos que un equipo formado por tres motores analiza un sacrificio de peón. El primero considera que la continuación proporciona una ventaja de 90 centipeones; el segundo encuentra una ventaja de 30; el tercero estima que la posición resultante es desfavorable en 20 centipeones. Si se confía en ellos por igual, la evaluación conjunta será aproximadamente 33 centipeones. Pero no existe ninguna obligación de considerar igualmente fiables sus opiniones.
+
+Es necesario permitir definir un coeficiente de confianza ($\omega_i$) para cada integrante del equipo.  La evaluación conjunta de un estado del tablero arbitrario ($s_x$) resulta de multiplicar cada opinión por su confianza y sumar los resultados:
+
+$$E_{\hat{centipeones}} = \omega_1 \times V_1(s_x) + \ldots + \omega_n \times V_n(s_x)$$
+
+Debiendo satisfacer la condición 
+
+$$\sum_{i=1}^{n} \omega_i = 1$$
+
+El resultado conserva la escala de evaluación y permite dar mayor influencia al motor cuyo criterio se considera más adecuado. La confianza es configurable: no tiene que coincidir con el peso computacional obtenido en la calibración. Un motor relativamente lento puede aportar una opinión muy valiosa.
+
+![Combinación de perspectivas](images/04-perspectivas.png)
+
+*Figura 4. Tres motores analizan la misma jugada. Sus evaluaciones se combinan utilizando coeficientes de confianza, para producir una única valoración colectiva.*
+
+El equipo examina sucesivamente los movimientos que le asignaron, distribuyendo el tiempo restante entre ellos. Para cada movimiento, sus miembros trabajan simultáneamente. 
+
+La arquitectura de colmena exige una evaluación utilizable y sin cotas de todos los integrantes antes de calcular la media; no sustituye una opinión ausente por cero ni la confunde con una valoración neutral. Los anuncios de mate se convierten a una escala numérica para la comparación, pero una media de opiniones no se presenta como demostración de un mate forzado.
+
+La diferencia entre capacidad y confianza es central. Los coeficientes K determinan cuánto trabajo recibe un recurso; los coeficientes de confianza determinan cuánto pesa una opinión dentro de un equipo. Uno organiza el esfuerzo y el otro organiza el juicio. Esta separación permite experimentar con distintas formas de inteligencia colectiva sin cambiar los algoritmos internos de los motores.
+
+La comparación de evaluaciones exige, no obstante, cierto cuidado. Un centipeón no tiene necesariamente el mismo significado práctico en todos los motores. Algunos pueden ser más optimistas que otros, o expresar la ventaja en una escala distinta. Una media ponderada de opiniones mal calibradas puede resultar engañosa. Es una razón para estudiar las discrepancias, no para renunciar a la diversidad: conocer cuándo un motor acierta, cuándo falla y qué aporta respecto de los demás permitiría elegir mejores coeficientes de confianza.
+
+## La decisión colectiva y sus controles
+
+Al terminar las búsquedas, el controlador reúne las evaluaciones de los movimientos recibidos. 
+
+Cada recurso individual aporta sus propios resultados y cada equipo aporta los resultados de su fusión ponderada. El coordinador selecciona la alternativa con mayor valoración, dando preferencia a las puntuaciones que no están expresadas como cotas superiores o inferiores. No hay una elección por mayoría: el resultado es la mejor alternativa según las evaluaciones disponibles.
+
+La decisión debe producirse dentro de las restricciones de una partida real. 
+
+El controlador administra el presupuesto de tiempo, los límites de profundidad y las órdenes de interrupción. Los motores que lo admiten también pueden recibir una profundidad de búsqueda de tranquilidad (*QDepth*). 
+
+El coordinador controla que las respuestas correspondan a los movimientos asignados y que sean utilizables para la comparación.
+
+Para evitar que distintas solicitudes interfieran entre sí, los recursos se reservan durante cada búsqueda. En los equipos locales es posible distribuir preferentemente los núcleos de CPU entre procesos y, cuando corresponde, crear nuevas instancias de motores. El objetivo es que la aparente multiplicación de motores no se traduzca simplemente en una competencia desordenada por los mismos procesadores.
+
+Cuando un motor se detiene o pierde su conexión, el controlador  puede descartarlo y procurar reincorporarlo posteriormente.
+
+ Una búsqueda en curso puede perder las alternativas que ese motor estaba examinando, mientras los resultados de los demás siguen disponibles. La colmena puede continuar con menos integrantes, aunque el fallo del maestro interrumpe la coordinación general. Si no existe ninguna evaluación válida, no hay una jugada analizada que pueda recomendarse.
+
+La telemetría debe permitir observar el funcionamiento de esta organización: qué motores están disponibles, cuánto tardan en la prueba testigo, cuántas jugadas reciben, qué puntuaciones producen, cuánto tiempo consumen y qué conexiones fallan. Esta información convierte a una implementación de ésta arquitectura en algo más que un jugador: permite estudiar experimentalmente cómo se comporta una comunidad de algoritmos sometida a una tarea común.
+
+## Lo que se gana y lo que se sacrifica
+
+La ventaja inmediata de la arquitectura es que amplía el concepto de recurso disponible.
+
+ El motor ya no queda necesariamente limitado por la computadora donde se inició. 
+ 
+ Puede aprovechar capacidad de cálculo dispersa, incorporar nuevos integrantes y combinar tecnologías que normalmente se emplearían por separado. 
+ 
+ También permite dar un papel concreto a motores pequeños o experimentales, sin demandar que disputen por sí solos una partida completa contra los mejores motores existentes.
+
+La segunda ventaja es la posibilidad de introducir diversidad en la decisión. 
+
+Un equipo puede compensar determinados errores de un evaluador con información procedente de otro. La ponderación permite explorar qué combinaciones son complementarias, en lugar de reducir toda comparación a determinar cuál es el mejor motor individual.
+
+Pero la cooperación tiene un costo. 
+
+Si todos los motores comparten una CPU saturada, agregar procesos no crea nuevos recursos.
+
+Si una conexión es lenta, parte del tiempo disponible se pierde comunicando resultados.
+ 
+Si un equipo obliga a tres motores a analizar la misma alternativa, consume tres esfuerzos donde un motor individual consumiría uno.
+
+El beneficio en potencia ajedrecistica de esa redundancia debe compensar la menor cobertura o profundidad que podría producir.
+
+También existe el riesgo de que la alternativa decisiva quede asignada a un motor menos apto para descubrirla.
+
+El tiempo empleado en una prueba testigo no permite anticipar todas las dificultades de las posiciones futuras. 
+
+Y una evaluación especialmente optimista puede ganar la comparación global incluso cuando otro motor habría encontrado una refutación. No basta con sumar computadoras: la distribución y la calidad de los criterios de selección importan tanto como la potencia agregada.
+
+Estas tensiones hacen interesante la experimentación. La arquitectura colmena permite, en resumen, comparar un conjunto homogéneo de motores contra otro heterogéneo, modificar la participación de cada integrante, introducir equipos que combinen opiniones y estudiar el efecto de esas decisiones sobre la calidad de juego. 
+
+A igualdad de tiempo y recursos, puede investigarse cuándo resulta preferible explorar más alternativas, profundizar más en menos de ellas o pedir una segunda opinión. No hay una respuesta universal a esas preguntas, y precisamente por eso vale la pena construir una herramienta capaz de formularlas experimentalmente.
+
+## Una forma diferente de construir inteligencia
+
+La arquitectura de colmena desplaza el centro de atención desde el algoritmo individual hacia la organización del esfuerzo. En vez de exigir que un solo programa reúna todas las virtudes deseables, permite distribuirlas entre programas independientes y ensayar distintas maneras de hacerlas cooperar. Cada motor aporta su capacidad de cálculo, su experiencia incorporada en los pesos de una red o en una heurística y sus propias limitaciones.
+
+La colmena no elimina esas limitaciones. Intenta organizar las capacidades de manera que el conjunto pueda aprovecharlas mejor. En ese sentido, la decisión de una jugada se convierte en un pequeño experimento de inteligencia distribuida: hay un problema común, recursos desiguales, perspectivas diferentes, mecanismos de coordinación y una decisión que debe adoptarse antes de que se agote el tiempo.
+
+El ajedrez ofrece un escenario particularmente apropiado para esa experiencia porque obliga a transformar el conocimiento en acción. No alcanza con que los integrantes produzcan análisis interesantes; el sistema debe elegir una jugada y afrontar sus consecuencias. La calidad de la organización se manifiesta finalmente en el tablero.
+
+Y, una vez más, nunca fue solamente ajedrez. La pregunta que plantea esta arquitectura está en la esencia de el enfoque sistémico a
+la solución en problemas típicos humanos y tecnológicos: cómo conseguir que inteligencias diferentes, ninguna de ellas perfecta, puedan trabajar juntas para resolver un problema que las trasciende individualmente.
 
 
 <div style="page-break-after: always;"></div>
 
-# CAP 9 Microchess (1976)
+# CAP 10 Uso de LLM como motor (miniMind)
+
+
+
+<div style="page-break-after: always;"></div>
+
+# CAP 11 Microchess (1976)
 
 **Autor:** Peter Jennings  
 **Año:** 1976  
@@ -8812,7 +9044,7 @@ La incorporación de sus ideas a Akkad permite estudiar experimentalmente las di
 
 <div style="page-break-after: always;"></div>
 
-# CAP 10 SARGON (1978) the **old buddy** 
+# CAP 12 SARGON (1978) the **old buddy** 
 
 **Autores:** Dan Spracklen y Kathe Spracklen  
 **Año de creación:** 1978  
@@ -9608,7 +9840,7 @@ La importancia de SARGON consiste precisamente en haber alcanzado un equilibrio 
 
 <div style="page-break-after: always;"></div>
 
-# CAP 11 Belle *El poder de la fuerza bruta*
+# CAP 13 Belle *El poder de la fuerza bruta*
 
 El algoritmo de la computadora Belle se basó en un enfoque híbrido pionero de *"fuerza bruta"* que combinaba software y circuitos integrados diseñados a medida. Su núcleo lógico seguía la filosofía clásica del estilo de Chess 4.5 (el programa dominante de la época), pero trasladando las operaciones más lentas directamente a la arquitectura física (hardware) para ganar velocidad. 
 [1](https://www2.seas.gwu.edu/~simhaweb/champalg/chess/chess), [2](https://chessprogramming.org/Belle)
@@ -9695,7 +9927,7 @@ En resumen, la búsqueda de quietud convertía el horizonte rígido de Belle en 
 
 <div style="page-break-after: always;"></div>
 
-# CAP 12 Monte Carlo Tree Search (MCTS) *the latest*
+# CAP 14 Monte Carlo Tree Search (MCTS) *the latest*
 
 **Antecedentes:** Monte Carlo Tree Search (MCTS), 2006; AlphaGo, 2015–2016; AlphaGo Zero y AlphaZero, 2017–2018.  
 **Autores de referencia:** Rémi Coulom; Levente Kocsis y Csaba Szepesvári; David Silver, Demis Hassabis y colaboradores de DeepMind.  
@@ -11489,7 +11721,7 @@ Con recursos finitos, no existe garantía de que el movimiento más visitado sea
 
 <div style="page-break-after: always;"></div>
 
-# CAP 13 Stockfish: the "*beast*"
+# CAP 15 Stockfish: the "*beast*"
 
 **Autores originales:** Tord Romstad, Marco Costalba y Joona Kiiski  
 **Año de creación:** 2008  
@@ -12910,7 +13142,7 @@ Stockfish no intenta conocer perfectamente todas las ramas, Intenta invertir el 
 
 <div style="page-break-after: always;"></div>
 
-# CAP 14 Leela Chess Zero (LC0)
+# CAP 16 Leela Chess Zero (LC0)
 
 **Alcance:** historia del proyecto, modelo computacional y formulación matemática, familias de redes, catálogo público verificable, entrenamiento y experimentos externos, evolución de `lc0.exe` e integración de evaluación en otros programas.  
 **Criterio de evidencia:** se distinguen datos publicados, aproximaciones matemáticas generales e inferencias de ingeniería. El catálogo es un **inventario curado de familias y modelos nombrados**, no un volcado exhaustivo de todos los checkpoints: el proyecto declara cientos de miles de redes históricas.
@@ -13393,7 +13625,7 @@ Una interfaz separada por TCP o proceso conserva aislamiento, permite reiniciar 
 
 <div style="page-break-after: always;"></div>
 
-# CAP 15 La arquitectura Akkad
+# CAP 17 La arquitectura Akkad
 
 [Arquitectura Akkad](images/sargon-nnue.png)
 
@@ -14491,11 +14723,374 @@ Akkad reúne arquitecturas heterogéneas, desde NNUE muy compactas hasta Transfo
 
 Se propone un catálogo centralizado `akkad/etc/networks.json` que registre arquitectura, origen, formato, precisión, número de parámetros, SHA-256, compatibilidad y métricas de validación. Esto separaría la identidad de la red de la identidad del motor, especialmente en Nurse y Hive. No constituye una modificación autorizada del código.
 
+## Arquitectura de colmena (hive)
 
+La idea de reunir varios motores de ajedrez adquiere un significado concreto cuando es necesario decidir cómo ponerlos en funcionamiento, cuánto trabajo confiar a cada uno y cómo transformar sus resultados en una sola jugada. Hive resuelve estas cuestiones mediante una arquitectura de coordinación escrita en Python. No incorpora una función propia de evaluación ajedrecística: su especialidad consiste en administrar recursos, distribuir problemas y reunir respuestas. Cada motor conserva la libertad de utilizar sus propios algoritmos, redes neuronales y estructuras de datos.
+
+La implementación que se describe aquí corresponde a Hive 0.2.23, desarrollado dentro del proyecto Akkad. Su organización se expresa mediante un archivo YAML, de modo que cambiar la composición de la colmena no requiere modificar el programa. Una misma instalación puede funcionar como motor individual compuesto por procesos locales o convertirse en parte de una organización distribuida que abarca varias computadoras.
+
+### La configuración de los motores
+
+Hive distingue tres clases de recursos: procesos locales (`uci`), motores accesibles por red (`tcp`) y equipos de evaluación conjunta (`team`). Los tres ocupan el mismo lugar en el mecanismo de asignación de trabajo, aunque internamente se comportan de manera diferente.
+
+Un proceso local se inicia a partir de un ejecutable. Hive establece canales de entrada y salida estándar, inicia el diálogo UCI y espera que el motor indique que está preparado. Un recurso TCP funciona de manera semejante, salvo que el proceso ya está ejecutándose en otro lugar y Hive establece una conexión con él. El equipo, en cambio, reúne dos o más motores para estudiar conjuntamente cada movimiento que recibe.
+
+![Recursos de una colmena](images/05-recursos.png)
+
+*Figura 5. Los procesos locales, los motores TCP y los equipos constituyen unidades de asignación de trabajo. Los miembros de un equipo no participan por separado en el reparto global.*
+
+El siguiente ejemplo combina una instancia de Stockfish y un picoSargon remoto. Las rutas y direcciones son ilustrativas y deben corresponder a la instalación donde se ejecute Hive.
+
+```yaml
+name: Hive-local
+master: false
+broadcast: 5
+tcp_port: 6250
+udp_port: 6251
+engines:
+  - name: SF_001
+    type: uci
+    path: C:/Chess/stockfish.exe
+    args: ''
+    core: 4
+    kmin: 0.20
+    kmax: 0.85
+    options:
+      Threads: 4
+      Hash: 128
+  - name: picoSargon-remoto
+    type: tcp
+    host: 192.168.1.50
+    port: 6210
+    kmin: 0.10
+    kmax: 0.60
+```
+
+El nombre identifica al recurso dentro de la colmena. Nada impide iniciar varias instancias del mismo ejecutable con nombres diferentes: SF_001 y SF_002 pueden ser dos procesos independientes de Stockfish, cada uno con su memoria y sus opciones. Esto permite comparar distintas configuraciones del mismo motor o repartir el trabajo entre varias instancias.
+
+La diferencia entre `args` y `options` es importante. Los argumentos se entregan al ejecutable en el momento de iniciarlo; las opciones se transmiten después mediante comandos UCI `setoption`. Por ejemplo, un AlphaZero local puede recibir en su línea de comandos la selección de backend, la red neuronal y el número de simulaciones. Stockfish, en cambio, suele recibir parámetros como Threads y Hash por UCI. Hive no impone un vocabulario común para los argumentos específicos de cada programa.
+
+```yaml
+  - name: AZ_001
+    type: uci
+    path: C:/Akkad/AlphaZero/X86/build/AlphaZero.exe
+    args: >-
+      --cores 4 --backend onnx-dml
+      --simulations 1200 --cpuct 1.5
+      --tmax 15000 --timeout 60000
+      --weights C:/Akkad/AlphaZero/assets/t1-256x10-distilled-swa-2432500.pb.gz
+    kmin: 0.30
+    kmax: 1.0
+```
+
+Este fragmento puede incorporarse a la lista `engines` del ejemplo anterior. En una máquina con GPU, AlphaZero puede efectuar la inferencia neuronal mediante su backend mientras otros procesos exploran posiciones utilizando CPU. Hive no necesita conocer el funcionamiento de la GPU ni de las redes involucradas.
+
+| Parámetro | Función |
+|---|---|
+| `name` | Identificación única dentro de la lista de recursos. |
+| `type` | `uci`, `tcp` o `team`. |
+| `path` | Ruta al ejecutable de un motor local. |
+| `args` | Cadena de argumentos de arranque; aplicable a procesos locales. |
+| `options` | Mapa de opciones UCI enviadas después de `uciok`; admite motores locales y TCP. |
+| `host`, `port` | Dirección y puerto de un motor TCP; `ip` es alias de `host`. |
+| `core` | Cantidad solicitada de procesadores lógicos para afinidad de un proceso local; por defecto 0, sin reserva. |
+| `kmin` | Fracción mínima del trabajo continuo; por defecto 0. |
+| `kmax` | Fracción máxima del trabajo continuo; por defecto 1. |
+| `members` | Lista de integrantes de un equipo. |
+| `fusion` | Método de integración de evaluaciones; actualmente `mean`. |
+| `reliability` | Peso de confianza de un integrante dentro de su equipo. |
+
+La afinidad de procesadores agrega otra dimensión al reparto. Con `core: 4`, Hive solicita cuatro procesadores lógicos para el proceso local y procura evitar superponer esa asignación con las reservas de otros procesos administrados por él. Esto no modifica automáticamente Threads ni `--cores`: conviene configurar ambos parámetros de manera coherente. Tampoco constituye aislamiento frente a otros programas del sistema operativo. En Windows y Linux se intenta aplicar afinidad; cuando no se dispone del mecanismo —como en macOS— o no existen recursos suficientes, Hive puede funcionar con asignación parcial o sin restricciones.
+
+### Los equipos: reunir perspectivas sobre una misma jugada
+
+La distribución de movimientos aprovecha la capacidad de cálculo de diferentes motores, pero no necesariamente su diversidad de juicio. Si Stockfish estudia una jugada y Leela estudia otra, cada movimiento tendrá una sola perspectiva. Para obtener una opinión conjunta es necesario que ambos examinen la misma alternativa. Esa es la función del equipo.
+
+La siguiente configuración representa un equipo que reúne Stockfish local y Leela mediante TCP. El conjunto recibe una participación mínima del 30 % en el reparto general. Dentro del conjunto, Stockfish aporta el 60 % de la evaluación y Leela el 40 %.
+
+```yaml
+  - name: SF-LC0
+    type: team
+    kmin: 0.30
+    kmax: 1.0
+    fusion: mean
+    members:
+      - name: stockfish
+        type: uci
+        path: C:/Chess/stockfish.exe
+        core: 4
+        reliability: 0.60
+        options:
+          Threads: 4
+      - name: leela
+        type: tcp
+        host: 192.168.1.60
+        port: 6200
+        reliability: 0.40
+```
+
+Los pesos `reliability` pertenecen exclusivamente a la combinación de evaluaciones. No representan tiempo, cantidad de procesadores ni porcentaje de movimientos. Deben ser números entre cero y uno cuya suma sea uno. El equipo necesita al menos dos miembros, todos de tipo UCI o TCP; no se admiten equipos anidados. Los límites Kmin y Kmax que determinan el reparto global son los del equipo, no los de sus integrantes.
+
+Cuando recibe una lista de movimientos, el equipo los estudia sucesivamente. Para cada uno, inicia en paralelo a todos sus miembros con la misma posición y una única jugada permitida mediante `searchmoves`. El tiempo restante se divide por el número de alternativas aún pendientes. De este modo se busca obtener una evaluación de cada perspectiva antes de pasar al movimiento siguiente.
+
+La fusión es una media ponderada. Si los motores proporcionan las evaluaciones $s_i$ y sus pesos son $r_i$, el resultado es:
+
+$$S(m)=\operatorname{round}\left(\sum_i r_i s_i(m)\right),\qquad \sum_i r_i=1.$$
+
+Supongamos que dos jugadas reciben las siguientes evaluaciones, expresadas en centipeones:
+
+| Jugada | Stockfish (0,60) | Leela (0,40) | Evaluación conjunta |
+|---|---:|---:|---:|
+| A | +80 | +20 | +56 |
+| B | +30 | +110 | +62 |
+
+Stockfish prefiere A, Leela prefiere B y el equipo, con los pesos establecidos, prefiere B. No se trata de una votación por mayoría: importa la magnitud de cada evaluación. Cambiar los pesos puede modificar la elección. La posibilidad de realizar estas experiencias convierte al equipo en una herramienta para investigar el valor relativo de diferentes formas de evaluar una posición.
+
+La combinación exige una puntuación exacta de todos los integrantes para una determinada jugada. Una cota de búsqueda no equivale a una evaluación puntual y, si falta una respuesta, no se calcula una media parcial. Si un integrante pierde su conexión, el equipo se retira como unidad y se restablece conjuntamente. Esto mantiene el significado de los pesos, a costa de reducir la disponibilidad del conjunto ante fallos individuales.
+
+También hay una diferencia entre combinar evaluaciones y combinar probabilidades de victoria. Hive opera sobre puntuaciones UCI: una indicación de mate se convierte internamente en un valor numérico próximo a ±100.000, mientras que la media resultante se expresa como centipeones, nunca como una afirmación de mate forzado. No hay todavía una normalización WDL ni un ajuste estadístico entre escalas de evaluación. Una red neuronal y un motor clásico pueden atribuir significados diferentes al mismo +100. Por ello, la elección de los pesos puede ser tan importante como la elección de los motores.
+
+### Medir la capacidad antes de repartir el trabajo
+
+El proceso de calibración transforma una colección heterogénea de motores en un conjunto de recursos comparables desde la perspectiva operativa de Hive. Cuando se establece una conexión, el coordinador envía una posición testigo y solicita el análisis de una sola jugada. Por defecto se utiliza la posición inicial, el movimiento e2e4, profundidad 3, profundidad de quiescencia 2 y un presupuesto máximo de 3.000 milisegundos. Estos valores pueden reemplazarse en el YAML.
+
+```yaml
+test:
+  fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
+  move: e2e4
+  depth: 3
+  qdepth: 2
+  movetime_ms: 3000
+recalibration_min: 30
+recalibration_max: 60
+```
+
+La medida decisiva es el tiempo transcurrido desde Hive, `wall_test_ms`, obtenido con un reloj monotónico de alta resolución. Incluye el coste de comunicación y del tratamiento de la petición. El programa registra también el tiempo declarado por el motor, los nodos, NPS, evaluación y, cuando están disponibles, las simulaciones MCTS. Sin embargo, no utiliza NPS para ponderar capacidades: un nodo de Monte Carlo no equivale necesariamente a un nodo de una búsqueda alfa-beta.
+
+Un equipo realiza la misma prueba como unidad. Sus miembros estudian e2e4 concurrentemente y la medición comprende el tiempo de la operación conjunta. Así, el coste de exigir varias opiniones queda reflejado en el reparto de trabajo.
+
+Si $T_i$ representa el tiempo de la prueba del recurso i, su capacidad nominal es proporcional a $1/T_i$. Hive comienza asignando los mínimos configurados y distribuye el remanente entre todos los recursos que aún tienen margen hasta su máximo, proporcionalmente a esas capacidades. Cuando alguno alcanza su máximo, el excedente se distribuye de nuevo. El proceso termina cuando la suma de participaciones es uno.
+
+$$K_i\leftarrow K_{min,i},\qquad R=1-\sum_i K_i.$$
+
+$$K_i\leftarrow\min\left(K_{max,i}, K_i+R\frac{1/T_i}{\sum_{j\in A}1/T_j}\right)$$
+
+Aquí A es el conjunto de recursos que todavía pueden recibir trabajo. El remanente se recalcula en cada iteración. Para que exista solución deben cumplirse las siguientes condiciones:
+
+$$0\le K_{min,i}<K_{max,i}\le 1,\qquad \sum_i K_{min,i}\le 1\le\sum_i K_{max,i}.$$
+
+Consideremos tres recursos: A tarda 10 ms, B 20 ms y C 40 ms. A tiene un mínimo de 20 % y un máximo de 45 %; B tiene un mínimo de 10 % y C un mínimo de 10 %. El remanente inicial es 60 %. En una primera distribución se intenta repartir en proporción 4:2:1, pero A alcanza su límite de 45 %. El excedente pasa a B y C en proporción 2:1. El resultado final es A=45 %, B=33,33 % y C=21,67 %.
+
+Para treinta movimientos, las cuotas teóricas son 13,5, 10 y 6,5. Hive toma primero las partes enteras y entrega las jugadas restantes a los mayores residuos fraccionarios, utilizando el nombre del recurso como desempate determinista. Con los nombres A, B y C, el reparto queda en 14, 10 y 6. Esto explica por qué un límite porcentual continuo no siempre puede cumplirse exactamente cuando hay pocas alternativas legales. Incluso un recurso con participación positiva puede quedar sin una jugada.
+
+La prueba testigo es una aproximación a la capacidad, no una medida de fuerza ajedrecística. Un motor puede resolver rápidamente la posición inicial y ser menos eficaz ante una posición táctica compleja. Tampoco existe garantía de que los tiempos medidos por separado se mantengan al ejecutar todos los motores concurrentemente, especialmente si comparten memoria, CPU o GPU. Los límites configurables permiten compensar parcialmente estos efectos y reservar una participación a motores cuya perspectiva se considera valiosa.
+
+### Mantener vigente la calibración
+
+Una colmena puede cambiar mientras está funcionando. Un proceso puede terminar, un equipo remoto puede desconectarse y una computadora puede comenzar a ejecutar otras aplicaciones. Por eso Hive no considera que la medición de arranque sea permanente.
+
+Cuando cambia la composición de recursos, se conserva la medición de quienes permanecen conectados y se mide al que se incorpora o restablece su conexión. El reparto se calcula nuevamente. Una calibración periódica completa, en cambio, vuelve a medir los recursos locales y motores TCP ordinarios secuencialmente, sin interferir con búsquedas activas. Las colmenas remotas descubiertas aportan sus propias mediciones mediante sus anuncios.
+
+El intervalo `recalibration_min` determina cuándo puede comenzar una calibración voluntaria si no existe trabajo pendiente. Si llega una orden de búsqueda durante esa calibración, se cancela la prueba y se recuperan las mediciones anteriores de los recursos aún disponibles. El intervalo `recalibration_max` determina cuándo se debe impedir temporalmente el ingreso de nuevas búsquedas, esperar que concluyan las activas y efectuar una recalibración obligatoria. Con `recalibration_max: -1` solo se calibra durante períodos de inactividad. Los dos intervalos se expresan en minutos.
+
+Este mecanismo permite elegir entre mantener una capacidad estimada más reciente o evitar que las tareas de mantenimiento se interpongan en la utilización de la colmena. El instante de la última calibración completa se actualiza únicamente cuando esta ha finalizado satisfactoriamente.
+
+### Colmenas en cascada: una red de recursos de cálculo
+
+El protocolo UCI tiene una propiedad particularmente útil: una colmena completa puede presentarse ante otra como si fuera un motor convencional. Así, una instalación distribuida puede reunir recursos de distintas máquinas sin exigir que el coordinador principal conozca los ejecutables, pesos neuronales y opciones de todos ellos.
+
+En la versión descrita, la cascada se organiza en dos niveles de Hive: un maestro y uno o varios subordinados. Cada subordinado administra sus motores y equipos, pero no incorpora otras colmenas descubiertas ni reanuncia capacidades ajenas. No es una malla entre iguales ni una jerarquía arbitrariamente profunda. Esta restricción evita ciclos de delegación y el doble cómputo de recursos anunciados.
+
+![Cascada de colmenas](images/06-cascada.png)
+
+*Figura 6. El maestro recibe la posición y distribuye trabajo entre sus recursos propios y los Hive subordinados. Cada subordinado subdivide independientemente los movimientos recibidos.*
+
+La configuración del maestro puede ser tan sencilla como la siguiente:
+
+```yaml
+name: Hive-principal
+node_id: '11111111111111111111111111111111'
+master: true
+listen_ip: '0.0.0.0'
+advertise_ip: '192.168.1.10'
+tcp_port: 6250
+udp_port: 6251
+broadcast: 5
+engines:
+  - name: SF-local
+    type: uci
+    path: C:/Chess/stockfish.exe
+    options:
+      Threads: 4
+    kmin: 0.30
+    kmax: 1.0
+```
+
+En otra computadora se configura un Hive subordinado:
+
+```yaml
+name: Hive-trabajador
+node_id: '22222222222222222222222222222222'
+master: false
+listen_ip: '0.0.0.0'
+advertise_ip: '192.168.1.20'
+tcp_port: 6250
+udp_port: 6251
+broadcast: 5
+engines:
+  - name: SF-remoto
+    type: uci
+    path: /usr/local/bin/stockfish
+    options:
+      Threads: 2
+    kmin: 0.10
+  - name: Sargon-remoto
+    type: tcp
+    host: 192.168.1.30
+    port: 6210
+```
+
+Son configuraciones independientes, no fragmentos que deban concatenarse. Los ejemplos utilizan identificadores ficticios; en una instalación real cada nodo debe tener un UUID hexadecimal único de 32 caracteres. Si se omite `node_id`, Hive genera uno al arrancar; conservarlo en el archivo permite identificar la misma instalación tras un reinicio. El puerto UDP debe coincidir en todos los participantes. El TCP puede coincidir en máquinas diferentes, pero debe ser distinto cuando dos procesos escuchan en la misma dirección de una misma computadora.
+
+El parámetro `advertise_ip` permite seleccionar explícitamente la dirección que los otros nodos deben utilizar para conectarse. Es especialmente útil en computadoras con varias interfaces de red. `listen_ip: 0.0.0.0` significa que Hive escucha en todas las interfaces locales. Debe existir exactamente un maestro por grupo de descubrimiento. Cada Hive debe poder formar una asignación válida con sus recursos configurados al arrancar: el maestro no puede iniciarse vacío confiando exclusivamente en el descubrimiento posterior.
+
+### El protocolo de descubrimiento
+
+La incorporación de una computadora comienza antes de que se le encomiende una jugada. Hive transmite datagramas UDP IPv4 a la dirección de difusión `255.255.255.255`, normalmente en el puerto 6251. Cada anuncio contiene un objeto JSON que identifica al nodo y describe sus recursos. Los anuncios se realizan al iniciar, cuando cambia la capacidad publicada y periódicamente, con un intervalo configurable mediante `broadcast` en minutos.
+
+Un anuncio simplificado de un trabajador tiene esta forma:
+
+```json
+{
+  "protocol": "HIVE",
+  "version": 1,
+  "event": "STARTUP",
+  "node_id": "22222222222222222222222222222222",
+  "boot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "sequence": 1,
+  "name": "Hive-trabajador",
+  "ip": "192.168.1.20",
+  "tcp_port": 6250,
+  "master": false,
+  "engines": [
+    {"name": "SF-remoto", "effective_ms": 12.5},
+    {"name": "Sargon-remoto", "effective_ms": 50.0}
+  ]
+}
+```
+
+Además del identificador persistente del nodo, el anuncio contiene un identificador de arranque (`boot_id`) y un número de secuencia creciente. La pareja de identificadores permite reconocer una nueva ejecución y descartar anuncios duplicados o recibidos fuera de orden. Un nodo ignora sus propios anuncios.
+
+| Evento | Significado |
+|---|---|
+| `STARTUP` | El nodo ha iniciado su servicio y dispone de capacidad calibrada. |
+| `RESPONSE` | Respuesta de los otros nodos a un anuncio de inicio. |
+| `UPDATE` | Cambio en la capacidad publicada o liberación de una conexión de maestro. |
+| `HEARTBEAT` | Renovación periódica del anuncio. |
+| `SHUTDOWN` | Aviso de cierre, cuando puede transmitirse, con lista de capacidades vacía. |
+
+El anuncio UDP sirve para encontrar un recurso, no para enviarle búsquedas. Solamente el maestro inicia una conexión TCP con un subordinado descubierto. En lugar del saludo UCI ordinario, envía `uci (master)` como primer comando no vacío. El trabajador reserva esa sesión como su enlace de coordinación y devuelve las identificaciones UCI, entre ellas `HiveNodeID`, que el maestro compara con el identificador anunciado. Finalmente se intercambian `isready` y `readyok`.
+
+![Secuencia de incorporación](images/07-descubrimiento.png)
+
+*Figura 7. El descubrimiento usa UDP; la conexión, la identificación y las búsquedas utilizan TCP y comandos UCI.*
+
+Un subordinado rechaza un segundo enlace de maestro mientras mantiene uno activo. Los maestros no se incorporan entre sí, y los subordinados no toman la iniciativa de conectar con otros subordinados. Un conflicto de dos maestros se informa, pero el protocolo no elige automáticamente un líder. La exclusividad se refiere al enlace maestro: un cliente UCI ordinario puede seguir utilizando el servicio según la disponibilidad de sus recursos. Los enlaces entre Hive deben surgir del descubrimiento; la detección de `HiveNodeID` impide incorporarlos como motores TCP estáticos ordinarios.
+
+Los anuncios actualizan la capacidad de un nodo conocido sin obligar a abrir una nueva conexión. Si se pierde el TCP, su capacidad se retira del conjunto utilizable; un nuevo anuncio puede facilitar la reincorporación. El nombre anunciado se emplea en la telemetría, mientras que el identificador interno mantiene la identidad del recurso aunque cambie su nombre visible. El protocolo está pensado para redes locales de confianza: no incluye autenticación criptográfica y la difusión IPv4 normalmente no atraviesa routers. Los puertos correspondientes deben estar habilitados en los cortafuegos de la red local.
+
+### Cómo se anuncia la capacidad de una colmena
+
+La integración de recursos remotos no necesita repetir las pruebas de sus motores. Cada trabajador conoce los tiempos testigo y las participaciones que determinó su propio optimizador. A partir de ellos construye una representación compacta de su capacidad nominal.
+
+Sea $T_i$ el tiempo de calibración de un recurso del trabajador y $K_i$ su participación local, calculada con sus propios mínimos y máximos. Hive define:
+
+$$C=\sum_i\frac{1}{T_i},\qquad T_{ef,i}=\frac{1}{K_i C}.$$
+
+Los tiempos efectivos no son nuevos tiempos medidos. Son una transformación algebraica que incorpora la política de reparto local y conserva la suma de capacidades. Cuando $K_i=0$, se anuncia `null` y esa contribución se interpreta como capacidad nula. El maestro obtiene una sola capacidad para el trabajador:
+
+$$C_{remoto}=\sum_{i:K_i>0}\frac{1}{T_{ef,i}},\qquad T_{remoto}=\frac{1}{C_{remoto}}.$$
+
+Por ejemplo, si dos motores tardan 10 y 40 ms, su capacidad total nominal es 0,125 ms⁻¹. Si los límites locales establecen participaciones de 0,64 y 0,36, los tiempos efectivos serán 12,5 y aproximadamente 22,22 ms. El tiempo equivalente de la colmena será 8 ms. La suma de capacidades se conserva, aunque cambia la manera en que el trabajador reparte internamente los movimientos.
+
+El maestro incorpora ese nodo como un recurso único con Kmin=0 y Kmax=1. Sus límites locales continúan siendo respetados por el optimizador global. Si el maestro dispone de un motor propio cuyo tiempo testigo es 20 ms, sin otros límites el reparto sería aproximadamente 28,57 % para el motor local y 71,43 % para el trabajador. Si se exige al local un mínimo del 30 %, el algoritmo parte de ese 30 % y distribuye el 70 % restante proporcionalmente: el resultado pasa a 50 % y 50 %. El trabajador subdividirá las jugadas que reciba según sus propias participaciones.
+
+Esta representación no implica que el rendimiento físico sea exactamente aditivo. Es una medida nominal que permite integrar capacidades sin transmitir detalles de cada búsqueda ni realizar una segunda calibración sobre los recursos del subordinado. El tráfico de coordinación permanece pequeño frente al cálculo realizado en cada máquina.
+
+### El recorrido de una búsqueda completa
+
+Cuando el cliente envía `position`, Hive conserva la posición y verifica las alternativas legales mediante su representación del tablero. Una orden `go` inicia una sesión de búsqueda. El cliente también puede restringir explícitamente la lista mediante `searchmoves`, lo que permite que una colmena subordinada trabaje solamente sobre las alternativas asignadas por su maestro.
+
+La sesión reserva los recursos disponibles y obtiene sus participaciones. Si otra sesión tiene recursos ocupados, Hive puede calcular un reparto temporal sobre el subconjunto libre, siempre que los límites lo permitan. También puede crear instancias locales adicionales independientes cuando existe contención; esas instancias utilizan los límites por defecto y pasan por su propia calibración. No se mezclan comandos de búsquedas diferentes sobre una misma conexión UCI.
+
+El reparto entero se realiza por mayores residuos y las jugadas se intercalan entre los recursos según sus cuotas, en lugar de asignar bloques contiguos. Cada motor recibe su posición y un comando como:
+
+```text
+position startpos
+go depth 8 movetime 1500 searchmoves e2e4 g1f3
+```
+
+Si el destinatario es otro Hive, este repite el mismo procedimiento sobre las dos jugadas recibidas. Si el destinatario es un equipo, se efectúan dos evaluaciones conjuntas sucesivas. En todos los casos, las búsquedas de recursos independientes se ejecutan concurrentemente.
+
+Hive recoge las líneas `info` que contienen una evaluación, profundidad y variante principal. Conserva las evaluaciones utilizables de las jugadas asignadas y prefiere las puntuaciones exactas frente a las cotas de búsqueda. Cuando solo existen cotas, la selección es provisional. Elige el máximo de la puntuación numérica, considerando el punto de vista del bando al turno, y devuelve una línea `info` consolidada y `bestmove`. Los mates de un motor individual se ordenan mediante valores extremos, favoreciendo el mate favorable más corto y retrasando el desfavorable. La ponderación de `reliability` ocurre dentro de equipos; Hive no multiplica la puntuación de una jugada por la cuota computacional K del motor que la analizó.
+
+Hay un detalle importante: la lista de jugadas asignadas no garantiza que un motor convencional devuelva una evaluación separada para cada una. Depende de las líneas `info` que produzca, por ejemplo con MultiPV si se configura y el motor lo soporta. Hive compara las evaluaciones que efectivamente recibe. El equipo evita esta ambigüedad solicitando una única alternativa por operación.
+
+### El control del tiempo y la operación
+
+Una organización distribuida tiene que respetar el mismo reloj que un motor individual. Hive admite `go depth`, `go movetime`, `go searchmoves`, los campos `wtime`, `btime`, `winc`, `binc`, `movestogo` y la extensión `qdepth`. Esta última también puede configurarse mediante la opción UCI `QDepth` por sesión; solo se transmite a motores que anuncian esa capacidad. Los parámetros de profundidad y tiempo de una orden pueden reducir los límites establecidos en el archivo de configuración.
+
+Cuando recibe el tiempo restante del reloj, estima un presupuesto utilizando el horizonte de movimientos pendientes (30 si no se especifica) y tres cuartos del incremento. Si hay `movetime` explícito, utiliza ese presupuesto en vez de la estimación, siempre sujeto a los límites. Mantiene además una reserva de seguridad para transporte y entrega de la respuesta: entre 10 y 250 ms según el tiempo restante. La fecha límite asociada al reloj incluye la espera por recursos. Sin información de reloj, la espera por un motor TCP ocupado puede extenderse más allá del tiempo de búsqueda solicitado; el presupuesto comienza al adquirir el recurso.
+
+Ante `stop` o vencimiento de una búsqueda, se interrumpen los trabajadores pendientes y se intenta recuperar la respuesta mediante el diálogo `stop`, `bestmove`, `isready`, `readyok`. Si una transacción no puede resincronizarse, se descarta el transporte para impedir que una respuesta tardía se confunda con la jugada siguiente. Las evaluaciones ya recibidas pueden utilizarse; cuando ninguna es válida, Hive devuelve `bestmove 0000` en lugar de inventar una jugada analizada. La pérdida de un trabajador no provoca en esta versión una redistribución automática de todas sus ramas durante la misma búsqueda. La composición se actualiza para las siguientes asignaciones.
+
+Los principales controles generales del archivo YAML son:
+
+| Parámetro | Valor por defecto del código | Función |
+|---|---:|---|
+| `name` | Hive | Nombre anunciado por el nodo. |
+| `node_id` | UUID generado | Identidad persistente si se especifica. |
+| `master` | false | Habilita la incorporación de subordinados descubiertos. |
+| `listen_ip` | 0.0.0.0 | Interfaces donde escucha TCP. |
+| `tcp_port` | 6250 | Puerto UCI por TCP. |
+| `udp_port` | 6251 | Puerto común de descubrimiento; alias `broadcast_port`. |
+| `advertise_ip` | Automática | Dirección IPv4 publicada. |
+| `broadcast` | 5 | Intervalo de anuncios periódicos, en minutos; número positivo. |
+| `depth` | 8 | Profundidad máxima general. |
+| `qdepth` | 2 | Profundidad de quiescencia solicitada. |
+| `timeout_ms` | 15000 | Presupuesto máximo de búsqueda, en ms. |
+| `search_grace_s` | 1,5 | Margen de espera de respuestas, sujeto al reloj. |
+| `retry_seconds` | 5 | Intervalo de reintento de conexiones y mantenimiento. |
+| `connect_timeout_s` | 3 | Límite de establecimiento TCP, en segundos. |
+| `handshake_timeout_s` | 5 | Límite del diálogo inicial UCI, en segundos. |
+| `recalibration_min` | 30 | Intervalo mínimo de recalibración voluntaria, en minutos. |
+| `recalibration_max` | 60 | Umbral obligatorio, en minutos; -1 lo desactiva. |
+| `verbose` | 1 | Nivel de telemetría. |
+| `test` | Posición inicial, e2e4 | Parámetros de la prueba testigo. |
+| `engines` | Lista vacía | Recursos; debe configurarse un conjunto viable para arrancar. |
+
+Los valores presentes en un YAML particular pueden diferir de estos valores por defecto. Algunos campos de configuraciones antiguas, como `hive_network`, `broadcast_seconds` y `max_hive_probe_jobs`, permanecen reconocidos pero ya no gobiernan el descubrimiento ni la calibración de colmenas remotas. En particular, `broadcast` ya no es un booleano.
+
+Desde la raíz de Akkad, una instalación Python con las dependencias del proyecto permite iniciar el coordinador con:
+
+```bash
+python -m pip install -r hive/requirements.txt
+python hive/src/hive.py --hive hive/etc/hive_mombee.yml --verbose 1
+```
+
+Se deben adaptar los ejecutables, argumentos y direcciones del archivo a cada máquina. El programa ofrece simultáneamente UCI por entrada/salida estándar y un servicio TCP. Con `--verbose 0` se preserva la conversación UCI sin telemetría rutinaria; el nivel 1 proporciona resúmenes de conexiones, asignaciones y calibraciones, y el nivel 2 permite observar el detalle del protocolo, incluidos los anuncios JSON. Los símbolos 📡, ⚖️ y 🕛 permiten reconocer respectivamente anuncios, participaciones calculadas y recalibraciones. La telemetría ayuda a distinguir una colmena que dispone de pocos recursos de otra que los posee pero no consigue emplearlos eficazmente.
+
+### Una arquitectura para experimentar con la cooperación
+
+La implementación permite modificar por separado tres aspectos del sistema: qué recursos participan, qué fracción del problema se confía a cada uno y qué influencia tienen las opiniones cuando se decide estudiar una alternativa conjuntamente. El descubrimiento añade una cuarta dimensión: la composición de la organización puede cambiar sin reconstruir el motor.
+
+Esta separación convierte a Hive en un instrumento experimental. Se puede comparar una colmena homogénea de varios Stockfish con otra que incorpore redes neuronales y búsqueda de Monte Carlo; estudiar el efecto de reservar movimientos a un motor pequeño; variar la confianza de un equipo sin cambiar su participación global; o incorporar una computadora y medir cuánto contribuye realmente al rendimiento. El objetivo no es maximizar indiscriminadamente el número de motores, sino descubrir qué organización produce mejores decisiones bajo un presupuesto dado de tiempo y recursos.
+
+La contrapartida es que la arquitectura introduce costes nuevos: comunicación, esperas, competencia por hardware, sensibilidad a los parámetros de calibración y discrepancias en las escalas de evaluación. Estos costes no desaparecen al aumentar el número de participantes. Precisamente por ello los mecanismos de control son parte esencial del diseño. La inteligencia distribuida no consiste solamente en disponer de más capacidad, sino en decidir cuándo conviene repartirla, cuándo conviene reunirla y cómo interpretar sus resultados.
 
 <div style="page-break-after: always;"></div>
 
-# CAP 16 Evaluación
+# CAP 18 Evaluación
 
 Está claro que la plataforma *Sargón-NNUE* provee la flexibilidad necesaria para
 explorar y experimentar en las distintas etapas de formación de un jugador automatizado
@@ -14838,7 +15433,7 @@ Ese protocolo es implementado por otro *adapter/proxy* denominado *fics-uci.py* 
 
 <div style="page-break-after: always;"></div>
 
-# CAP 17 Portabilidad
+# CAP 19 Portabilidad
 
 El ambiente *Sargon-NNUE* opera como una *nursery* donde se evalúan algoritmos, principalmente en forma relativa entre si.
 
@@ -16443,7 +17038,7 @@ Puesto a competir en la plataforma *lichess.org* alcanza una performance promedi
 
 <div style="page-break-after: always;"></div>
 
-# CAP 18 Entrenamiento
+# CAP 20 Entrenamiento
 
 
 - **AlphaZero-X86:** ejecutable C++ del proyecto Akkad que recibe red y backend. El nombre es histórico: la configuración también contiene rutas Debian. No se debe suponer compatibilidad binaria entre plataformas.
@@ -17019,20 +17614,21 @@ También se incluyen versiones vectoriales `.svg` de las cuatro figuras y `picoS
 
 <div style="page-break-after: always;"></div>
 
-# CAP 19 Infraestructura
+# CAP 21 Infraestructura
 
 
 ## Challenger
 
-## Bridges
+## Bridges UCI
 
-### lichess-bot
+## lichess-bot
 
-### fics-uci
-#### fics-stat
+## fics-uci
+
+### fics-stat
 
 
-# Apéndice A Plataforma Sargon-NNUE
+# Apéndice A Plataforma Akkad
 
 Descripción de arquitectura
 
