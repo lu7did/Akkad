@@ -1,0 +1,6 @@
+{
+  "providers": [
+    {"type": "stockfish", "engine": "stockfish", "depth": 8, "timeout": 1000, "latency": 0, "throttle": 0}
+  ],
+  "k": 5
+}

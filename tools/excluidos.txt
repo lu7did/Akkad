@@ -4,6 +4,13 @@
 Sargon-NNUE
 fics-uci/data
 hive/data
+minimind/assets
+minimind/archive
+minimind/tools/train/binpack
+nanoGPT/assets
+nanoGPT/data
+nanoGPT/tools/train/binpack
+nanoGPT/tools/train/upstream
 nurse/bullet
 picoBit/assets
 picoBit/data

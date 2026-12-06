@@ -1,0 +1,267 @@
+{
+  "version": "0.1.11",
+  "dataset": "C:\\Users\\pedro\\github\\Bobby\\Akkad\\minimind\\assets\\lichess.jsonl",
+  "dataset_sha256": "52de14ef098f33fff0785681f681c09128fa16da2829b8c7408757313c59d902",
+  "dataset_records": 23998699,
+  "seed": 42,
+  "data": {
+    "sample_records": 4096,
+    "distinct_fens": 3898,
+    "duplicate_record_fraction": 0.04833984375,
+    "empirical_fen_entropy_bits": 11.819058835608672,
+    "move_entropy_bits": 9.357469778839254,
+    "empirical_conditional_move_entropy_bits": 0.06028480521865793,
+    "repeated_fen_records": 260,
+    "conditional_entropy_repeated_only_bits": 0.9497175468293187,
+    "mean_square_entropy_bits": 1.3942164079333217,
+    "square_entropies_bits": [
+      1.1207438197442943,
+      1.1143996163714818,
+      1.4688392882166401,
+      1.4714008279351156,
+      1.4957309400417973,
+      1.6373918244183607,
+      1.4470910961306631,
+      1.138259422837622,
+      1.293663213734761,
+      1.6225372616396974,
+      1.469921376504475,
+      1.7043658524383454,
+      1.80330000652096,
+      1.3954766467119346,
+      1.7880821135877518,
+      1.3232469766037034,
+      1.1838008234600592,
+      1.240182755481643,
+      1.6420208362716449,
+      1.441949074729364,
+      1.605189184517718,
+      1.7502711384381102,
+      1.3617221032521314,
+      1.0703339450544072,
+      1.1165625765203375,
+      1.1572447880222896,
+      1.5268728413899244,
+      1.8031869980743183,
+      1.782439629422468,
+      1.1917154332937445,
+      1.0417517480138252,
+      0.9580952601607277,
+      1.065792576001194,
+      1.1388668393474255,
+      1.597068914241333,
+      1.9059989535516226,
+      1.7575313853657528,
+      1.3124864219254333,
+      0.9409091051147241,
+      0.9471654820010341,
+      0.9717951923889776,
+      1.2766941834514391,
+      1.7364934712152953,
+      1.340374531874265,
+      1.4796787110470448,
+      1.782984268417459,
+      1.3680732800421251,
+      0.9985585374109311,
+      1.2369820245352838,
+      1.4846935731515016,
+      1.455619717240123,
+      1.4743354968338749,
+      1.638946754261037,
+      1.441976507029318,
+      1.702290444350889,
+      1.328721519464484,
+      1.1226323318810703,
+      1.049452093675172,
+      1.4266503917021136,
+      1.5419699794636963,
+      1.438650230631115,
+      1.5719147506935474,
+      1.4376199152784142,
+      1.0891331046045798
+    ],
+    "material_phase_counts": {
+      "high_material": 2290,
+      "low_material": 743,
+      "intermediate_material": 1063
+    },
+    "mean_legal_moves": 31.362548828125,
+    "board_onehot_pca95_dimensions": 235,
+    "board_onehot_features": 832,
+    "warning": "Empirical conditional entropy is downward biased for rare FENs; PCA describes board features, not minimal model size."
+  },
+  "candidates": [
+    {
+      "dim": 768,
+      "layers": 12,
+      "parameters": 88571904,
+      "formula_parameters": 88571904,
+      "ff_dim": 2432,
+      "fp32_weights_bytes": 354287616,
+      "adamw_fp32_structural_bytes": 1417150464,
+      "approx_forward_flops_per_prefix": 12957231960.626953,
+      "mean_prefix_tokens": 72.6142578125,
+      "forward_batch": 8,
+      "forward_batch_ms": 173.01760000797609,
+      "prefixes_per_second": 46.238070575659364,
+      "peak_allocated_bytes_forward_and_backward": 731099136,
+      "ranks": [
+        {
+          "layer": "embedding",
+          "effective_rank": 0.0,
+          "rank_ceiling": 768,
+          "relative_effective_rank": 0.0
+        },
+        {
+          "layer": "block_1",
+          "effective_rank": 71.14453501433707,
+          "rank_ceiling": 768,
+          "relative_effective_rank": 0.09263611329991805
+        },
+        {
+          "layer": "block_2",
+          "effective_rank": 123.2463533597628,
+          "rank_ceiling": 768,
+          "relative_effective_rank": 0.1604770226038578
+        },
+        {
+          "layer": "block_3",
+          "effective_rank": 138.99378645912455,
+          "rank_ceiling": 768,
+          "relative_effective_rank": 0.18098149278531842
+        },
+        {
+          "layer": "block_4",
+          "effective_rank": 141.7631394398509,
+          "rank_ceiling": 768,
+          "relative_effective_rank": 0.1845874211456392
+        },
+        {
+          "layer": "block_5",
+          "effective_rank": 143.6551039091929,
+          "rank_ceiling": 768,
+          "relative_effective_rank": 0.18705091654842823
+        },
+        {
+          "layer": "block_6",
+          "effective_rank": 145.6101117107999,
+          "rank_ceiling": 768,
+          "relative_effective_rank": 0.1895964996234374
+        },
+        {
+          "layer": "block_7",
+          "effective_rank": 144.39502920071484,
+          "rank_ceiling": 768,
+          "relative_effective_rank": 0.1880143609384308
+        },
+        {
+          "layer": "block_8",
+          "effective_rank": 145.17067224362796,
+          "rank_ceiling": 768,
+          "relative_effective_rank": 0.1890243128172239
+        },
+        {
+          "layer": "block_9",
+          "effective_rank": 146.07259598482014,
+          "rank_ceiling": 768,
+          "relative_effective_rank": 0.1901986926885679
+        },
+        {
+          "layer": "block_10",
+          "effective_rank": 145.8266801508402,
+          "rank_ceiling": 768,
+          "relative_effective_rank": 0.18987848977973984
+        },
+        {
+          "layer": "block_11",
+          "effective_rank": 144.6172294891278,
+          "rank_ceiling": 768,
+          "relative_effective_rank": 0.18830368423063515
+        },
+        {
+          "layer": "block_12",
+          "effective_rank": 144.80964328642025,
+          "rank_ceiling": 768,
+          "relative_effective_rank": 0.18855422302919303
+        },
+        {
+          "layer": "final_norm",
+          "effective_rank": 144.62281710574808,
+          "rank_ceiling": 768,
+          "relative_effective_rank": 0.1883109597731095
+        }
+      ],
+      "initial_sft_loss": 4.563661575317383,
+      "gradient_flow": [
+        {
+          "layer": 1,
+          "gradient_l2": 37.44200782347326,
+          "gradient_to_weight_l2": 0.5474741981094202
+        },
+        {
+          "layer": 2,
+          "gradient_l2": 21.86864560686302,
+          "gradient_to_weight_l2": 0.31976279543149555
+        },
+        {
+          "layer": 3,
+          "gradient_l2": 16.165405074863074,
+          "gradient_to_weight_l2": 0.23643986941729633
+        },
+        {
+          "layer": 4,
+          "gradient_l2": 12.987934562279566,
+          "gradient_to_weight_l2": 0.18987781538347823
+        },
+        {
+          "layer": 5,
+          "gradient_l2": 10.913385562010472,
+          "gradient_to_weight_l2": 0.1595867013829418
+        },
+        {
+          "layer": 6,
+          "gradient_l2": 9.635122758963877,
+          "gradient_to_weight_l2": 0.14089342476514277
+        },
+        {
+          "layer": 7,
+          "gradient_l2": 8.57961201524483,
+          "gradient_to_weight_l2": 0.12542346222110884
+        },
+        {
+          "layer": 8,
+          "gradient_l2": 7.589509780362283,
+          "gradient_to_weight_l2": 0.11094418726466634
+        },
+        {
+          "layer": 9,
+          "gradient_l2": 7.014401888231618,
+          "gradient_to_weight_l2": 0.10254961875980098
+        },
+        {
+          "layer": 10,
+          "gradient_l2": 6.6779707640988795,
+          "gradient_to_weight_l2": 0.09763009386282775
+        },
+        {
+          "layer": 11,
+          "gradient_l2": 6.005612766987776,
+          "gradient_to_weight_l2": 0.08782747874316991
+        },
+        {
+          "layer": 12,
+          "gradient_l2": 5.699897372760285,
+          "gradient_to_weight_l2": 0.0833366932306994
+        }
+      ],
+      "jacobian_transpose_random_unit_logit_probe_l2": 39.04407501220703,
+      "seed": 42,
+      "device": "xpu"
+    }
+  ],
+  "limitations": [
+    "No training or optimizer steps; random initialization diagnostics are not Elo or capacity bounds.",
+    "Latency measures batched prefix forward only, not UCI legal ranking.",
+    "FLOPs are approximate dense causal forward; memory excludes optimizer in measured peak."
+  ]
+}

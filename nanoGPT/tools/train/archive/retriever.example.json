@@ -1,0 +1,9 @@
+{
+  "k": 5,
+  "providers": [
+    {"type": "chess-api", "url": "https://chess-api.com/v1", "key_env": "CHESS_API_KEY", "depth": 18, "thinking_time": 100, "timeout": 800, "latency": 2000, "throttle": 60000},
+    {"type": "stockfish-online", "url": "https://stockfish.online/api/s/v2.php", "key_env": "STOCKFISH_ONLINE_KEY", "depth": 15, "timeout": 800, "latency": 3000, "throttle": 60000},
+    {"type": "stockfish", "engine": "stockfish", "depth": 8, "timeout": 800, "latency": 0, "throttle": 0},
+    {"type": "sargon-plus", "network": "../../picoSargon/ARM/assets/bashful.bin", "depth": 4, "qdepth": 2, "timeout": 1000, "latency": 0, "throttle": 0}
+  ]
+}

@@ -97,6 +97,10 @@ class Nurse:
             requested=int(tokens[idx+1])
             if requested<1:raise ValueError('go movetime debe ser positivo')
         budget=min(requested,self.tmax)
+        # An explicitly configured local UCI Depth is a ceiling, just like tmax.
+        # No default depth is imposed; nurse and external retain their contracts.
+        configured_depth=self.cfg.get('Depth') if self.cfg['_type']=='uci' else None
+        effective_depth=configured_depth
         # Keep compatible deterministic limits; strip every time-control option.
         kept=['go']; i=1
         with_value={'movetime','wtime','btime','winc','binc','movestogo','depth','nodes','mate'}
@@ -105,7 +109,11 @@ class Nurse:
             token=tokens[i].lower()
             if token in with_value:
                 if i+1>=len(tokens):raise ValueError(f'go {token} sin valor')
-                if token in preserve:kept.extend([token,tokens[i+1]])
+                if token=='depth' and configured_depth is not None:
+                    requested_depth=int(tokens[i+1])
+                    if requested_depth<1:raise ValueError('go depth debe ser positivo')
+                    effective_depth=min(effective_depth,requested_depth)
+                elif token in preserve:kept.extend([token,tokens[i+1]])
                 i+=2
             elif token in ('infinite','ponder'):
                 i+=1
@@ -114,10 +122,14 @@ class Nurse:
                 kept.extend(tokens[i:]);break
             else:
                 raise ValueError(f'parámetro go no soportado: {token}')
-        # When searchmoves exists, insert movetime before it.
+        limits=[]
+        if effective_depth is not None:limits.extend(['depth',str(effective_depth)])
+        limits.extend(['movetime',str(budget)])
+        # searchmoves consumes the rest of the command in the existing parser.
+        # Insert both limits before the list, never among its moves.
         if 'searchmoves' in kept:
-            kept[kept.index('searchmoves'):kept.index('searchmoves')]=['movetime',str(budget)]
-        else:kept+=['movetime',str(budget)]
+            idx=kept.index('searchmoves');kept[idx:idx]=limits
+        else:kept+=limits
         return ' '.join(kept),budget
 
     def _search_worker(self,go):
@@ -291,6 +303,9 @@ def main(argv=None):
                 if '=' not in token:raise ValueError('--arg exige KEY=VALUE')
                 k,v=token.split('=',1);user[k]=v
             nurse.cfg['arguments']=user
+        if nurse.cfg['_type']=='uci' and a.depth is not None:
+            if a.depth<1:raise ValueError('--depth debe ser >0')
+            nurse.cfg['Depth']=a.depth
         if a.timeout is not None:
             if a.timeout < 1:raise ValueError('--timeout debe ser >0')
             nurse.timeout=a.timeout/1000;nurse.cfg['timeout']=a.timeout

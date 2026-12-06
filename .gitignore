@@ -1,3 +1,11 @@
+.\minimind/assets
+.\minimind/archive
+.\minimind/tools/train/binpack
+.\nanoGPT/assets
+.\nanoGPT/data
+.\nanoGPT/tools/train/binpack
+.\nanoGPT/tools/train/upstream
+.\nurse/bullet
 .\picoAlpha\assets
 .\picoGen\assets
 .\Sargon-NNUE\data\pb\*

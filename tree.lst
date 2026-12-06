@@ -1,4 +1,4 @@
-﻿📁 C:\Users\pedro\github\bobby\akkad
+📁 C:\Users\pedro\github\bobby\akkad
 ├── 📁 .vscode
 ├── 📁 AlphaZero
 │   ├── 📁 debian
@@ -34,7 +34,6 @@
 │       └── 📁 images
 ├── 📁 fics-uci
 │   ├── 📁 __pycache__
-│   ├── 📁 data
 │   ├── 📁 docs
 │   ├── 📁 etc
 │   ├── 📁 src
@@ -45,7 +44,6 @@
 │       ├── 📁 macOS
 │       └── 📁 ps
 ├── 📁 hive
-│   ├── 📁 data
 │   ├── 📁 docs
 │   ├── 📁 etc
 │   ├── 📁 src
@@ -55,6 +53,201 @@
 │       ├── 📁 bash
 │       ├── 📁 macOS
 │       └── 📁 ps
+├── 📁 minimind
+│   ├── 📁 __pycache__
+│   ├── 📁 archive
+│   │   └── 📁 KinGPT_v0.1.27
+│   ├── 📁 assets
+│   │   ├── 📁 checkpoints
+│   │   │   ├── 📁 rag
+│   │   │   └── 📁 rag_residual
+│   │   ├── 📁 checkpoints_sft
+│   │   ├── 📁 chess_tokenizer
+│   │   ├── 📁 kingpt
+│   │   │   └── 📁 __pycache__
+│   │   └── 📁 rag_tokenizer
+│   ├── 📁 data
+│   ├── 📁 docs
+│   ├── 📁 etc
+│   ├── 📁 src
+│   │   └── 📁 __pycache__
+│   ├── 📁 test
+│   └── 📁 tools
+│       ├── 📁 ps
+│       └── 📁 train
+│           ├── 📁 __pycache__
+│           ├── 📁 archive
+│           └── 📁 binpack
+│               ├── 📁 src
+│               └── 📁 target
+│                   └── 📁 release
+│                       ├── 📁 build
+│                       │   ├── 📁 arrayvec
+│                       │   │   └── 📁 c814add44b347cc6
+│                       │   │       ├── 📁 fingerprint
+│                       │   │       └── 📁 out
+│                       │   ├── 📁 bitflags
+│                       │   │   └── 📁 8b76d270d737c6b7
+│                       │   │       ├── 📁 fingerprint
+│                       │   │       └── 📁 out
+│                       │   ├── 📁 minimind-binpack
+│                       │   │   └── 📁 924e16f1ad0406d2
+│                       │   │       ├── 📁 fingerprint
+│                       │   │       └── 📁 out
+│                       │   ├── 📁 proc-macro2
+│                       │   │   ├── 📁 c278c3a741a7854d
+│                       │   │   │   ├── 📁 fingerprint
+│                       │   │   │   └── 📁 out
+│                       │   │   ├── 📁 d256028f1865a6b2
+│                       │   │   │   ├── 📁 fingerprint
+│                       │   │   │   ├── 📁 out
+│                       │   │   │   └── 📁 run
+│                       │   │   └── 📁 ed9bdbb912e509fc
+│                       │   │       ├── 📁 fingerprint
+│                       │   │       └── 📁 out
+│                       │   ├── 📁 quote
+│                       │   │   ├── 📁 30643b0b28dc3e24
+│                       │   │   │   ├── 📁 fingerprint
+│                       │   │   │   └── 📁 out
+│                       │   │   ├── 📁 4298ac224c801aea
+│                       │   │   │   ├── 📁 fingerprint
+│                       │   │   │   ├── 📁 out
+│                       │   │   │   └── 📁 run
+│                       │   │   └── 📁 68f1d0bb6090dcc2
+│                       │   │       ├── 📁 fingerprint
+│                       │   │       └── 📁 out
+│                       │   ├── 📁 raw-cpuid
+│                       │   │   └── 📁 2b1706d667f4b164
+│                       │   │       ├── 📁 fingerprint
+│                       │   │       └── 📁 out
+│                       │   ├── 📁 sfbinpack
+│                       │   │   └── 📁 fc0ad22882f76be0
+│                       │   │       ├── 📁 fingerprint
+│                       │   │       └── 📁 out
+│                       │   ├── 📁 syn
+│                       │   │   └── 📁 ff9bfe7ef08986c3
+│                       │   │       ├── 📁 fingerprint
+│                       │   │       └── 📁 out
+│                       │   ├── 📁 thiserror
+│                       │   │   ├── 📁 32510b07d99145f6
+│                       │   │   │   ├── 📁 fingerprint
+│                       │   │   │   └── 📁 out
+│                       │   │   ├── 📁 9196edfad0240443
+│                       │   │   │   ├── 📁 fingerprint
+│                       │   │   │   ├── 📁 out
+│                       │   │   │   └── 📁 run
+│                       │   │   └── 📁 ccc12a49e281ed98
+│                       │   │       ├── 📁 fingerprint
+│                       │   │       └── 📁 out
+│                       │   ├── 📁 thiserror-impl
+│                       │   │   └── 📁 a11e575c1eeb6783
+│                       │   │       ├── 📁 fingerprint
+│                       │   │       └── 📁 out
+│                       │   └── 📁 unicode-ident
+│                       │       └── 📁 17833c1276f0efc8
+│                       │           ├── 📁 fingerprint
+│                       │           └── 📁 out
+│                       ├── 📁 examples
+│                       └── 📁 incremental
+├── 📁 nanoGPT
+│   ├── 📁 archive
+│   ├── 📁 assets
+│   │   ├── 📁 chimera
+│   │   └── 📁 kraken
+│   │       └── 📁 checkpoints
+│   ├── 📁 data
+│   │   ├── 📁 kraken_build
+│   │   │   └── 📁 release
+│   │   │       ├── 📁 build
+│   │   │       │   ├── 📁 arrayvec
+│   │   │       │   │   └── 📁 c814add44b347cc6
+│   │   │       │   │       ├── 📁 fingerprint
+│   │   │       │   │       └── 📁 out
+│   │   │       │   ├── 📁 bitflags
+│   │   │       │   │   └── 📁 8b76d270d737c6b7
+│   │   │       │   │       ├── 📁 fingerprint
+│   │   │       │   │       └── 📁 out
+│   │   │       │   ├── 📁 kraken-binpack
+│   │   │       │   │   └── 📁 b4ac0f04ad58a1ba
+│   │   │       │   │       ├── 📁 fingerprint
+│   │   │       │   │       └── 📁 out
+│   │   │       │   ├── 📁 proc-macro2
+│   │   │       │   │   ├── 📁 c278c3a741a7854d
+│   │   │       │   │   │   ├── 📁 fingerprint
+│   │   │       │   │   │   └── 📁 out
+│   │   │       │   │   ├── 📁 d256028f1865a6b2
+│   │   │       │   │   │   ├── 📁 fingerprint
+│   │   │       │   │   │   ├── 📁 out
+│   │   │       │   │   │   └── 📁 run
+│   │   │       │   │   └── 📁 ed9bdbb912e509fc
+│   │   │       │   │       ├── 📁 fingerprint
+│   │   │       │   │       └── 📁 out
+│   │   │       │   ├── 📁 quote
+│   │   │       │   │   ├── 📁 30643b0b28dc3e24
+│   │   │       │   │   │   ├── 📁 fingerprint
+│   │   │       │   │   │   └── 📁 out
+│   │   │       │   │   ├── 📁 4298ac224c801aea
+│   │   │       │   │   │   ├── 📁 fingerprint
+│   │   │       │   │   │   ├── 📁 out
+│   │   │       │   │   │   └── 📁 run
+│   │   │       │   │   └── 📁 68f1d0bb6090dcc2
+│   │   │       │   │       ├── 📁 fingerprint
+│   │   │       │   │       └── 📁 out
+│   │   │       │   ├── 📁 raw-cpuid
+│   │   │       │   │   └── 📁 2b1706d667f4b164
+│   │   │       │   │       ├── 📁 fingerprint
+│   │   │       │   │       └── 📁 out
+│   │   │       │   ├── 📁 sfbinpack
+│   │   │       │   │   └── 📁 fc0ad22882f76be0
+│   │   │       │   │       ├── 📁 fingerprint
+│   │   │       │   │       └── 📁 out
+│   │   │       │   ├── 📁 syn
+│   │   │       │   │   └── 📁 ff9bfe7ef08986c3
+│   │   │       │   │       ├── 📁 fingerprint
+│   │   │       │   │       └── 📁 out
+│   │   │       │   ├── 📁 thiserror
+│   │   │       │   │   ├── 📁 32510b07d99145f6
+│   │   │       │   │   │   ├── 📁 fingerprint
+│   │   │       │   │   │   └── 📁 out
+│   │   │       │   │   ├── 📁 9196edfad0240443
+│   │   │       │   │   │   ├── 📁 fingerprint
+│   │   │       │   │   │   ├── 📁 out
+│   │   │       │   │   │   └── 📁 run
+│   │   │       │   │   └── 📁 ccc12a49e281ed98
+│   │   │       │   │       ├── 📁 fingerprint
+│   │   │       │   │       └── 📁 out
+│   │   │       │   ├── 📁 thiserror-impl
+│   │   │       │   │   └── 📁 a11e575c1eeb6783
+│   │   │       │   │       ├── 📁 fingerprint
+│   │   │       │   │       └── 📁 out
+│   │   │       │   └── 📁 unicode-ident
+│   │   │       │       └── 📁 17833c1276f0efc8
+│   │   │       │           ├── 📁 fingerprint
+│   │   │       │           └── 📁 out
+│   │   │       ├── 📁 examples
+│   │   │       └── 📁 incremental
+│   │   └── 📁 raw
+│   │       ├── 📁 binpack
+│   │       └── 📁 chimera
+│   │           └── 📁 validation
+│   ├── 📁 docs
+│   ├── 📁 etc
+│   ├── 📁 src
+│   │   └── 📁 __pycache__
+│   └── 📁 tools
+│       └── 📁 train
+│           ├── 📁 __pycache__
+│           ├── 📁 archive
+│           ├── 📁 binpack
+│           │   └── 📁 src
+│           └── 📁 upstream
+│               ├── 📁 __pycache__
+│               ├── 📁 assets
+│               ├── 📁 config
+│               └── 📁 data
+│                   ├── 📁 openwebtext
+│                   ├── 📁 shakespeare
+│                   └── 📁 shakespeare_char
 ├── 📁 nurse
 │   ├── 📁 assets
 │   │   └── 📁 luminex
@@ -155,7 +348,6 @@
 │   │   ├── 📁 scripts
 │   │   ├── 📁 src
 │   │   └── 📁 tests
-│   ├── 📁 data
 │   ├── 📁 debian
 │   ├── 📁 docs
 │   ├── 📁 macOS
@@ -207,4 +399,3 @@
 │       ├── 📁 include
 │       └── 📁 src
 └── 📁 tools
-    └── 📁 lichess_bot_auto_logs

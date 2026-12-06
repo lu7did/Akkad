@@ -1,0 +1,130 @@
+"""Kraken continuation of original nanoGPT full-character causal LM, epoch checkpoints."""
+from kraken_common import *
+import contextlib, importlib.util, io, numpy as np, torch
+from backend import EXPECTED_CONFIG, UPSTREAM, WEIGHTS_SHA, META_SHA, MODEL_BLOB, REVISION, device_for, sync
+
+BLOCK=128
+
+def load_model(path,device):
+    bar=Progress('Load '+path.name,1,'checkpoint')
+    ck=torch.load(path,map_location='cpu',weights_only=True)
+    if ck['model_args']!=EXPECTED_CONFIG: raise ValueError('Incompatible original architecture')
+    spec=importlib.util.spec_from_file_location('kraken_upstream_model',UPSTREAM/'model.py'); mod=importlib.util.module_from_spec(spec); sys.modules[spec.name]=mod; spec.loader.exec_module(mod)
+    with contextlib.redirect_stdout(io.StringIO()): model=mod.GPT(mod.GPTConfig(**ck['model_args']))
+    state={k.removeprefix('_orig_mod.'):v for k,v in ck['model'].items()}
+    if len(state)!=len(ck['model']): raise ValueError('Duplicate model keys')
+    model.load_state_dict(state,strict=True)
+    if sum(p.numel() for p in model.parameters())!=25269760: raise ValueError('Unexpected parameter count')
+    model=model.to(device); bar.done(); return model,ck
+
+class TokenBlocks:
+    """Non-overlapping targets across the whole stream, every target exactly once per pass."""
+    def __init__(self,path,tokens):
+        if tokens<2 or Path(path).stat().st_size!=2*tokens: raise ValueError('Invalid token stream length')
+        self.data=np.memmap(path,mode='r',dtype='<u2'); self.n=tokens-1; self.blocks=(self.n+BLOCK-1)//BLOCK
+    def batch(self,ids,device):
+        positions=np.asarray(ids,dtype=np.int64)[:,None]*BLOCK+np.arange(BLOCK,dtype=np.int64)[None,:]
+        good=positions<self.n; positions=np.minimum(positions,self.n-1)
+        x=np.asarray(self.data[positions],dtype=np.int64); y=np.asarray(self.data[positions+1],dtype=np.int64); y[~good]=-1
+        return torch.from_numpy(x).to(device),torch.from_numpy(y).to(device),int(good.sum())
+    def token_count(self,ids):
+        return sum(min(BLOCK,self.n-int(i)*BLOCK) for i in ids)
+
+def autocast(device,dtype):
+    return torch.autocast(device_type=device,dtype=torch.bfloat16) if dtype=='bf16' else contextlib.nullcontext()
+def evaluate(model,ds,batch,device,dtype,label):
+    model.eval(); bar=Progress(label,ds.n,'target tokens'); loss_sum=0.; done=0
+    with torch.inference_mode():
+        for i in range(0,ds.blocks,batch):
+            x,y,n=ds.batch(range(i,min(i+batch,ds.blocks)),device)
+            with autocast(device,dtype): _,loss=model(x,targets=y)
+            value=float(loss.detach().item())
+            if not math.isfinite(value): raise RuntimeError(label+': nonfinite loss')
+            loss_sum+=value*n; done+=n; bar.update(done,f'loss={loss_sum/done:.6f}')
+    return loss_sum/done
+
+def train_epoch(model,ds,opt,a,device,epoch):
+    model.train(); rng=np.random.default_rng(a.seed+epoch); order=rng.permutation(ds.blocks); stride=a.batch*a.grad_accum; steps=(ds.blocks+stride-1)//stride; total_steps=steps*a.epochs
+    bar=Progress(f'Epoch {epoch:02d}/{a.epochs:02d} train',ds.n,'target tokens'); total=0.; done=0
+    for j,i in enumerate(range(0,ds.blocks,stride)):
+        ids=order[i:i+stride]; group_tokens=ds.token_count(ids); opt.zero_grad(set_to_none=True)
+        # Cosine starts at requested LR and decreases smoothly to min_lr over the planned run.
+        frac=((epoch-1)*steps+j)/max(1,total_steps-1); lr=a.min_lr+(a.lr-a.min_lr)*.5*(1+math.cos(math.pi*frac))
+        for g in opt.param_groups: g['lr']=lr
+        for k in range(0,len(ids),a.batch):
+            x,y,n=ds.batch(ids[k:k+a.batch],device)
+            with autocast(device,a.dtype): _,loss=model(x,targets=y)
+            value=float(loss.detach().item())
+            if not math.isfinite(value): raise RuntimeError('Nonfinite train loss')
+            (loss*(n/group_tokens)).backward(); done+=n; total+=value*n
+            if done<ds.n: bar.update(done,f'loss={total/done:.6f} lr={lr:.3e}')
+        norm=torch.nn.utils.clip_grad_norm_(model.parameters(),a.clip,foreach=False)
+        if not bool(torch.isfinite(norm).item()): raise RuntimeError('Nonfinite gradients')
+        opt.step()
+    bar.done(f'loss={total/done:.6f} lr={lr:.3e}'); return total/done,lr
+
+def save_pt(path,obj):
+    tmp=path.with_suffix('.pt.part'); bar=Progress('Save '+path.name,1,'checkpoint'); torch.save(obj,tmp); os.replace(tmp,path); bar.done(); return metadata(path)
+def atomic_copy(src,dest):
+    tmp=dest.with_suffix(dest.suffix+'.part'); bar=Progress('Copy '+dest.name,src.stat().st_size,'bytes'); n=0
+    with src.open('rb') as f,tmp.open('wb') as out:
+        for chunk in iter(lambda:f.read(4*1024*1024),b''): out.write(chunk); n+=len(chunk); bar.update(n)
+    os.replace(tmp,dest)
+def rng_state(device):
+    return {'cpu':torch.get_rng_state(),'accelerator':getattr(torch,device).get_rng_state_all() if device!='cpu' else []}
+def restore_rng(state,device):
+    torch.set_rng_state(state['cpu']);
+    if device!='cpu': getattr(torch,device).set_rng_state_all(state['accelerator'])
+
+def add_train_args(p):
+    p.add_argument('--device',default='xpu'); p.add_argument('--epochs',type=int,default=10); p.add_argument('--patience',type=int,default=2); p.add_argument('--lr',type=float,default=3e-4); p.add_argument('--min-lr',type=float,default=3e-5); p.add_argument('--batch',type=int,default=16); p.add_argument('--grad-accum',type=int,default=4); p.add_argument('--dtype',choices=['fp32','bf16'],default='bf16'); p.add_argument('--weight-decay',type=float,default=.1); p.add_argument('--clip',type=float,default=1.0); return p
+
+def config(a,prepared):
+    return dict(plan=plan(a),train_sha=prepared['inputs']['train']['sha256'],val_sha=prepared['inputs']['val']['sha256'],tokens=prepared['tokens'],parent=WEIGHTS_SHA,model_blob=MODEL_BLOB,device=a.device,dtype=a.dtype,epochs=a.epochs,patience=a.patience,lr=a.lr,min_lr=a.min_lr,batch=a.batch,grad_accum=a.grad_accum,weight_decay=a.weight_decay,clip=a.clip,objective='full-character-causal-LM-v1')
+
+def ensure_args(a):
+    if min(a.epochs,a.patience,a.batch,a.grad_accum)<1 or not all(math.isfinite(x) for x in (a.lr,a.min_lr,a.weight_decay,a.clip)) or not 0<a.min_lr<=a.lr or a.weight_decay<0 or a.clip<=0: raise ValueError('Invalid training hyperparameters')
+
+def main():
+    a=add_train_args(parser('Fine-tune Kraken; resume only a matching run at an epoch boundary')).parse_args(); ensure_args(a); ensure_dirs(); p=plan(a); original,meta,_=original_assets(); device=device_for(a.device); a.device=device
+    prep=require_stage('kraken_prepare',p); paths={s:check_meta(prep['inputs'][s]) for s in ('train','val')}; datasets={s:TokenBlocks(paths[s],prep['tokens'][s]) for s in paths}; cfg=config(a,prep)
+    statepath=DATA/'kraken_training.json'; previous=None
+    if statepath.exists():
+        previous=read_json(statepath)
+        if previous['config']!=cfg: raise RuntimeError('Kraken run configuration differs. Archive data/kraken_training.json and assets/kraken/checkpoints before intentionally starting a different run; nothing was overwritten.')
+        start=check_meta(previous['latest']); model,loaded=load_model(start,device)
+        if loaded.get('kraken_config')!=cfg or loaded.get('epoch')!=previous['history'][-1]['epoch']: raise RuntimeError('Checkpoint metadata mismatch')
+        history=previous['history']; best_epoch=previous['best_epoch']; best_loss=previous['best_loss']; stale=previous['stale_epochs']; first=loaded['epoch']+1
+    else:
+        if any(CK.glob('epoch-*.pt')) or (CK/'best.pt').exists(): raise RuntimeError('Existing Kraken checkpoints without a training state; archive or restore state explicitly')
+        torch.manual_seed(a.seed)
+        if device!='cpu': getattr(torch,device).manual_seed_all(a.seed)
+        model,loaded=load_model(original,device); history=[]; best_epoch=0; best_loss=float('inf'); stale=0; first=1
+    # New optimizer at first epoch (no historical Chimera optimizer state). Resume Kraken optimizer thereafter.
+    # Same dimensional weight-decay policy as nanoGPT's configure_optimizers, unfused for XPU.
+    params=[x for x in model.parameters() if x.requires_grad]; groups=[{'params':[x for x in params if x.dim()>=2],'weight_decay':a.weight_decay},{'params':[x for x in params if x.dim()<2],'weight_decay':0.0}]
+    opt=torch.optim.AdamW(groups,lr=a.lr,betas=(.9,.95),fused=False,foreach=False)
+    if previous: opt.load_state_dict(loaded['optimizer']); restore_rng(loaded['rng'],device)
+    del loaded
+    for epoch in range(first,a.epochs+1):
+        if stale>=a.patience: break
+        begin=time.monotonic(); tl,lr=train_epoch(model,datasets['train'],opt,a,device,epoch)
+        vl=evaluate(model,datasets['train'],a.batch,device,a.dtype,f'Epoch {epoch:02d}/{a.epochs:02d} verify')
+        al=evaluate(model,datasets['val'],a.batch,device,a.dtype,f'Epoch {epoch:02d}/{a.epochs:02d} validate')
+        improved=al<best_loss
+        if improved: best_loss=al; best_epoch=epoch; stale=0
+        else: stale+=1
+        row=dict(epoch=epoch,train_loss=tl,verify_loss=vl,validate_loss=al,lr=lr,improved=improved,stale_epochs=stale,seconds=time.monotonic()-begin); history.append(row)
+        checkpoint=CK/f'epoch-{epoch:03d}.pt'; info=save_pt(checkpoint,dict(model=model.state_dict(),model_args=EXPECTED_CONFIG,optimizer=opt.state_dict(),epoch=epoch,kraken_config=cfg,rng=rng_state(device),history=history,best_epoch=best_epoch,best_loss=best_loss,stale_epochs=stale))
+        # Persist pointer before best copy; if interrupted, best is reconstructed from the epoch on restart.
+        previous=dict(config=cfg,history=history,best_epoch=best_epoch,best_loss=best_loss,stale_epochs=stale,latest=info,complete=(epoch==a.epochs or stale>=a.patience),stop_reason='patience' if stale>=a.patience else 'max_epochs' if epoch==a.epochs else None)
+        atomic_json(statepath,previous)
+        if improved: atomic_copy(checkpoint,CK/'best.pt')
+        print(f'Epoch {epoch}: train={tl:.6f} verify={vl:.6f} validate={al:.6f} best={best_loss:.6f} (epoch {best_epoch}) patience={stale}/{a.patience}',flush=True)
+    if previous is None: raise RuntimeError('No epoch completed')
+    best=CK/f'epoch-{previous["best_epoch"]:03d}.pt'
+    if not (CK/'best.pt').exists() or digest(CK/'best.pt')!=digest(best): atomic_copy(best,CK/'best.pt')
+    if not previous['complete']: raise RuntimeError('Training not completed; resume MON 9')
+    if previous['stop_reason']=='patience': print(f'\nEarly stop: {len(history)}/{a.epochs} epochs, best epoch {best_epoch}; ETA=00:00:00 (stopped)',flush=True)
+    original_assets(); stage_manifest('kraken_train',p,{'best':metadata(CK/'best.pt'),'state':metadata(statepath)},{'config':cfg,'best_epoch':best_epoch,'best_loss':best_loss,'epochs_completed':len(history),'stop_reason':previous['stop_reason']})
+if __name__=='__main__': main()

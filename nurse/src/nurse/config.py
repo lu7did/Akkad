@@ -223,6 +223,11 @@ def read_brain(path,ident):
         if "Depth" in cfg and int(cfg["Depth"])<1:raise ValueError("Depth debe ser >=1")
     elif typ=="uci":
         if str(cfg.get("evaluator","null")).lower()!="null":raise ValueError("type=uci requiere evaluator=null")
+        # Optional maximum search depth, sent in UCI go (not setoption).
+        if "Depth" in cfg:
+            depth=cfg["Depth"]
+            if isinstance(depth,bool) or not isinstance(depth,int) or depth<1:
+                raise ValueError("Depth debe ser entero >=1 para type=uci")
         cfg["_engine"]=resolve_path(cfg.get("player"),path,executable=True)
         # A UCI engine owns its weights. Paths belong to the startup argv,
         # not to Nurse's evaluator schema. No implicit {network} expansion.
@@ -231,6 +236,12 @@ def read_brain(path,ident):
             raise ValueError("args debe ser lista de strings o mapa por plataforma de listas")
         if any("{network}" in a for a in args):
             raise ValueError("{network} fue eliminado: declarar la ruta de los pesos directamente en args por plataforma")
+        # Optional Python script path resolved relative to brains.json, not the interpreter cwd.
+        if "script" in cfg:
+            script=resolve_path(cfg["script"],path)
+            if Path(script).suffix.lower()!=".py" or not Path(script).is_file():
+                raise ValueError("script UCI debe ser un archivo Python existente")
+            args=["-u",script,*args]
         cfg["_args"]=list(args)
         cfg["_uci_options"]=parse_uci_options(cfg.get("uci_options", {}))
     else:

@@ -1618,17 +1618,17 @@ $$V(s)=U(s)$$
 
 Para un estado no terminal en el que mueve MAX:
 
-$$\boxed{ V(s)=\max\_{a\in A(s)} V(T(s,a)) } $$
+$$\boxed{ V(s)=\max_{a\in A(s)} V(T(s,a)) } $$
 
 Para un estado no terminal en el que mueve MIN:
 
-$$\boxed{ V(s)=\min\_{a\in A(s)} V(T(s,a)) } $$
+$$\boxed{ V(s)=\min_{a\in A(s)} V(T(s,a)) } $$
 
 Estas ecuaciones constituyen el núcleo del algoritmo.
 
 La decisión óptima para MAX se define mediante:
 
-$$\boxed{ a^\*=\arg\max\_{a\in A(s)}V(T(s,a)) } $$
+$$\boxed{ a^\*=\arg\max_{a\in A(s)}V(T(s,a)) } $$
 
 Si corresponde jugar a MIN, se utiliza `argmin` en lugar de `argmax`.
 
@@ -1677,7 +1677,7 @@ $$E(s) $$
 
 De este modo:
 
-$$V(s,d)= \begin{cases} U(s) & \text{si }s\text{ es terminal}\\ E(s) & \text{si }d=0\\ \max\limits\_{a\in A(s)}V(T(s,a),d-1) & \text{si mueve MAX}\\ \min\limits\_{a\in A(s)}V(T(s,a),d-1) & \text{si mueve MIN} \end{cases}$$
+$$V(s,d)= \begin{cases} U(s) & \text{si }s\text{ es terminal}\\ E(s) & \text{si }d=0\\ \max\limits_{a\in A(s)}V(T(s,a),d-1) & \text{si mueve MAX}\\ \min\limits_{a\in A(s)}V(T(s,a),d-1) & \text{si mueve MIN} \end{cases}$$
 
 Esto convierte Minimax en una búsqueda heurística de horizonte finito.
 
@@ -1714,7 +1714,7 @@ Por ejemplo, si las blancas disponen de una torre y las negras de un alfil como 
 
 En general:
 
-$$M(s)=\sum\_{p\in B}v(p)-\sum\_{p\in N}v(p)$$
+$$M(s)=\sum_{p\in B}v(p)-\sum_{p\in N}v(p)$$
 
 La evaluación material aislada no contempla situaciones como clavadas, ataques descubiertos, amenazas de mate o piezas atrapadas, por lo que necesita complementarse con otros criterios.
 
@@ -1724,7 +1724,7 @@ Las funciones de evaluación son heurísticas que corresponden a una determinada
 Pero el algoritmo Minimax no exige una función de evaluación diseñada manualmente, simplemente algún método que con algún criterio devuelva el valor estimado de la posición. 
 Un criterio crecientemente utilizado, y posteriormente desarrollado es ntonces reemplazarla por una red neuronal, mecanismo que será crucial en algunos algoritmos a desarrollar posteriormente.
 
-$$E\_\theta(s)=f\_\theta(\phi(s))$$
+$$E_\theta(s)=f_\theta(\phi(s))$$
 
 Donde:
 
@@ -1800,7 +1800,7 @@ Es importante distinguir las cotas del valor exacto de una posición. Alfa y Bet
 
 En un nodo MAX, cada hijo aporta un valor $v_i$. El mejor valor local después de examinar $k$hijos es:
 
-$$v\_{\text{MAX}}^{(k)}=\max\_{1\leq i\leq k}v_i$$
+$$v_{\text{MAX}}^{(k)}=\max_{1\leq i\leq k}v_i$$
 
 La cota alfa se actualiza:
 
@@ -1808,7 +1808,7 @@ $$\boxed{\alpha\leftarrow\max(\alpha,v_i)}$$
 
 Al incorporar más hijos, el máximo parcial nunca disminuye:
 
-$$v\_{\text{MAX}}^{(k+1)}\geq v\_{\text{MAX}}^{(k)}$$
+$$v_{\text{MAX}}^{(k+1)}\geq v_{\text{MAX}}^{(k)}$$
 
 Esto permite comprender por qué es seguro interrumpir el análisis cuando el valor ya es demasiado alto para un ancestro MIN.
 
@@ -1817,7 +1817,7 @@ Esto permite comprender por qué es seguro interrumpir el análisis cuando el va
 En un nodo MIN, la situación es simétrica, el valor local después de examinar
  $k$ hijos es:
 
-$$v\_{\text{MIN}}^{(k)}=\min\_{1\leq i\leq k}v_i$$
+$$v_{\text{MIN}}^{(k)}=\min_{1\leq i\leq k}v_i$$
 
 La cota beta se actualiza:
 
@@ -1825,7 +1825,7 @@ $$\boxed{\beta\leftarrow\min(\beta,v_i)}$$
 
 Al examinar más alternativas, el mínimo parcial nunca aumenta:
 
-$$v\_{\text{MIN}}^{(k+1)}\leq v\_{\text{MIN}}^{(k)}$$
+$$v_{\text{MIN}}^{(k+1)}\leq v_{\text{MIN}}^{(k)}$$
 
 Por eso, si MIN ya encontró una respuesta suficientemente mala para MAX, las demás respuestas pueden resultar irrelevantes para la decisión de un MAX ancestro.
 
@@ -1960,7 +1960,7 @@ $$v_1,v_2,\ldots,v_n$$
 
 Su valor exacto es:
 
-$$V\_{\text{MIN}}=\min(v_1,v_2,\ldots,v_n)$$
+$$V_{\text{MIN}}=\min(v_1,v_2,\ldots,v_n)$$
 
 Después de examinar únicamente los primeros $k$hijos:
 
@@ -1968,7 +1968,7 @@ $$m_k=\min(v_1,\ldots,v_k)$$
 
 Necesariamente:
 
-$$V\_{\text{MIN}}\leq m_k$$
+$$V_{\text{MIN}}\leq m_k$$
 
 porque incorporar nuevos valores a un mínimo nunca puede aumentarlo.
 
@@ -1978,7 +1978,7 @@ $$m_k\leq\alpha$$
 
 entonces:
 
-$$V\_{\text{MIN}}\leq m_k\leq\alpha$$
+$$V_{\text{MIN}}\leq m_k\leq\alpha$$
 
 En consecuencia, ese nodo MIN nunca permitirá mejorar la alternativa que MAX ya conoce.
 
@@ -2020,7 +2020,7 @@ correspondientes. Los nodos podados se reemplazan por información de cotas que 
 
 Por ello, al ejecutar una búsqueda exacta dentro del horizonte elegido:
 
-$$\boxed{ V\_{\text{Alfa-Beta}}(s,d)=V\_{\text{Minimax}}(s,d) }$$
+$$\boxed{ V_{\text{Alfa-Beta}}(s,d)=V_{\text{Minimax}}(s,d) }$$
 
 para la raíz de la búsqueda realizada con una ventana inicial completa.
 
@@ -2225,7 +2225,7 @@ la utilidad de la posición para el jugador activo.
 
 Entonces:
 
-$$\boxed{ V(s,d)=\max\_{a\in A(s)} \left[-V(T(s,a),d-1)\right] }$$
+$$\boxed{ V(s,d)=\max_{a\in A(s)} \left[-V(T(s,a),d-1)\right] }$$
 
 La negación aparece porque la evaluación del hijo está expresada desde la perspectiva del adversario.
 
@@ -2300,15 +2300,15 @@ $$b=35,\qquad d=6$$
 
 Minimax completo examinaría aproximadamente:
 
-$$N\_{\text{Minimax}}=35^6$$
+$$N_{\text{Minimax}}=35^6$$
 
-$$N\_{\text{Minimax}}=1.838.265.625$$
+$$N_{\text{Minimax}}=1.838.265.625$$
 
 En un caso idealizado de Alfa-Beta:
 
-$$N\_{\text{AB}}\sim35^3$$
+$$N_{\text{AB}}\sim35^3$$
 
-$$N\_{\text{AB}}\sim42.875$$
+$$N_{\text{AB}}\sim42.875$$
 
 Evaluaciones de hojas: modelo teórico
 
@@ -2715,9 +2715,9 @@ Minimax con poda Alfa-Beta constituye un ejemplo fundamental de cómo el razonam
 
 Minimax modela el comportamiento adversarial mediante operaciones alternadas de máximo y mínimo:
 
-$$V\_{\text{MAX}}(s)=\max\_{a\in A(s)}V(T(s,a))$$
+$$V_{\text{MAX}}(s)=\max_{a\in A(s)}V(T(s,a))$$
 
-$$V\_{\text{MIN}}(s)=\min\_{a\in A(s)}V(T(s,a))$$
+$$V_{\text{MIN}}(s)=\min_{a\in A(s)}V(T(s,a))$$
 
 La poda Alfa-Beta incorpora información sobre los límites de utilidad relevantes:
 
@@ -2774,7 +2774,7 @@ Examinaremos una arquitectura en la cual un agente aprende a jugar ajedrez media
 
 - Una función de valor $V_{\theta}(s)$, que estima el resultado esperado de una posición.
 - Una función de acción-valor $Q_{\theta}(s,a)$, que estima el mérito de ejecutar una jugada.
-- Una política $\pi\_\phi(a\mid s)$, que determina la selección de movimientos.
+- Una política $\pi_\phi(a\mid s)$, que determina la selección de movimientos.
 - La ecuación de Bellman, que relaciona las valoraciones de posiciones sucesivas.
 - Un procedimiento de aprendizaje por diferencias temporales o por resultados finales.
 - Opcionalmente, un mecanismo de búsqueda que mejore las decisiones y produzca objetivos de entrenamiento más informativos.
@@ -2808,7 +2808,7 @@ La inclusión de información histórica es importante. Una representación limi
 
 En términos de un proceso de decisión de Markov:
 
-$$P(s\_{t+1}\mid s_0,a_0,\ldots,s_t,a_t) = P(s\_{t+1}\mid s_t,a_t)$$
+$$P(s_{t+1}\mid s_0,a_0,\ldots,s_t,a_t) = P(s_{t+1}\mid s_t,a_t)$$
 
 La igualdad significa que, conocido el estado actual completo y la acción seleccionada, la historia anterior ya no aporta información adicional para determinar la transición siguiente.
 
@@ -2862,7 +2862,7 @@ Esta característica tendrá consecuencias importantes sobre la velocidad y la e
 
 En un problema de aprendizaje por refuerzo, el retorno desde un instante $t$se define como:
 
-$$\boxed{ G_t=\sum\_{k=0}^{T-t-1}\gamma^k r\_{t+k+1} }$$
+$$\boxed{ G_t=\sum_{k=0}^{T-t-1}\gamma^k r_{t+k+1} }$$
 
 donde:
 
@@ -2896,21 +2896,21 @@ la probabilidad de seleccionar la acción $a$cuando el agente se encuentra en $s
 
 La función de valor de una política se define como:
 
-$$\boxed{ V^\pi(s)= E\_\pi[G_t\mid s_t=s] }$$
+$$\boxed{ V^\pi(s)= E_\pi[G_t\mid s_t=s] }$$
 
 Representa el retorno esperado si el agente comienza en el estado $s$y posteriormente sigue la política $\pi$.
 
 La ecuación de Bellman de evaluación de una política es:
 
-$$\boxed{ V^\pi(s)= \sum\_{a\in A(s)} \pi(a\mid s) \sum\_{s'} P(s'\mid s,a) \left[ r(s,a,s')+\gamma V^\pi(s') \right] }$$
+$$\boxed{ V^\pi(s)= \sum_{a\in A(s)} \pi(a\mid s) \sum_{s'} P(s'\mid s,a) \left[ r(s,a,s')+\gamma V^\pi(s') \right] }$$
 
 Esta relación se obtiene separando la primera recompensa del retorno restante:
 
-$$G_t=r\_{t+1}+\gamma G\_{t+1}$$
+$$G_t=r_{t+1}+\gamma G_{t+1}$$
 
 Tomando esperanza condicional:
 
-$$V^\pi(s_t) = E\_\pi \left[ r\_{t+1}+\gamma V^\pi(s\_{t+1}) \mid s_t \right]$$
+$$V^\pi(s_t) = E_\pi \left[ r_{t+1}+\gamma V^\pi(s_{t+1}) \mid s_t \right]$$
 
 La ecuación es recursiva: el valor de una posición está determinado por las recompensas inmediatas y los valores de las posiciones que pueden alcanzarse desde ella.
 
@@ -2924,7 +2924,7 @@ $$P(s'\mid s,a)= \begin{cases} 1 & s'=T(s,a)\\\ 0 & \text{en otro caso} \end{cas
 
 La ecuación se simplifica a:
 
-$$\boxed{ V^\pi(s)= \sum\_{a\in A(s)} \pi(a\mid s) \left[ r(s,a)+\gamma V^\pi(T(s,a)) \right] }$$
+$$\boxed{ V^\pi(s)= \sum_{a\in A(s)} \pi(a\mid s) \left[ r(s,a)+\gamma V^\pi(T(s,a)) \right] }$$
 
 Pero aquí aparece una particularidad esencial: en el ajedrez los jugadores tienen intereses opuestos.
 
@@ -2940,15 +2940,15 @@ como el valor de una posición desde la perspectiva de las blancas.
 
 Cuando mueven las blancas, buscan maximizar ese valor:
 
-$$\boxed{ V^\*(s)= \max\_{a\in A(s)} \left[ r_B(s,a)+\gamma V^\*(T(s,a)) \right] }$$
+$$\boxed{ V^\*(s)= \max_{a\in A(s)} \left[ r_B(s,a)+\gamma V^\*(T(s,a)) \right] }$$
 
 Cuando mueven las negras, buscan minimizar el valor de las blancas:
 
-$$\boxed{ V^\*(s)= \min\_{a\in A(s)} \left[ r_B(s,a)+\gamma V^\*(T(s,a)) \right] }$$
+$$\boxed{ V^\*(s)= \min_{a\in A(s)} \left[ r_B(s,a)+\gamma V^\*(T(s,a)) \right] }$$
 
 Por lo tanto:
 
-$$\boxed{ V^\*(s)= \begin{cases} \max\limits\_{a\in A(s)} [r_B(s,a)+\gamma V^\*(T(s,a))] & \text{turno blanco}\\$6pt] \min\limits\_{a\in A(s)} [r_B(s,a)+\gamma V^\*(T(s,a))] & \text{turno negro} \end{cases} }$$
+$$\boxed{ V^\*(s)= \begin{cases} \max\limits_{a\in A(s)} [r_B(s,a)+\gamma V^\*(T(s,a))] & \text{turno blanco}\\$6pt] \min\limits_{a\in A(s)} [r_B(s,a)+\gamma V^\*(T(s,a))] & \text{turno negro} \end{cases} }$$
 
 Esta es la versión adversarial de la ecuación de optimalidad.
 
@@ -2972,7 +2972,7 @@ En ese caso, después de ejecutar una jugada, el turno cambia y la evaluación d
 
 Si todas las recompensas intermedias son cero:
 
-$$\boxed{ V^*(s)= \max\_{a\in A(s)} \left[ -\gamma V^*(T(s,a)) \right] }$$
+$$\boxed{ V^*(s)= \max_{a\in A(s)} \left[ -\gamma V^*(T(s,a)) \right] }$$
 
 para transiciones no terminales, con:
 
@@ -2988,13 +2988,13 @@ para una transición no terminal, y la recompensa final directamente cuando la a
 
 Entonces:
 
-$$\boxed{ V^*(s)=\max\_{a\in A(s)}Q^*(s,a) }$$
+$$\boxed{ V^*(s)=\max_{a\in A(s)}Q^*(s,a) }$$
 
 Esta expresión muestra que el agente no necesita distinguir explícitamente entre blancas y negras en su regla de selección: ambos jugadores maximizan su propio valor, cambiando el signo del valor adversario.
 
 Si se conoce $Q^*(s,a)$, la política óptima determinista puede establecerse mediante:
 
-$$\boxed{ \pi^*(s)=\arg\max\_{a\in A(s)}Q^*(s,a) }$$
+$$\boxed{ \pi^*(s)=\arg\max_{a\in A(s)}Q^*(s,a) }$$
 
 La función $Q^*$ proporciona una valoración de las acciones.
 
@@ -3113,7 +3113,7 @@ $$h_2=\sigma(W_2h_1+b_2)$$
 
 $$\vdots$$
 
-$$h_L=\sigma(W_Lh\_{L-1}+b_L)$$
+$$h_L=\sigma(W_Lh_{L-1}+b_L)$$
 
 por lo tanto 
 
@@ -3147,7 +3147,7 @@ un único valor escalar no permite reconstruir por separado las tres probabilida
 
 Para obtener probabilidades de victoria, tablas y derrota resulta más apropiado utilizar una cabeza de salida WDL (Win–Draw–Loss):
 
-$$\mathbf p\_\theta(s)= \begin{bmatrix} P\_\theta(W\mid s)\\\ P\_\theta(D\mid s)\\\ P\_\theta(L\mid s) \end{bmatrix}$$
+$$\mathbf p_\theta(s)= \begin{bmatrix} P_\theta(W\mid s)\\\ P_\theta(D\mid s)\\\ P_\theta(L\mid s) \end{bmatrix}$$
 
 mediante una función *Softmax*.
 
@@ -3183,13 +3183,13 @@ $$z_t= \begin{cases} z & \text{si mueven las blancas en }s_t\\\ -z & \text{si mu
 
 Se intenta minimizar:
 
-$$\boxed{ L_V(\theta)= \frac{1}{N} \sum\_{i=1}^{N} \left[ V\_\theta(s_i)-z_i \right]^2 }$$
+$$\boxed{ L_V(\theta)= \frac{1}{N} \sum_{i=1}^{N} \left[ V_\theta(s_i)-z_i \right]^2 }$$
 
 La función de pérdida mide el error cuadrático entre la predicción neuronal y el resultado observado.
 
 El entrenamiento ajusta los pesos mediante descenso por gradiente:
 
-$$\boxed{ \theta\_{k+1} = \theta_k-\eta\nabla\_\theta L_V(\theta_k) }$$
+$$\boxed{ \theta_{k+1} = \theta_k-\eta\nabla_\theta L_V(\theta_k) }$$
 
 donde $\eta$ es la tasa de aprendizaje.
 
@@ -3213,7 +3213,7 @@ $$s_t\xrightarrow{a_t}s_{t+1}$$
 
 desde la perspectiva alternada de los jugadores, se define el objetivo:
 
-$$\boxed{ y_t=r_t-\gamma V\_{\bar\theta}(s\_{t+1}) }$$
+$$\boxed{ y_t=r_t-\gamma V_{\bar\theta}(s_{t+1}) }$$
 
 donde $\bar\theta$ son los parámetros de una red de referencia, que puede mantenerse temporalmente fija.
 
@@ -3225,11 +3225,11 @@ $$y_t=r_t$$
 
 Así, una expresión completa es:
 
-$$\boxed{ y_t= \begin{cases} r_t & \text{si }s\_{t+1}\text{ es terminal}\\ r_t-\gamma V\_{\bar\theta}(s\_{t+1}) & \text{en otro caso} \end{cases} }$$
+$$\boxed{ y_t= \begin{cases} r_t & \text{si }s_{t+1}\text{ es terminal}\\ r_t-\gamma V_{\bar\theta}(s_{t+1}) & \text{en otro caso} \end{cases} }$$
 
 El error TD es:
 
-$$\boxed{ \delta_t=y_t-V\_\theta(s_t) }$$
+$$\boxed{ \delta_t=y_t-V_\theta(s_t) }$$
 
 El objetivo de aprendizaje consiste en reducir ese error:
 
@@ -3237,7 +3237,7 @@ $$L_{\text{TD}}(\theta)= \frac12 \left[ V_\theta(s_t)-y_t \right]^2$$
 
 Para una actualización TD semigradiente, manteniendo fijo el objetivo $y_t$durante el paso de entrenamiento:
 
-$$\boxed{ \theta_{t+1} = \theta_t+ \eta\delta_t\nabla\_\theta V_\theta(s_t) }$$
+$$\boxed{ \theta_{t+1} = \theta_t+ \eta\delta_t\nabla_\theta V_\theta(s_t) }$$
 
 Esta ecuación es fundamental.
 
@@ -3251,7 +3251,7 @@ $$V_\theta(s_t)=0,20$$
 
 Las blancas realizan una jugada no terminal, y la red de referencia evalúa la nueva posición desde la perspectiva negra:
 
-$$V_{\bar\theta}(s\_{t+1})=-0,50$$
+$$V_{\bar\theta}(s_{t+1})=-0,50$$
 
 Con:
 
@@ -3345,9 +3345,9 @@ Una forma de acelerar ese proceso consiste en utilizar retornos de varios pasos.
 
 Para una transición de $n$medias jugadas, y suponiendo que ninguna finaliza la partida antes del último estado, un objetivo consistente con la perspectiva alternada es:
 
-$$\boxed{ G_t^{(n)} = \sum\_{k=0}^{n-1} (-\gamma)^k r\_{t+k} + (-\gamma)^n V\_{\bar\theta}(s\_{t+n}) }$$
+$$\boxed{ G_t^{(n)} = \sum_{k=0}^{n-1} (-\gamma)^k r_{t+k} + (-\gamma)^n V_{\bar\theta}(s_{t+n}) }$$
 
-Aquí cada recompensa $r\_{t+k}$ está expresada desde la perspectiva del jugador que actúa en ese paso.
+Aquí cada recompensa $r_{t+k}$ está expresada desde la perspectiva del jugador que actúa en ese paso.
 
 El factor $(-1)^k$ permite trasladar las recompensas sucesivas a la perspectiva del jugador inicial.
 
@@ -3369,14 +3369,14 @@ En este caso, el agente intenta aprender el valor de ejecutar la jugada $a$en la
 
 La principal ventaja es que una política puede derivarse directamente de:
 
-$$\boxed{ \pi_\theta(s)= \arg\max\_{a\in A(s)}Q_\theta(s,a) }$$
+$$\boxed{ \pi_\theta(s)= \arg\max_{a\in A(s)}Q_\theta(s,a) }$$
 
 sin necesitar evaluar por separado todas las posiciones sucesoras con una red de valor de estados.
 
 En ajedrez, usando valores desde la perspectiva del jugador activo, definimos:
 
 $$Q^*(s,a)= \begin{cases} 
-r(s,a) & \text{si la transición es terminal} \\[4pt] 
+r(s,a) & \text{si la transición es terminal} $$4pt] 
 r(s,a)-\gamma\max\limits_{a'\in A(s')} Q^*(s',a') & \text{si no es terminal} 
 \end{cases}$$
 
@@ -3387,7 +3387,7 @@ $$s'=T(s,a)$$
 
 Por lo tanto:
 
-$$\boxed{ Q^*(s,a)= r(s,a)-\gamma\max\_{a'}Q^*(s',a') }$$
+$$\boxed{ Q^*(s,a)= r(s,a)-\gamma\max_{a'}Q^*(s',a') }$$
 
 para una transición no terminal.
 
@@ -3407,7 +3407,7 @@ sin controlar la perspectiva, el agente podría aprender a seleccionar posicione
 
 Definimos:
 
-$$y_t= \begin{cases} r_t & \text{si termina la partida}\\\$4pt] r_t-\gamma\max\limits\_{a'\in A(s\_{t+1})} Q\_{\bar\theta}(s\_{t+1},a') & \text{en otro caso} \end{cases}$$
+$$y_t= \begin{cases} r_t & \text{si termina la partida}\\\$4pt] r_t-\gamma\max\limits_{a'\in A(s_{t+1})} Q_{\bar\theta}(s_{t+1},a') & \text{en otro caso} \end{cases}$$
 
 La pérdida puede calcularse como:
 
@@ -3421,7 +3421,7 @@ En la práctica, puede preferirse una pérdida Huber para reducir la sensibilida
 
 Las experiencias pueden almacenarse en una memoria:
 
-$$D={(s_t,a_t,r_t,s\_{t+1},d_t)}$$
+$$D={(s_t,a_t,r_t,s_{t+1},d_t)}$$
 
 donde $d_t$ indica si el episodio terminó.
 
@@ -3480,13 +3480,13 @@ $$\sum_{a\in A(s)}\pi_\phi(a\mid s)=1$$
 
 y:
 
-$$\pi\_\phi(a\mid s)\geq0$$
+$$\pi_\phi(a\mid s)\geq0$$
 
 En ajedrez, la red puede producir preferencias para todas las acciones representables, aunque solamente las legales deberán participar en la normalización.
 
 Supongamos que la red produce una puntuación o logit para cada acción:
 
-$$\ell\_\phi(s,a)$$
+$$\ell_\phi(s,a)$$
 
 Entonces:
 
@@ -3500,7 +3500,7 @@ Si $\tau$ es pequeña, se concentra alrededor de las jugadas con mayor puntuaci�
 
 Para una política determinista de evaluación, puede seleccionarse:
 
-$$a^*=\arg\max_a\pi\_\phi(a\mid s)$$
+$$a^*=\arg\max_a\pi_\phi(a\mid s)$$
 
 En entrenamiento, elegir movimientos mediante muestreo favorece la exploración.
 
@@ -3585,7 +3585,7 @@ El Actor puede aprender a aumentar la probabilidad de acciones con ventaja posit
 
 Utilizando la perspectiva del jugador activo:
 
-$$\boxed{ \hat A_t= r_t-\gamma V\_{\bar\theta}(s_{t+1})-V_\theta(s_t) }$$
+$$\boxed{ \hat A_t= r_t-\gamma V_{\bar\theta}(s_{t+1})-V_\theta(s_t) }$$
 
 para transiciones no terminales.
 
@@ -3775,7 +3775,7 @@ $$\pi(a_3\mid s)=0,25$$
 
 La función de valor estima:
 
-$$V\_\theta(s)=0,10$$
+$$V_\theta(s)=0,10$$
 
 El agente ejecuta $a_2$.
 
@@ -3916,7 +3916,7 @@ Esta distribución puede servir para seleccionar la jugada ejecutada y también 
 
 Una función de pérdida inspirada en el procedimiento publicado para AlphaZero es:
 
-$$\boxed{ L(\theta)= (z-V_\theta(s))^2 - \sum_a \pi_{\text{MCTS}}(a\mid s) \log p_\theta(a\mid s) + \lambda\\|\theta\\|\_2^2 }$$
+$$\boxed{ L(\theta)= (z-V_\theta(s))^2 - \sum_a \pi_{\text{MCTS}}(a\mid s) \log p_\theta(a\mid s) + \lambda\\|\theta\\|_2^2 }$$
 
 El primer término entrena el valor frente al resultado final.
 
@@ -3959,7 +3959,7 @@ $$s'_a=T(s,a)$$
 calculamos un valor aproximado de acción:
 
 $$\boxed{ \hat Q(s,a)= \begin{cases} 
-r(s,a) & \text{si la jugada termina la partida} \\[4pt] 
+r(s,a) & \text{si la jugada termina la partida} $$4pt] 
 r(s,a)-\gamma V_{\bar\theta}(s'_a) & \text{en otro caso} 
 \end{cases} }$$
 
@@ -3984,7 +3984,7 @@ No debe confundirse con TD sobre la jugada realmente ejecutada: en el objetivo a
 
 Para la política puede utilizarse una distribución derivada de los valores de acción:
 
-$$\boxed{ \pi_B(a\mid s)= \frac{ \exp(\hat Q(s,a)/\tau) }{ \sum\_{b\in A(s)} \exp(\hat Q(s,b)/\tau) } }$$
+$$\boxed{ \pi_B(a\mid s)= \frac{ \exp(\hat Q(s,a)/\tau) }{ \sum_{b\in A(s)} \exp(\hat Q(s,b)/\tau) } }$$
 
 La distribución $\pi_B$ constituye una política mejorada aproximadamente por Bellman.
 
@@ -3998,7 +3998,7 @@ $$\boxed{ L_\pi= -\sum_{a\in A(s)} \pi_B(a\mid s) \log\pi_\theta(a\mid s) }$$
 
 La función de pérdida combinada puede escribirse:
 
-$$\boxed{ L(\theta)= \lambda_V L_V+ \lambda_\pi L_\pi+ \lambda_R\\|\theta\\|\_2^2 }$$
+$$\boxed{ L(\theta)= \lambda_V L_V+ \lambda_\pi L_\pi+ \lambda_R\\|\theta\\|_2^2 }$$
 
 El objetivo es que la cabeza de valor aprenda a estimar el valor Bellman de las posiciones y que la cabeza de política aprenda a seleccionar las acciones que maximizan esos valores.
 
@@ -4040,7 +4040,7 @@ $$V_\theta(s)$$
 
 que satisficiera aproximadamente:
 
-$$V_\theta(s)\approx T V\_\theta(s)$$
+$$V_\theta(s)\approx T V_\theta(s)$$
 
 donde $T$es el operador de optimalidad Bellman adversarial.
 
@@ -4241,7 +4241,7 @@ Por ejemplo, una combinación de sacrificio puede requerir diez medias jugadas p
 
 Una evaluación directa:
 
-$$V\_\theta(s)$$
+$$V_\theta(s)$$
 
 debe inferir esas consecuencias sin explorarlas explícitamente.
 
@@ -4426,7 +4426,7 @@ $$MSE= \frac1N \sum_{i=1}^N (V_\theta(s_i)-z_i)^2$$
 
 Error Bellman:
 
-$$BE= \frac1N \sum\_{i=1}^N \left[ V_\theta(s_i)-( TV_{\bar\theta})(s_i) \right]^2$$
+$$BE= \frac1N \sum_{i=1}^N \left[ V_\theta(s_i)-( TV_{\bar\theta})(s_i) \right]^2$$
 
 Calidad de política: porcentaje de coincidencia con jugadas de referencia, cuando existan, o medidas de concordancia entre distribuciones de política.
 
@@ -4505,7 +4505,7 @@ Su característica principal es que, en lugar de programar explícitamente todas
 
 En términos generales, una red neuronal implementa una función:
 
-$\boxed{\hat y=f\_\theta(x)}$
+$\boxed{\hat y=f_\theta(x)}$
 
 donde:
 
@@ -4516,11 +4516,11 @@ donde:
 
 El aprendizaje consiste en determinar:
 
-$\boxed{\theta^\*=\arg\min\_\theta \mathcal L(\theta)}$
+$\boxed{\theta^\*=\arg\min_\theta \mathcal L(\theta)}$
 
 donde $\mathcal L$ mide la discrepancia entre lo que produce la red y el comportamiento esperado.
 
-La simplicidad de esta formulación es engañosa. En las redes modernas, $\theta$puede contener desde algunos cientos hasta miles de millones de parámetros. Además, la función $f\_\theta$puede incluir operaciones lineales, no linealidades, convoluciones, mecanismos de atención, normalización, conexiones residuales y múltiples salidas especializadas.
+La simplicidad de esta formulación es engañosa. En las redes modernas, $\theta$puede contener desde algunos cientos hasta miles de millones de parámetros. Además, la función $f_\theta$puede incluir operaciones lineales, no linealidades, convoluciones, mecanismos de atención, normalización, conexiones residuales y múltiples salidas especializadas.
 
 En el ajedrez, las redes neuronales pueden desempeñar tres funciones diferentes:
 
@@ -4541,15 +4541,15 @@ Su modelo representaba una neurona mediante una función lógica de umbral.
 
 Sean las entradas:
 
-$x_1,x_2,\ldots,x_n$
+$$x_1,x_2,\ldots,x_n$$
 
 y los pesos asociados:
 
-$w_1,w_2,\ldots,w_n$
+$$w_1,w_2,\ldots,w_n$$
 
 La activación podía representarse conceptualmente mediante:
 
-$y= \begin{cases} 1 & \sum_i w_ix_i\geq\vartheta\\ 0 & \sum_i w_ix_i<\vartheta \end{cases}$
+$$y= \begin{cases} 1 & \sum_i w_ix_i\geq\vartheta\\ 0 & \sum_i w_ix_i<\vartheta \end{cases}$$
 
 donde $\vartheta$ es un umbral.
 
@@ -4563,7 +4563,7 @@ En 1949, Donald Hebb propuso una teoría de modificación de conexiones neuronal
 
 Una versión matemática simplificada de la regla hebbiana es:
 
-$\boxed{\Delta w\_{ij}=\eta x_i y_j}$
+$$\boxed{\Delta w_{ij}=\eta x_i y_j}$$
 
 donde:
 
@@ -4579,23 +4579,25 @@ Sin embargo, introdujo un principio fundamental: las conexiones pueden modificar
 
 ## El perceptrón de Rosenblatt (1957–1958)
 
-![Perceptron de Rosenblatt](images/perceptron.jpeg)
+<div style="text-align: center;">
+  <img src="images/perceptron.jpeg" alt="Perceptron de Rosenblatt" style="width: 400px; max-width: 100%;">
+</div>
 
 Frank Rosenblatt desarrolló el perceptrón, uno de los primeros modelos de clasificación con aprendizaje automático.
 
 El perceptrón calcula:
 
-$z=w^\top x+b$
+$$z=w^\top x+b$$
 
 y produce una clasificación binaria:
 
-$\hat y= \begin{cases} 1 & z\geq0\\\ 0 & z<0 \end{cases}$
+$$\hat y= \begin{cases} 1 & z\geq0\\\ 0 & z<0 \end{cases}$$
 
 Su aprendizaje ajusta los pesos cuando se produce un error de clasificación:
 
-$\boxed{ w\leftarrow w+\eta(y-\hat y)x }$
+$$\boxed{ w\leftarrow w+\eta(y-\hat y)x }$$
 
-$b\leftarrow b+\eta(y-\hat y)$
+$$b\leftarrow b+\eta(y-\hat y)$$
 
 El perceptrón tiene una propiedad matemática importante: si los ejemplos son linealmente separables y se cumplen las condiciones del algoritmo, el procedimiento converge a una solución separadora en un número finito de actualizaciones.
 
@@ -4605,12 +4607,16 @@ Ejemplo: el problema XOR
 
 Los puntos del XOR pertenecen a clases que no pueden separarse mediante una sola recta.
 
-| $x_1$| $x_2$| XOR |
-| --------- | --------- | --- |
-| 0         | 0         | 0   |
-| 0         | 1         | 1   |
-| 1         | 0         | 1   |
-| 1         | 1         | 0   |
+<div style="display: flex; justify-content: center;">
+
+| $x_1$ | $x_2$ | XOR |
+| :---: | :---: | :-: |
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
+
+</div>
 
 Dos clases aparecen en esquinas opuestas del espacio de entrada.
 
@@ -4636,7 +4642,7 @@ Los problemas principales eran:
 - Dificultad para determinar cómo modificar los pesos de capas internas.
 - Problemas numéricos derivados de funciones de activación y redes profundas.
 
-La evolución posterior estuvo estrechamente relacionada con el desarrollo de la diferenciación automática en modo inverso, que se convertiría en el fundamento computacional de backpropagation.
+La evolución posterior estuvo estrechamente relacionada con el desarrollo de la diferenciación automática en modo inverso, que se convertiría en el fundamento computacional de propagación reversa o *backpropagation*.
 
 ## Backpropagation
 
@@ -4660,7 +4666,7 @@ Principales hitos del método
 
    Publicaron *Learning representations by back-propagating errors*, que demostró y popularizó la capacidad de aprender representaciones internas útiles mediante propagación de errores.
 
-La publicación de 1986 fue decisiva para la difusión del procedimiento, pero no constituyó su primera formulación matemática. Sus antecedentes en diferenciación automática y entrenamiento de sistemas adaptativos son anteriores.&#x20;
+La publicación de 1986 fue decisiva para la difusión del procedimiento, pero no constituyó su primera formulación matemática. Sus antecedentes en diferenciación automática y entrenamiento de sistemas adaptativos son anteriores.
 
 ## Redes convolucionales y aprendizaje visual
 
@@ -4694,27 +4700,27 @@ El tamaño de una red no determina por sí solo su capacidad ajedrecística. Imp
 
 Una neurona artificial recibe un vector de entradas:
 
-$x= \begin{bmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{bmatrix}$
+$$x= \begin{bmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{bmatrix}$$
 
 y calcula una combinación lineal:
 
-$z=\sum\_{i=1}^{n}w_ix_i+b$
+$$z=\sum_{i=1}^{n}w_ix_i+b$$
 
 o, en notación matricial:
 
-$\boxed{z=w^\top x+b}$
+$$\boxed{z=w^\top x+b}$$
 
 Posteriormente aplica una función no lineal:
 
-$\boxed{a=\sigma(z)}$
+$$\boxed{a=\sigma(z)}$$
 
-La función $\sigma$recibe el nombre de función de activación.
+La función $\sigma$ recibe el nombre de función de activación.
 
 La no linealidad es esencial: una composición de transformaciones exclusivamente lineales continúa siendo equivalente a una sola transformación lineal.
 
 Por ejemplo:
 
-$W_3(W_2(W_1x))=(W_3W_2W_1)x$
+$$W_3(W_2(W_1x))=(W_3W_2W_1)x$$
 
 Sin activaciones no lineales, agregar capas no amplía la familia de funciones lineales representables.
 
@@ -4722,43 +4728,43 @@ Sin activaciones no lineales, agregar capas no amplía la familia de funciones l
 
 ### Sigmoide logística
 
-$\sigma(x)=\frac{1}{1+e^{-x}}$
+$$\sigma(x)=\frac{1}{1+e^{-x}}$$
 
 Su derivada es:
 
-$\boxed{\sigma'(x)=\sigma(x)(1-\sigma(x))}$
+$$\boxed{\sigma'(x)=\sigma(x)(1-\sigma(x))}$$
 
 Produce valores en $(0,1)$, apropiados para determinadas salidas probabilísticas.
 
 ### Tangente hiperbólica
 
-$\tanh(x)=\frac{e^x-e^{-x}}{e^x+e^{-x}}$
+$$\tanh(x)=\frac{e^x-e^{-x}}{e^x+e^{-x}}$$
 
 Con derivada:
 
-$\boxed{\frac{d}{dx}\tanh(x)=1-\tanh^2(x)}$
+$$\boxed{\frac{d}{dx}\tanh(x)=1-\tanh^2(x)}$$
 
 Produce valores en $(-1,1)$, convenientes para funciones de valoración del resultado de una partida.
 
 ### ReLU
 
-$\boxed{\text{ReLU}(x)=\max(0,x)}$
+$$\boxed{\text{ReLU}(x)=\max(0,x)}$$
 
 Su derivada, salvo en el punto de no diferenciabilidad, es:
 
-$\text{ReLU}'(x)= \begin{cases} 0 & x<0\\\ 1 & x>0 \end{cases}$
+$$\text{ReLU}'(x)= \begin{cases} 0 & x<0\\\ 1 & x>0 \end{cases}$$
 
 En $x=0$ puede elegirse un subgradiente convencional.
 
 ### Clipped ReLU
 
-$\text{CReLU}(x)=\min(c,\max(0,x))$
+$$\text{CReLU}(x)=\min(c,\max(0,x))$$
 
 La saturación superior facilita el empleo de aritmética entera y cuantización en determinados evaluadores NNUE.
 
 ### GELU
 
-$\text{GELU}(x)=x\Phi(x)$
+$$\text{GELU}(x)=x\Phi(x)$$
 
 donde $\Phi$ es la función de distribución acumulada de una normal estándar.
 
@@ -4778,37 +4784,37 @@ Una red neuronal de propagación hacia adelante, o *feedforward*, está formada 
 
 Para la capa $\ell$:
 
-$\boxed{ z^{(\ell)}=W^{(\ell)}a^{(\ell-1)}+b^{(\ell)} }$
+$$\boxed{ z^{(\ell)}=W^{(\ell)}a^{(\ell-1)}+b^{(\ell)} }$$
 
-$\boxed{ a^{(\ell)}=\sigma\_\ell(z^{(\ell)}) }$
+$$\boxed{ a^{(\ell)}=\sigma_\ell(z^{(\ell)}) }$$
 
 con:
 
-$a^{(0)}=x$
+$$a^{(0)}=x$$
 
 La salida final es:
 
-$\hat y=a^{(L)}$
+$$\hat y=a^{(L)}$$
 
-Si una capa recibe $n\_{\ell-1}$entradas y posee $n\_\ell$neuronas:
+Si una capa recibe $n_{\ell-1}$ entradas y posee $n_\ell$ neuronas:
 
-$W^{(\ell)}\in \mathbb R^{n\_\ell\times n\_{\ell-1}}$
+$$W^{(\ell)}\in \mathbb R^{n_\ell\times n_{\ell-1}}$$
 
 y tiene:
 
-$\boxed{ P\_\ell=n\_{\ell-1}n\_\ell+n\_\ell }$
+$$\boxed{ P_\ell=n_{\ell-1}n_\ell+n_\ell }$$
 
 parámetros, considerando pesos y sesgos.
 
 Una red con dimensiones:
 
-$768\rightarrow256\rightarrow32\rightarrow1$
+$$768\rightarrow256\rightarrow32\rightarrow1$$
 
 tiene:
 
-$P= (768\cdot256+256) + (256\cdot32+32) + (32+1)$
+$$P= (768\cdot256+256) + (256\cdot32+32) + (32+1)$$
 
-$\boxed{P=205121}$
+$$\boxed{P=205121}$$
 
 parámetros.
 
@@ -4824,7 +4830,7 @@ No es, por sí mismo, un algoritmo de optimización.
 
 Backpropagation calcula:
 
-$\nabla\_\theta\mathcal L$
+$$\nabla_\theta\mathcal L$$
 
 El optimizador, por ejemplo SGD o AdamW, utiliza ese gradiente para modificar $\theta$.
 
@@ -4832,19 +4838,19 @@ El optimizador, por ejemplo SGD o AdamW, utiliza ese gradiente para modificar $\
 
 Para una red que produce una salida escalar:
 
-$\hat y=f\_\theta(x)$
+$$\hat y=f_\theta(x)$$
 
 y un valor objetivo $y$, podemos utilizar el error cuadrático:
 
-$\boxed{ \mathcal L(\theta)=\frac12(\hat y-y)^2 }$
+$$\boxed{ \mathcal L(\theta)=\frac12(\hat y-y)^2 }$$
 
 El factor $1/2$simplifica su derivada:
 
-$\frac{\partial\mathcal L}{\partial\hat y}=\hat y-y$
+$$\frac{\partial\mathcal L}{\partial\hat y}=\hat y-y$$
 
-Para un conjunto de $N$ejemplos:
+Para un conjunto de $N$ ejemplos:
 
-$\mathcal L(\theta)= \frac1N \sum\_{i=1}^{N} \frac12(f\_\theta(x_i)-y_i)^2$
+$$\mathcal L(\theta)= \frac1N \sum_{i=1}^{N} \frac12(f_\theta(x_i)-y_i)^2$$
 
 El objetivo del aprendizaje es encontrar parámetros que reduzcan esta función sobre los datos de entrenamiento y, especialmente, que permitan generalizar a ejemplos nuevos.
 
@@ -4852,35 +4858,35 @@ El objetivo del aprendizaje es encontrar parámetros que reduzcan esta función 
 
 Consideremos:
 
-$z=wx+b$
+$$z=wx+b$$
 
-$a=\sigma(z)$
+$$a=\sigma(z)$$
 
-$\mathcal L=\frac12(a-y)^2$
+$$\mathcal L=\frac12(a-y)^2$$
 
 Deseamos calcular:
 
-$\frac{\partial\mathcal L}{\partial w}$
+$$\frac{\partial\mathcal L}{\partial w}$$
 
 La regla de la cadena establece:
 
-$\frac{\partial\mathcal L}{\partial w} = \frac{\partial\mathcal L}{\partial a} \frac{\partial a}{\partial z} \frac{\partial z}{\partial w}$
+$$\frac{\partial\mathcal L}{\partial w} = \frac{\partial\mathcal L}{\partial a} \frac{\partial a}{\partial z} \frac{\partial z}{\partial w}$$
 
 Sabemos que:
 
-$\frac{\partial\mathcal L}{\partial a}=a-y$
+$$\frac{\partial\mathcal L}{\partial a}=a-y$$
 
-$\frac{\partial a}{\partial z}=\sigma'(z)$
+$$\frac{\partial a}{\partial z}=\sigma'(z)$$
 
-$\frac{\partial z}{\partial w}=x$
+$$\frac{\partial z}{\partial w}=x$$
 
 Por lo tanto:
 
-$\boxed{ \frac{\partial\mathcal L}{\partial w} = (a-y)\sigma'(z)x }$
+$$\boxed{ \frac{\partial\mathcal L}{\partial w} = (a-y)\sigma'(z)x }$$
 
 Análogamente:
 
-$\boxed{ \frac{\partial\mathcal L}{\partial b} = (a-y)\sigma'(z) }$
+$$\boxed{ \frac{\partial\mathcal L}{\partial b} = (a-y)\sigma'(z) }$$
 
 Estos gradientes permiten modificar el peso y el sesgo para reducir el error.
 
@@ -4888,83 +4894,83 @@ Estos gradientes permiten modificar el peso y el sesgo para reducir el error.
 
 Consideremos nuevamente:
 
-$z^{(\ell)} = W^{(\ell)}a^{(\ell-1)}+b^{(\ell)}$
+$$z^{(\ell)} = W^{(\ell)}a^{(\ell-1)}+b^{(\ell)}$$
 
-$a^{(\ell)}=\sigma\_\ell(z^{(\ell)})$
+$$a^{(\ell)}=\sigma_\ell(z^{(\ell)})$$
 
 Definimos el vector de error local:
 
-$\boxed{ \delta^{(\ell)} = \frac{\partial\mathcal L} {\partial z^{(\ell)}} }$
+$$\boxed{ \delta^{(\ell)} = \frac{\partial\mathcal L} {\partial z^{(\ell)}} }$$
 
 Este vector resulta central porque resume la sensibilidad de la pérdida ante los valores previos a la activación de una capa.
 
 Para la capa de salida:
 
-$\boxed{ \delta^{(L)} = \nabla\_{a^{(L)}}\mathcal L \odot \sigma_L'(z^{(L)}) }$
+$$\boxed{ \delta^{(L)} = \nabla_{a^{(L)}}\mathcal L \odot \sigma_L'(z^{(L)}) }$$
 
-donde $\odot$representa el producto elemento a elemento.
+donde $\odot$ representa el producto elemento a elemento.
 
 Para una capa oculta:
 
-$\boxed{ \delta^{(\ell)} = \left[ (W^{(\ell+1)})^\top \delta^{(\ell+1)} \right] \odot \sigma\_\ell'(z^{(\ell)}) }$
+$$\boxed{ \delta^{(\ell)} = \left[ (W^{(\ell+1)})^\top \delta^{(\ell+1)} \right] \odot \sigma_\ell'(z^{(\ell)}) }$$
 
 Esta es la ecuación fundamental de propagación inversa.
 
 Una vez calculado $\delta^{(\ell)}$, los gradientes de los parámetros se obtienen mediante:
 
-$\boxed{ \frac{\partial\mathcal L}{\partial W^{(\ell)}} = \delta^{(\ell)} (a^{(\ell-1)})^\top }$
+$$\boxed{ \frac{\partial\mathcal L}{\partial W^{(\ell)}} = \delta^{(\ell)} (a^{(\ell-1)})^\top }$$
 
 y:
 
-$\boxed{ \frac{\partial\mathcal L}{\partial b^{(\ell)}} = \delta^{(\ell)} }$
+$$\boxed{ \frac{\partial\mathcal L}{\partial b^{(\ell)}} = \delta^{(\ell)} }$$
 
 La eficiencia se debe a que las derivadas parciales se reutilizan al recorrer la red en sentido inverso, evitando recalcular repetidamente toda la cadena de dependencias para cada peso.
 
 Consideremos una neurona con:
 
-$x=2,\quad w=0,5,\quad b=0$
+$$x=2,\quad w=0,5,\quad b=0$$
 
 Activación sigmoide y objetivo:
 
-$y=1$
+$$y=1$$
 
 Primero calculamos:
 
-$z=0,5\cdot2=1$
+$$z=0,5\cdot2=1$$
 
-$a=\sigma(1)\approx0,731059$
+$$a=\sigma(1)\approx 0,731059$$
 
 La pérdida:
 
-$\mathcal L= \frac12(0,731059-1)^2 \approx0,0361647$
+$$\mathcal L= \frac12(0,731059-1)^2 \approx 0,0361647$$
 
 La derivada de la sigmoide:
 
-$\sigma'(1) = 0,731059(1-0,731059) \approx0,196612$
+$$\sigma'(1) = 0,731059(1-0,731059) \approx 0,196612$$
 
 El gradiente respecto del peso:
 
-$\frac{\partial\mathcal L}{\partial w} = (0,731059-1)(0,196612)(2)$
+$$\frac{\partial\mathcal L}{\partial w} = (0,731059-1)(0,196612)(2)$$
 
-$\boxed{ \frac{\partial\mathcal L}{\partial w}\approx-0,105754 }$
+$$\boxed{ \frac{\partial\mathcal L}{\partial w}\approx-0,105754 }$$
 
 Con tasa de aprendizaje:
 
-$\eta=0,1$
+$$\eta=0,1$$
 
 el descenso por gradiente produce:
 
-$w\_{\text{nuevo}} = w-\eta\frac{\partial\mathcal L}{\partial w}$
+$$w_{\text{nuevo}} = w-\eta\frac{\partial\mathcal L}{\partial w}$$
 
-$w\_{\text{nuevo}} = 0,5-0,1(-0,105754)$
+$$w_{\text{nuevo}} = 0,5-0,1(-0,105754)$$
 
-$\boxed{ w\_{\text{nuevo}}\approx0,510575 }$
+$$\boxed{ w_{\text{nuevo}}\approx 0,510575 }$$
 
 Si mantenemos el sesgo constante para aislar el efecto del peso, la salida aumenta ligeramente y se acerca al valor objetivo 1.
 
 En un entrenamiento real se actualizaría también el sesgo:
 
-$\frac{\partial\mathcal L}{\partial b} \approx-0,052877$
+$$\frac{\partial\mathcal L}{\partial b} \approx -0,052877$$
 
 El mismo principio se aplica a una red de millones de pesos.
 
@@ -4976,9 +4982,9 @@ En redes profundas, los gradientes de capas iniciales contienen productos repeti
 
 Conceptualmente:
 
-$\frac{\partial\mathcal L}{\partial a^{(0)}} = J_1^\top J_2^\top\cdots J_L^\top \frac{\partial\mathcal L}{\partial a^{(L)}}$
+$$\frac{\partial\mathcal L}{\partial a^{(0)}} = J_1^\top J_2^\top\cdots J_L^\top \frac{\partial\mathcal L}{\partial a^{(L)}}$$
 
-donde $J\_\ell$ es el jacobiano local de una capa.
+donde $J_\ell$ es el jacobiano local de una capa.
 
 Si las normas relevantes de esos jacobianos tienden a ser menores que uno, el producto puede disminuir rápidamente y producir vanishing gradients.
 
@@ -4994,7 +5000,7 @@ Una vez calculados los gradientes mediante backpropagation, es necesario determi
 
 La regla más elemental es:
 
-$\boxed{ \theta\_{t+1}=\theta_t-\eta\nabla\_\theta\mathcal L(\theta_t) }$
+$$\boxed{ \theta_{t+1}=\theta_t-\eta\nabla_\theta\mathcal L(\theta_t) }$$
 
 Este procedimiento se denomina descenso por gradiente.
 
@@ -5010,27 +5016,26 @@ Representación conceptual de la influencia del learning rate sobre una función
 
 En una función cuadrática:
 
-$\mathcal L(\theta)=\frac12\lambda\theta^2$
-
+$$\mathcal L(\theta)=\frac12\lambda\theta^2$$
 el gradiente es:
 
-$\nabla\mathcal L=\lambda\theta$
+$$\nabla\mathcal L=\lambda\theta$$
 
 La actualización queda:
 
-$\theta\_{t+1}=(1-\eta\lambda)\theta_t$
+$$\theta_{t+1}=(1-\eta\lambda)\theta_t$$
 
 Para que converja hacia cero se requiere:
 
-$|1-\eta\lambda|<1$
+$$|1-\eta\lambda|<1$$
 
 Por lo tanto:
 
-$\boxed{0<\eta<\frac{2}{\lambda}}$
+$$\boxed{0<\eta<\frac{2}{\lambda}}$$
 
 Para una función cuadrática multidimensional con matriz Hessiana definida positiva $H$, la condición correspondiente al descenso por gradiente de paso constante utiliza el mayor autovalor:
 
-$\boxed{ 0<\eta<\frac{2}{\lambda\_{\max}(H)} }$
+$$\boxed{ 0<\eta<\frac{2}{\lambda_{\max}(H)} }$$
 
 Estas condiciones no constituyen una regla universal para redes profundas no convexas, pero ilustran por qué el learning rate depende de la curvatura de la función de pérdida.
 
@@ -5040,7 +5045,7 @@ En entrenamiento con grandes conjuntos de datos se utiliza normalmente un gradie
 
 Para un lote $B_t$:
 
-$g_t= \frac1{|B_t|} \sum\_{i\in B_t} \nabla\_\theta\ell_i(\theta_t)$
+$$g_t= \frac1{|B_t|} \sum_{i\in B_t} \nabla_\theta\ell_i(\theta_t)$$
 
 El tamaño de lote afecta tanto el costo computacional como la variabilidad del gradiente.
 
@@ -5052,7 +5057,7 @@ Los conceptos son:
 
 Para $N$ ejemplos y un batch de tamaño $B$, la cantidad aproximada de pasos por época es:
 
-$\left\lceil\frac NB\right\rceil$
+$$\left\lceil\frac NB\right\rceil$$
 
 Los lotes pequeños pueden producir gradientes más ruidosos, mientras que los grandes aprovechan mejor determinadas arquitecturas de cómputo paralelo, pero requieren más memoria.
 
@@ -5060,7 +5065,7 @@ Los lotes pequeños pueden producir gradientes más ruidosos, mientras que los g
 
 SGD utiliza un gradiente calculado sobre un ejemplo o minibatch:
 
-$\boxed{\theta\_{t+1}=\theta_t-\eta g_t}$
+$$\boxed{\theta_{t+1}=\theta_t-\eta g_t}$$
 
 Su principal virtud es la simplicidad.
 
@@ -5072,9 +5077,9 @@ Su principal dificultad es que requiere una selección adecuada del learning rat
 
 Momentum incorpora una memoria de los gradientes anteriores:
 
-$\boxed{ m_t=\beta m\_{t-1}+(1-\beta)g_t }$
+$$\boxed{ m_t=\beta m_{t-1}+(1-\beta)g_t }$$
 
-$\boxed{ \theta\_{t+1}=\theta_t-\eta m_t }$
+$$\boxed{ \theta_{t+1}=\theta_t-\eta m_t }$$
 
 Esta es una convención de promedio exponencial; también existen formulaciones sin el factor $1-\beta$.
 
@@ -5090,11 +5095,11 @@ El método de Nesterov utiliza información del gradiente evaluada en una posici
 
 Una formulación es:
 
-$\tilde\theta_t=\theta_t+\mu v_t$
+$$\tilde\theta_t=\theta_t+\mu v_t$$
 
-$v\_{t+1}=\mu v_t-\eta\nabla\mathcal L(\tilde\theta_t)$
+$$v_{t+1}=\mu v_t-\eta\nabla\mathcal L(\tilde\theta_t)$$
 
-$\theta\_{t+1}=\theta_t+v\_{t+1}$
+$$\theta_{t+1}=\theta_t+v_{t+1}$$
 
 La diferencia conceptual respecto de momentum clásico es que incorpora una evaluación adelantada de la dirección de movimiento.
 
@@ -5102,9 +5107,9 @@ La diferencia conceptual respecto de momentum clásico es que incorpora una eval
 
 Adagrad adapta el paso de aprendizaje según el historial de gradientes de cada parámetro.
 
-$G_t=G\_{t-1}+g_t\odot g_t$
+$$G_t=G_{t-1}+g_t\odot g_t$$
 
-$\boxed{ \theta\_{t+1} = \theta_t- \eta\frac{g_t}{\sqrt{G_t}+\epsilon} }$
+$$\boxed{ \theta_{t+1} = \theta_t- \eta\frac{g_t}{\sqrt{G_t}+\epsilon} }$$
 
 Las operaciones son elemento a elemento.
 
@@ -5116,9 +5121,9 @@ Su principal inconveniente es que $G_t$crece continuamente, por lo que el learni
 
 RMSprop reemplaza la acumulación indefinida por un promedio móvil:
 
-$\boxed{ v_t=\rho v\_{t-1}+(1-\rho)g_t^2 }$
+$$\boxed{ v_t=\rho v_{t-1}+(1-\rho)g_t^2 }$$
 
-$\boxed{ \theta\_{t+1} = \theta_t- \eta\frac{g_t}{\sqrt{v_t}+\epsilon} }$
+$$\boxed{ \theta_{t+1} = \theta_t- \eta\frac{g_t}{\sqrt{v_t}+\epsilon} }$$
 
 De esta manera, los gradientes antiguos pierden influencia progresivamente.
 
@@ -5128,29 +5133,29 @@ Adam (Adaptive Moment Estimation) combina estimaciones del primer y segundo mome
 
 Definimos:
 
-$g_t=\nabla\_\theta\mathcal L(\theta\_{t-1})$
+$$g_t=\nabla_\theta\mathcal L(\theta_{t-1})$$
 
 El primer momento:
 
-$\boxed{ m_t=\beta_1m\_{t-1}+(1-\beta_1)g_t }$
+$$\boxed{ m_t=\beta_1m_{t-1}+(1-\beta_1)g_t }$$
 
 El segundo momento:
 
-$\boxed{ v_t=\beta_2v\_{t-1}+(1-\beta_2)g_t^2 }$
+$$\boxed{ v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2 }$$
 
 Como ambos momentos comienzan en cero, se introducen correcciones de sesgo:
 
-$\hat m_t=\frac{m_t}{1-\beta_1^t}$
+$$\hat m_t=\frac{m_t}{1-\beta_1^t}$$
 
-$\hat v_t=\frac{v_t}{1-\beta_2^t}$
+$$\hat v_t=\frac{v_t}{1-\beta_2^t}$$
 
 Finalmente:
 
-$\boxed{ \theta_t= \theta\_{t-1} - \eta \frac{\hat m_t}{\sqrt{\hat v_t}+\epsilon} }$
+$$\boxed{ \theta_t= \theta_{t-1} - \eta \frac{\hat m_t}{\sqrt{\hat v_t}+\epsilon} }$$
 
 Valores habituales de inicialización son:
 
-$\beta_1=0,9,\qquad \beta_2=0,999,\qquad \epsilon=10^{-8}$
+$$\beta_1=0,9,\qquad \beta_2=0,999,\qquad \epsilon=10^{-8}$$
 
 Adam adapta el tamaño del paso a cada parámetro.
 
@@ -5166,27 +5171,31 @@ En AdamW, la reducción de pesos se aplica de manera desacoplada.
 
 Una forma de escribir la actualización es:
 
-$\boxed{ \theta_t= (1-\eta\lambda)\theta\_{t-1} - \eta \frac{\hat m_t}{\sqrt{\hat v_t}+\epsilon} }$
+$$\boxed{ \theta_t= (1-\eta\lambda)\theta_{t-1} - \eta \frac{\hat m_t}{\sqrt{\hat v_t}+\epsilon} }$$
 
 donde:
 
-$\lambda=\text{weight decay}$
+$$\lambda=\text{weight decay}$$
 
 El procedimiento permite controlar la reducción de magnitud de los parámetros separadamente de los momentos del gradiente.
 
-Es una opción frecuente en el entrenamiento de transformers y otras redes profundas.&#x20;
+Es una opción frecuente en el entrenamiento de transformers y otras redes profundas.
 
 ## Comparación de optimizadores
 
-| Optimizador    | Mecanismo                        | Ventaja                          | Limitación                 |
-| -------------- | -------------------------------- | -------------------------------- | -------------------------- |
-| SGD            | Gradiente directo                | Sencillo y económico             | Sensible al learning rate  |
-| SGD + Momentum | Promedio de gradientes           | Reduce oscilaciones              | Requiere calibrar momentum |
-| Nesterov       | Gradiente adelantado             | Mejora determinadas trayectorias | Depende de hiperparámetros |
-| Adagrad        | Escala por gradientes acumulados | Útil para entradas dispersas     | Pasos decrecientes         |
-| RMSprop        | Segundo momento móvil            | Adaptación continua              | Sensible a configuración   |
-| Adam           | Primer y segundo momento         | Buen comportamiento inicial      | Más memoria y ajustes      |
-| AdamW          | Adam con decay desacoplado       | Control de regularización        | Más hiperparámetros        |
+<div style="display: flex; justify-content: center;">
+
+| Optimizador | Mecanismo | Ventaja | Limitación |
+| :---: | :---: | :---: | :---: |
+| SGD | Gradiente directo | Sencillo y económico | Sensible al learning rate |
+| SGD + Momentum | Promedio de gradientes | Reduce oscilaciones | Requiere calibrar momentum |
+| Nesterov | Gradiente adelantado | Mejora determinadas trayectorias | Depende de hiperparámetros |
+| Adagrad | Escala por gradientes acumulados | Útil para entradas dispersas | Pasos decrecientes |
+| RMSprop | Segundo momento móvil | Adaptación continua | Sensible a configuración |
+| Adam | Primer y segundo momento | Buen comportamiento inicial | Más memoria y ajustes |
+| AdamW | Adam con decay desacoplado | Control de regularización | Más hiperparámetros |
+
+</div>
 
 ## Estrategias para lograr convergencia práctica
 
@@ -5196,21 +5205,21 @@ Sin embargo, se utilizan estrategias que suelen mejorar la estabilidad del entre
 
 Inicialización Xavier/Glorot. Para capas apropiadas, utiliza escalas de pesos relacionadas con el número de entradas y salidas:
 
-$\text{Var}(W)\approx \frac{2}{n\_{\text{in}}+n\_{\text{out}}}$
+$$\text{Var}(W)\approx \frac{2}{n_{\text{in}}+n_{\text{out}}}$$
 
 Inicialización He. Especialmente asociada a activaciones ReLU:
 
-$\text{Var}(W)\approx\frac{2}{n\_{\text{in}}}$
+$$\text{Var}(W)\approx\frac{2}{n_{\text{in}}}$$
 
 Gradient clipping. Limita la norma de los gradientes:
 
-$\boxed{ g\leftarrow g\cdot\min\left(1,\frac{c}{\\|g\\|\_2}\right) }$
+$$\boxed{ g\leftarrow g\cdot\min\left(1,\frac{c}{\\|g\\|_2}\right) }$$
 
 Learning-rate scheduling. Reduce o modifica el learning rate durante el entrenamiento.
 
 Un decaimiento cosenoidal puede expresarse como:
 
-$\eta(t)=\eta\_{\min} + \frac12(\eta\_{\max}-\eta\_{\min}) \left(1+\cos\frac{\pi t}{T}\right)$
+$$\eta(t)=\eta_{\min} + \frac12(\eta_{\max}-\eta_{\min}) \left(1+\cos\frac{\pi t}{T}\right)$$
 
 Warmup. Incrementa progresivamente el learning rate durante los primeros pasos.
 
@@ -5218,7 +5227,7 @@ Normalización. Batch Normalization o Layer Normalization pueden mejorar el comp
 
 Conexiones residuales. Facilitan la propagación de información y gradientes:
 
-$y=x+F\_\theta(x)$
+$$y=x+F_\theta(x)$$
 
 Early stopping. Interrumpe el entrenamiento cuando deja de mejorar una métrica de validación.
 
@@ -5256,19 +5265,19 @@ La representación más elemental utiliza un vector binario con una característ
 
 Existen:
 
-$6\times2=12$
+$$6\times2=12$$
 
 categorías de piezas.
 
 Para 64 casillas:
 
-$\boxed{ 12\times64=768 }$
+$$\boxed{ 12\times64=768 }$$ 
 
 características.
 
 Una característica puede definirse:
 
-$x_{p,c,s}= \begin{cases} 1 & \text{si existe una pieza de tipo }p,\text{ color }c,\text{ en }s\\ 0 & \text{en otro caso} \end{cases}$
+$$x_{p,c,s}= \begin{cases} 1 & \text{si existe una pieza de tipo }p,\text{ color }c,\text{ en }s\\ 0 & \text{en otro caso} \end{cases}$$
 
 Por ejemplo, si una torre blanca está en a1, la característica correspondiente a torre blanca en a1 vale 1.
 
@@ -5280,13 +5289,18 @@ Sin embargo, los 768 valores de piezas no describen por completo las reglas de l
 
 ## Principales familias de redes de ajedrez
 
-| Familia              | Entrada típica                       | Salida              | Uso principal                   |
-| -------------------- | ------------------------------------ | ------------------- | ------------------------------- |
-| Perceptrón multicapa | Vector de características            | Valor               | Evaluador sencillo              |
-| NNUE incremental     | Características dispersas            | Centipeones o valor | Evaluación en Alfa-Beta         |
-| CNN residual         | Tensor de planos del tablero         | Valor y/o política  | Evaluación y MCTS               |
-| Red de doble cabeza  | Vector o tensor                      | Política y valor    | Autojuego y búsqueda            |
-| Transformer          | Tokens o características del tablero | Valor y política    | Modelado de relaciones globales |
+<div style="display: flex; justify-content: center;">
+
+| Familia | Entrada típica | Salida | Uso principal |
+| :---: | :---: | :---: | :---: |
+| Perceptrón multicapa | Vector de características | Valor | Evaluador sencillo |
+| NNUE incremental | Características dispersas | Centipeones o valor | Evaluación en Alfa-Beta |
+| CNN residual | Tensor de planos del tablero | Valor y/o política | Evaluación y MCTS |
+| Red de doble cabeza | Vector o tensor | Política y valor | Autojuego y búsqueda |
+| Transformer | Tokens o características del tablero | Valor y política | Modelado de relaciones globales |
+
+</div>
+
 
 NNUE se refiere principalmente a un enfoque de evaluación eficiente y actualizable, no a una única topología de capas.
 
@@ -5302,35 +5316,35 @@ Esto resulta especialmente importante para motores que recorren árboles Alfa-Be
 
 Supongamos una red cuya primera capa calcula:
 
-$h=\sigma(Wx+b)$
+$$h=\sigma(Wx+b)$$
 
 donde:
 
-$x\in\mathbb R^N$
+$$x\in\mathbb R^N$$
 
 es el vector de características del tablero.
 
 Calcular completamente:
 
-$Wx$
+$$Wx$$
 
 requiere, en una matriz densa, una cantidad de operaciones proporcional a:
 
 $O(NH)$
 
-si existen $H$neuronas en la capa.
+si existen $H$ neuronas en la capa.
 
 Pero si una jugada modifica únicamente algunas características, no necesitamos repetir toda la multiplicación.
 
 Definamos el acumulador previo a la activación:
 
-$\boxed{ A(s)=b+\sum\_{i\in F(s)}W\_{:,i} }$
+$$\boxed{ A(s)=b+\sum_{i\in F(s)}W_{:,i} }$$
 
-donde $F(s)$es el conjunto de características activas y $W\_{:,i}$es la columna correspondiente a la característica $i$.
+donde $F(s)$es el conjunto de características activas y $W_{:,i}$es la columna correspondiente a la característica $i$.
 
 Si una jugada elimina la característica $i$y agrega la característica $j$:
 
-$\boxed{ A(s')=A(s)-W\_{:,i}+W\_{:,j} }$
+$$\boxed{ A(s')=A(s)-W_{:,i}+W_{:,j} }$$
 
 El costo de actualización pasa a depender de la cantidad de características modificadas, no de la dimensión total de entrada.
 
@@ -5338,13 +5352,13 @@ Supongamos que un caballo blanco se mueve de g1 a f3.
 
 En una codificación simple pieza-casilla:
 
-$x\_{\text{caballo blanco,g1}}:1\rightarrow0$
+$$x_{\text{caballo blanco,g1}}:1\rightarrow 0$$
 
-$x\_{\text{caballo blanco,f3}}:0\rightarrow1$
+$$x_{\text{caballo blanco,f3}}:0\rightarrow 1$$
 
 Entonces:
 
-$\boxed{ A(s')= A(s) - W\_{:,\text{Cb-g1}} + W\_{:,\text{Cb-f3}} }$
+$$\boxed{ A(s')= A(s) - W_{:,\text{Cb-g1}} + W_{:,\text{Cb-f3}} }$$
 
 Si la primera capa tiene 256 neuronas, la actualización exige aproximadamente 256 restas y 256 sumas, en lugar de recorrer todas las 768 características.
 
@@ -5361,11 +5375,11 @@ Una representación conocida de NNUE utiliza características que dependen de:
 
 Una característica puede expresarse:
 
-$f=(k,s,p,c)$
+$$f=(k,s,p,c)$$
 
 Para 64 posiciones del rey, 64 casillas y diez categorías de piezas no reales:
 
-$\boxed{ 64\times64\times10=40960 }$
+$$\boxed{ 64\times64\times10=40960 }$$
 
 características posibles por perspectiva.
 
@@ -5375,7 +5389,7 @@ Las representaciones de esta familia permiten actualizar incrementalmente los ac
 
 Los movimientos del rey constituyen un caso especial porque modifican la referencia de múltiples características. En esos casos puede ser necesario reconstruir el acumulador de la perspectiva correspondiente.
 
-Las implementaciones modernas de Stockfish utilizan variantes y refinamientos de estas ideas, por lo que HalfKP debe entenderse como una referencia arquitectónica importante, no como una descripción exhaustiva de todas las redes actuales de Stockfish.&#x20;
+Las implementaciones modernas de Stockfish utilizan variantes y refinamientos de estas ideas, por lo que HalfKP debe entenderse como una referencia arquitectónica importante, no como una descripción exhaustiva de todas las redes actuales de Stockfish.
 
 ### Cuantización
 
@@ -5383,19 +5397,19 @@ Para ejecutar una NNUE eficientemente puede resultar conveniente representar los
 
 Una cuantización simétrica sencilla es:
 
-$\boxed{ w_q= \text{clip} \left( \text{round}\left(\frac{w}{s}\right), -q\_{\max}, q\_{\max} \right) }$
+$$\boxed{ w_q= \text{clip} \left( \text{round}\left(\frac{w}{s}\right), -q_{\max}, q_{\max} \right) }$$
 
 donde $s$representa una escala.
 
 La aproximación real del peso es:
 
-$\hat w=s\\,w_q$
+$$\hat w=s\\,w_q$$
 
 En redes cuantizadas, las multiplicaciones pueden utilizar instrucciones enteras, evitando parcialmente el costo de operaciones de punto flotante.
 
 Sin embargo, la cuantización introduce error:
 
-$e_q=w-\hat w$
+$$e_q=w-\hat w$$
 
 Por ello, el entrenamiento y la conversión deben verificar que el error acumulado no modifique excesivamente las evaluaciones.
 
@@ -5409,13 +5423,13 @@ Para describirla utilizaremos exclusivamente sus dimensiones y operaciones, sin 
 
 La representación de piezas dispone de doce categorías sobre 64 casillas:
 
-$12\times64=768$
+$$12\times64=768$$
 
 Se construyen dos acumuladores de ocho componentes:
 
-$A_W(s)\in\mathbb Z^8$
+$$A_W(s)\in\mathbb Z^8$$
 
-$A_B(s)\in\mathbb Z^8$
+$$A_B(s)\in\mathbb Z^8$$
 
 Las características se orientan de manera diferente según la perspectiva.
 
@@ -5449,15 +5463,15 @@ La arquitectura conceptual es:
 
 Para una perspectiva $p$:
 
-$\boxed{ A\_{p,j}(s)=b_j+ \sum\_{f\in F_p(s)}w\_{f,j} }$
+$$\boxed{ A_{p,j}(s)=b_j+ \sum_{f\in F_p(s)}w_{f,j} }$$
 
 con:
 
-$j=1,\ldots,8$
+$$j=1,\ldots,8$$
 
 Se utilizan dos conjuntos de características orientadas:
 
-$F_W(s),\qquad F_B(s)$
+$$F_W(s),\qquad F_B(s)$$
 
 La transformación de orientación permite representar posiciones equivalentes desde ambos lados.
 
@@ -5467,13 +5481,13 @@ Cada acumulador recibe la contribución de las piezas presentes, sin evaluar una
 
 Las activaciones se limitan mediante:
 
-$\boxed{ h\_{p,j}= \min(32,\max(0,A\_{p,j})) }$
+$$\boxed{ h_{p,j}= \min(32,\max(0,A_{p,j})) }$$
 
 Esto equivale a una ReLU recortada con límite superior 32.
 
 La salida contiene 16 activaciones:
 
-$h(s)= \begin{bmatrix} h\_{W,1}\\\ \vdots\\\ h\_{W,8}\\\ h\_{B,1}\\\ \vdots\\\ h\_{B,8} \end{bmatrix}$
+$$h(s)= \begin{bmatrix} h_{W,1}\\\ \vdots\\\ h_{W,8}\\\ h_{B,1}\\\ \vdots\\\ h_{B,8} \end{bmatrix}$$
 
 El orden de las dos perspectivas se intercambia según el jugador al turno.
 
@@ -5483,27 +5497,27 @@ La salida utiliza ocho grupos de parámetros, o buckets, determinados por una me
 
 Sea:
 
-$k(s)\in\\{0,\ldots,7\\}$
+$$k(s)\in\\{0,\ldots,7\\}$$
 
 el índice del bucket.
 
 El evaluador utiliza diferentes pesos finales para cada bucket:
 
-$w^{\text{out}}\_{k(s)}$
+$$w^{\text{out}}_{k(s)}$$
 
 y un sesgo:
 
-$b^{\text{out}}\_{k(s)}$
+$$b^{\text{out}}_{k(s)}$$
 
 La evaluación neuronal puede escribirse conceptualmente como:
 
-$\boxed{ v\_{\text{NN}}(s)= b^{\text{out}}\_{k(s)} + \sum\_{j=1}^{16} w^{\text{out}}\_{k(s),j}h_j(s) }$
+$$\boxed{ v_{\text{NN}}(s)= b^{\text{out}}_{k(s)} + \sum_{j=1}^{16} w^{\text{out}}_{k(s),j}h_j(s) }$$
 
 Después se aplica una escala entera y se agrega una contribución material explícita:
 
-$\boxed{ E(s)= Q\big(v\_{\text{NN}}(s)\big)+M(s) }$
+$$\boxed{ E(s)= Q\big(v_{\text{NN}}(s)\big)+M(s) }$$
 
-donde $Q$representa la conversión de escala y truncamiento utilizada por el evaluador.
+donde $Q$ representa la conversión de escala y truncamiento utilizada por el evaluador.
 
 La separación entre componente neuronal y material implica que la red no tiene que aprender necesariamente desde cero toda la diferencia de valor entre las piezas.
 
@@ -5515,7 +5529,7 @@ Estos coeficientes se expanden durante la carga para construir una tabla efectiv
 
 La tabla expandida contiene:
 
-$768\times8=6144$
+$$768\times8=6144$$
 
 coeficientes de entrada, más ocho sesgos de acumulación.
 
@@ -5523,19 +5537,19 @@ Sin embargo, los 6.144 coeficientes no son todos parámetros independientes: se 
 
 En el formato inspeccionado:
 
-$1680\times6=10080$
+$$1680\times6=10080$$
 
 bits contienen los coeficientes de seis bits.
 
 Esto equivale a:
 
-$10080/8=1260$
+$$10080/8=1260$$
 
 bytes de carga útil, además de una cabecera de 44 bytes.
 
 El archivo completo tiene:
 
-$\boxed{1304\text{ bytes}}$
+$$\boxed{1304\text{ bytes}}$$
 
 La arquitectura ilustra una diferencia importante entre número de parámetros almacenados, número de coeficientes efectivos durante la inferencia y tamaño físico del archivo.
 
@@ -5545,21 +5559,21 @@ Debido a sus restricciones, una opción razonable consiste en entrenar primero u
 
 Durante el entrenamiento pueden mantenerse pesos en punto flotante:
 
-$w\in\mathbb R$
+$$w\in\mathbb R$$
 
 utilizando activaciones recortadas:
 
-$h=\text{clip}(A,0,32)$
+$$h=\text{clip}(A,0,32)$$
 
 El objetivo puede ser una evaluación normalizada:
 
-$y=\tanh\left(\frac{cp}{c}\right)$
+$$y=\tanh\left(\frac{cp}{c}\right)$$
 
 donde $c$es un factor de escala elegido experimentalmente.
 
 La pérdida:
 
-$\boxed{ L= \frac1N\sum_i (f\_\theta(s_i)-y_i)^2 }$
+$$\boxed{ L= \frac1N\sum_i (f_\theta(s_i)-y_i)^2 }$$
 
 El procedimiento general es:
 
@@ -5577,11 +5591,11 @@ Una advertencia técnica: entrenar libremente los 6.144 coeficientes expandidos 
 
 Se trata de una variante de red NNUE elegida como nativa para algunos experimentos de ésta plataforma, la red utiliza:
 
-$\boxed{781\rightarrow64\rightarrow1}$
+$$\boxed{781\rightarrow64\rightarrow1}$$
 
 La entrada está formada por:
 
-$768+4+8+1=781$
+$$768+4+8+1=781$$
 
 características.
 
@@ -5595,37 +5609,37 @@ Las otras corresponden a:
 
 La red utiliza una capa oculta ReLU de 64 unidades:
 
-$\boxed{ h=\text{ReLU}(W_1^\top x+b_1) }$
+$$\boxed{ h=\text{ReLU}(W_1^\top x+b_1) }$$
 
 La salida es:
 
-$\boxed{ v=h^\top w_2+b_2+w_h\frac{hmc}{50} }$
+$$\boxed{ v=h^\top w_2+b_2+w_h\frac{hmc}{50} }$$
 
 donde $hmc$ representa el contador de medias jugadas sin captura ni movimiento de peón.
 
 La evaluación se convierte posteriormente a centipeones mediante un factor de calibración de 400:
 
-$\boxed{E(s)=400v}$
+$$\boxed{E(s)=400v}$$
 
 En esta implementación, el contador no está incluido entre las 781 características de entrada: ingresa mediante un término escalar adicional que posee su propio parámetro entrenable.
 
 La primera capa contiene:
 
-$781\times64+64=50048$
+$$781\times64+64=50048$$
 
 parámetros.
 
 La segunda:
 
-$64+1=65$
+$$64+1=65$$
 
 Y existe un peso adicional para el contador:
 
-$1$
+$$1$$
 
 En total:
 
-$\boxed{ P=50114 }$
+$$\boxed{ P=50114 }$$
 
 parámetros entrenables.
 
@@ -5633,7 +5647,7 @@ Aunque el vector de entrada tiene 781 componentes, solamente una pequeña fracci
 
 Por lo tanto, la primera capa puede calcularse mediante:
 
-$\boxed{ z=b+\sum\_{i\in F(s)}W\_{i,:} }$
+$$\boxed{ z=b+\sum_{i\in F(s)}W_{i,:} }$$
 
 sin realizar las multiplicaciones correspondientes a entradas nulas.
 
@@ -5643,13 +5657,13 @@ La implementación utiliza esta propiedad para construir el acumulador.
 
 Se necesita un conjunto de pares:
 
-$D=\\{(s_i,y_i)\\}\_{i=1}^{N}$
+$$D=\\{(s_i,y_i)\\}_{i=1}^{N}$$
 
 donde $y_i$ puede representar una evaluación de un motor de referencia, una etiqueta posicional o una transformación del resultado de la partida.
 
 Una pérdida sencilla:
 
-$L\_{\text{NPZ}}= \frac1N \sum_i (E\_\theta(s_i)-y_i)^2$
+$$L_{\text{NPZ}}= \frac1N \sum_i (E_\theta(s_i)-y_i)^2$$
 
 Los valores de salida deben normalizarse correctamente: si la red trabaja en una escala interna y la referencia está en centipeones, hay que convertir una de ellas antes de calcular la pérdida.
 
@@ -5662,25 +5676,25 @@ El formato `.npz` no especifica por sí mismo una arquitectura neuronal. Es un c
 La arquitectura Cerebrum 2.0 implementa dos perspectivas de 768-256, seguidas de 
 32-1 
 
-$\boxed{ 2\times(768\rightarrow256) \rightarrow32\rightarrow1 }$
+$$\boxed{ 2\times(768\rightarrow256) \rightarrow32\rightarrow1 }$$
 
 Esto significa que se construyen dos acumuladores de 256 unidades, uno por perspectiva.
 
 Las salidas se concatenan:
 
-$h= \begin{bmatrix} h_W\\\h_B \end{bmatrix} \in\mathbb R^{512}$
+$$h= \begin{bmatrix} h_W\\\h_B \end{bmatrix} \in\mathbb R^{512}$$
 
 Posteriormente:
 
-$z_2=W_2h+b_2$
+$$z_2=W_2h+b_2$$
 
 con:
 
-$W_2\in\mathbb R^{32\times512}$
+$$W_2\in\mathbb R^{32\times512}$$
 
 y finalmente:
 
-$v=w_3^\top\sigma(z_2)+b_3$
+$$v=w_3^\top\sigma(z_2)+b_3$$
 
 El diagrama de la arquitectura es 
 
@@ -5709,29 +5723,29 @@ El diagrama de la arquitectura es
 
 Las dos transformaciones de entrada comparten los pesos de la matriz principal, utilizando características orientadas de manera diferente.
 
-Por lo tanto, no corresponde contar dos matrices independientes de $768\times256$.
+Por lo tanto, no corresponde contar dos matrices independientes de $$768\times256$$.
 
 La matriz de entrada contiene:
 
-$768\times256=196608$
+$$768\times256=196608$$
 
 pesos.
 
 El sesgo de esa capa:
 
-$256$
+$$256$$
 
 La segunda capa:
 
-$512\times32+32=16416$
+$$512\times32+32=16416$$
 
 La salida:
 
-$32+1=33$
+$$32+1=33$$
 
 Total:
 
-$\boxed{ P=213313 }$
+$$\boxed{ P=213313 }$$
 
 Este cálculo corresponde a la arquitectura de pesos compartidos utilizada por el evaluador inspeccionado.
 
@@ -5761,7 +5775,7 @@ $s_w,\quad s_a,\quad s_b$
 
 y verificar la correspondencia:
 
-$z\_{\text{entero}}s_z\approx z\_{\text{real}}$
+$z_{\text{entero}}s_z\approx z_{\text{real}}$
 
 Las comprobaciones deben realizarse sobre una colección de posiciones representativa.
 
@@ -5807,12 +5821,12 @@ Estos planos no son parámetros entrenables: son datos de entrada.
 
 Una capa convolucional calcula:
 
-$\boxed{ Y\_{o,i,j}= b_o+ \sum\_{c=1}^{C\_{\text{in}}} \sum\_{u=0}^{k-1} \sum\_{v=0}^{k-1} K\_{o,c,u,v} X\_{c,i+u,j+v} }$
+$\boxed{ Y_{o,i,j}= b_o+ \sum_{c=1}^{C_{\text{in}}} \sum_{u=0}^{k-1} \sum_{v=0}^{k-1} K_{o,c,u,v} X_{c,i+u,j+v} }$
 
 donde:
 
-- $C\_{\text{in}}$: canales de entrada.
-- $C\_{\text{out}}$: canales de salida.
+- $C_{\text{in}}$: canales de entrada.
+- $C_{\text{out}}$: canales de salida.
 - $k$: tamaño del filtro.
 - $K$: pesos del núcleo convolucional.
 
@@ -5820,7 +5834,7 @@ Se supone el manejo de bordes correspondiente, por ejemplo mediante padding.
 
 La cantidad de parámetros es:
 
-$\boxed{ P\_{\text{conv}}= k^2C\_{\text{in}}C\_{\text{out}}+C\_{\text{out}} }$
+$\boxed{ P_{\text{conv}}= k^2C_{\text{in}}C_{\text{out}}+C_{\text{out}} }$
 
 para una convolución estándar con sesgos.
 
@@ -5880,7 +5894,7 @@ Los bloques SE (Squeeze-and-Excitation) permiten que la red aprenda la relevanci
 
 Primero se calcula una descripción global de cada canal:
 
-$z_c=\frac1{64} \sum\_{i=1}^{8}\sum\_{j=1}^{8}X\_{c,i,j}$
+$z_c=\frac1{64} \sum_{i=1}^{8}\sum_{j=1}^{8}X_{c,i,j}$
 
 Luego se produce un vector de factores:
 
@@ -5888,7 +5902,7 @@ $g=\sigma(W_2\text{ReLU}(W_1z))$
 
 Finalmente:
 
-$\boxed{ Y\_{c,i,j}=g_cX\_{c,i,j} }$
+$\boxed{ Y_{c,i,j}=g_cX_{c,i,j} }$
 
 Esto introduce un mecanismo de atención por canales, diferente de la autoatención completa de un Transformer.
 
@@ -5915,13 +5929,13 @@ Supongamos que cada bloque contiene dos convoluciones $3\times3$de $F$canales de
 
 El número dominante de pesos por bloque es:
 
-$P\_{\text{bloque}}\approx2(3^2F^2)$
+$P_{\text{bloque}}\approx2(3^2F^2)$
 
-$\boxed{ P\_{\text{bloque}}\approx18F^2 }$
+$\boxed{ P_{\text{bloque}}\approx18F^2 }$
 
 Para $B$bloques:
 
-$\boxed{ P\_{\text{torre}}\approx18BF^2 }$
+$\boxed{ P_{\text{torre}}\approx18BF^2 }$
 
 Esta expresión omite sesgos, normalización, SE, convolución inicial y cabezas de salida.
 
@@ -5977,7 +5991,7 @@ Los objetivos pueden ser evaluaciones de posiciones, resultados finales, jugadas
 
 En una red puramente evaluadora:
 
-$v_i=f\_\theta(X_i)$
+$v_i=f_\theta(X_i)$
 
 puede minimizarse:
 
@@ -5999,17 +6013,17 @@ La segunda proporciona una distribución sobre posibles movimientos.
 
 Se expresa:
 
-$\boxed{ f\_\theta(s)= \left( p\_\theta(\cdot\mid s), v\_\theta(s) \right) }$
+$\boxed{ f_\theta(s)= \left( p_\theta(\cdot\mid s), v_\theta(s) \right) }$
 
 donde:
 
-$p\_\theta(a\mid s)$
+$p_\theta(a\mid s)$
 
 es la probabilidad previa asignada al movimiento $a$.
 
 Y:
 
-$v\_\theta(s)$
+$v_\theta(s)$
 
 es el valor estimado de la posición.
 
@@ -6017,7 +6031,7 @@ es el valor estimado de la posición.
 
 La red primero calcula una representación interna:
 
-$h=f\_{\theta_b}(s)$
+$h=f_{\theta_b}(s)$
 
 La cabeza de política produce logits:
 
@@ -6025,7 +6039,7 @@ $\ell=W_ph+b_p$
 
 La distribución final:
 
-$\boxed{ p(a\mid s)= \frac{e^{\ell_a}} {\sum\_{j\in\mathcal A(s)}e^{\ell_j}} }$
+$\boxed{ p(a\mid s)= \frac{e^{\ell_a}} {\sum_{j\in\mathcal A(s)}e^{\ell_j}} }$
 
 Las jugadas ilegales se excluyen de la normalización mediante una máscara.
 
@@ -6070,7 +6084,7 @@ Una red necesita una codificación fija de salidas.
 
 Una opción sencilla consiste en representar:
 
-$(a\_{\text{origen}},a\_{\text{destino}})$
+$(a_{\text{origen}},a_{\text{destino}})$
 
 La cantidad de combinaciones origen-destino es:
 
@@ -6106,7 +6120,7 @@ $y_a = \begin{cases}
 
 La pérdida de política es:
 
-$\boxed{ L_P= -\sum_a y_a\log p\_\theta(a\mid s) }$
+$\boxed{ L_P= -\sum_a y_a\log p_\theta(a\mid s) }$
 
 Este procedimiento enseña a la red a imitar las decisiones del sistema de referencia.
 
@@ -6120,7 +6134,7 @@ $z\in\\{-1,0,+1\\}$
 
 la pérdida puede ser:
 
-$\boxed{ L_V=(v\_\theta(s)-z)^2 }$
+$\boxed{ L_V=(v_\theta(s)-z)^2 }$
 
 Si se utiliza una salida WDL de tres probabilidades, puede emplearse entropía cruzada.
 
@@ -6128,7 +6142,7 @@ Si se utiliza una salida WDL de tres probabilidades, puede emplearse entropía c
 
 La red se entrena minimizando:
 
-$\boxed{ L= \lambda_P L_P+ \lambda_V L_V+ \lambda_R\\|\theta\\|\_2^2 }$
+$\boxed{ L= \lambda_P L_P+ \lambda_V L_V+ \lambda_R\\|\theta\\|_2^2 }$
 
 Los coeficientes regulan la importancia de las pérdidas.
 
@@ -6160,7 +6174,7 @@ donde:
 
 Una expresión habitual de selección es:
 
-$\boxed{ a^\*=\arg\max_a \left[ Q(s,a)+ c\_{\text{puct}} P(s,a) \frac{\sqrt{\sum_bN(s,b)}}{1+N(s,a)} \right] }$
+$\boxed{ a^\*=\arg\max_a \left[ Q(s,a)+ c_{\text{puct}} P(s,a) \frac{\sqrt{\sum_bN(s,b)}}{1+N(s,a)} \right] }$
 
 El primer término favorece acciones con buenas evaluaciones.
 
@@ -6186,7 +6200,7 @@ $N(Nf3)=15$
 
 La distribución derivada de visitas, con temperatura 1, sería:
 
-$\pi\_{\text{MCTS}}= (0,40,\ 0,525,\ 0,075)$
+$\pi_{\text{MCTS}}= (0,40,\ 0,525,\ 0,075)$
 
 La búsqueda ha desplazado su preferencia hacia d4, aunque la política neuronal inicial favorecía e4.
 
@@ -6206,7 +6220,7 @@ Un ciclo típico consiste en:
 
 Una pérdida característica es:
 
-$\boxed{ L(\theta)= (z-v\_\theta(s))^2 - \pi\_{\text{MCTS}}^\top \log p\_\theta(\cdot\mid s) + \lambda\\|\theta\\|\_2^2 }$
+$\boxed{ L(\theta)= (z-v_\theta(s))^2 - \pi_{\text{MCTS}}^\top \log p_\theta(\cdot\mid s) + \lambda\\|\theta\\|_2^2 }$
 
 Este mecanismo permite que la red aprenda a reproducir parte de la información obtenida mediante la búsqueda.
 
@@ -6347,7 +6361,7 @@ pesos, considerando $Q$, $K$, $V$ y la proyección de salida.
 
 Si la capa feedforward utiliza dimensión intermedia:
 
-$d\_{\text{ff}}=rd$
+$d_{\text{ff}}=rd$
 
 sus dos matrices dominantes contienen:
 
@@ -6357,7 +6371,7 @@ pesos.
 
 Por lo tanto:
 
-$\boxed{ P\_{\text{bloque}}\approx(4+2r)d^2 }$
+$\boxed{ P_{\text{bloque}}\approx(4+2r)d^2 }$
 
 Para:
 
@@ -6365,7 +6379,7 @@ $r=4$
 
 resulta:
 
-$\boxed{ P\_{\text{bloque}}\approx12d^2 }$
+$\boxed{ P_{\text{bloque}}\approx12d^2 }$
 
 Esta expresión no incluye sesgos, normalizaciones, embeddings ni cabezas de salida.
 
@@ -6402,17 +6416,17 @@ Esto es relevante para evitar una clasificación obsoleta: LC0 ya no debe identi
 
 Un Transformer puede entrenarse para predecir:
 
-$p\_\theta(a\mid s)$
+$p_\theta(a\mid s)$
 
 y:
 
-$v\_\theta(s)$
+$v_\theta(s)$
 
 El procedimiento requiere codificar posiciones como tokens y establecer cabezas de política y valor.
 
 La pérdida es análoga a la utilizada en otras redes de doble salida:
 
-$\boxed{ L= \lambda_pL\_{\text{política}} + \lambda_vL\_{\text{valor}} + \lambda_rL\_{\text{regularización}} }$
+$\boxed{ L= \lambda_pL_{\text{política}} + \lambda_vL_{\text{valor}} + \lambda_rL_{\text{regularización}} }$
 
 Los datos pueden provenir de partidas supervisadas, posiciones evaluadas por motores o autojuego.
 
@@ -6428,11 +6442,11 @@ Este proceso se denomina Knowledge Distillation.
 
 La idea es construir un modelo estudiante:
 
-$f\_{\theta_S}$
+$f_{\theta_S}$
 
 que aproxime el comportamiento de un maestro:
 
-$f\_{\theta_T}$
+$f_{\theta_T}$
 
 sin necesidad de reproducir su arquitectura ni su tamaño.
 
@@ -6474,7 +6488,7 @@ $p_T(a\mid s)$
 
 el estudiante puede minimizar la divergencia KL:
 
-$\boxed{ D\_{\mathrm{KL}}(p_T\\|p_S) = \sum_a p_T(a\mid s) \log\frac{p_T(a\mid s)}{p_S(a\mid s)} }$
+$\boxed{ D_{\mathrm{KL}}(p_T\\|p_S) = \sum_a p_T(a\mid s) \log\frac{p_T(a\mid s)}{p_S(a\mid s)} }$
 
 Una alternativa equivalente para optimizar el estudiante, salvo una constante independiente de sus parámetros, es minimizar la entropía cruzada:
 
@@ -6482,7 +6496,7 @@ $\boxed{ L_P=-\sum_a p_T(a\mid s)\log p_S(a\mid s) }$
 
 Cuando el maestro produce logits, puede aplicarse temperatura:
 
-$p_T^{(\tau)}(a\mid s) = \frac{e^{\ell\_{T,a}/\tau}} {\sum_be^{\ell\_{T,b}/\tau}}$
+$p_T^{(\tau)}(a\mid s) = \frac{e^{\ell_{T,a}/\tau}} {\sum_be^{\ell_{T,b}/\tau}}$
 
 Con temperaturas mayores, la distribución revela información sobre alternativas secundarias, no solamente sobre la jugada principal.
 
@@ -6519,7 +6533,7 @@ $p_T(a\mid s)$
 
 El estudiante minimiza:
 
-$\boxed{ L= \lambda_V(v_S-v_T)^2 + \lambda_PD\_{\mathrm{KL}}(p_T\\|p_S) }$
+$\boxed{ L= \lambda_V(v_S-v_T)^2 + \lambda_PD_{\mathrm{KL}}(p_T\\|p_S) }$
 
 Una ventaja de la destilación es que una red compacta puede aprender aproximaciones de relaciones descubiertas durante un entrenamiento mucho más costoso.
 
@@ -6874,7 +6888,7 @@ $\boxed{ \delta^{(\ell)}= (W^{(\ell+1)})^\top \delta^{(\ell+1)} \odot \sigma'(z^
 
 y permite obtener:
 
-$\boxed{ \nabla\_\theta\mathcal L }$
+$\boxed{ \nabla_\theta\mathcal L }$
 
 Los optimizadores, como SGD, RMSprop, Adam y AdamW, utilizan esos gradientes para modificar los pesos de la red.
 
@@ -7631,7 +7645,7 @@ Los primeros cuatro genes ocupan **11 bits** y representan valores de pieza, con
 
 Supongamos, con fines ilustrativos, que una posición tiene dos caballos blancos y uno negro; igual número de peones y de las demás piezas; y diferencias de características:
 
-$\phi_{\mathrm{KNIGHT}}=1,\quad\phi_{\mathrm{KNIGHT\_SQ}}=2.5,\quad\phi_{\mathrm{ISOLATED}}=-1,$
+$\phi_{\mathrm{KNIGHT}}=1,\quad\phi_{\mathrm{KNIGHT_SQ}}=2.5,\quad\phi_{\mathrm{ISOLATED}}=-1,$
 
 siendo cero las demás. Si los genes decodificados fijan los coeficientes 320, 8 y 15, respectivamente:
 
@@ -7656,7 +7670,7 @@ Por ejemplo, el decimal 7 es $0111_2$ y su Gray es $0100$. La ventaja buscada es
 A partir de todos los movimientos legales $a\in A(s)$ y se construye el estado sucesor $T(s,a)$, luego se selecciona:
 
 $$\widehat a_{\theta}(s)=\begin{cases}
-\displaystyle\arg\max_{a\in A(s)}V_{\mathrm{PST}}(T(s,a);\theta),&\text{si juegan blancas},\\[4pt]
+\displaystyle\arg\max_{a\in A(s)}V_{\mathrm{PST}}(T(s,a);\theta),&\text{si juegan blancas},$$4pt]
 \displaystyle\arg\min_{a\in A(s)}V_{\mathrm{PST}}(T(s,a);\theta),&\text{si juegan negras}.
 \end{cases}$$
 
@@ -8592,13 +8606,1378 @@ la solución en problemas típicos humanos y tecnológicos: cómo conseguir que 
 
 <div style="page-break-after: always;"></div>
 
-# CAP 10 Uso de LLM como motor (miniMind)
+# CAP 10 Uso de LLM como motor
+
+Los Modelos Grandes de Lenguaje (Large Language Models o LLM) son implementaciones de mecanismos de inferencia gigantescos, cuyas
+expresiones mas conocidas son *ChatGPT*, *Claude* o *Gemini* entre otros que han llevado la utilización de mecanismos de inteligencia
+artificial al estado de revolución.
+
+Su arquitectura y funcionamiento, junto a la masividad de potencia de procesamiento necesaria para entrenarla y utilizarlo han 
+cambiado completamente la escala de utilización de técnicas de inteligencia artificial al punto que no pocos se preguntan si
+han adquirido algo asimilable a tener conciencia.
+
+>Geoffrey Hinton, co-autor del algoritmo de backpropagation ha dicho «Si la historia de la humanidad fuera un día, probablemente estaríamos en el último segundo», señalando además que la evolución de los modelos ha superado sus propias expectativas en áreas como el razonamiento y la capacidad de engaño.
+
+Mas allá de su complejidad y su escala, un LLM hace algo conceptualmente simple. Trata de pronosticar cual es el símbolo que sigue dada la cadena que lo precede. En lenguaje humano es la frase, la palabra o la letra que continúa. Y para hacerlo apela a la aplicación en gran escala del concepto de *sorpresa* definido como parte de la teoría de la información de Shannon.
+
+Aplicado a una conversación en lenguaje natural permite estructurarla, eligiendo en cada momento entre las posibles alternativas cual es la que mejor satisface al objetivo de la conversación.
+
+En el caso de ajedrez también puede ser visto como una conversación donde las reglas de movimiento son las reglas gramaticales y el siguiente movimiento es la continuación natural de ese intercambio. Al igual que en una conversación habrá múltiples opciones gramaticalmente correctas (sintáxis) pero quizás no tan apropiadas al sentido de la conversación (significado, semántica) y el truco es encontrar cual o cuales son las jugadas permitidas mas apropiadas.
+
+Un modelo de lenguaje aprende una distribución sobre secuencias discretas. Para una secuencia de tokens $x_1,\dots,x_T$, la regla de la cadena permite factorizar su probabilidad conjunta:
+
+$$
+P_\theta(x_1,\ldots,x_T)=\prod_{t=1}^{T}P_\theta(x_t\mid x_{<t}).
+$$
+
+El vector $\theta$ reúne los parámetros de la red. La palabra *autorregresivo* significa que cada símbolo se predice condicionado por los precedentes. Un token puede ser una palabra, un fragmento de palabra, un carácter o una unidad de un lenguaje formal. No existe una obligación matemática de trabajar con lenguaje natural.
+
+En el ajedrez, la tarea que nos interesa es aprender $P_\theta(m\mid s)$, donde $s$ representa una posición y $m$ un movimiento. El modelo aprende regularidades estadísticas de los ejemplos, no ejecuta por sí mismo las reglas de la FIDE. El mismo principio que permite completar una frase permite completar una consulta con una jugada.
+
+Para el caso se utilizará una plataforma LLM de código abierto llamada [MiniMind](https://github.com/jingyaogong/minimind).
+
+Se realizan adaptaciones sobre el material de entrenamiento para que utilice partidas previas y posiciones de tablero en lugar
+de tramos de conversación.
+
+La idea es suministrar directamente el estado del tablero, de manera que el problema es *aprendizaje de una política posicional*. No se cambia el principio autorregresivo del Transformer; se modifica la codificación de los datos, la arquitectura dimensional y el objetivo de optimización.
+
+![Cadena de MiniMind](images/01-arquitectura.png)
+
+*Figura 1. Flujo completo: preparación de datos, entrenamiento, checkpoint, inferencia y evaluación. El motor de referencia no interviene en el gradiente SFT actual.*
+
+Una política no es lo mismo que una función de valor. Una política asigna probabilidades a acciones; una función de valor estima un resultado esperado, por ejemplo $V(s)=\mathbb E[z\mid s]$ con $z\in\{-1,0,1\}$. MiniMind dispone de la primera, no de la segunda. En AlphaZero, por comparación, se entrenan ambas y se emplea búsqueda Monte Carlo; una NNUE convencional aproxima una evaluación escalar empleada en una búsqueda. MiniMind actual es una política causal de decisión directa.
+
+## Arquitectura neuronal
+
+MiniMind utiliza un modelo llamado *denso* a partir de un Transformer **decoder-only**: no tiene un encoder separado ni atención cruzada. Es una sucesión de bloques de autoatención causal y redes densas no lineales. El archivo local `src/model_minimind.py` ofrece también una variante Mixture of Experts (MoE), pero Akkad selecciona `use_moe=False`. Todas las posiciones pasan por los mismos pesos de cada bloque.
+
+| Parámetro | Símbolo | Valor en Akkad |
+|---|---|---:|
+| Vocabulario | $V$ | 100 |
+| Dimensión oculta | $d$ | 768 |
+| Capas | $L$ | 12 |
+| Cabezas de consulta | $h_q$ | 8 |
+| Cabezas K/V | $h_{kv}$ | 4 |
+| Dimensión por cabeza | $d_h=d/h_q$ | 96 |
+| Dimensión intermedia | $f$ | 2432 |
+| Contexto máximo | $T_{max}$ | 128 |
+| Normalización | | RMSNorm |
+| Activación | | SiLU, estructura SwiGLU |
+| Posición | | RoPE, base $10^6$ |
+| Dropout | | 0 por defecto |
+| Embedding y salida | | Pesos compartidos |
+
+La dimensión intermedia se obtiene mediante $f=64\lceil d\pi/64\rceil$. Esta elección proviene del código local, no de una ley general de los Transformers.
+
+![Arquitectura tensorial](images/02-transformer.png)
+
+*Figura 2. Los identificadores discretos se convierten en vectores y se transforman en logits sobre los 100 tokens.*
+
+### Embedding
+
+Un token es inicialmente un entero, no un número con significado ordinal. Para una matriz entrenable $E\in\mathbb R^{V\times d}$, la representación inicial de un token $x_t$ es la fila $E_{x_t,:}$. Una secuencia de longitud $T$ se convierte así en una matriz $H^{(0)}\in\mathbb R^{T\times d}$; un batch de $B$ secuencias tiene forma $B\times T\times d$.
+
+Dos símbolos como `e2` y `e4` no tienen por qué tener embeddings cercanos inicialmente. Su semejanza, si emerge, es consecuencia del gradiente y de sus funciones en los ejemplos. Las coordenadas del vocabulario tampoco contienen por sí mismas reglas geométricas: su interpretación se aprende.
+
+Se utiliza un bloque transformer
+![Bloque pre-norm](images/03-bloque.png)
+
+*Figura 3. Cada bloque contiene dos subcapas, ambas precedidas por RMSNorm y acompañadas por conexiones residuales.*
+
+Donde para una entrada $H$ se calcula:
+
+$$
+U=H+\text{Attn}(\text{RMSNorm}_1(H)),\qquad
+H'=U+\text{MLP}(\text{RMSNorm}_2(U)).
+$$
+
+La conexión residual conserva una ruta directa para información y gradientes. La normalización previa (*pre-norm*) contribuye a estabilizar la optimización de redes profundas. Los pesos de los doce bloques son independientes; no se reutiliza un único bloque doce veces con pesos compartidos.
+
+Para calcular el *RMSNorm* se parte de un vector $x\in\mathbb R^d$:
+
+$$
+r(x)=\sqrt{\frac1d\sum_{i=1}^d x_i^2+\epsilon},\qquad
+\text{RMSNorm}(x)_i=\gamma_i\frac{x_i}{r(x)}.
+$$
+
+$\gamma$ es un vector entrenable y $\epsilon=10^{-6}$ en la configuración del modelo. A diferencia de LayerNorm, RMSNorm no resta la media. Normaliza la magnitud cuadrática media. El modelo también normaliza Q y K por cabeza antes de aplicar RoPE.
+
+La *autoatención* es un mecanismo que permite que un token incorpore información de otros tokens anteriores. A partir de $X=\operatorname{RMSNorm}(H)$ se calculan tres proyecciones lineales:
+
+$$
+Q=XW_Q,\qquad K=XW_K,\qquad V_a=XW_V.
+$$
+
+Se usa $V_a$ para distinguir los valores de atención del tamaño de vocabulario $V$. Q expresa qué información consulta un estado; K permite establecer la afinidad con otros estados; $V_a$ contiene los vectores que se combinan.
+
+Para una cabeza, después de la normalización y rotación de Q/K:
+
+$$
+A=\operatorname{softmax}_{j}\left(\frac{QK^\top}{\sqrt{d_h}}+M\right),\qquad Y=AV_a.
+$$
+
+La división por $\sqrt{d_h}$ evita que la escala de los productos internos crezca excesivamente con la dimensión. El softmax convierte cada fila de afinidades en ponderaciones no negativas que suman uno. El término $M$ es la máscara causal:
+
+$$
+M_{ij}=\begin{cases}0&j\leq i,\\-\infty&j>i.\end{cases}
+$$
+
+![Máscara triangular](images/15-mascara-causal.png)
+
+*Figura 4. El token de la fila i puede consultar las columnas anteriores y la propia. No puede consultar símbolos futuros.*
+
+En el problema de ajedrez, un token de respuesta puede atender a las 64 casillas anteriores y los derechos especiales. Los estados internos pueden construir relaciones entre piezas y casillas, aunque no existe una garantía de que descubran conceptos equivalentes a clavadas o ataques. La atención no es un motor de reglas ni una explicación causal fiable de la decisión.
+
+Para completar los elementos de evaluación se incorpor el *Grouped Query Attention (GQA)*
+
+![GQA](images/04-gqa.png)
+
+*Figura 5. Ocho cabezas Q comparten cuatro pares K/V; cada par K/V sirve a dos cabezas de consulta.*
+
+En multi-head attention convencional las cabezas Q, K y V tienen la misma cantidad. GQA conserva ocho Q y utiliza cuatro K/V. Para la cabeza $a\in\{0,\ldots,7\}$ se usa el grupo $g(a)=\lfloor a/2\rfloor$. Las matrices tienen formas:
+
+$$
+W_Q\in\mathbb R^{768\times768},\quad
+W_K,W_V\in\mathbb R^{768\times384},\quad
+W_O\in\mathbb R^{768\times768}.
+$$
+
+La salida concatena las ocho cabezas y aplica $W_O$. El código utiliza `repeat_kv` para presentar los pares compartidos a la operación de atención. GQA reduce parámetros y memoria de la caché K/V respecto de ocho cabezas K/V independientes. No implica que la ejecución material de todas las operaciones se divida exactamente por dos.
+
+El *RoPE (Rotary Positional Embedding)* colabora con el proceso de mantener la secuencia de juego, la autoatención necesita distinguir el orden de la secuencia. RoPE representa la posición mediante rotaciones de componentes de Q y K. Para el par de coordenadas $i$ de una cabeza, se define una frecuencia $\omega_i=\Theta^{-2i/d_h}$, con $\Theta=10^6$ en esta red. El ángulo en la posición $t$ es $t\omega_i$.
+
+$$
+R(\phi)=\begin{pmatrix}\cos\phi&-\sin\phi\\\sin\phi&\cos\phi\end{pmatrix},\quad
+q_t'=R_tq_t,\quad k_j'=R_jk_j.
+$$
+
+La implementación empareja componentes de las dos mitades del vector (`rotate_half`), una convención equivalente a organizar pares de rotación de modo distinto. Como $R_t^\top R_j=R_{j-t}$, el producto interno incorpora información de desplazamiento relativo:
+
+$$
+(q_t')^\top k_j'=q_t^\top R_{j-t}k_j.
+$$
+
+La posición de secuencia no equivale a una coordenada geométrica bidimensional del tablero. El orden fijo a8–h1 ofrece una correspondencia estable; aprender relaciones horizontales, verticales y diagonales sigue siendo responsabilidad de la red.
+
+## Red feed-forward: SwiGLU
+
+![SwiGLU](images/05-swiglu.png)
+
+*Figura 6. Dos proyecciones expanden la dimensión oculta; una actúa como puerta no lineal sobre la otra.*
+
+Cada bloque posee una red densa aplicada independientemente a cada token:
+
+$$
+\text{SiLU}(z)=z\sigma(z),\qquad \sigma(z)=\frac{1}{1+e^{-z}},
+$$
+
+$$
+\text{MLP}(x)=W_{down}\left[\operatorname{SiLU}(W_{gate}x)\odot(W_{up}x)\right].
+$$
+
+En esta ecuación se adopta la convención de vectores columna. $W_{gate},W_{up}\in\mathbb R^{2432\times768}$, $W_{down}\in\mathbb R^{768\times2432}$; $\odot$ representa multiplicación componente a componente. El mecanismo permite modular las características antes de regresar a dimensión 768. La atención intercambia información entre tokens; el MLP transforma las características de cada token. Ambos son necesarios.
+
+## Cabeza de lenguaje y distribución de salida
+
+Tras el último bloque se aplica RMSNorm final. El modelo proyecta el estado $h_t$ a 100 logits:
+
+$$
+z_t=Eh_t,\qquad p_{t,k}=\frac{\exp(z_{t,k})}{\sum_{j=1}^{100}\exp(z_{t,j})}.
+$$
+
+Se reutiliza $E$ como matriz de salida (*weight tying*). Los logits son números reales sin interpretación probabilística directa; solo el softmax proporciona una distribución. No son centipeones ni estimaciones de probabilidad de ganar una partida.
+
+## Conteo exacto de parámetros
+
+No basta multiplicar 768 por 12. Las matrices de proyección son cuadráticas en la dimensión y el MLP contiene tres matrices grandes. El código no usa sesgos en estas proyecciones. Por bloque:
+
+$$
+N_{attn}=2d^2+2d(h_{kv}d_h)=1.769.472,
+$$
+
+$$
+N_{MLP}=3df=5.603.328,
+$$
+
+$$
+N_{norm}=2d+2d_h=1.728.
+$$
+
+El total es:
+
+$$
+N=Vd+L(N_{attn}+N_{MLP}+N_{norm})+d=88.571.904.
+$$
+
+| Componente | Parámetros |
+|---|---:|
+| Embedding compartido | 76.800 |
+| Atención en 12 capas | 21.233.664 |
+| MLP en 12 capas | 67.239.936 |
+| Normalizaciones de bloques | 20.736 |
+| Normalización final | 768 |
+| Total | 88.571.904 |
+
+![Distribución de parámetros](images/19-parametros.png)
+
+*Figura 7. Reducir el vocabulario no elimina el coste dominante: más de tres cuartas partes de los parámetros pertenecen a los MLP.*
+
+A FP32, los pesos ocupan aproximadamente 338 MiB. Pesos, gradientes y dos momentos de AdamW requieren en conjunto cerca de 1.352 MiB, sin contar activaciones, memoria temporal, cachés ni copias de checkpoints. La complejidad aproximada por bloque para una secuencia completa es $O(Td^2+Tdf+T^2d)$; el término cuadrático en T corresponde a la atención.
+
+## Representación del problema
+
+Existe abundante información en formato PGN (*Portable Game Notation*) la que almacena partidas, cabeceras, movimientos y resultados. No es el formato directo de entrenamiento del modelo. `prepare.py` procesa PGN individuales, directorios, expresiones glob y archivos comprimidos Zstandard (`.zst`), utilizando `python-chess` para reconstruir tableros y validar movimientos.
+
+![Extracción de ejemplos](images/06-datos.png)
+
+*Figura 8. Cada ejemplo contiene la posición inmediatamente anterior a un movimiento seleccionado, no la posición resultante.*
+
+El filtro conserva los movimientos de blancas si ganaron las blancas, los de negras si ganaron las negras y los de un color sorteado por partida si hubo tablas. Exige Elo mayor que 2000 para cada jugador cuyo rating esté disponible. Descarta partidas incompletas, errores de análisis, resultados inconsistentes, variantes no estándar y partidas de menos de diez plies por defecto (`--movemin`). Un ply es una jugada individual de un color. No se exige que el ganador haya ejecutado mate: una partida terminada por abandono puede ser válida.
+
+Este filtro aproxima una preferencia por ejemplos de jugadores fuertes y victoriosos. No garantiza que cada movimiento guardado sea óptimo. Un jugador puede cometer errores y ganar por errores posteriores del adversario. El conjunto de datos expresa una distribución de decisiones humanas seleccionadas, no una verdad única para cada tablero.
+
+La notación FEN (*Forsyth–Edwards Notation*) describe una posición mediante seis campos: colocación de piezas, turno, derechos de enroque, casilla de captura al paso, contador de medias jugadas y número de movimiento. Se utiliza con propósitos de entrenamiento una representación propia derivada de FEN con cuatro campos.
+
+FEN convencional de la posición inicial:
+
+```text
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+```
+
+FEN expandido:
+
+```text
+rnbqkbnrpppppppp................................PPPPPPPPRNBQKBNR w KQkq -
+```
+
+![Tablero de entrada](images/18-tablero.png)
+
+*Figura 9. El tablero contiene exactamente 64 caracteres, recorridos por filas desde a8 hasta h1. Las letras son símbolos, no números de material.*
+
+| Campo | Semántica |
+|---|---|
+| 64 caracteres | Piezas blancas mayúsculas, negras minúsculas, punto para casilla vacía. |
+| `w` / `b` | Color que juega. |
+| `KQkq` o subconjunto / `-` | Derechos históricos de enroque. |
+| Coordenada o `-` | Casilla objetivo de captura al paso; se conserva incluso si no hay una captura legal inmediata. |
+
+Después de `e2e4` el campo de captura al paso es `e3`, según la convención de FEN usada por `board.fen(en_passant='fen')`. Enrocar no es equivalente a observar un rey y una torre en sus casillas iniciales: es necesario conservar los derechos. El símbolo de captura al paso tampoco se deduce siempre de la colocación de piezas.
+
+Esta representación no es un FEN estándar directamente aceptable por todas las bibliotecas. Se reconstruye uno convencional al usar `board_from_expanded`, con contadores `0 1` para el análisis aislado. La omisión de los contadores y del historial implica que el estado neuronal no contiene toda la información para decidir reclamaciones de tablas por repetición o regla de cincuenta jugadas. El motor UCI sí mantiene el tablero y el historial que recibe del cliente. No se debe confundir suficiencia para legalidad local con suficiencia para modelar todo el estado de una partida.
+
+## UCI: representación del movimiento
+
+UCI utiliza coordenadas de origen y destino, con una letra adicional para promociones. Ejemplos: `e2e4`, `e1g1` (enroque corto blanco), `e5d6` (posible captura al paso), `e7e8q` (promoción a dama). La notación no requiere indicar el nombre de la pieza: se obtiene del tablero.
+
+## Representación JSON Lines (JSONL)
+
+JSONL almacena un objeto JSON válido por línea. Sin embargo, a diferencia de un archivo en formato JSON convencional no es un array global y no requiere cargar el archivo entero para su procesamiento. El formato utilizado es:
+
+```json
+{"conversations":[{"role":"user","content":"rnbqkbnrpppppppp................................PPPPPPPPRNBQKBNR w KQkq -"},{"role":"assistant","content":"e2e4"}]}
+```
+
+Los roles representan consulta y respuesta; no existe una conversación real entre personas. Cada registro es independiente. No se almacena un ID de partida, el Elo ni el resultado. Se pueden concatenar datasets válidos; el preparador valida la estructura existente antes de agregar ejemplos. El proceso no deduplica registros: ejecutar repetidamente el mismo origen incrementa su peso estadístico. También hace una pasada de conteo para mostrar progreso por archivo y por partida, y descomprime mediante streaming.
+
+El entrenador indexa offsets de bytes de las líneas, realiza acceso aleatorio al archivo y tokeniza al recuperar cada ejemplo. Esta estructura hace viable trabajar con archivos grandes sin retener todos sus textos en RAM. Los índices también consumen memoria y el acceso aleatorio puede ser un cuello de botella de almacenamiento. El JSONL de la versión anterior (`{"tokens":[...]}`) no es compatible con este esquema.
+
+## El tokenizador
+
+Un *tokenizador* es una etapa necesaria en el proceso de aprendizaje de éste tipo de redes. Una red neuronal no procesa cadenas directamente. Necesita índices discretos que seleccionen filas del embedding. El tokenizador establece una correspondencia determinista entre texto e identificadores; el vocabulario, la pretokenización, los símbolos especiales y la decodificación forman parte del contrato del modelo.
+
+En un LLM general suele interesar un vocabulario de subpalabras obtenido estadísticamente mediante BPE u otros métodos. En ajedrez, los símbolos son conocidos de antemano. Se puede construir un vocabulario exacto sin aprender fusiones estadísticas.
+
+Para ello se genera un tokenizador específico que pueda albergar un vocabulario de alrededor de 100 tokens, a diferencia de los $\approx 7000$ que puede requerir un analizador conversacional de lenguaje natural
+
+| Identificadores | Significado |
+|---|---|
+| 0 | `<unk>`: desconocido |
+| 1 | `<s>`: inicio (BOS) |
+| 2 | `</s>`: fin (EOS) |
+| 3 | `<pad>`: relleno |
+| 4–34 | 31 caracteres distintos de FEN/UCI, incluidos espacio y punto |
+| 35–98 | Las 64 coordenadas a1…h8 (orden por columna y después fila) |
+| 99 | `<move>`: inicio de respuesta |
+
+Las cuatro letras de promoción (`q`, `r`, `b`, `n`) ya forman parte de los caracteres de piezas. Los duplicados se eliminan preservando el primer orden. El mismo símbolo `b` puede actuar como pieza negra, turno o columna en contextos diferentes. El modelo distingue esas funciones mediante su posición y su contexto.
+
+La representación permite utilizar la expresión regular
+
+```python
+Regex(r"[a-h][1-8]|.")
+```
+
+El tablero expandido no contiene dígitos, por lo que se divide en 64 caracteres. `e2e4` se divide en `e2`, `e4`; `e7e8q` en `e7`, `e8`, `q`. La captura al paso `e3` constituye una sola coordenada. Los espacios se preservan. El decodificador `Fuse` concatena sin introducir espacios.
+
+## Hugging Face como infraestructura
+
+El uso de Hugging Face no significa utilizar pesos de otro LLM, un servicio remoto o un vocabulario de lenguaje natural. `tokenizers` implementa el motor de tokenización; `transformers.PreTrainedTokenizerFast` proporciona la interfaz de alto nivel y `AutoTokenizer.from_pretrained` carga el tokenizador local persistido. Así se puede compartir la misma semántica entre entrenamiento, auditoría y ejecución, y emplear APIs de plantillas de conversación, padding, decodificación y serialización.
+
+El tokenizador se guarda en `assets/chess_tokenizer`. La verificación comprueba vocabulario exacto, IDs especiales, separación de 64 casillas, coordenadas, promociones, plantilla y round-trip de decodificación. Se incorpora una huella SHA-256 del backend, configuración especial y plantilla a los checkpoints. Un cambio de asignación de IDs puede inutilizar el significado de los pesos aunque no cambie el tamaño de las matrices. El entrenador rechaza checkpoints que no satisfacen la firma esperada.
+
+![Proceso de tokenización](images/07-tokenizador.png)
+
+*Figura 10. La plantilla transforma el par FEN/UCI en una única secuencia causal, conservando el límite entre consulta y respuesta.*
+
+## Plantilla y longitud
+
+El texto interno es exactamente `<s>` + FEN + `<move>` + UCI + `</s>`, sin espacios adicionales introducidos por los delimitadores. El JSONL conserva los roles `user` y `assistant`, pero el modelo no necesita tokens para esas palabras. La implementación usa la misma construcción en el prefijo de inferencia. No se aplica la plantilla de conversación de un chatbot generalista.
+
+En una posición con los cuatro derechos de enroque, tres espacios, turno y una casilla de captura al paso (o guion), el FEN ocupa 73 tokens; con BOS y `<move>` son 75. La respuesta normal añade tres tokens y una promoción cuatro: como máximo 79 tokens bajo este esquema. El límite de 128 ofrece margen; no hace falta truncar ejemplos válidos. Los contadores FEN omitidos tampoco se tokenizan.
+
+## Pretraining y SFT
+
+El preentrenamiento de un LLM convencional busca aprender representaciones generales y regularidades de su corpus antes de especializarlo. Normalmente minimiza la pérdida de predicción del siguiente token sobre la mayor parte de la secuencia:
+
+$$
+\mathcal L_{pre}(\theta)=-\frac{1}{|\mathcal I|}\sum_{t\in\mathcal I}\log P_\theta(x_t\mid x_{<t}),
+$$
+
+con $\mathcal I$ el conjunto de tokens no excluidos (por ejemplo, se excluye padding y el primer token sin contexto anterior). Para texto natural esto fomenta el aprendizaje de sintaxis, vocabulario, regularidades semánticas y conocimiento presente en los datos. No garantiza razonamiento correcto ni veracidad.
+
+Dado que en el caso de ajedrez el corpus a ser aprendido es mucho mas reducido se puede saltar directamente al mecanismo de aprendizaje fino denominado *Supervised Fine-Tuning (SFT)*.
+
+El dominio no requiere aprender lenguaje natural. Si se preentrenara sobre las mismas secuencias, casi toda la pérdida correspondería a predecir símbolos del FEN (incluidos numerosos puntos), no la decisión de ajedrez. Podría ser beneficioso aprender regularidades de la estructura de posiciones, pero también consumir tiempo de cómputo sin mejorar la política. No hay evidencia experimental aquí de que una estrategia supere necesariamente a la otra. Por diseño se prueba primero SFT directo.
+
+Si se decide investigar pretraining, se puede reutilizar el JSONL mediante una máscara diferente que supervise el prefijo además de la respuesta, con la misma arquitectura y el mismo tokenizador. Otra alternativa, conceptualmente distinta, es un currículo supervisado de legalidad, ataques, jaques, transiciones de tablero y finales. Requeriría nuevas tareas y experimentos controlados. Ninguno de esos preentrenamientos está incorporado al launcher actual.
+
+SFT utiliza pares de entrada y respuesta supervisada. En el uso convencional parte de un modelo preentrenado para adaptar su comportamiento, pero la misma pérdida puede utilizarse desde pesos aleatorios. El proyecto oficial MiniMind permite ese inicio con `--from_weight none` en su entrenador full SFT. En Akkad el término SFT designa específicamente la pérdida enmascarada sobre la respuesta, aun cuando el modelo se inicialice desde cero.
+
+![Pretrain y SFT](images/09-pretrain-sft.png)
+
+*Figura 11. El pretraining es una etapa opcional en este proyecto. La ruta implementada es SFT directo desde pesos aleatorios o pesos SFT compatibles.*
+
+La función que nos interesa es:
+
+$$
+\mathcal L_{SFT}(\theta)=-\frac{1}{\sum_n k_n}\sum_n\sum_{j=1}^{k_n}\log P_\theta(y_{n,j}\mid s_n,y_{n,<j}),
+$$
+
+con $s_n$ el prefijo de posición y $y_n$ la respuesta incluyendo EOS. La máscara suprime la pérdida directa sobre el tablero, pero no su participación en el cálculo del gradiente. Los parámetros que procesan el tablero reciben señal por su influencia en la respuesta.
+
+![Máscara SFT](images/17-mascara-sft.png)
+
+*Figura 12. Solo los tokens de la jugada y EOS son objetivos. BOS, tablero, `<move>` y padding se ignoran en la pérdida.*
+
+En PyTorch, el label `-100` representa una posición ignorada. El modelo desplaza los logits y labels internamente: `logits[..., :-1, :]` predice `labels[..., 1:]`. Así, el estado del delimitador `<move>` predice el origen, no el propio delimitador. Durante entrenamiento se usa *teacher forcing*: para predecir el destino se proporciona el origen correcto de los datos; durante inferencia ese origen debe ser propuesto por el modelo o enumerado por el algoritmo.
+
+
+## Entrenamiento matemático y operacional
+
+Para poder evaluar la robustez de una respuesta es necesario encontrar la *Entropía cruzada* y la *perplejidad* producida por una determinada respuesta respecto a otras posibles. En otros términos, sobre 30 o mas movimientos "*legales*" en un estado de partida
+determinado se seleccionará el que tenga *entropía cruzada* mínima y *perplejidad* máxima.
+
+Para un token objetivo $y$ y una distribución predicha $p$, la entropía cruzada categórica es $-\ln p_y$. Si la respuesta es `e2e4`, la pérdida de un ejemplo es:
+
+$$
+\ell=-\frac13\left[\ln P(e2\mid s)+\ln P(e4\mid s,e2)+\ln P(EOS\mid s,e2,e4)\right].
+$$
+
+Una promoción tiene cuatro objetivos: origen, destino, pieza y EOS. La pérdida global se pondera por cantidad real de tokens supervisados; por eso las promociones contribuyen con un token adicional. Para probabilidades ilustrativas $0,4$, $0,5$ y $0,9$, la probabilidad conjunta es $0,18$ y la pérdida media es $-\ln(0,18)/3\approx0,572$ nats. Esto no representa una medida obtenida en el entrenamiento actual.
+
+Para logits $z_k$ y un objetivo one-hot, la derivada de la pérdida respecto del logit es:
+
+$$
+\frac{\partial\ell}{\partial z_k}=p_k-\mathbf 1[k=y].
+$$
+
+Backpropagation aplica la regla de la cadena para propagar esa señal por la cabeza, los bloques de atención, los MLP y el embedding. Aunque las casillas no tengan labels activos, sus representaciones sí reciben gradiente a través de las respuestas.
+
+La perplejidad es $\text{PPL}=\exp(\mathcal L)$. Equivale al inverso de la media geométrica de las probabilidades de los tokens objetivo. Una distribución uniforme sobre 100 tokens tendría pérdida $\ln100\approx4,605$ y PPL 100. Esto no es una cota del loss real de una red inicializada aleatoriamente, cuya distribución puede no ser uniforme.
+
+Un loss de 1,0 en este modelo implica PPL 2,718 por token; no implica elegir entre 2,718 jugadas completas ni acertar el 36,8% de las posiciones. EOS suele ser fácil de predecir, por lo que el loss medio puede ser bajo aunque origen y destino sean incorrectos. El loss de 3,26 obtenido con el vocabulario anterior de 4.547 símbolos no es directamente comparable con el loss SFT actual.
+
+## Separación de entrenamiento y validación
+
+La división no se realiza por selección aleatoria independiente de cada fila. La función `index_split` calcula un hash BLAKE2b de 64 bits del FEN expandido, precedido por la semilla. Si $H(s)$ es el entero resultante y $r$ la fracción de validación, el registro pertenece a VALID cuando:
+
+$$
+H(s)<\lfloor r2^{64}\rfloor.
+$$
+
+Por defecto $r=0,20$. Los FEN idénticos siempre caen en el mismo conjunto, aunque tengan diferentes jugadas objetivo. El reparto por cantidad de registros es aproximado porque algunas posiciones son mucho más frecuentes que otras. El archivo completo tiene además una huella SHA-256 para verificar la continuidad de una reanudación.
+
+Este mecanismo evita fuga directa de posiciones exactamente iguales, pero no evita que posiciones contiguas de una misma partida, posiciones simétricas o patrones casi idénticos estén a ambos lados. Como el JSONL no tiene identificador de partida, no se puede efectuar una separación estricta por partida a partir de este archivo. Para una evaluación más rigurosa se necesita un corpus externo reservado desde la preparación, idealmente con separación temporal y exclusión de posiciones de benchmark.
+
+![Ciclo de entrenamiento](images/08-entrenamiento.png)
+
+*Figura 13. TRAIN modifica los pesos; VERIF y VALID evalúan los pesos resultantes sin actualizarlos.*
+
+## Batches, padding y acumulación de gradientes
+
+El batch físico por defecto contiene 32 posiciones. El padding se agrega dinámicamente a la derecha hasta la longitud máxima del batch, con ID 3 y label −100. Las posiciones de respuesta preceden al relleno; la causalidad impide que esos tokens consulten padding futuro. El programa actual no necesita suministrar una máscara de padding adicional para el objetivo supervisado en este esquema.
+
+Cuatro microbatches forman una actualización efectiva nominal de 128 posiciones. Sea $n_b$ la cantidad de tokens objetivo del microbatch $b$ y $\ell_b$ su loss promedio. El gradiente utilizado es:
+
+$$
+g=\frac{\sum_b n_b\nabla_\theta\ell_b}{\sum_b n_b}.
+$$
+
+Esto es distinto de promediar simplemente losses de microbatches, pues el número de tokens puede variar. El último grupo incompleto también se normaliza por su número efectivo de objetivos. Antes de actualizar se aplica clipping de norma global:
+
+$$
+g\leftarrow g\min\left(1,\frac{1}{\lVert g\rVert_2}\right).
+$$
+
+El clipping evita pasos excesivos provocados por gradientes muy grandes, pero no sustituye una elección razonable de la tasa de aprendizaje.
+
+## AdamW
+
+AdamW utiliza estimaciones exponenciales del primer y segundo momento de los gradientes. Para un paso $t$:
+
+$$
+m_t=\beta_1m_{t-1}+(1-\beta_1)g_t,\quad
+v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2,
+$$
+
+$$
+\widehat m_t=\frac{m_t}{1-\beta_1^t},\qquad
+\widehat v_t=\frac{v_t}{1-\beta_2^t},
+$$
+
+$$
+\theta_t=(1-\eta_t\lambda)\theta_{t-1}-\eta_t\frac{\widehat m_t}{\sqrt{\widehat v_t}+\epsilon}.
+$$
+
+La fórmula muestra el weight decay desacoplado de la actualización adaptativa. El código utiliza $\beta_1=0,9$, $\beta_2=0,95$, $\lambda=0,1$ y clipping 1,0. La configuración del optimizador es independiente de la arquitectura de la red. No se utiliza RL, recompensa de Stockfish ni ajuste de parámetros mediante MCTS.
+
+## Learning rate cosenoidal
+
+El learning rate inicial es $\eta_{max}=3\cdot10^{-4}$ y el final $\eta_{min}=10^{-5}$, ambos configurables. Si $S$ es el total de actualizaciones efectivas y $u=0,\ldots,S-1$:
+
+$$
+\eta(u)=\eta_{min}+\frac{\eta_{max}-\eta_{min}}2\left[1+\cos\left(\frac{\pi u}{S-1}\right)\right].
+$$
+
+Para $S=1$ el código utiliza directamente $\eta_{max}$. No hay warmup. Si hay $N$ ejemplos TRAIN, batch físico $B$ y acumulación $A$, el número de pasos por epoch es $\lceil\lceil N/B\rceil/A\rceil$. El límite de epochs es de 1 a 10. No existe early stopping automático: el mejor checkpoint se conserva aunque el ciclo continúe.
+
+![Learning rate cosenoidal](images/16-learning-rate.png)
+
+*Figura 14. Curva teórica para diez epochs de igual longitud, sin warmup. El código actualiza por paso del optimizador.*
+
+El entranamiento se divide en segmentos llamados *épocas* (epoch) que constan de 3 fases.
+
+La primer fase o *entrenamiento* (TRAIN) ajusta los pesos de la red midiendo el  loss durante la actualización. Puesto que la red va evolucionando no todas las posiciones se evalúan con la misma versión de la red, su *loss* refleja el promedio de los resultados de todas las posiciones mostradas durante el ciclo de aprendizaje.
+
+La segunda fase o *verificación* (VERIF) vuelve a evaluar el conjunto de entrenamiento pero con los pesos del final del epoch, su *loss* es por lo tanto representativo del estado final de aprendizaje al final del *epoch*.
+
+La tercer fase *validación* (VALID) evalúa la red contra un conjunto de situaciones reservado previamente y que no formó parte del entrenamiento. Una disminución del *loss* durante TRAIN o VERIF no prueba generalización. Si VERIF disminuye y VALID comienza a aumentar, existe evidencia de sobreajuste sobre esa división.
+
+El epoch 0 evalúa la red inicial y puede ser el mejor modelo. `best.pt` se selecciona por menor loss VALID, no por Elo, Bratko-Kopec ni centipawn loss. Los checkpoints de epoch contienen parámetros, AdamW, número de paso, estado aleatorio, firma del modelo, identidad de datos y estado del mejor modelo. El archivo `best.pt` incluye metadatos de compatibilidad, no es un state dict desnudo.
+
+| Modalidad | Resultado |
+|---|---|
+| `--clean` | Inicialización aleatoria explícita; checkpoints activos anteriores se archivan. |
+| Sin argumento de inicialización | Carga `best.pt`, nuevo ciclo y nuevo optimizador. |
+| `--weights` | Carga un checkpoint SFT compatible elegido expresamente, con nuevo optimizador. |
+| `--resume` | Reanuda el último checkpoint de epoch correspondiente en el directorio de salida, conservando optimizador, división y programa de LR; exige coincidencia de datos y configuración. |
+
+La continuidad de pesos no garantiza ausencia de olvido catastrófico. Ajustar un modelo sobre un corpus nuevo puede deteriorar otras capacidades. El archivo histórico permite regresar a una versión anterior; no impide que se pierda capacidad en los nuevos pesos. La incompatibilidad con el modelo antiguo es estructural: vocabulario, dimensión y capas son distintos.
+
+## Función de pérdida
+
+La magnitud del *loss* significa representa un indicador sobre que la red ha aprendido patrones estadísticos de las secuencias de movimientos de ajedrez.
+
+En redes tipo *NNUE* se utiliza con el mismo propósito el *MSE*, en éste caso se utiliza comofunción de pérdida la **Cross-Entropy**, cuya interpretación es diferente.
+
+La función de pérdida es:
+
+$$[ L=-\frac{1}{N}\sum_{i=1}^{N}\ln(p_i)]$$
+
+Donde:
+
+- $N$ es la cantidad de tokens evaluados.
+- $p_i$ es la probabilidad que la red asigna al token correcto del entrenamiento.
+- $L$ es el loss promedio.
+
+Por ejemplo Si el loss es 3,26 significa
+
+$$e^{-3,26}=0,03839$$
+
+Esto significa que la **media geométrica de la probabilidad asignada al movimiento correcto es del 3,84 %**, incluyendo los tokens de finalización que intervienen en la pérdida. No ncesariamente que ese sea la probabilidad de aciertos en las jugadas.
+
+Muy relacionada con ésta métrica está la *perplejidad* la que en los modelos de lenguaje es:
+
+$$PPL=e^L$$
+
+Para tu entrenamiento:
+
+$$PPL=e^{3,26}=26,05$$
+
+
+El que es el equivalente intuitivo de incertidumbre entre alternativas equiprobables
+
+Es decir, la incertidumbre promedio del modelo equivale a tener que elegir entre aproximadamente 26 alternativas igualmente probables.
+
+Si tomáramos una red sin entrenar, y recordando que el  vocabulario efectivo del tipo de red que se utilizarán contiene 4.547 tokens.
+
+Una red que asignara probabilidades uniformes a todos ellos tendría un loss de:
+
+$$L{\text{uniforme}}=\ln(4547)=8,4222$$
+
+Por lo tanto, pasar de 8,42 a 3,26 representa una reducción importante de la incertidumbre, hay que recordar que la perplejidad es
+una escala de tipo logarítmico.
+
+Podríamos tener como objetivo razonable $\approx 2$ y como objetivo real $\approx 1$, es decir que con 3.26 la perplejidad se ha reducido aproximadamente **175 veces respecto de una predicción uniforme sobre todo el vocabulario**.
+
+Sin embargo, parte de esa mejora podría corresponder simplemente al aprendizaje de la geometría del ajedrez, la alternancia de colores y las restricciones de movimiento, más que a la adquisición de conocimiento estratégico.
+
+La siguiente tabla da una aproximación a objetivos razonables de entrenamiento
+
+| Loss     | Perplejidad | Probabilidad geométrica |
+| -------- | ----------- | ----------------------- |
+| 8,42     | 4.547       | 0,022 %                 |
+| 5,00     | 148,41      | 0,67 %                  |
+| 4,00     | 54,60       | 1,83 %                  |
+| **3,26** | **26,05**   | **3,84 %**              |
+| 3,00     | 20,09       | 4,98 %                  |
+| 2,50     | 12,18       | 8,21 %                  |
+| 2,00     | 7,39        | 13,53 %                 |
+| 1,50     | 4,48        | 22,31 %                 |
+| 1,00     | 2,72        | 36,79 %                 |
+| 0,50     | 1,65        | 60,65 %                 |
+| 0,00     | 1,00        | 100 %                   |
+
+Una posición típica de medio juego puede tener entre 25 y 40 movimientos legales. Un predictor que simplemente distribuyera uniformemente la probabilidad entre 30 movimientos legales obtendría:
+
+$\ln(30)=3,4012$ quiere decir que en el hipotético caso de tener $loss=3,26$ no estaría mucho mejor
+
+Por lo tanto, hay al menos tres niveles de conocimiento que interesa distinguir:
+
+| Conocimiento  | Qué aprende                                             |
+| ------------- | ------------------------------------------------------- |
+| Sintáctico    | Qué tokens representan movimientos plausibles.          |
+| Reglamentario | Qué movimientos son legales dada la secuencia anterior. |
+| Ajedrecístico | Qué movimientos son mejores que otros.                  |
+
+Debido a éste factor no es posible realizar una conversión directa entre *loss* potencia ajedrecistica (ELO).
+durante la inferencia.
+
+### Cómo interpretar la evolución entre epochs**
+
+Lo más importante no es el valor absoluto de 3,26 sino su evolución, la reducción permanente durante el entranamiento no sirve de
+mucho si no está acopañáda al mismo tiempo de la reducción en el *loss* de validación, caso contrario la red está 
+memorizando y no generalizando.
+
+### Inferencia y paralelismo
+
+La inferencia recibe el mismo FEN expandido y el mismo prefijo que el entrenamiento. No recibe la respuesta esperada. La salida del primer paso es una distribución de 100 símbolos que se interpreta como candidatos a casilla de origen. Para un movimiento normal $m=(o,d)$, el modelo asigna:
+
+$$
+P_\theta(m\mid s)=P(o\mid s)P(d\mid s,o)P(EOS\mid s,o,d).
+$$
+
+Para una promoción $m=(o,d,p)$, se agrega $P(p\mid s,o,d)P(EOS\mid s,o,d,p)$ en lugar del último factor normal. Se puntúan secuencias completas incluyendo EOS. No se utiliza el promedio logarítmico por longitud; se busca la probabilidad conjunta del movimiento terminado. Ello puede introducir diferencias de calibración entre movimientos normales y promociones, que conviene medir.
+
+En la práctica se suma el logaritmo de cada probabilidad para evitar underflow:
+
+$$
+S(m)=\sum_{j=1}^{k_m}\log P(y_j\mid s,y_{<j}).
+$$
+
+Una generación greedy local no maximiza necesariamente $S(m)$. Ejemplo ilustrativo, omitiendo EOS solo para simplificar: el origen A tiene probabilidad 0,60 y su mejor destino 0,20; el origen B tiene probabilidad 0,40 y su mejor destino 0,80. Elegir A por ser el origen más probable produce $0,12$, mientras que B produce $0,32$. La decisión óptima para la secuencia completa es B. Akkad evita esa pérdida enumerando candidatos legales completos.
+
+### Árbol de prefijos (trie)
+
+Se construye un trie con las secuencias tokenizadas de todas las jugadas legales, o del subconjunto autorizado por `searchmoves`. El árbol comparte prefijos iguales. Desde la posición inicial, `e2e3` y `e2e4` comparten `e2`; `g1f3` y `g1h3` comparten `g1`. No es necesario calcular dos veces la probabilidad condicional del mismo origen.
+
+![Árbol de prefijos](images/10-trie.png)
+
+*Figura 15. Ejemplo parcial del trie. Las ramas terminan al emitir EOS; cada hoja representa una sola jugada, no una variante de varias medias jugadas.*
+
+### KV-cache
+
+En una generación ingenua se repetiría el forward sobre todo el FEN por cada nuevo token. La KV-cache conserva, para cada capa, las claves y valores ya calculados. Debido a la máscara causal, agregar un token al final no modifica los estados K/V de los tokens anteriores. La nueva consulta solo requiere proyectar el token nuevo, aplicar RoPE en la posición correcta y atender a las claves previas más la nueva.
+
+Para una secuencia de longitud $T$, una rama de batch uno, $L$ capas y elementos de $b$ bytes, la memoria ideal de K/V es:
+
+$$
+M_{KV}=2LTh_{kv}d_hb.
+$$
+
+Con $T=75$, FP32 ($b=4$), doce capas, cuatro cabezas K/V y dimensión 96, son 2.764.800 bytes (≈2,64 MiB) por rama. El algoritmo actual replica/selecciona cachés al expandir un batch de ramas mediante `index_select`; no comparte físicamente toda la memoria del prefijo entre ellas. El pico real depende de la anchura del árbol, copias y buffers temporales.
+
+![KV-cache por niveles](images/11-kv-cache.png)
+
+*Figura 16. Un prefill de FEN y sucesivos forwards de tokens nuevos, agrupados por nivel de prefijo.*
+
+El código solicita `logits_to_keep=1` para no materializar logits de todas las posiciones del prefijo cuando solo necesita la última distribución. A cada nivel toma filas de las cachés de los padres, procesa un batch de tokens nuevos, acumula log-probabilidades y finaliza las secuencias que alcanzan EOS. El resultado es el mismo ranking teórico que se obtendría puntuando individualmente cada secuencia completa bajo el mismo modelo, salvo diferencias numéricas de ejecución.
+
+### Qué significa emitir varias jugadas en paralelo
+
+Hay tres conceptos que participan en el proceso de evaluación:
+
+- **Paralelismo tensorial:** la GPU calcula simultáneamente operaciones de múltiples elementos del batch, cabezas y componentes. No elimina dependencias entre niveles autorregresivos.
+- **Paralelismo de candidatos:** el motor agrupa en un batch los orígenes o destinos distintos de un mismo nivel del trie. No son múltiples motores independientes ni hilos de búsqueda sobre futuras posiciones.
+- **MultiPV:** el protocolo permite devolver varias alternativas ordenadas, cada una como un frame `info multipv`. No se ejecutan todas en el tablero y no significa que se haya calculado una continuación profunda.
+
+Los movimientos se eligen de manera conjunta sobre el conjunto legal $\mathcal A(s)$, mediante:
+
+$$
+q(m\mid s,\mathcal A)=\frac{\exp S(m)}{\sum_{a\in\mathcal A}\exp S(a)}.
+$$
+
+Se normaliza al final, no localmente en cada rama. Esto importa: renormalizar los orígenes y destinos por separado cambiaría las probabilidades relativas al eliminar diferente cantidad de masa ilegal en cada rama. La normalización global conserva el orden de las probabilidades conjuntas originales.
+
+### Temperatura y selección
+
+Para $\tau>0$, la distribución de muestreo sobre candidatos es proporcional a $\exp(S(m)/\tau)$. Con $\tau\to0^+$ se aproxima a la selección de máxima probabilidad; en el código temperatura cero ejecuta directamente la decisión determinista. Temperaturas mayores aplanan la distribución; no mejoran necesariamente la fuerza.
+
+En UCI, `Temperature` se expresa en centésimas (por ejemplo, 10 equivale a 0,1), mientras que `audit.py --temperature` utiliza directamente el valor real (0,2 por defecto). El motor aplica TopK al muestreo cuando corresponde. En MultiPV las alternativas se mantienen ordenadas por política; con MultiPV=1 y temperatura positiva puede elegirse una alternativa distinta de la máxima. Para experimentos reproducibles de capacidad posicional se utiliza temperatura cero.
+
+### Alucinaciones y legalidad de movimientos
+
+Una alucinación, en este dominio, puede adoptar tres formas distintas: una secuencia no interpretable como UCI, una jugada sintácticamente correcta pero ilegal en el tablero, o una jugada legal que carece de justificación ajedrecística. Solo las dos primeras se pueden excluir mediante reglas formales. La tercera es un problema de calidad de la política aprendida.
+
+![Control de legalidad](images/12-legalidad.png)
+
+*Figura 17. La red propone probabilidades; la capa simbólica delimita el espacio de decisiones. El diagnóstico greedy mantiene visible la capacidad de la red sin protección.*
+
+Formalmente, si $\mathcal A(s)$ es el conjunto producido por `python-chess`, entonces el motor de producción selecciona $m^*\in\mathcal A(s)$. Para un tablero válido y ejecución correcta del programa, no puede elegir una jugada externa a ese conjunto. Se comprueban el turno, enroque, captura al paso, promociones y la seguridad del rey. Si no hay movimientos, se devuelve la respuesta terminal correspondiente en lugar de inventar una jugada. Un error de ejecución puede provocar `bestmove 0000`, que no es una jugada real y debe tratarse como ausencia de decisión.
+
+La máscara no corrige el aprendizaje interno ni obliga a la red a entender las reglas. Por eso se mide también la salida greedy no restringida. Si la masa original asignada a movimientos legales es pequeña, la normalización final puede hacer que una jugada parezca muy probable simplemente porque se eliminaron todas las secuencias ilegales. Una extensión útil sería medir directamente $Z(s)=\sum_{m\in\mathcal A(s)}P_\theta(m\mid s)$ antes de normalizar; esta métrica no se publica en la versión actual.
+
+Tampoco se deben confundir probabilidades con certeza: una jugada frecuente puede ser inferior a un sacrificio táctico poco frecuente. Para garantizar calidad haría falta evaluación adicional, datos de mejores jugadas, búsqueda o una función de valor entrenada. Ninguna de estas extensiones se debe introducir silenciosamente al medir el SFT actual.
+
+## Tamaño de una red neuronal
+
+Existen heurísticas, resultados teóricos y leyes empíricas que permiten estimar **a priori** el tamaño razonable de una red neuronal, sin necesidad de entrenar sucesivamente arquitecturas diferentes hasta encontrar una satisfactoria. No existe, sin embargo, una fórmula universal para determinar la cantidad óptima de neuronas a partir de la descripción de un problema. La complejidad de la función objetivo no depende exclusivamente de la dimensionalidad de sus entradas y salidas, sino de su estructura, los datos disponibles, el error tolerado y la arquitectura que se utiliza.
+
+| Método | Fundamento | Aplicabilidad a MiniMind |
+|---|---|---|
+| Teoría de aproximación | Capacidad matemática para representar funciones | Media |
+| Dimensionalidad intrínseca | Complejidad efectiva de los datos o de la optimización | Alta |
+| Complejidad de información | Entropía y dependencias entre entradas y salidas | Alta |
+| Leyes de escalamiento | Parámetros, datos y cómputo | Alta, con cautela |
+| Capacidad estructural | Descomposición en operaciones elementales | Muy alta |
+
+En Transformers conviene distinguir $P$, cantidad de parámetros entrenables; $d$, dimensionalidad interna; $L$, número de bloques; y $N$, cantidad de ejemplos suficientemente diversos. Dos redes con la misma cantidad de parámetros pueden tener capacidades muy distintas: el ancho permite almacenar representaciones simultáneas, mientras que la profundidad permite componer sucesivas transformaciones. No es equivalente tener 12 capas de 768 dimensiones que 48 capas de 384 dimensiones, aunque el coste paramétrico sea aproximadamente similar.
+
+![Ancho frente a profundidad](images/01-ancho-profundidad.png)
+
+*Figura 1. Esquema conceptual de redes densas. Un Transformer real tiene atención, conexiones residuales y bloques no representados aquí.*
+
+### Teoría de aproximación
+
+El teorema de aproximación universal garantiza, bajo condiciones específicas, la existencia de redes capaces de aproximar funciones continuas sobre dominios compactos con error arbitrariamente pequeño. No determina por sí mismo el tamaño óptimo ni garantiza que el entrenamiento encuentre los pesos apropiados.
+
+Para determinadas clases de funciones suaves aparecen cotas del tipo
+
+$$P=O(\varepsilon^{-d_x/s}),$$
+
+donde $d_x$ representa la dimensionalidad de entrada, $s$ un grado de suavidad y $\varepsilon$ el error tolerado. La constante, el exponente y la arquitectura dependen de las hipótesis del teorema. Esta relación no debe aplicarse literalmente a cualquier red. Una estructura composicional puede reducir drásticamente la complejidad necesaria respecto de una aproximación genérica.
+
+![Sensibilidad al cambio de una pieza](images/02-sensibilidad-fen.png)
+
+*Figura 2. Con blancas al turno, una sola modificación de la representación (R por r) cambia material, jaque y movimientos legales. Las letras representan piezas según FEN.*
+
+Esto demuestra por qué la longitud de la entrada no basta para dimensionar un motor de ajedrez.
+
+### Complejidad de información
+
+MiniMind aprende una política $q_\theta(Y\mid X)$, donde $X$ es una posición y $Y$ un movimiento. Cada casilla tiene trece estados simbólicos: doce tipos de piezas contando ambos colores y una casilla vacía. Si se ignorasen todas las restricciones de legalidad, la capacidad informativa del tablero sería
+
+$$I_X=64\log_2(13)\approx236.83\ \text{bits}.$$
+
+Agregando un bit de turno, cuatro bits de enroque y una variable de captura al paso con hasta 17 estados, la cota resulta aproximadamente 245,92 bits. Es una cota de codificación, no la entropía real de las posiciones legales. Las casillas están altamente correlacionadas y la mayor parte del espacio cartesiano no representa partidas válidas. Además, el FEN expandido de Akkad omite contadores de jugadas y repetición: no contiene todo el estado histórico necesario para resolver determinadas reglas de tablas.
+
+Si una posición tiene 35 movimientos legales equiprobables, la entropía de la decisión es
+
+$$H(Y\mid X=x)=\log_2(35)\approx5.13\ \text{bits}.$$
+
+No se puede deducir de ello que baste una red de 246 neuronas. La dificultad reside en la transformación que relaciona los datos de entrada con una política adecuada.
+
+En términos de la distribución verdadera $p$ de jugadas humanas y la distribución aprendida $q_\theta$, la pérdida poblacional por respuesta completa se descompone como
+
+$$\mathcal L(\theta)=H_p(Y\mid X)+\mathbb E_X[D_{KL}(p(Y\mid X)\parallel q_\theta(Y\mid X))].$$
+
+Los logaritmos deben usar una misma base; con logaritmos naturales se mide en nats. El primer término es la incertidumbre inherente a las etiquetas; el segundo es el error probabilístico del modelo. En el entrenador SFT real la pérdida se promedia por token de respuesta, no por jugada completa; esta ecuación explica el objetivo ideal y no identifica directamente su valor numérico con el loss registrado.
+
+Dos grandes maestros pueden elegir movimientos diferentes e igualmente razonables. Una red mayor puede mejorar la aproximación, pero no eliminar la ambigüedad de los datos. Es posible estudiar a priori las repeticiones y las distribuciones de movimientos para FEN idénticos. Con $n_{xy}$ ocurrencias, $n_x=\sum_y n_{xy}$ y $N=\sum_x n_x$, los estimadores empíricos son
+
+$$\widehat H(X)=-\sum_x\frac{n_x}{N}\log_2\frac{n_x}{N},$$
+$$\widehat H(Y\mid X)=\sum_x\frac{n_x}{N}\left[-\sum_y\frac{n_{xy}}{n_x}\log_2\frac{n_{xy}}{n_x}\right].$$
+
+La entropía condicional empírica está sesgada hacia abajo cuando cada FEN aparece una sola vez. Debe informarse cuántos registros pertenecen a posiciones repetidas y calcular también la incertidumbre dentro de ese grupo. No se puede interpretar un cero empírico como prueba de determinismo. El filtrado por ganador de `prepare.py` tampoco garantiza que cada movimiento sea óptimo.
+
+### Leyes de escalamiento
+
+Kaplan y colaboradores [1] y Hoffmann y colaboradores [2] estudian relaciones empíricas entre tamaño, datos y coste. Una forma usual es
+
+$$\mathcal L(P,D)=\mathcal L_\infty+\frac{A}{P^\alpha}+\frac{B}{D^\beta},$$
+
+con coeficientes que se ajustan a observaciones de una familia de modelos y corpus. En las condiciones del estudio Chinchilla, un orden de magnitud orientativo fue aproximadamente veinte tokens por parámetro. No constituye una constante universal ni un requisito mínimo de toda red.
+
+Para MiniMind v0.1.10, $P=88\,571\,904$ y el dataset informado contiene 23.998.699 registros. Con un 80 % potencial de entrenamiento y una longitud ilustrativa de 77 tokens por ejemplo:
+
+| Magnitud | Estimación |
+|---|---:|
+| Registros potenciales TRAIN | 19,2 millones |
+| Tokens de secuencia disponibles | 1.478 millones |
+| Tokens de respuesta (3 por jugada normal) | 57,6 millones |
+| Tokens de secuencia/parámetro | 16,69 |
+| Tokens supervisados/parámetro | 0,65 |
+
+El entrenamiento SFT calcula el loss sobre origen, destino, promoción si existe y EOS. El tablero proporciona contexto y participa en el gradiente, pero no aporta 64 objetivos independientes. Por ello no es correcto aplicar la regla 20:1 de pretraining directamente a este caso. Tampoco repetir un registro durante diez epochs equivale a disponer de diez ejemplos independientes.
+
+### Dimensionamiento exacto de MiniMind
+
+La implementación densa utiliza atención agrupada (GQA) con 8 cabezas de consulta y 4 de clave/valor, SwiGLU, RMSNorm y embeddings compartidos. Si $V$ es el vocabulario, $d$ el ancho y $h=d/8$ el tamaño de cabeza, su dimensión intermedia es
+
+$$d_{ff}=64\left\lceil\frac{\pi d}{64}\right\rceil.$$
+
+Las proyecciones Q, K, V y O aportan $d^2+d^2/2+d^2/2+d^2=3d^2$ parámetros por capa. Las tres proyecciones SwiGLU aportan $3dd_{ff}$. Las normalizaciones aportan $2d+2h$ por bloque y $d$ al final. El embedding compartido aporta $Vd$. Por tanto, en la arquitectura concreta sin sesgos,
+
+$$P=Vd+L(3d^2+3dd_{ff}+2d+2h)+d.$$
+
+Despreciando redondeo y normalizaciones:
+
+$$P\approx Vd+3(1+\pi)Ld^2\approx Vd+12.425Ld^2.$$
+
+![Arquitecturas alternativas](images/03-parametros.png)
+
+*Figura 3. Cantidades calculadas con V=100 y GQA 8/4, no mediciones de fuerza.*
+
+![Escalamiento por ancho y profundidad](images/07-escalamiento.png)
+
+*Figura 4. Coste aproximadamente cuadrático con el ancho y lineal con el número de bloques.*
+
+Para $d=768$, $L=12$ y $V=100$ se obtiene $d_{ff}=2432$ y $P=88\,571\,904$. FP32 requiere $4P$ bytes de pesos. AdamW FP32 con gradientes y dos momentos requiere aproximadamente $16P$ bytes como mínimo estructural, unos 1,32 GiB, sin contar activaciones, temporales, cachés o memoria del runtime.
+
+Una estimación de operaciones para una pasada sobre $T$ tokens es
+
+$$F_{\rm fwd}\approx2LT(3d^2+3dd_{ff})+2LdT^2+2TdV.$$
+
+El término cuadrático de atención aproxima el triángulo causal ideal; un kernel puede materializar una cantidad mayor de operaciones. No incluye operaciones menores ni predice directamente la latencia. La memoria y la velocidad dependen también del batch, precisión y hardware.
+
+### Investigaciones específicas de ajedrez
+
+Ruoss y colaboradores publicaron *Amortized Planning with Large-Scale Transformers: A Case Study on Chess* [3], con arquitecturas de aproximadamente 9, 136 y 270 millones de parámetros y supervisión basada en Stockfish. El mayor modelo reportó un Elo blitz de 2895 en Lichess contra humanos sin búsqueda explícita de árbol. Los objetivos incluyen valores y clonación de comportamiento. Esto demuestra que la capacidad de aprender planificación amortizada depende también de la calidad y tipo de las etiquetas, no únicamente de la cantidad de parámetros.
+
+![Comparación de tamaños](images/04-referencias.png)
+
+*Figura 5. Comparación de escala paramétrica. Los objetivos, arquitecturas, corpus y condiciones de evaluación no son equivalentes.*
+
+Maia es otra línea especializada en predecir jugadas humanas [4]. No corresponde extrapolar el Elo de un sistema supervisado por Stockfish ni equiparar precisión de imitación a fuerza de juego. La referencia de MiniMind, 88,57 M, es defendible como punto de partida; no demuestra optimalidad.
+
+### Indicadores sin entrenamiento completo
+
+Los métodos de *zero-cost neural architecture search* [5,6] intentan distinguir arquitecturas usando inicialización y, según el método, entradas y gradientes. Son aproximaciones empíricas; no hay garantía de que ordenen correctamente modelos Transformer de ajedrez.
+
+| Técnica | Qué analiza | Precaución |
+|---|---|---|
+| NASWOT | Diversidad de patrones de activación | Diseñado originalmente para redes con activaciones binarias tipo ReLU; no trasladar directamente a SwiGLU |
+| SynFlow | Sensibilidad de parámetros y flujo | No equivale a medir un gradiente SFT ordinario |
+| NTK | Relaciones entre entradas y gradientes | Espectro costoso de calcular exactamente |
+| Rango efectivo | Distribución espectral de representaciones | Depende del muestreo, centrado y capa |
+| Jacobiano | Sensibilidad de las salidas | Una sonda direccional no estima todo su espectro |
+
+#### Rango efectivo
+
+Para representaciones de la última posición del prefijo (delimitador `<move>`), extraídas de $n$ FEN diferentes o repetidos, se forma $A\in\mathbb R^{n\times d}$ y se centra por columna. La descomposición en valores singulares es $A=U\Sigma V^\top$. Si $p_i=\sigma_i/\sum_j\sigma_j$, Roy y Vetterli [7] definen
+
+$$r_{\rm eff}=\exp\left(-\sum_i p_i\ln p_i\right).$$
+
+Para una matriz centrada el rango no excede $\min(n-1,d)$. Cuando todos los valores singulares son cero se informa rango efectivo cero. El cociente respecto de ese techo ayuda a interpretar tamaños de muestra distintos, sin convertirlo en medida absoluta de suficiencia.
+
+![Espectros hipotéticos](images/05-rango-efectivo.png)
+
+*Figura 6. Dos espectros ilustrativos; no corresponden a mediciones del entrenamiento.*
+
+El embedding del delimitador, antes de la atención, es idéntico entre ejemplos y puede tener rango cero; esto es esperado y no un fallo. Un rango bajo después de varias capas puede sugerir concentración de las representaciones, pero las representaciones iniciales pueden cambiar al aprender. Un rango alto tampoco garantiza comprensión ajedrecística.
+
+#### Flujo de gradientes y Jacobiano
+
+Una pasada forward y backward con la máscara SFT permite calcular, para cada bloque $l$, la norma $\|\nabla_{\theta_l}\mathcal L\|_2$ y su cociente respecto de $\|\theta_l\|_2$. Gradientes no finitos o sistemáticamente nulos en bloques que deberían participar merecen investigación; no existe un rango universal óptimo.
+
+Para el Jacobiano $J=\partial z/\partial E$, siendo $z$ los logits al final del prefijo y $E$ los embeddings de entrada, una sonda aleatoria unitaria $v$ permite calcular exactamente el producto vector-Jacobiano $J^\top v$ mediante diferenciación inversa. Su norma informa sensibilidad en esa dirección; no es una estimación completa del número de condición ni un NTK. En `capacity.py` no se realiza ningún paso de optimizador.
+
+### Dimensionalidad intrínseca
+
+Li y colaboradores [8] propusieron medir la dimensionalidad intrínseca de la optimización restringiendo los parámetros a un subespacio aleatorio:
+
+$$\theta=\theta_0+Rz,\qquad R\in\mathbb R^{P\times k},\quad z\in\mathbb R^k,\quad k\ll P.$$
+
+Si se obtiene una pérdida objetivo optimizando pocos grados de libertad, se aprende algo sobre la dimensión necesaria en esa parametrización. No se deduce automáticamente que una red convencional de $k$ parámetros pueda alcanzar el mismo rendimiento. Este procedimiento requiere entrenamiento y no satisface completamente una exigencia *training-free*.
+
+Como diagnóstico de datos sin entrenamiento, `capacity.py` calcula el número de componentes principales que explican el 95 % de la varianza de un tablero one-hot de $64\times13=832$ componentes. Este valor describe una representación lineal de las casillas; no es la dimensión intrínseca de la política ni un tamaño recomendado de red. No incluye los derechos especiales en ese cálculo PCA.
+
+### Heurística estructural
+
+![Descomposición funcional](images/06-complejidad-estructural.png)
+
+*Figura 7. Descomposición conceptual de las operaciones que una política necesita representar; no equivale a asignar una función fija a cada capa.*
+
+Identificar piezas, comprender trayectorias y obstáculos, detectar relaciones de ataque y defensa, reconocer estructuras posicionales, componer amenazas y decidir entre movimientos son tareas diferentes. La atención facilita interacciones entre posiciones visibles bajo la máscara causal. Sin embargo, el Transformer de propósito general no incorpora explícitamente la geometría bidimensional ni las reglas de ajedrez. La arquitectura puede aprovechar conocimiento del dominio para reducir el trabajo que debe realizar exclusivamente a partir de los ejemplos.
+
+### Herramientas de evaluación
+
+Se propone un analizador común para candidatos MiniMind, sin tocar pesos entrenados ni ejecutar actualizaciones. En este primer desarrollo es específico del contrato SFT de Akkad (FEN expandido, tokenizer de 100 símbolos, `model_minimind.py`). No se integra automáticamente en MON ni modifica el entrenamiento activo.
+
+Desde `miniMind/tools/train`:
+
+```powershell
+python capacity.py --in ../../assets/lichess.jsonl --tokenizer ../../assets/chess_tokenizer --sample 4096 --dim 768 --layers 12 --device xpu --out capacity.json
+```
+
+Para comparar candidatos usando exactamente los mismos ejemplos:
+
+```powershell
+python capacity.py --in ../../assets/lichess.jsonl --sample 4096 --probe-sample 1024 --candidates 256x6,384x8,512x8,512x12,768x12 --device xpu --out capacity_comparison.json
+```
+
+| Análisis | Resultado |
+|---|---|
+| Muestreo | Reservoir sampling uniforme sin reemplazo sobre registros de todo el archivo |
+| Diversidad | FEN distintos, fracción repetida, entropía marginal y condicional empírica |
+| Cobertura | Entropía por casilla, movimientos legales promedio y fase material aproximada |
+| PCA | Componentes para 95 % de varianza del tablero one-hot |
+| Rango efectivo | Embedding, bloques y normalización final, en el token de decisión |
+| Jacobiano | Norma de una sonda vector-Jacobiano de logits respecto a embeddings |
+| Gradientes | Normas por bloque sobre loss SFT, sin actualización |
+| Coste | Parámetros reales y fórmula, pesos, AdamW estructural, FLOPs aproximados |
+| Hardware | Latencia media de batch de prefijos sincronizada, throughput y pico asignado CUDA/XPU cuando disponible |
+
+La fase se aproxima mediante pesos de material no peón: caballo/alfil 1, torre 2, dama 4. Un total mayor o igual a 18 se clasifica como material alto; hasta 6, bajo; el resto, intermedio. No es una clasificación exacta de apertura, medio juego o final. Los umbrales son convenciones del analizador.
+
+`--sample` limita los registros usados para estadísticas, `--probe-sample` los empleados para las sondas neuronales; por defecto 4096 y 512. Para comparar anchos de 768 o más conviene `--probe-sample 1024` o superior. `--seed` fija la selección y la inicialización; comparar varias semillas es más fiable que una sola. `--batch` controla la pasada de inferencia, `--grad-batch` el coste de backward, `--repeats` las repeticiones de latencia. `--data-only` omite la red y no necesita tokenizer ni PyTorch. El archivo JSON recoge la huella del dataset, los parámetros y los resultados. El coste de leer los 24 millones de registros es inevitable para el muestreo uniforme de una pasada y puede ser considerable. No es necesario hacerlo mientras la GPU está entrenando.
+
+No se calcula SynFlow, NASWOT, el NTK completo ni el espectro completo del Jacobiano. Se evita confundir una sonda económica con una implementación completa de esos métodos. No se recomienda automáticamente una arquitectura, porque no hay umbrales de validez demostrados para MiniMind.
+
+### Evaluación preliminar de la arquitectura actual
+
+| Capacidad | Parámetros | Interpretación orientativa |
+|---|---:|---|
+| Muy pequeña | 1–5 M | Representaciones compactas |
+| Pequeña | 5–20 M | Política económica |
+| Intermedia | 20–50 M | Mayor capacidad de representación |
+| Grande | 50–150 M | Alta capacidad en un dominio especializado |
+| Muy grande | 150–300 M | Mayor coste potencial |
+
+Estos rangos son categorías de ingeniería propuestas, no cotas científicas. Con 161.455 registros TRAIN en el experimento actual, el cociente es $88\,571\,904/161\,455\approx548.6$ parámetros por registro. Si se usara aproximadamente el 80 % de los 24 millones de registros disponibles, sería $88\,571\,904/19\,198\,959\approx4.61$. No existe un límite universal de esta relación; refleja únicamente un cambio importante en la cantidad de ejemplos disponibles por parámetro.
+
+### Conclusión
+
+La pregunta de ingeniería es cuál es la arquitectura de menor coste capaz de representar la función objetivo con la precisión requerida, dadas la información disponible y las restricciones del hardware:
+
+$$\min_{\mathcal A} C(\mathcal A)\quad\text{sujeto a}\quad\mathbb E[\mathcal L(f_{\mathcal A}(X),Y)]\le\varepsilon.$$
+
+El coste puede representar parámetros, memoria, FLOPs, latencia y energía. Sin entrenamiento se pueden descartar opciones inviables por coste, problemas de propagación o cobertura insuficiente de los datos, pero no garantizar una pérdida futura ni un Elo. Para MiniMind no aumentaría de momento los 88,57 millones de parámetros: primero examinaría la diversidad de los datos disponibles, el coste y las sondas iniciales de arquitecturas más económicas. La validación posterior con Bratko-Kopec y Stockfish seguirá siendo necesaria para decidir si se conserva la fuerza ajedrecística.
+
+
+## Referencias
+
+
+1. Vaswani, A. et al. (2017). *Attention Is All You Need*. [arXiv:1706.03762](https://arxiv.org/abs/1706.03762).
+2. Zhang, B.; Sennrich, R. (2019). *Root Mean Square Layer Normalization*. [arXiv:1910.07467](https://arxiv.org/abs/1910.07467).
+3. Su, J. et al. (2021). *RoFormer: Enhanced Transformer with Rotary Position Embedding*. [arXiv:2104.09864](https://arxiv.org/abs/2104.09864).
+4. Ainslie, J. et al. (2023). *GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints*. [arXiv:2305.13245](https://arxiv.org/abs/2305.13245).
+5. Shazeer, N. (2020). *GLU Variants Improve Transformer*. [arXiv:2002.05202](https://arxiv.org/abs/2002.05202).
+6. Loshchilov, I.; Hutter, F. (2019). *Decoupled Weight Decay Regularization*. [arXiv:1711.05101](https://arxiv.org/abs/1711.05101).
+7. Gong, J. *MiniMind*. [Repositorio oficial](https://github.com/jingyaogong/minimind), [modelo](https://github.com/jingyaogong/minimind/blob/master/model/model_minimind.py), [full SFT](https://github.com/jingyaogong/minimind/blob/master/trainer/train_full_sft.py), [pretraining](https://github.com/jingyaogong/minimind/blob/master/trainer/train_pretrain.py). La rama pública puede cambiar; las cifras de Akkad corresponden a sus archivos locales.
+8. Hugging Face. [Transformers: Tokenizer](https://huggingface.co/docs/transformers/main_classes/tokenizer), [Tokenizers](https://huggingface.co/docs/tokenizers/index).
+9. Bratko, I.; Kopec, D. (1982). *The Bratko-Kopec Experiment: A Comparison of Human and Computer Performance in Chess*. Advances in Computer Chess 3. [Artículo](https://www.sciencedirect.com/science/article/pii/B9780080268989500097). [Bratko-Kopec Test](https://kopecchess.com/bratko-kopec-test/). Los EPD del programa local identifican como origen [esta compilación de posiciones](https://gist.github.com/niklasf/73c9565719d124af64ff).
+10. Stockfish. [FAQ oficial](https://official-stockfish.github.io/docs/stockfish-wiki/Stockfish-FAQ.html), [repositorio oficial](https://github.com/official-stockfish/Stockfish).
+11. [python-chess](https://python-chess.readthedocs.io/): representación de tableros, PGN y protocolo de motores.
+12. [PyTorch](https://pytorch.org/docs/stable/index.html): tensores, diferenciación automática, optimizadores y dispositivos de aceleración.
+13. [JSON Lines](https://jsonlines.org/): especificación del formato de registros delimitados por línea.
+
+14. Kaplan et al. (2020), *Scaling Laws for Neural Language Models*. https://arxiv.org/abs/2001.08361
+15. Hoffmann et al. (2022), *Training Compute-Optimal Large Language Models*. https://arxiv.org/abs/2203.15556
+16. Ruoss et al. (2024), *Amortized Planning with Large-Scale Transformers: A Case Study on Chess*. https://arxiv.org/abs/2402.04494
+17. McIlroy-Young et al. (2020), *Aligning Superhuman AI with Human Behavior: Chess as a Model System*. https://arxiv.org/abs/2006.01855
+18. Mellor et al. (2021), *Neural Architecture Search without Training*. https://arxiv.org/abs/2006.04647
+19. Tanaka et al. (2020), *Pruning Neural Networks without Any Data by Iteratively Conserving Synaptic Flow*. https://arxiv.org/abs/2006.05467
+20. Roy y Vetterli (2007), *The Effective Rank: A Measure of Effective Dimensionality*. EUSIPCO 2007, Poznań.
+21. Li et al. (2018), *Measuring the Intrinsic Dimension of Objective Landscapes*. https://arxiv.org/abs/1804.08838
+
+
+## Loss, probabilidad y certidumbre en redes neuronales de ajedrez
+
+El *loss* mide la discrepancia entre las predicciones de un modelo y los objetivos de entrenamiento. Para un modelo probabilístico entrenado mediante entropía cruzada, el loss de una observación individual es el negativo del logaritmo natural de la probabilidad asignada a la respuesta de referencia. Por ello, existe una relación matemática directa entre loss y probabilidad.
+
+Sin embargo, el loss promedio de un modelo de lenguaje no representa directamente su porcentaje de respuestas correctas, su probabilidad de ganar una partida ni su grado de certeza sobre una jugada completa. En Chimera y Kraken, la distinción es particularmente importante: el modelo predice caracteres sucesivos de una representación textual del ajedrez, mientras que la aplicación necesita seleccionar movimientos legales de calidad.
+
+Esta nota desarrolla la relación matemática entre esos conceptos y sus consecuencias para interpretar la telemetría del entrenamiento y evaluar la utilidad ajedrecística de Kraken.
+
+Una red neuronal de clasificación, o un modelo de lenguaje en cada paso de generación, produce un conjunto de valores reales denominados *logits*:
+
+$$
+\mathbf{z}=(z_1,z_2,\ldots,z_C).
+$$
+
+Estos valores no son probabilidades. La función **softmax** los transforma en una distribución normalizada:
+
+$$
+p_i=\frac{e^{z_i}}{\sum_{j=1}^{C}e^{z_j}}.
+$$
+
+Por construcción:
+
+$$
+0\leq p_i\leq 1,\qquad \sum_{i=1}^{C}p_i=1.
+$$
+
+En un clasificador de jugadas completas, cada clase podría corresponder a un movimiento. En el caso de modelos transformadores dedicados a jugar ajedrez, en cambio, las clases de salida corresponden a los 58 caracteres del vocabulario original del modelo que se está tratando de entrenar. El modelo es autorregresivo: produce una distribución para el próximo carácter condicionada por los caracteres anteriores.
+
+### Entropía cruzada y loss de una respuesta
+
+Sea $q_i$ la distribución objetivo y $p_i$ la distribución que predice el modelo. La entropía cruzada se define como:
+
+$$
+\mathcal{L}=H(q,p)=-\sum_{i=1}^{C}q_i\ln p_i.
+$$
+
+Si el ejemplo tiene una única etiqueta de referencia $y$, se utiliza una distribución *one-hot*:
+
+$$
+q_i=\begin{cases}1 & i=y,\\0 & i\ne y.\end{cases}
+$$
+
+Entonces la expresión se reduce a la **negative log-likelihood** (NLL):
+
+$$
+\boxed{\ell=-\ln p_y.}
+$$
+
+Despejando:
+
+$$
+\boxed{p_y=e^{-\ell}.}
+$$
+
+Esta es la relación fundamental entre loss y probabilidad: para una observación individual, si conocemos su loss de entropía cruzada no ponderada, podemos calcular exactamente la probabilidad que el modelo asignó a la etiqueta correcta o, más precisamente, a la etiqueta suministrada como referencia.
+
+Se utiliza el logaritmo natural; la unidad de información es el *nat*. Si se utilizara logaritmo en base 2, la relación sería $p_y=2^{-\ell}$ y la unidad sería el bit.
+
+| Loss individual | Probabilidad de la etiqueta $e^{-\ell}$ |
+|---:|---:|
+| 0,000 | 100,00 % (límite ideal) |
+| 0,100 | 90,48 % |
+| 0,200 | 81,87 % |
+| 0,350 | 70,47 % |
+| 0,500 | 60,65 % |
+| 0,693 | 50,00 % |
+| 1,000 | 36,79 % |
+| 1,609 | 20,00 % |
+| 2,303 | 10,00 % |
+| 3,260 | 3,84 % |
+| 4,060 | 1,72 % |
+
+El comportamiento es exponencial, no lineal. Cuando $p_y$ tiende a cero, el loss tiende a infinito. Por tanto, la entropía cruzada penaliza especialmente las respuestas erróneas emitidas con una confianza elevada.
+
+Si la función objetivo fuese otra, por ejemplo MSE, esta transformación no sería válida. No existe una conversión universal de cualquier loss a una probabilidad.
+
+Supongamos una posición en la que un maestro identifica `e2e4` como jugada de referencia. Consideremos, por ahora, un modelo hipotético que asigna probabilidades directamente a jugadas completas.
+
+| Modelo | `e2e4` | `d2d4` | `g1f3` | Otras | Loss respecto a `e2e4` |
+|---|---:|---:|---:|---:|---:|
+| A | 70 % | 20 % | 8 % | 2 % | 0,3567 |
+| B | 40 % | 35 % | 20 % | 5 % | 0,9163 |
+| C | 10 % | 85 % | 4 % | 1 % | 2,3026 |
+
+Los modelos A y B seleccionan correctamente la etiqueta de referencia si utilizan la regla de máxima probabilidad. Sin embargo, el loss de A es menor porque concentra más probabilidad en ella.
+
+El modelo C tiene una confianza del 85 % en su propia primera opción, pero asigna solo el 10 % a la referencia y recibe un loss considerablemente mayor.
+
+Por consiguiente, deben distinguirse dos cantidades:
+
+$$
+c=\max_i p_i\quad\text{(confianza en la predicción elegida)},
+$$
+
+$$
+p_y=e^{-\ell}\quad\text{(probabilidad asignada a la referencia)}.
+$$
+
+Solo son iguales cuando la etiqueta de referencia coincide con la predicción de máxima probabilidad. Una red puede estar muy convencida de una respuesta incorrecta.
+
+### El loss medio no es un porcentaje de aciertos
+
+Para un conjunto de $N$ observaciones, el loss promedio es:
+
+$$
+L=\frac{1}{N}\sum_{i=1}^{N}-\ln p_i(y_i).
+$$
+
+Al aplicar la exponencial negativa:
+
+$$
+\begin{aligned}
+e^{-L}&=\exp\left(\frac{1}{N}\sum_{i=1}^{N}\ln p_i(y_i)\right)\\
+&=\left(\prod_{i=1}^{N}p_i(y_i)\right)^{1/N}.
+\end{aligned}
+$$
+
+Por lo tanto:
+
+$$
+\boxed{e^{-L}=\text{media geométrica de las probabilidades asignadas a las etiquetas}.}
+$$
+
+No es la media aritmética de esas probabilidades, y tampoco la exactitud (*accuracy*):
+
+$$
+\operatorname{Accuracy}=\frac{1}{N}\sum_{i=1}^{N}\mathbf{1}\left[\arg\max_j p_i(j)=y_i\right].
+$$
+
+A modo de contraejemplo, dos modelos binarios predicen cuatro respuestas cuyas probabilidades de la etiqueta correcta son:
+
+| Modelo | Caso 1 | Caso 2 | Caso 3 | Caso 4 | Loss medio | Exactitud Top 1 |
+|---|---:|---:|---:|---:|---:|---:|
+| A | 60 % | 60 % | 60 % | 60 % | 0,5108 | 100 % |
+| B | 90 % | 90 % | 40 % | 40 % | 0,5108 | 50 % |
+
+Ambos producen el mismo loss porque $0,6^4=0,9^2\times 0,4^2$. Sin embargo, su porcentaje de aciertos es diferente.
+
+Así, ni siquiera un loss idéntico implica que dos modelos tengan la misma capacidad de selección Top 1.
+
+### Perplejidad: una interpretación complementaria
+
+En modelos de lenguaje se utiliza frecuentemente la perplejidad (*perplexity*, PPL):
+
+$$
+\boxed{\operatorname{PPL}=e^L=\frac{1}{e^{-L}}.}
+$$
+
+Puede interpretarse como el tamaño de un conjunto uniforme hipotético de alternativas que produciría el mismo loss. No significa que el modelo considere literalmente esa cantidad de jugadas o caracteres en cada paso.
+
+| Loss medio | Media geométrica $e^{-L}$ | Perplejidad $e^L$ |
+|---:|---:|---:|
+| 0,200 | 81,87 % | 1,221 |
+| 0,350 | 70,47 % | 1,419 |
+| 0,500 | 60,65 % | 1,649 |
+| 1,000 | 36,79 % | 2,718 |
+| 2,000 | 13,53 % | 7,389 |
+| 3,260 | 3,84 % | 26,050 |
+
+Una predicción uniforme sobre los 58 caracteres del vocabulario de Chimera tendría $L=\ln(58)\approx 4,0604$ y PPL = 58. Es una referencia matemática, no un umbral de competencia ajedrecística.
+
+Un selector uniforme sobre 20 movimientos legales tendría, en cambio, un loss de jugada igual a $\ln(20)\approx 2,9957$. Los dos valores describen tareas diferentes y no deben compararse directamente.
+
+### Particularidades de Chimera y Kraken: el carácter como token
+
+Chimera y Kraken utilizan el mismo modelo nanoGPT, con vocabulario de 58 caracteres y contexto máximo de 128 tokens. Un registro de entrenamiento tiene la siguiente representación (ejemplo ilustrativo):
+
+```text
+<|position-start|>
+FEN: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+Best move (UCI): e2e4
+Best move (SAN): e4
+<|position-end|>
+
+```
+
+El entrenador de Kraken implementado en `nanoGPT/tools/train/train.py` utiliza un objetivo de modelo de lenguaje causal sobre todo el flujo de caracteres. `prepare.py` convierte los registros al vocabulario original y `TokenBlocks` divide el flujo en bloques de 128 tokens, con desplazamiento de un carácter entre entrada y objetivo. El último bloque puede incluir relleno de etiquetas ignoradas. El contexto se reinicia entre bloques.
+
+Formalmente, para una secuencia de tokens $t_1,\ldots,t_T$:
+
+$$
+L_{\mathrm{LM}}=-\frac{1}{T}\sum_{i=1}^{T}\ln P_\theta(t_i\mid h_i),
+$$
+
+siendo $h_i$ el contexto anterior disponible dentro del bloque y $T$ la cantidad de tokens objetivo efectivos. Esta expresión incluye todos los campos del texto: marcadores, FEN, encabezados, UCI, SAN y separadores.
+
+El modelo puede reducir el loss aprendiendo a predecir la sintaxis repetitiva, la distribución de caracteres del tablero y los encabezados, sin que mejore en igual proporción su selección de movimientos. Además, en las porciones de FEN el modelo está aprendiendo a predecir los caracteres siguientes de la posición, no a jugar desde una posición completa.
+
+Supongamos, de manera simplificada, un registro de 145 tokens objetivo, de los cuales solo cinco corresponden a los cuatro caracteres UCI y el salto de línea.
+
+| Componente | Tokens | Loss medio por token | Contribución total |
+|---|---:|---:|---:|
+| Resto del registro | 140 | 0,300 | 42,000 |
+| Respuesta UCI + salto de línea | 5 | 1,750 | 8,750 |
+| Total | 145 | — | 50,750 |
+
+El loss global sería:
+
+$$
+L_{\mathrm{LM}}=\frac{42+8,75}{145}=0,35.
+$$
+
+Su media geométrica de probabilidades por token sería 70,47 %. Sin embargo, si los cinco tokens de la respuesta se evaluaran en el contexto de inferencia correspondiente y cada uno tuviera un loss de 1,75, la probabilidad conjunta de esa respuesta sería:
+
+$$
+P(\text{UCI y fin}\mid\text{FEN})=e^{-5\times1,75}=e^{-8,75}\approx0,0001585.
+$$
+
+Es decir, apenas **0,01585 %**. Se trata de un ejemplo matemático deliberadamente extremo, no de una medición de Chimera o Kraken.
+
+La descomposición explica por qué un loss global de 0,35 no autoriza a afirmar que el motor tiene un 70,47 % de probabilidad de elegir la mejor jugada. El loss de lenguaje y el loss específico de selección responden a objetivos distintos.
+
+La probabilidad de una secuencia se obtiene mediante la regla de la cadena:
+
+$$
+P_\theta(t_1,\ldots,t_m\mid x)=\prod_{j=1}^{m}P_\theta(t_j\mid x,t_1,\ldots,t_{j-1}).
+$$
+
+Aquí $x$ es el prompt que incluye el FEN y el encabezado `Best move (UCI): `.
+
+El backend de Chimera y Kraken calcula la log-probabilidad conjunta de la cadena UCI seguida de un salto de línea. No basta con conocer la probabilidad del primer carácter.
+
+Por ejemplo, para `e2e4\n`:
+
+| Token | Probabilidad condicional hipotética |
+|---|---:|
+| `e` | 0,80 |
+| `2` | 0,95 |
+| `e` | 0,65 |
+| `4` | 0,99 |
+| salto de línea | 0,98 |
+
+$$
+P(\texttt{e2e4\\n}\mid x)=0,80\times0,95\times0,65\times0,99\times0,98=0,4792788.
+$$
+
+La secuencia completa tiene una probabilidad del 47,93 %, aunque cada carácter individual sea relativamente probable.
+
+$$
+\ell_{\mathrm{secuencia}}=-\ln(0,4792788)\approx0,73547.
+$$
+
+El loss medio específico de los cinco caracteres sería $0,73547/5\approx0,14709$. No se debe confundir ese promedio con el loss acumulado de la respuesta.
+
+Para una secuencia de $m$ tokens cuyo loss medio específico es $\bar\ell_m$:
+
+$$
+\boxed{P(\text{secuencia}\mid x)=e^{-m\bar\ell_m}.}
+$$
+
+En la notación UCI, una promoción contiene cinco caracteres de movimiento en lugar de cuatro, más el salto de línea. El backend utiliza la suma de log-probabilidades, no el promedio por longitud; este criterio debe mantenerse constante al comparar los modelos.
+
+### Restricción a jugadas legales y normalización
+
+Sea $D(s)$ el conjunto de movimientos legales permitidos en una posición $s$. Para cada movimiento $a$, el backend calcula:
+
+$$
+u_\theta(a\mid s)=\exp\left(\operatorname{logp}_\theta(a\mid s)\right).
+$$
+
+Estas probabilidades no tienen por qué sumar uno sobre $D(s)$, puesto que el modelo de lenguaje también puede asignar masa a cadenas ilegales, incompletas o que no siguen el formato esperado. Definimos:
+
+$$
+Z(s)=\sum_{b\in D(s)}u_\theta(b\mid s).
+$$
+
+Al restringir la distribución a las respuestas legales permitidas, obtenemos:
+
+$$
+\boxed{\pi_\theta(a\mid s)=\frac{u_\theta(a\mid s)}{Z(s)}}.
+$$
+
+Esta normalización no cambia el orden de las jugadas. Permite interpretar el valor como la probabilidad condicional que el modelo asigna a una jugada dentro del dominio permitido. No certifica que la jugada sea objetivamente buena.
+
+En particular, si el modelo solo asigna una pequeña masa $Z(s)$ a cadenas legales, la normalización puede producir una confianza aparentemente elevada aun cuando la representación textual de la respuesta sea deficiente.
+
+Los siguientes valores corresponden a sesiones de entrenamiento de prueba, correspondiente a la posición inicial del ajedrez. Se trata de una observación real del modelo original, no de un ejemplo construido.
+
+| Ranking neuronal | UCI | Log-probabilidad conjunta | Probabilidad dentro del dominio legal | Stockfish depth 4 |
+|---:|---|---:|---:|---:|
+| 1 | `g1f3` | -1,01933 | 38,02 % | +12 cp |
+| 2 | `b1c3` | -1,41918 | 25,49 % | +6 cp |
+| 3 | `e2e4` | -1,78350 | 17,70 % | +21 cp |
+| 4 | `d2d4` | -2,53090 | 8,38 % | +14 cp |
+| 5 | `e2e3` | -3,02928 | 5,09 % | +9 cp |
+
+El dominio contiene 20 jugadas legales. La suma de las probabilidades de las secuencias UCI válidas con salto de línea es $Z\approx0,94919$.
+
+Para `e2e4`, la referencia de Stockfish en esta observación:
+
+$$
+u(\texttt{e2e4}\mid s)=e^{-1,78350}\approx0,16805,
+$$
+
+$$
+\pi(\texttt{e2e4}\mid s)\approx\frac{0,16805}{0,94919}=0,17704.
+$$
+
+El loss específico de jugada dentro del dominio legal es:
+
+$$
+\ell_{\mathrm{legal}}=-\ln(0,17704)\approx1,73135.
+$$
+
+El modelo entrenado no situó la referencia en primer lugar, pero sí en tercero. El verificador a profundidad 10 terminó emitiendo `e2e4`. En esta posición, K=3 ya habría incluido dicha jugada en el conjunto de candidatos, aunque no podemos inferir qué habría seleccionado una búsqueda restringida distinta de la realmente ejecutada.
+
+Los cinco primeros movimientos acumulan aproximadamente el 94,68 % de la masa de probabilidad normalizada. La cobertura de la referencia con K=5 es positiva en esta posición, pero esa masa no significa que exista un 94,68 % de probabilidad objetiva de incluir la mejor jugada en otras posiciones.
+
+Las evaluaciones de Stockfish de esta tabla son una referencia de búsqueda a profundidad limitada, no una demostración de cuál es la mejor primera jugada del ajedrez.
+
+### Entropía y certidumbre interna del modelo
+
+El loss exige conocer una referencia. En una partida real no conocemos de antemano la jugada correcta, pero podemos medir la concentración de la distribución que predice el modelo.
+
+La entropía de la política legal es:
+
+$$
+H(\pi)=-\sum_{a\in D(s)}\pi(a\mid s)\ln\pi(a\mid s).
+$$
+
+Si toda la masa se concentra en una sola jugada, la entropía tiende a cero. Si las $n$ jugadas legales son equiprobables, alcanza su máximo $\ln n$.
+
+Para comparar posiciones con cantidades distintas de movimientos legales, puede emplearse una entropía normalizada:
+
+$$
+H_{\mathrm{norm}}=\frac{H(\pi)}{\ln n},\qquad n>1.
+$$
+
+Para $n=1$ podemos definirla convencionalmente como cero, pues no existe decisión que tomar.
+
+Una entropía baja describe una política concentrada; una entropía alta, una política dispersa. También son útiles la confianza máxima $\pi(a_1)$, el margen $\pi(a_1)-\pi(a_2)$ y la masa acumulada de los primeros K candidatos:
+
+$$
+M_K(s)=\sum_{a\in\operatorname{TopK}(\pi,s)}\pi(a\mid s).
+$$
+
+Estas cantidades podrían servir para investigar posteriormente un K adaptativo: menos candidatos cuando la distribución está concentrada y más cuando es dispersa. Sin embargo, la dispersión no garantiza corrección; la conveniencia de ese mecanismo requeriría validación sobre posiciones no utilizadas para ajustar sus parámetros.
+
+### Confianza, calibración y exactitud objetiva
+
+La probabilidad emitida por una red es una estimación del modelo, no una garantía de verdad.
+
+Un modelo estaría bien calibrado para la selección Top 1 si, entre las posiciones en las que declara una confianza cercana al 80 %, su jugada coincide con la referencia aproximadamente el 80 % de las veces.
+
+Si $c_i$ es la confianza máxima del modelo y $a_i$ es el indicador de coincidencia con la referencia, una medida de calibración habitual es el *Expected Calibration Error* (ECE):
+
+$$
+\operatorname{ECE}=\sum_{b=1}^{B}\frac{|I_b|}{N}\left|\frac{1}{|I_b|}\sum_{i\in I_b}a_i-\frac{1}{|I_b|}\sum_{i\in I_b}c_i\right|.
+$$
+
+Los conjuntos $I_b$ agrupan predicciones por intervalos de confianza. Se omiten los intervalos vacíos.
+
+Por ejemplo, si sobre 100 posiciones el motor declara una confianza media del 90 % y solo acierta 55 de ellas, existe una diferencia de calibración de 35 puntos porcentuales en ese grupo.
+
+En ajedrez hay una dificultad adicional: varias jugadas pueden ser igualmente buenas o casi equivalentes. Una etiqueta única no representa necesariamente toda la distribución de movimientos aceptables. Discrepar de Stockfish a profundidad 4 no equivale automáticamente a cometer un error.
+
+Por ello, conviene evaluar tanto coincidencia exacta como calidad en centipeones, usando el mismo maestro, profundidad y perspectiva de evaluación para todos los candidatos.
+
+En la implementación examinada, las tres fases utilizan el mismo objetivo causal de predicción de caracteres y ponderan cada batch por su cantidad de tokens objetivo válidos.
+
+| Fase | Qué mide | Uso |
+|---|---|---|
+| `train` | Loss acumulado mientras cambian los pesos, en modo entrenamiento | Evolución de la optimización |
+| `verify` | Loss sobre el conjunto de entrenamiento con los pesos finales del epoch congelados, en modo evaluación | Ajuste al corpus conocido |
+| `validate` | Loss sobre el conjunto reservado, con pesos congelados, en modo evaluación | Generalización al corpus reservado y selección del mejor checkpoint |
+
+El `train loss` no es estrictamente comparable con `verify loss` como si ambos correspondieran al mismo estado de la red: durante `train` se actualizan los pesos y actúa el dropout; durante `verify` se utilizan los pesos finales y el dropout está desactivado.
+
+Ejemplo hipotético de evolución:
+
+| Epoch | Train | Verify | Validate | Media geométrica de validación | Decisión |
+|---:|---:|---:|---:|---:|---|
+| 1 | 0,450 | 0,410 | 0,440 | 64,40 % | Best |
+| 2 | 0,390 | 0,360 | 0,390 | 67,71 % | Best |
+| 3 | 0,350 | 0,330 | 0,370 | 69,07 % | Best |
+| 4 | 0,320 | 0,300 | 0,380 | 68,39 % | Paciencia 1/2 |
+| 5 | 0,290 | 0,270 | 0,395 | 67,37 % | Paciencia 2/2: detener |
+
+En ese ejemplo, `best.pt` corresponde al epoch 3, no al último. La caída del loss de entrenamiento y el aumento del loss de validación son una señal compatible con sobreajuste al corpus de entrenamiento.
+
+El incremento de la media geométrica del 64,40 % al 69,07 % describe la predicción de tokens del corpus, no la exactitud Top 1 ni la probabilidad de victoria.
+
+### Comparar dos losses
+
+Si un modelo obtiene $L_C$ y otro $L_K$ sobre exactamente los mismos tokens de evaluación, la mejora relativa de la media geométrica es:
+
+$$
+\frac{e^{-L_K}}{e^{-L_C}}=e^{L_C-L_K}.
+$$
+
+Por ejemplo, para $L_C=0,45$ y $L_K=0,35$, la razón vale $e^{0,10}\approx1,10517$. La media geométrica aumenta un 10,52 % relativo, de 63,76 % a 70,47 % (6,70 puntos porcentuales aproximadamente). La perplejidad se reduce en $1-e^{-0,10}\approx9,52\%$.
+
+No equivale a una mejora del 10,52 % en la potencia predictiva.
+
+La comparación requiere igual tokenizer, formato, contexto, conjunto y ponderación de tokens. Comparar un loss de la documentación histórica de KinGPT con el loss del nuevo corpus mixto sin controlar estas condiciones sería metodológicamente incorrecto.
+
+### Métricas para determinar si un modelo es mejor que otro
+
+La finalidad del proyecto no es completar texto de ajedrez sino seleccionar candidatos útiles para el verificador. Por ello, el loss global debe complementarse con métricas de política y de juego.
+
+Dado un conjunto de posiciones de evaluación con una etiqueta UCI de referencia $a_i^*$, definimos:
+
+$$
+L_{\mathrm{move}}=-\frac{1}{N}\sum_{i=1}^{N}\ln\pi_\theta(a_i^*\mid s_i).
+$$
+
+Esta métrica utiliza la distribución legal normalizada y asigna a cada posición el mismo peso, independientemente de la longitud del FEN. Es más directamente relevante que el loss global para la función de selección de candidatos.
+
+No es el loss que muestra actualmente la telemetría de `train.py`. Sería una métrica complementaria de evaluación, calculable usando las jugadas de referencia ya almacenadas, sin ejecutar una búsqueda de Stockfish por cada registro.
+
+Dado un número objetivo de respuestas mas prioritarias (top K)
+
+$$
+C_K=\frac{1}{N}\sum_{i=1}^{N}\mathbf{1}\left[a_i^*\in\operatorname{TopK}(\pi_\theta,s_i)\right].
+$$
+
+Esta medición indica la frecuencia con que la jugada de referencia sobrevive al filtrado neuronal. Cuando hay menos de K jugadas legales, se incluyen todas. Conviene informar también la cobertura sobre el subconjunto donde hay más de K movimientos, puesto que en el resto el acierto es automático.
+
+Para una selección aleatoria uniforme de K candidatos, la cobertura esperada es:
+
+$$
+C_K^{\mathrm{azar}}=\frac{1}{N}\sum_{i=1}^{N}\frac{\min(K,n_i)}{n_i},
+$$
+
+donde $n_i$ es el número de jugadas legales de cada posición (no terminal). Esta referencia permite medir si el modelo realmente contiene conocimiento útil para ordenar movimientos.
+
+### Pérdida potencial en centipeones
+
+Si $v_i(a)$ es la evaluación del maestro de una jugada, expresada desde la perspectiva del jugador al turno y de forma comparable dentro de la posición:
+
+$$
+\Delta_{K,i}=\max_{a\in D(s_i)}v_i(a)-\max_{a\in\operatorname{TopK}(\pi_\theta,s_i)}v_i(a).
+$$
+
+Esta cantidad representa la pérdida potencial causada exclusivamente por la exclusión de candidatos según la evaluación de referencia. No mide necesariamente la pérdida de la jugada que finalmente emite el verificador a otra profundidad.
+
+Deben informarse media, mediana, percentiles y frecuencia de errores superiores a umbrales como 50 o 100 cp. Los scores de mate se evalúan por separado; no corresponde asignarles arbitrariamente una cantidad finita de centipeones. Tampoco debe confundirse el `score` del binpack con la evaluación individual de cada alternativa: el registro original solo aporta una evaluación y un movimiento, no un ranking completo de alternativas.
+
+### Validación competitiva
+
+| Indicador | Pregunta que responde |
+|---|---|
+| Loss global | ¿Predice mejor los caracteres del corpus? |
+| Loss de jugada | ¿Asigna más probabilidad a las jugadas de referencia? |
+| Cobertura Top 1, 5 y 10 | ¿Conserva mejores candidatos? |
+| Pérdida potencial CP | ¿Qué consecuencias tiene excluir alternativas? |
+| Calibración y masa legal | ¿Es fiable la confianza declarada? |
+| Bratko-Kopec | ¿Resuelve posiciones tácticas y estratégicas del benchmark? |
+| Partidas a igualdad de condiciones | ¿Juega mejor efectivamente? |
+
+Para evaluar el objetivo incremental de Kraken, se debe comparar contra los pesos intactos de Chimera sobre las mismas posiciones y con idéntica configuración de inferencia y verificación. El corpus reservado del 20 % permite comparar ambos modelos en el dominio mixto, pero los ejemplos de Chimera original reutilizados allí pueden haber sido vistos por el checkpoint histórico. Por ello, esa validación no es completamente inédita para Chimera. Es necesario informar por separado las fuentes y mantener una evaluación independiente, particularmente para la preservación táctica y la capacidad de generalización.
+
+La pérdida global y el loss específico de jugada pueden medirse con etiquetas existentes. La pérdida CP requiere evaluaciones de alternativas comparables; puede utilizarse la auditoría ya disponible o una muestra acotada de nuevas posiciones, sin reevaluar masivamente millones de registros.
+
+### Conclusiones
+
+1. Para una observación individual con entropía cruzada de etiqueta única, $p_y=e^{-\ell}$ expresa exactamente la probabilidad asignada a la referencia.
+2. Para el loss promedio, $e^{-L}$ expresa la media geométrica de probabilidades, no la exactitud ni la certidumbre de una respuesta completa.
+3. La probabilidad de una jugada UCI en un modelo autorregresivo es el producto de las probabilidades condicionales de sus caracteres, incluido el delimitador definido por el backend.
+4. El loss actual de Kraken cubre toda la representación textual del corpus. Un loss bajo puede coexistir con una política de movimientos mediocre.
+5. La confianza del modelo debe contrastarse con resultados empíricos; el hecho de que un movimiento sea legal o probable no demuestra que sea el mejor.
+6. El criterio de aceptación de Kraken debe combinar loss, cobertura Top K, calidad de candidatos y rendimiento competitivo, manteniendo Chimera intacto como referencia.
+
+La conclusión operativa es que **el loss es un indicador necesario para seguir el entrenamiento, pero insuficiente para certificar el conocimiento ajedrecístico de la red**. Una mejora especialmente interesante para el proyecto sería conseguir con Kraken y K=5 la calidad de selección que ofrece Chimera con K=10, sin incrementar el coste de inferencia y sin perder capacidad táctica.
+
+### Referencias y alcance
+
+- Fundamento matemático: regla de la cadena de la probabilidad, función softmax, máxima verosimilitud, entropía cruzada de Shannon y perplejidad. Las identidades se derivan en la nota y no dependen de valores experimentales.
+- Implementación examinada: `akkad_kraken_trainchain_patch_v0.1.32.zip`, archivos `nanoGPT/src/backend.py`, `nanoGPT/tools/train/prepare.py`, `nanoGPT/tools/train/kraken_common.py` y `nanoGPT/tools/train/validate.py`; versión de `nanoGPT/tools/train/train.py` incluida en `akkad_kraken_telemetry_patch_v0.1.33.zip`. Los parches v0.1.34 y v0.1.35 no reemplazan estos archivos de entrenamiento o inferencia.
+- Ejemplo empírico: `nanoGPT_audit(1).json`, sesión `ce9f195d-f5b7-4ceb-9401-4990c4fd7140`, registro `6483a5b5-ff4c-445b-a1a4-303f55b6310c`. Los valores provienen de `comparison.moves` y `game.move`; la masa legal y acumulada se calcularon a partir de los registros originales.
+- Los restantes valores numéricos son ejemplos didácticos, no resultados de un entrenamiento realizado de Kraken. No se han modificado los programas, pesos ni archivos del proyecto.
 
 
 
 <div style="page-break-after: always;"></div>
 
-# CAP 11 Microchess (1976)
+# CAP 11 Uso de mecanismos RAG
+
+<div style="page-break-after: always;"></div>
+
+# CAP 12 Uso de agentes de IA
+
+
+<div style="page-break-after: always;"></div>
+
+# CAP 13 Microchess (1976)
 
 **Autor:** Peter Jennings  
 **Año:** 1976  
@@ -9044,7 +10423,7 @@ La incorporación de sus ideas a Akkad permite estudiar experimentalmente las di
 
 <div style="page-break-after: always;"></div>
 
-# CAP 12 SARGON (1978) the **old buddy** 
+# CAP 14 SARGON (1978) the **old buddy** 
 
 **Autores:** Dan Spracklen y Kathe Spracklen  
 **Año de creación:** 1978  
@@ -9840,7 +11219,7 @@ La importancia de SARGON consiste precisamente en haber alcanzado un equilibrio 
 
 <div style="page-break-after: always;"></div>
 
-# CAP 13 Belle *El poder de la fuerza bruta*
+# CAP 15 Belle *El poder de la fuerza bruta*
 
 El algoritmo de la computadora Belle se basó en un enfoque híbrido pionero de *"fuerza bruta"* que combinaba software y circuitos integrados diseñados a medida. Su núcleo lógico seguía la filosofía clásica del estilo de Chess 4.5 (el programa dominante de la época), pero trasladando las operaciones más lentas directamente a la arquitectura física (hardware) para ganar velocidad. 
 [1](https://www2.seas.gwu.edu/~simhaweb/champalg/chess/chess), [2](https://chessprogramming.org/Belle)
@@ -9927,7 +11306,7 @@ En resumen, la búsqueda de quietud convertía el horizonte rígido de Belle en 
 
 <div style="page-break-after: always;"></div>
 
-# CAP 14 Monte Carlo Tree Search (MCTS) *the latest*
+# CAP 16 Monte Carlo Tree Search (MCTS) *the latest*
 
 **Antecedentes:** Monte Carlo Tree Search (MCTS), 2006; AlphaGo, 2015–2016; AlphaGo Zero y AlphaZero, 2017–2018.  
 **Autores de referencia:** Rémi Coulom; Levente Kocsis y Csaba Szepesvári; David Silver, Demis Hassabis y colaboradores de DeepMind.  
@@ -10970,7 +12349,7 @@ Los índices permiten reducir tamaños.
 
 Si:
 
-$$MAX\_NODES<2^{16}$$
+$$MAX_NODES<2^{16}$$
 
 un índice de 16 bits puede representar cualquier nodo.
 
@@ -11721,7 +13100,7 @@ Con recursos finitos, no existe garantía de que el movimiento más visitado sea
 
 <div style="page-break-after: always;"></div>
 
-# CAP 15 Stockfish: the "*beast*"
+# CAP 17 Stockfish: the "*beast*"
 
 **Autores originales:** Tord Romstad, Marco Costalba y Joona Kiiski  
 **Año de creación:** 2008  
@@ -13142,7 +14521,7 @@ Stockfish no intenta conocer perfectamente todas las ramas, Intenta invertir el 
 
 <div style="page-break-after: always;"></div>
 
-# CAP 16 Leela Chess Zero (LC0)
+# CAP 18 Leela Chess Zero (LC0)
 
 **Alcance:** historia del proyecto, modelo computacional y formulación matemática, familias de redes, catálogo público verificable, entrenamiento y experimentos externos, evolución de `lc0.exe` e integración de evaluación en otros programas.  
 **Criterio de evidencia:** se distinguen datos publicados, aproximaciones matemáticas generales e inferencias de ingeniería. El catálogo es un **inventario curado de familias y modelos nombrados**, no un volcado exhaustivo de todos los checkpoints: el proyecto declara cientos de miles de redes históricas.
@@ -13625,7 +15004,7 @@ Una interfaz separada por TCP o proceso conserva aislamiento, permite reiniciar 
 
 <div style="page-break-after: always;"></div>
 
-# CAP 17 La arquitectura Akkad
+# CAP 19 La arquitectura Akkad
 
 [Arquitectura Akkad](images/sargon-nnue.png)
 
@@ -14297,7 +15676,7 @@ El requisito regulatorio es $\(s_{i+1}-r_i\ge T\)$, es decir garantizar que no s
 En el caso del motor *lichess* existe una política expresa que si el motor contesta con response 429 o 426 debe evitarse realizar una nueva consulta hasta transcurrido al menos un minuto (60000 msecs) y aún así no se garantiza que entonces el motor responda, para honrar ésta política la implementación calcula un bloqueo adicional de entre 60 y 180 segundos (pseudoaleatorio), respetando un `Retry-After` numérico mayor cuando está disponible. Por tanto:
 
 
-$s_{i+1}\ge \max\big(g_{i+1},\ r_i+T,\ \texttt{blocked\_until}\big).$
+$s_{i+1}\ge \max\big(g_{i+1},\ r_i+T,\ \texttt{blocked_until}\big).$
 
 La cadencia es global para la placa incluso si se desconecta y vuelve a conectar un cliente UCI; no es un temporizador independiente por partida.
 
@@ -15088,9 +16467,161 @@ Esta separación convierte a Hive en un instrumento experimental. Se puede compa
 
 La contrapartida es que la arquitectura introduce costes nuevos: comunicación, esperas, competencia por hardware, sensibilidad a los parámetros de calibración y discrepancias en las escalas de evaluación. Estos costes no desaparecen al aumentar el número de participantes. Precisamente por ello los mecanismos de control son parte esencial del diseño. La inteligencia distribuida no consiste solamente en disponer de más capacidad, sino en decidir cuándo conviene repartirla, cuándo conviene reunirla y cómo interpretar sus resultados.
 
+
+## Large Language Models (minimind)
+
+
+MiniMind es una implementación compacta de un modelo de lenguaje autorregresivo basado en Transformers. En vez de construir una función de evaluación ajedrecística mediante reglas explícitas o entrenar una red para aproximar una puntuación de Stockfish, Akkad utiliza esta arquitectura para aprender una distribución de probabilidad de movimientos condicionada por la posición. El problema se convierte en una tarea de aprendizaje supervisado: dado un tablero, producir una jugada en notación UCI. La representación de entrada es una variante expandida de FEN y la salida consiste en dos coordenadas y, cuando corresponde, una pieza de promoción.
+
+Esta versión utiliza un Transformer denso de 12 capas, dimensión interna 768, ocho cabezas de atención, cuatro cabezas de claves y valores y un vocabulario fijo de 100 símbolos. Tiene 88.571.904 parámetros entrenables. Una capa simbólica externa enumera los movimientos legales; la red puntúa sus secuencias completas y el motor elige una de ellas. No realiza búsqueda minimax, MCTS ni evaluación neuronal del valor de la posición. La calidad de su juego se mide mediante validación independiente, el test Bratko-Kopec y comparaciones contra Stockfish.
+
+### Implementación y uso de GPU
+
+El entrenador utiliza PyTorch, con selección de CUDA, XPU, MPS o CPU. En el entorno de trabajo se confirmó PyTorch `2.14.0+xpu` e Intel Arc 140V con memoria informada de 16 GB. Para garantizar que no haya fallback a CPU se puede configurar `$Device = 'xpu'` en el lanzador. La memoria de esta GPU integrada es compartida con el sistema; no debe interpretarse como VRAM dedicada.
+
+La implementación documentada utiliza FP32. Una posible mejora es AMP BF16, previa verificación del soporte efectivo y comparación de precisión y velocidad; no está incorporada en v0.1.9. BF16 no equivale a cuantizar permanentemente los pesos. No se dispone todavía de una medición validada de throughput de la ejecución de producción.
+
+
+## Interfaz UCI
+
+`miniMind/src/minimind.py` implementa un motor basado en entrada y salida estándar. Los frames UCI (`id`, `option`, `uciok`, `readyok`, `info`, `bestmove`) se emiten por stdout con flush; los diagnósticos y probabilidades se envían por stderr. Un hilo de trabajo calcula la inferencia mientras el bucle principal atiende comandos.
+
+![Interfaz UCI](images/13-uci.png)
+
+*Figura 18. Separación del protocolo UCI y los diagnósticos; el worker utiliza una copia de la posición.*
+
+Ejemplo de uso desde `akkad/miniMind`:
+
+```powershell
+python src/minimind.py --weights assets/checkpoints_sft/best.pt --tokenizer assets/chess_tokenizer --device xpu
+```
+
+Una sesión puede comenzar con `uci`, `isready`, `setoption name Temperature value 0`, `position startpos moves e2e4 e7e5`, `go movetime 5000`. Se puede utilizar `position fen` directamente. El motor conserva un tablero real, pero el modelo recibe exclusivamente el FEN de cuatro campos. `go searchmoves` restringe los candidatos; `stop` y `ponderhit` participan en el control del worker. El presupuesto temporal y la profundidad no disparan búsqueda iterativa: se reconocen, pero una inferencia PyTorch en curso no se interrumpe instantáneamente. Por tanto, no se garantiza un límite duro de tiempo.
+
+## Interpretación de la telemetría
+
+Ejemplo **ilustrativo**, no captura real:
+
+```text
+info depth 1 multipv 1 time 40 nodes 39 nps 975 score cp 0 pv g1f3
+info depth 1 multipv 2 time 40 nodes 39 nps 975 score cp 0 pv d2d4
+bestmove g1f3
+```
+
+| Campo | Significado en MiniMind actual |
+|---|---|
+| `depth 1` | Selección de política de una jugada, sin árbol ajedrecístico de profundidad uno evaluado mediante minimax. |
+| `nodes` | Prefijos de política evaluados; no nodos de alfa-beta ni simulaciones MCTS. |
+| `nps` | Prefijos por segundo, derivado de nodes/time. |
+| `time` | Tiempo de cálculo informado en milisegundos. |
+| `multipv` | Posición en la lista de alternativas emitidas. |
+| `pv` | Una jugada raíz, no una variante profunda. |
+| `score cp` | Evaluación material después de la jugada, desde la perspectiva del jugador original. |
+| `bestmove` | Movimiento elegido finalmente. |
+
+Los centipeones materiales se calculan como $M(s,c)=\sum_p v_p[N_p(s,c)-N_p(s,\bar c)]$, con valores 100, 320, 330, 500 y 900 para peón, caballo, alfil, torre y dama. En mate inmediato y posiciones terminales el código utiliza respuestas especiales. El comando `eval` (extensión) calcula la evaluación estática del tablero actual. En cambio, `go` informa material después de cada candidato. Esta puntuación no interviene en el ranking neuronal. Dos jugadas pueden tener CP idéntico y probabilidades muy diferentes, o CP mejor y menor probabilidad. Para un coordinador como Hive es importante no tratar ese CP como equivalente a la evaluación profunda de Stockfish.
+
+## Verificación ajedrecística
+
+La evaluación interna separa métricas de token y de movimiento. Sea $N$ la cantidad de posiciones de una muestra y $m_i$ la jugada objetivo:
+
+$$
+\text{TopK}=\frac1N\sum_{i=1}^{N}\mathbf 1[m_i\in R_i^{(K)}],
+$$
+
+siendo $R_i^{(K)}$ los K primeros movimientos legales ordenados por probabilidad. La tasa de movimientos legales de la red sin filtro se define:
+
+$$
+\text{LegalAcc}=\frac1N\sum_i\mathbf 1[\widehat m_i\in\mathcal A(s_i)].
+$$
+
+| Métrica | Qué comprueba |
+|---|---|
+| Loss VALID y PPL | Probabilidad de los tokens objetivo reservados. |
+| Token accuracy | Acierto de cada token supervisado, incluido EOS. |
+| TF-exact | Acierto de todos los tokens bajo teacher forcing. |
+| Move accuracy | Coincidencia exacta de la generación greedy libre con el movimiento registrado. |
+| Legal accuracy | Legalidad de la salida greedy libre antes del filtro. |
+| Top1/3/5 | Coincidencia del movimiento registrado con candidatos legales del ranking completo. |
+
+TF-exact no equivale a generar correctamente de forma autónoma, porque los contextos intermedios son reales. Las métricas autoregresivas se calculan sobre una muestra fija de VALID (128 registros por defecto), no sobre el corpus entero. La muestra puede contener posiciones repetidas. Tampoco una coincidencia exacta con una jugada humana es una evaluación objetiva de fuerza: varias jugadas pueden ser igualmente buenas y la etiqueta puede ser subóptima.
+
+![Tres ejes de auditoría](images/14-auditoria.png)
+
+*Figura 19. Evaluaciones complementarias: resolución de posiciones, calidad según un motor de referencia y resultados de partidas completas.*
+
+## Bratko-Kopec
+
+El test Bratko-Kopec, presentado en 1982 por Ivan Bratko y Danny Kopec, consta de 24 posiciones con soluciones de referencia. Doce se orientan a táctica y doce a jugadas posicionales asociadas a rupturas de peones (*pawn levers*). Fue concebido para comparar distintos aspectos del conocimiento humano y computacional, no como una escala Elo universal.
+
+El programa `src/uci-test.py` contiene las 24 posiciones en EPD (Extended Position Description), una extensión de la representación de posición que permite especificar operaciones como `bm` (*best move*). Algunas posiciones aceptan más de una solución. Para cada caso se configura el motor UCI, se envía el tablero y se recupera su jugada o sus alternativas. La nueva arquitectura sí recibe el FEN real de cada posición, a diferencia de la red anterior que solo veía BOS ante un FEN sin historial.
+
+El puntaje de primera elección es:
+
+$$
+BK_1=\sum_{i=1}^{24}\mathbf 1[\widehat m_i\in B_i],
+$$
+
+con $B_i$ conjunto de soluciones aceptadas. Se informa el total sobre 24 y los subtotales de táctica y levers sobre 12. Por ejemplo, 8 aciertos tácticos y 4 posicionales implicarían 12/24, no un Elo determinado.
+
+El programa también permite MultiPV de 1 a 4. Si una solución aparece en rango $r_i$, asigna un punto suplementario $1/r_i$; si no aparece, cero. Esta medida de rango recíproco es una extensión local, **no el resultado estándar de primera elección**. Una solución en segundo lugar vale 0,5 en la extensión, pero es un fallo de primera elección. Los JSON de salida preservan posiciones, respuestas, rango y tiempo para auditoría posterior.
+
+```powershell
+python src/uci-test.py --weights assets/checkpoints_sft/best.pt --tokenizer assets/chess_tokenizer --movetime 5000 --temperature 0 --multipv 1 --json data/bratko_kopec_sft.json
+```
+
+El tiempo concedido no necesariamente aumenta la calidad de MiniMind: actualmente no hay profundización iterativa. Para interpretar diferencias deben conservarse la misma versión del modelo, temperatura, conjunto de referencia y configuración. Como el test es pequeño y conocido, memorizar sus soluciones o ajustar continuamente contra él distorsiona su utilidad como benchmark.
+
+## Stockfish como evaluador de calidad
+
+Stockfish es un motor de ajedrez de código abierto con búsqueda y evaluación neuronal NNUE. En esta cadena no es un componente interno de la política MiniMind. Es una referencia externa utilizada después del entrenamiento. `audit.py` realiza primero una comparación de posiciones si dispone del JSONL y de una muestra configurada.
+
+Para una posición $s$ y un movimiento elegido $m$, el programa pide a Stockfish una evaluación sin restringir la jugada raíz y otra obligando a evaluar $m$ con `root_moves=[move]`, ambas a profundidad fija (12 por defecto). Se expresan desde la perspectiva del color que juega. La pérdida es:
+
+$$
+\Delta_{cp}(s,m)=\max(0,C_{SF}(s)-C_{SF}(s;m)).
+$$
+
+Por ejemplo, si la mejor evaluación es +90 cp y la jugada elegida recibe +20 cp, la pérdida es 70 cp. Si las búsquedas limitadas producen una diferencia negativa por efectos de profundidad o orden de búsqueda, el código la recorta a cero. El promedio utiliza solo resultados en CP y excluye los casos donde una de las dos evaluaciones es mate, informando su número.
+
+$$
+\operatorname{ACPL}=\frac{1}{N_{cp}}\sum_{i\in I_{cp}}\Delta_{cp}(s_i,m_i).
+$$
+
+La evaluación de Stockfish no es una verdad matemática. Depende de versión, profundidad, red NNUE y recursos. La escala CP de Stockfish moderno es normalizada y no debe identificarse sin más con el material exacto. Excluir mates evita asignarles centipeones arbitrarios, pero puede ocultar errores tácticos graves: conviene informar también cuántos mates se pierden o permiten. La ACPL se debe interpretar junto con la distribución de errores, no solo con el promedio.
+
+## Stockfish como adversario
+
+En la segunda fase, `audit.py` configura `UCI_LimitStrength=True` y `UCI_Elo`, si la versión del motor soporta el valor solicitado. El launcher utiliza 1350 por defecto, 20 partidas, 50 ms por jugada de Stockfish y temperatura MiniMind 0,2. MiniMind juega alternando colores y se guardan las partidas PGN. El tiempo de Stockfish y el coste de inferencia de MiniMind no constituyen necesariamente un control de reloj simétrico.
+
+Con $W$ victorias, $D$ tablas y $L$ derrotas, se calcula:
+
+$$
+r=\frac{W+0,5D}{W+D+L}.
+$$
+
+Bajo el modelo logístico habitual de Elo, $r\approx[1+10^{-(R_M-R_{SF})/400}]^{-1}$, por lo que:
+
+$$
+R_M\approx R_{SF}+400\log_{10}\frac{r}{1-r}.
+$$
+
+Ejemplo hipotético: 8 victorias, 4 tablas y 8 derrotas en 20 partidas producen $r=0,5$ y estimación relativa de 1350 si ese fue el Elo configurado de Stockfish. Si $r=0$ o $r=1$ no existe estimación finita mediante esta fórmula; el programa lo informa. El parámetro UCI_Elo es una fuerza calibrada por Stockfish bajo condiciones particulares, no un rating humano certificado. Veinte partidas tienen incertidumbre estadística alta, y repetir aperturas introduce correlación. Para estudios de fuerza se recomienda un número mayor, aperturas variadas y comparaciones emparejadas con colores invertidos.
+
+## Criterio de éxito
+
+Una red útil debe reducir la pérdida VALID sin degradar evaluaciones independientes, aumentar el porcentaje de movimientos legales sin filtro, mejorar el ranking de soluciones de referencia y disminuir los errores contra Stockfish. Ninguna métrica aislada demuestra conocimiento completo. El objetivo final no es reproducir el máximo número de movimientos humanos, sino seleccionar decisiones de calidad en posiciones nuevas.
+
+## Límites y evolución
+
+El lanzador recorre cinco etapas: MON 1 prepara PGN/ZST; MON 2 crea/verifica el tokenizador; MON 3 entrena; MON 4 audita contra Stockfish; MON 5 ejecuta Bratko-Kopec. `--mon 2 --clean` inicia una nueva red usando el JSONL existente; `--mon 3` continúa desde pesos compatibles. `--clean` no limpia el JSONL: MON 1 siempre acumula datos. Se recomienda evitar repetir la preparación del mismo archivo sin intención expresa de sobreponderarlo. La cadena conserva el PyTorch del entorno activo y resuelve dependencias de Python si faltan. La conversión binpack de la cadena anterior no forma parte de la ruta SFT actual.
+
+
+
+
 <div style="page-break-after: always;"></div>
 
-# CAP 18 Evaluación
+# CAP 20 Evaluación
 
 Está claro que la plataforma *Sargón-NNUE* provee la flexibilidad necesaria para
 explorar y experimentar en las distintas etapas de formación de un jugador automatizado
@@ -15166,7 +16697,7 @@ Más aún, necesitamos distinguir dos fenómenos:
 
 Lo primero es observable. Lo segundo no puede deducirse directamente de lo primero.
 
-Tenemos 10 posiciones de ajedrez, $\(P_1,\ldots,P\_{10}\)$, y dos motores A y B.
+Tenemos 10 posiciones de ajedrez, $\(P_1,\ldots,P_{10}\)$, y dos motores A y B.
 
 Para cada posición:
 
@@ -15181,7 +16712,7 @@ $X_i=\begin{cases} 1 & \text{si A y B eligen la misma jugada}\\ 0 & \text{en cas
 
 El número de coincidencias es:
 
-$K=\sum\_{i=1}^{10}X_i$
+$K=\sum_{i=1}^{10}X_i$
 
 El problema es determinar:
 
@@ -15219,7 +16750,7 @@ $p_i(m)=P(\text{un motor elige }m\mid P_i)$
 
 Si los dos motores se comportaran como extracciones independientes de esa población, la probabilidad de coincidencia sería:
 
-$\boxed{q_i=\sum\_{m\in M_i}p_i(m)^2}$
+$\boxed{q_i=\sum_{m\in M_i}p_i(m)^2}$
 
 Donde $\(M_i\)$ es el conjunto de movimientos legales.
 
@@ -15255,7 +16786,7 @@ Comparar las coincidencias de los dos motores investigados contra las coincidenc
 
 Si podemos tratar las coincidencias en las diez posiciones como independientes, la distribución exacta se calcula mediante:
 
-$G(z)=\prod\_{i=1}^{10}\left[(1-q_i)+q_i z\right]$
+$G(z)=\prod_{i=1}^{10}\left[(1-q_i)+q_i z\right]$
 
 El coeficiente de $\(z^j\)$ es la probabilidad de exactamente $\(j\)$ coincidencias. Sumando los coeficientes desde $\(k$\)$ hasta 10 obtenemos el valor p.
 
@@ -15433,7 +16964,7 @@ Ese protocolo es implementado por otro *adapter/proxy* denominado *fics-uci.py* 
 
 <div style="page-break-after: always;"></div>
 
-# CAP 19 Portabilidad
+# CAP 21 Portabilidad
 
 El ambiente *Sargon-NNUE* opera como una *nursery* donde se evalúan algoritmos, principalmente en forma relativa entre si.
 
@@ -15559,14 +17090,14 @@ Su diseño es semejante al del player Python `alphazero.py`, pero no es una trad
 
 Una red compatible con la interfaz de Lc0 representa una función:
 
-$f\_\theta(s)=(\mathbf p\_\theta(s),v\_\theta(s))$
+$f_\theta(s)=(\mathbf p_\theta(s),v_\theta(s))$
 
 donde:
 
 - $\(s\)$ representa una posición con su historial relevante.
 - $\(\theta\)$ representa los parámetros entrenados de la red.
-- $\(\mathbf p\_\theta(s)\)$ es la política de movimientos.
-- $\(v\_\theta(s)\)$ es la estimación del resultado de la partida.
+- $\(\mathbf p_\theta(s)\)$ es la política de movimientos.
+- $\(v_\theta(s)\)$ es la estimación del resultado de la partida.
 
 Para redes con una cabeza WDL (victoria, tablas, derrota), el valor puede representarse como:
 
@@ -15580,7 +17111,7 @@ En `LC0Inference::eval`, Akkad utiliza el campo `q` que devuelve Lc0, sin recons
 
 La distribución de política se normaliza sobre los movimientos legales:
 
-$P(a_i\mid s)= \frac{\max(0,p_i)} {\sum\_{j\in A(s)}\max(0,p_j)}$
+$P(a_i\mid s)= \frac{\max(0,p_i)} {\sum_{j\in A(s)}\max(0,p_j)}$
 
 con un tratamiento adicional para valores no finitos y suma nula.
 
@@ -15594,7 +17125,7 @@ $Q(s,a)= \begin{cases} \dfrac{W(s,a)}{N(s,a)}, & N(s,a)>0\\\ 0, & N(s,a)=0 \end{
 
 y:
 
-$U(s,a)= c\_{\mathrm{puct}}P(s,a) \frac{\sqrt{\max(1,\sum_b N(s,b))}}{1+N(s,a)}$
+$U(s,a)= c_{\mathrm{puct}}P(s,a) \frac{\sqrt{\max(1,\sum_b N(s,b))}}{1+N(s,a)}$
 
 El parámetro `Cpuct` determina la importancia de explorar movimientos poco visitados pero prometedores según la red.
 
@@ -15602,7 +17133,7 @@ Un valor elevado favorece la exploración. Un valor reducido aumenta la explotac
 
 En la configuración C++ actual:
 
-$c\_{\mathrm{puct}}=1.5$
+$c_{\mathrm{puct}}=1.5$
 
 La implementación utiliza un PUCT relativamente sencillo, con una constante fija. No reproduce necesariamente todas las heurísticas modernas del buscador oficial de Lc0, como las diversas formas de ajuste de exploración, procesamiento por lotes o reutilización sofisticada de información.
 
@@ -15617,19 +17148,19 @@ La expansión inicial de la raíz se efectúa antes de comenzar el contador de s
 
 Si una posición es terminal, el código devuelve:
 
-$v\_{\text{terminal}}= \begin{cases} +1 & \text{si ganó el jugador que debe mover}\\ 0 & \text{si hay tablas}\\ -1 & \text{si perdió el jugador que debe mover} \end{cases}$
+$v_{\text{terminal}}= \begin{cases} +1 & \text{si ganó el jugador que debe mover}\\ 0 & \text{si hay tablas}\\ -1 & \text{si perdió el jugador que debe mover} \end{cases}$
 
 La interpretación se realiza mediante el resultado de partida calculado sobre `PositionHistory`.
 
 Al retroceder desde un nodo descendiente al padre (retropropagación), se invierte el signo del valor:
 
-$v\_{\text{padre}}=-v\_{\text{hijo}}$
+$v_{\text{padre}}=-v_{\text{hijo}}$
 
 Luego:
 
 $N(s,a)\leftarrow N(s,a)+1$
 
-$W(s,a)\leftarrow W(s,a)+v\_{\text{padre}}$
+$W(s,a)\leftarrow W(s,a)+v_{\text{padre}}$
 
 Esto es necesario porque el valor neuronal está expresado desde la perspectiva del jugador que debe mover. En un juego de suma cero, el beneficio de un jugador es el perjuicio de su adversario.
 
@@ -15988,7 +17519,7 @@ El backend determina cómo se ejecutan las operaciones matemáticas sobre un dis
 
 En términos generales:
 
-$f\_\theta^{\text{Windows}}(s) \approx f\_\theta^{\text{ARM64}}(s)$
+$f_\theta^{\text{Windows}}(s) \approx f_\theta^{\text{ARM64}}(s)$
 
 cuando ambas plataformas cargan exactamente los mismos pesos y aplican el mismo esquema de entrada y salida.
 
@@ -16290,7 +17821,7 @@ En ARM, la variante `TWINS` agrega una interfaz para reutilizar buffers de movim
 
 El motor utiliza una búsqueda de suma cero. Su ecuación fundamental es:
 
-$V(s,d)=\max\_{a\in A(s)}[-V(T(s,a),d-1)]$
+$V(s,d)=\max_{a\in A(s)}[-V(T(s,a),d-1)]$
 
 con evaluación neuronal al alcanzar una hoja.
 
@@ -16328,7 +17859,7 @@ Si el rey no está en jaque, calcula primero una evaluación estática (stand pa
 
 En forma simplificada:
 
-$Q(s,\alpha,\beta)= \max\left( E(s), \max\_{a\in A\_{\text{tácticas}}(s)} [-Q(T(s,a),-\beta,-\alpha)] \right)$
+$Q(s,\alpha,\beta)= \max\left( E(s), \max_{a\in A_{\text{tácticas}}(s)} [-Q(T(s,a),-\beta,-\alpha)] \right)$
 
 Esta formulación requiere un tratamiento especial cuando el rey está en jaque, porque no es válido quedarse inmóvil o considerar exclusivamente capturas.
 
@@ -16388,7 +17919,7 @@ En lugar de almacenar una matriz densa de \\(768\times8=6144\\) pesos independie
 
 Para una característica $f=(c,p,r,k)$, el peso que recibe la neurona $\(j\)$ se reconstruye como:
 
-$w\_{f,j}=w^{\text{fila}}\_{c,p,r,j} +w^{\text{columna}}\_{c,p,k,j}$
+$w_{f,j}=w^{\text{fila}}_{c,p,r,j} +w^{\text{columna}}_{c,p,k,j}$
 
 donde $\(r\)$ es la fila y $\(k\)$ la columna de la pieza.
 
@@ -16406,9 +17937,9 @@ Uno corresponde a la disposición de piezas observada desde una perspectiva y el
 
 Para cada pieza ocupante se acumulan las contribuciones correspondientes:
 
-$a_j=b_j+\sum\_{f\in F(s)}w\_{f,j}$
+$a_j=b_j+\sum_{f\in F(s)}w_{f,j}$
 
-$c_j=b_j+\sum\_{f\in F'(s)}w\_{f,j}$
+$c_j=b_j+\sum_{f\in F'(s)}w_{f,j}$
 
 La segunda perspectiva utiliza una transformación de orientación expresada en C++ mediante:
 
@@ -16457,13 +17988,13 @@ Esto permite utilizar distintos coeficientes de evaluación según la fase aprox
 
 Para el bucket \\(b\\), el cálculo es:
 
-$z_b = 8\beta_b+ \sum\_{j=0}^{15}v\_{b,j}\phi(h_j)$
+$z_b = 8\beta_b+ \sum_{j=0}^{15}v_{b,j}\phi(h_j)$
 
 donde $\(h_j\)$ concatena los ocho acumuladores de ambas perspectivas, comenzando por la correspondiente al jugador que mueve.
 
 La salida neuronal se escala:
 
-$E\_{\text{NN}}= \text{trunc}\left(\frac{400z_b}{1024}\right)$
+$E_{\text{NN}}= \text{trunc}\left(\frac{400z_b}{1024}\right)$
 
 La división utiliza aritmética entera y truncamiento hacia cero.
 
@@ -16471,7 +18002,7 @@ Grumpy no depende exclusivamente de su salida neuronal.
 
 El código agrega una evaluación material:
 
-$E(s)=E\_{\text{NN}}(s)+E\_{\text{material}}(s)$
+$E(s)=E_{\text{NN}}(s)+E_{\text{material}}(s)$
 
 El material se obtiene de una constante empaquetada de 64 bits:
 
@@ -16743,13 +18274,13 @@ $V(a_0)=+80$
 
 Publica:
 
-$\alpha\_{\text{global}}=80$
+$\alpha_{\text{global}}=80$
 
 Cuando el núcleo 1 comienza una nueva jugada, puede realizar una búsqueda con ventana estrecha para determinar si esa jugada supera 80.
 
 En términos generales, la prueba consiste en:
 
-$V(a)>\alpha\_{\text{global}}?$
+$V(a)>\alpha_{\text{global}}?$
 
 Si no supera la cota, no es necesario calcular su valor exacto para decidir si mejora la mejor jugada conocida.
 
@@ -16799,7 +18330,7 @@ El código utiliza `compare_exchange_weak` para publicar una mejora.
 
 Conceptualmente implementa:
 
-$\alpha\_{\text{global}}\leftarrow \max(\alpha\_{\text{global}},v\_{\text{verificado}})$
+$\alpha_{\text{global}}\leftarrow \max(\alpha_{\text{global}},v_{\text{verificado}})$
 
 La operación es atómica, de manera que ambos núcleos pueden intentar actualizar la cota sin perder una mejora concurrente.
 
@@ -16826,11 +18357,11 @@ Si el núcleo 0 termina en 25 ms y el núcleo 1 termina en 80 ms, el primero deb
 
 El tiempo de pared aproximado de una iteración es:
 
-$T_d\approx \max(T\_{0,d},T\_{1,d})+T\_{\text{sincronización}}$
+$T_d\approx \max(T_{0,d},T_{1,d})+T_{\text{sincronización}}$
 
 No es:
 
-$T_d=\frac{T\_{\text{secuencial}}}{2}$
+$T_d=\frac{T_{\text{secuencial}}}{2}$
 
 El rendimiento depende de la distribución del coste de las ramas, la efectividad de las podas y la sincronización.
 
@@ -17038,7 +18569,7 @@ Puesto a competir en la plataforma *lichess.org* alcanza una performance promedi
 
 <div style="page-break-after: always;"></div>
 
-# CAP 20 Entrenamiento
+# CAP 22 Entrenamiento
 
 
 - **AlphaZero-X86:** ejecutable C++ del proyecto Akkad que recibe red y backend. El nombre es histórico: la configuración también contiene rutas Debian. No se debe suponer compatibilidad binaria entre plataformas.
@@ -17614,7 +19145,7 @@ También se incluyen versiones vectoriales `.svg` de las cuatro figuras y `picoS
 
 <div style="page-break-after: always;"></div>
 
-# CAP 21 Infraestructura
+# CAP 23 Infraestructura
 
 
 ## Challenger

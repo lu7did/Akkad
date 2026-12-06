@@ -1,0 +1,96 @@
+"""Frozen upstream KinGPT, no training or dependency installation."""
+import contextlib, hashlib, importlib.util, io, json, math, pickle, sys
+from pathlib import Path
+from collections import defaultdict
+
+VERSION='0.1.27'
+ROOT=Path(__file__).resolve().parents[1]
+ASSETS=ROOT/'assets'/'kingpt'
+WEIGHTS='kingpt_chimera_1m-iters.pt'
+MODEL_BLOB='86003f8f2bb34a7e6386b9353da1c9096405f35f'
+META_BLOB='517c66fe73fc1bcb893b5e09720ee72ee32e652a'
+
+def sha256(path):
+    h=hashlib.sha256()
+    with open(path,'rb') as f:
+        for chunk in iter(lambda:f.read(1024*1024),b''): h.update(chunk)
+    return h.hexdigest()
+
+def git_blob(raw): return hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest()
+
+class PlainPickle(pickle.Unpickler):
+    def find_class(self,module,name): raise pickle.UnpicklingError('globals forbidden in vocabulary')
+    def persistent_load(self,pid): raise pickle.UnpicklingError('persistent IDs forbidden')
+
+def vocab(path):
+    raw=Path(path).read_bytes()
+    if len(raw)>100000: raise ValueError('oversized vocabulary')
+    meta=PlainPickle(io.BytesIO(raw)).load(); stoi=meta['stoi']; itos=meta['itos']
+    if not isinstance(stoi,dict) or not isinstance(itos,dict) or len(stoi)!=58 or set(stoi.values())!=set(range(58)) or any(not isinstance(c,str) or len(c)!=1 or itos.get(i)!=c for c,i in stoi.items()): raise ValueError('unexpected original 58-character vocabulary')
+    return stoi,itos
+
+def prompt(fen):
+    if len(fen.split())!=6: raise ValueError('KinGPT requires six-field FEN')
+    return '<|position-start|>\nFEN: '+fen+'\nBest move (UCI): '
+
+def device_for(name):
+    import torch
+    if name=='auto': name='xpu' if hasattr(torch,'xpu') and torch.xpu.is_available() else 'cuda' if torch.cuda.is_available() else 'cpu'
+    if name=='xpu' and not (hasattr(torch,'xpu') and torch.xpu.is_available()): raise RuntimeError('XPU unavailable; no silent CPU fallback')
+    if name=='cuda' and not torch.cuda.is_available(): raise RuntimeError('CUDA unavailable')
+    if name not in ('cpu','xpu','cuda'): raise ValueError('device must be auto/cpu/xpu/cuda')
+    return name
+
+def sync(device):
+    import torch
+    if device in ('xpu','cuda'): getattr(torch,device).synchronize()
+
+class KinGPT:
+    def __init__(self,assets=ASSETS,device='auto',batch=8,weights=None):
+        import torch
+        self.assets=Path(assets); self.device=device_for(device); self.batch=int(batch)
+        if self.batch<1: raise ValueError('batch must be positive')
+        source=self.assets/'model.py'; weights=Path(weights) if weights else self.assets/WEIGHTS
+        if git_blob(source.read_bytes())!=MODEL_BLOB: raise ValueError('upstream model.py blob mismatch')
+        manifest=json.loads((self.assets/'manifest.json').read_text(encoding='utf-8'))
+        for p in (self.assets/'meta.pkl',weights):
+            if manifest['files'].get(p.name,{}).get('sha256')!=sha256(p): raise ValueError('asset integrity mismatch: '+str(p))
+        if git_blob((self.assets/'meta.pkl').read_bytes())!=META_BLOB: raise ValueError('vocabulary differs from upstream evaluation vocabulary')
+        self.stoi,self.itos=vocab(self.assets/'meta.pkl')
+        # Import the pinned upstream file, never a similarly named local model.py.
+        spec=importlib.util.spec_from_file_location('akkad_kingpt_upstream',source)
+        mod=importlib.util.module_from_spec(spec); sys.modules[spec.name]=mod; spec.loader.exec_module(mod)
+        ck=torch.load(weights,map_location='cpu',weights_only=True)
+        cfg=mod.GPTConfig(**ck['model_args']); state={k.removeprefix('_orig_mod.'):v for k,v in ck['model'].items()}
+        if len(state)!=len(ck['model']): raise ValueError('duplicate normalized tensor keys')
+        if cfg.vocab_size < len(self.stoi): raise ValueError('checkpoint vocabulary mismatch')
+        with contextlib.redirect_stdout(sys.stderr): self.model=mod.GPT(cfg)
+        self.model.load_state_dict(state,strict=True); del state,ck
+        self.model.eval().requires_grad_(False).to(self.device)
+        self.config=vars(cfg).copy(); self.params=sum(p.numel() for p in self.model.parameters())
+        self.signature={'weights':manifest['files'][weights.name]['sha256'],'meta':manifest['files']['meta.pkl']['sha256'],'model_blob':MODEL_BLOB,'device':self.device,'torch':torch.__version__,'batch':self.batch,'scoring':'uci-newline-v1'}
+    def encode(self,text): return [self.stoi[c] for c in text]
+    def ids(self,fen,move):
+        prefix=self.encode(prompt(fen)); suffix=self.encode(move+'\n')
+        if len(prefix)+len(suffix)-1>self.model.config.block_size: raise ValueError('prompt exceeds checkpoint context; no truncation')
+        return prefix,suffix
+    def scores(self,fen,moves):
+        """Joint probability of exact UCI followed by newline, unmasked vocabulary.
+        Full upstream forward with targets returns all logits. Group by length; no padding.
+        """
+        import torch
+        if not moves or len(set(moves))!=len(moves): raise ValueError('empty/duplicate move list')
+        groups=defaultdict(list); result={}
+        for m in moves:
+            p,s=self.ids(fen,m); groups[len(s)].append((m,p,s))
+        with torch.inference_mode():
+            for group in groups.values():
+                for i in range(0,len(group),self.batch):
+                    part=group[i:i+self.batch]; x=torch.tensor([p+s[:-1] for _,p,s in part],dtype=torch.long,device=self.device)
+                    # Upstream returns full time axis only when targets is supplied. The dummy loss is discarded.
+                    logits,_=self.model(x,targets=x)
+                    start=len(part[0][1])-1; targets=torch.tensor([s for _,_,s in part],dtype=torch.long,device=self.device)
+                    lp=logits[:,start:,:].float().log_softmax(-1).gather(-1,targets.unsqueeze(-1)).squeeze(-1).sum(-1).cpu().tolist()
+                    if not all(math.isfinite(v) for v in lp): raise ValueError('nonfinite sequence score')
+                    result.update((row[0],v) for row,v in zip(part,lp))
+        return result

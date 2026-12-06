@@ -1,0 +1,461 @@
+{
+  "version": "0.1.16",
+  "complete": true,
+  "error": null,
+  "settings": {
+    "weights": "C:\\Users\\pedro\\github\\bobby\\akkad\\miniMind\\assets\\checkpoints\\rag\\best.pt",
+    "engine": "C:/Users/pedro/github/Bobby/stockfish/stockfish.exe",
+    "configure": "C:\\Users\\pedro\\github\\bobby\\akkad\\miniMind\\etc\\retriever.json",
+    "tokenizer": "C:\\Users\\pedro\\github\\bobby\\akkad\\miniMind\\assets\\rag_tokenizer",
+    "device": "xpu",
+    "depth": 8,
+    "timeout": 5000,
+    "movetime": 5000,
+    "uci_timeout": 60,
+    "k": 5,
+    "python": "C:\\Users\\pedro\\ufasta\\scripts\\python.exe",
+    "play": "C:\\Users\\pedro\\github\\Bobby\\Akkad\\minimind\\src\\RAG_play.py",
+    "out": "C:\\Users\\pedro\\github\\bobby\\akkad\\miniMind\\data\\RAG_Bratko-Kopec_pipeline.json"
+  },
+  "wall_seconds": 6.857453200034797,
+  "summary": {
+    "positions": 24,
+    "legal": 24,
+    "illegal": 0,
+    "errors": 0,
+    "hits": 3,
+    "hit_denominator": 24,
+    "accuracy": 0.125,
+    "overall_hit_rate": 0.125,
+    "cp_count": 0,
+    "mean_cp_loss": null,
+    "median_cp_loss": null,
+    "negative_cp_delta": 0,
+    "mate_outcomes": {},
+    "mean_wall_ms": 90.31842913827859,
+    "median_wall_ms": 28.821099898777902,
+    "p95_wall_ms": 53.20569989271462,
+    "max_wall_ms": 1468.2326999027282,
+    "node_coverage": 24,
+    "provider_nodes": 583084,
+    "provider_nodes_per_wall_second": 268994.56620830373,
+    "bk_hits": 3,
+    "bk_total": 24,
+    "tactical_hits": 0,
+    "tactical_total": 12,
+    "lever_hits": 3,
+    "lever_total": 12
+  },
+  "positions": [
+    {
+      "id": 1,
+      "category": "tactical",
+      "fen": "1k1r4/pp1b1R2/3q2pp/4p3/2B5/4Q3/PPP2B2/2K5 b - - 0 1",
+      "expected": [
+        "d6d1"
+      ],
+      "move": "d6d4",
+      "legal": true,
+      "wall_ms": 1468.2326999027282,
+      "depth": 8,
+      "nodes": 6470,
+      "nps": 4410,
+      "provider_cp": -706,
+      "provider_mate": null,
+      "hit": false
+    },
+    {
+      "id": 2,
+      "category": "lever",
+      "fen": "3r1k2/4npp1/1ppr3p/p6P/P2PPPP1/1NR5/5K2/2R5 w - - 0 1",
+      "expected": [
+        "d4d5"
+      ],
+      "move": "f2e3",
+      "legal": true,
+      "wall_ms": 22.72029989399016,
+      "depth": 8,
+      "nodes": 15038,
+      "nps": 716095,
+      "provider_cp": 121,
+      "provider_mate": null,
+      "hit": false
+    },
+    {
+      "id": 3,
+      "category": "lever",
+      "fen": "2q1rr1k/3bbnnp/p2p1pp1/2pPp3/PpP1P1P1/1P2BNNP/2BQ1PRK/7R b - - 0 1",
+      "expected": [
+        "f6f5"
+      ],
+      "move": "h8g8",
+      "legal": true,
+      "wall_ms": 26.76369994878769,
+      "depth": 8,
+      "nodes": 17131,
+      "nps": 685240,
+      "provider_cp": -144,
+      "provider_mate": null,
+      "hit": false
+    },
+    {
+      "id": 4,
+      "category": "lever",
+      "fen": "rnbqkb1r/p3pppp/1p6/2ppP3/3N4/2P5/PPP1QPPP/R1B1KB1R w KQkq - 0 1",
+      "expected": [
+        "e5e6"
+      ],
+      "move": "d4b3",
+      "legal": true,
+      "wall_ms": 50.192999886348844,
+      "depth": 8,
+      "nodes": 37783,
+      "nps": 771081,
+      "provider_cp": -54,
+      "provider_mate": null,
+      "hit": false
+    },
+    {
+      "id": 5,
+      "category": "tactical",
+      "fen": "r1b2rk1/2q1b1pp/p2ppn2/1p6/3QP3/1BN1B3/PPP3PP/R4RK1 w - - 0 1",
+      "expected": [
+        "a2a4",
+        "c3d5"
+      ],
+      "move": "h2h3",
+      "legal": true,
+      "wall_ms": 29.9685001373291,
+      "depth": 8,
+      "nodes": 27283,
+      "nps": 974392,
+      "provider_cp": 15,
+      "provider_mate": null,
+      "hit": false
+    },
+    {
+      "id": 6,
+      "category": "lever",
+      "fen": "2r3k1/pppR1pp1/4p3/4P1P1/5P2/1P4K1/P1P5/8 w - - 0 1",
+      "expected": [
+        "g5g6"
+      ],
+      "move": "g5g6",
+      "legal": true,
+      "wall_ms": 53.20569989271462,
+      "depth": 8,
+      "nodes": 75931,
+      "nps": 1460211,
+      "provider_cp": 211,
+      "provider_mate": null,
+      "hit": true
+    },
+    {
+      "id": 7,
+      "category": "tactical",
+      "fen": "1nk1r1r1/pp2n1pp/4p3/q2pPp1N/b1pP1P2/B1P2R2/2P1B1PP/R2Q2K1 w - - 0 1",
+      "expected": [
+        "h5f6"
+      ],
+      "move": "a3c5",
+      "legal": true,
+      "wall_ms": 29.663800029084086,
+      "depth": 8,
+      "nodes": 22510,
+      "nps": 803928,
+      "provider_cp": 147,
+      "provider_mate": null,
+      "hit": false
+    },
+    {
+      "id": 8,
+      "category": "lever",
+      "fen": "4b3/p3kp2/6p1/3pP2p/2pP1P2/4K1P1/P3N2P/8 w - - 0 1",
+      "expected": [
+        "f4f5"
+      ],
+      "move": "e3f2",
+      "legal": true,
+      "wall_ms": 19.52259987592697,
+      "depth": 8,
+      "nodes": 13578,
+      "nps": 754333,
+      "provider_cp": 45,
+      "provider_mate": null,
+      "hit": false
+    },
+    {
+      "id": 9,
+      "category": "lever",
+      "fen": "2kr1bnr/pbpq4/2n1pp2/3p3p/3P1P1B/2N2N1Q/PPP3PP/2KR1B1R w - - 0 1",
+      "expected": [
+        "f4f5"
+      ],
+      "move": "f1d3",
+      "legal": true,
+      "wall_ms": 18.552600173279643,
+      "depth": 8,
+      "nodes": 6649,
+      "nps": 391117,
+      "provider_cp": 350,
+      "provider_mate": null,
+      "hit": false
+    },
+    {
+      "id": 10,
+      "category": "tactical",
+      "fen": "3rr1k1/pp3pp1/1qn2np1/8/3p4/PP1R1P2/2P1NQPP/R1B3K1 b - - 0 1",
+      "expected": [
+        "c6e5"
+      ],
+      "move": "f6d7",
+      "legal": true,
+      "wall_ms": 52.00450005941093,
+      "depth": 8,
+      "nodes": 46992,
+      "nps": 921411,
+      "provider_cp": 83,
+      "provider_mate": null,
+      "hit": false
+    },
+    {
+      "id": 11,
+      "category": "lever",
+      "fen": "2r1nrk1/p2q1ppp/bp1p4/n1pPp3/P1P1P3/2PBB1N1/4QPPP/R4RK1 w - - 0 1",
+      "expected": [
+        "f2f4"
+      ],
+      "move": "a1b1",
+      "legal": true,
+      "wall_ms": 24.463400011882186,
+      "depth": 8,
+      "nodes": 13820,
+      "nps": 600869,
+      "provider_cp": 165,
+      "provider_mate": null,
+      "hit": false
+    },
+    {
+      "id": 12,
+      "category": "tactical",
+      "fen": "r3r1k1/ppqb1ppp/8/4p1NQ/8/2P5/PP3PPP/R3R1K1 b - - 0 1",
+      "expected": [
+        "d7f5"
+      ],
+      "move": "d7e6",
+      "legal": true,
+      "wall_ms": 20.770400064066052,
+      "depth": 8,
+      "nodes": 16421,
+      "nps": 821050,
+      "provider_cp": -726,
+      "provider_mate": null,
+      "hit": false
+    },
+    {
+      "id": 13,
+      "category": "lever",
+      "fen": "r2q1rk1/4bppp/p2p4/2pP4/3pP3/3Q4/PP1B1PPP/R3R1K1 w - - 0 1",
+      "expected": [
+        "b2b4"
+      ],
+      "move": "b2b4",
+      "legal": true,
+      "wall_ms": 34.549100091680884,
+      "depth": 8,
+      "nodes": 34882,
+      "nps": 1025941,
+      "provider_cp": 36,
+      "provider_mate": null,
+      "hit": true
+    },
+    {
+      "id": 14,
+      "category": "tactical",
+      "fen": "rnb2r1k/pp2p2p/2pp2p1/q2P1p2/8/1Pb2NP1/PB2PPBP/R2Q1RK1 w - - 0 1",
+      "expected": [
+        "d1d2",
+        "d1e1"
+      ],
+      "move": "a1b1",
+      "legal": true,
+      "wall_ms": 15.17149992287159,
+      "depth": 8,
+      "nodes": 6820,
+      "nps": 487142,
+      "provider_cp": 74,
+      "provider_mate": null,
+      "hit": false
+    },
+    {
+      "id": 15,
+      "category": "tactical",
+      "fen": "2r3k1/1p2q1pp/2b1pr2/p1pp4/6Q1/1P1PP1R1/P1PN2PP/5RK1 w - - 0 1",
+      "expected": [
+        "g4g7"
+      ],
+      "move": "g3f3",
+      "legal": true,
+      "wall_ms": 31.191400019451976,
+      "depth": 8,
+      "nodes": 28477,
+      "nps": 949233,
+      "provider_cp": 9,
+      "provider_mate": null,
+      "hit": false
+    },
+    {
+      "id": 16,
+      "category": "tactical",
+      "fen": "r1bqkb1r/4npp1/p1p4p/1p1pP1B1/8/1B6/PPPN1PPP/R2Q1RK1 w kq - 0 1",
+      "expected": [
+        "d2e4"
+      ],
+      "move": "g5f4",
+      "legal": true,
+      "wall_ms": 28.259999817237258,
+      "depth": 8,
+      "nodes": 23293,
+      "nps": 862703,
+      "provider_cp": -7,
+      "provider_mate": null,
+      "hit": false
+    },
+    {
+      "id": 17,
+      "category": "lever",
+      "fen": "r2q1rk1/1ppnbppp/p2p1nb1/3Pp3/2P1P1P1/2N2N1P/PPB1QP2/R1B2RK1 b - - 0 1",
+      "expected": [
+        "h7h5"
+      ],
+      "move": "c7c6",
+      "legal": true,
+      "wall_ms": 32.43769984692335,
+      "depth": 8,
+      "nodes": 24385,
+      "nps": 786612,
+      "provider_cp": -66,
+      "provider_mate": null,
+      "hit": false
+    },
+    {
+      "id": 18,
+      "category": "tactical",
+      "fen": "r1bq1rk1/pp2ppbp/2np2p1/2n5/P3PP2/N1P2N2/1PB3PP/R1B1QRK1 b - - 0 1",
+      "expected": [
+        "c5b3"
+      ],
+      "move": "d6d5",
+      "legal": true,
+      "wall_ms": 39.045700104907155,
+      "depth": 8,
+      "nodes": 31118,
+      "nps": 841027,
+      "provider_cp": -105,
+      "provider_mate": null,
+      "hit": false
+    },
+    {
+      "id": 19,
+      "category": "tactical",
+      "fen": "3rr3/2pq2pk/p2p1pnp/8/2QBPP2/1P6/P5PP/4RRK1 b - - 0 1",
+      "expected": [
+        "e8e4"
+      ],
+      "move": "d7b5",
+      "legal": true,
+      "wall_ms": 28.81979988887906,
+      "depth": 8,
+      "nodes": 25489,
+      "nps": 910321,
+      "provider_cp": -13,
+      "provider_mate": null,
+      "hit": false
+    },
+    {
+      "id": 20,
+      "category": "lever",
+      "fen": "r4k2/pb2bp1r/1p1qp2p/3pNp2/3P1P2/2N3P1/PPP1Q2P/2KRR3 w - - 0 1",
+      "expected": [
+        "g3g4"
+      ],
+      "move": "e2h5",
+      "legal": true,
+      "wall_ms": 28.398199938237667,
+      "depth": 8,
+      "nodes": 18581,
+      "nps": 688185,
+      "provider_cp": 341,
+      "provider_mate": null,
+      "hit": false
+    },
+    {
+      "id": 21,
+      "category": "tactical",
+      "fen": "3rn2k/ppb2rpp/2ppqp2/5N2/2P1P3/1P5Q/PB3PPP/3RR1K1 w - - 0 1",
+      "expected": [
+        "f5h6"
+      ],
+      "move": "b2c3",
+      "legal": true,
+      "wall_ms": 24.740600027143955,
+      "depth": 8,
+      "nodes": 13699,
+      "nps": 570791,
+      "provider_cp": 211,
+      "provider_mate": null,
+      "hit": false
+    },
+    {
+      "id": 22,
+      "category": "tactical",
+      "fen": "2r2rk1/1bqnbpp1/1p1ppn1p/pP6/N1P1P3/P2B1N1P/1B2QPP1/R2R2K1 b - - 0 1",
+      "expected": [
+        "b7e4"
+      ],
+      "move": "d7c5",
+      "legal": true,
+      "wall_ms": 28.822399908676744,
+      "depth": 8,
+      "nodes": 22581,
+      "nps": 836333,
+      "provider_cp": -6,
+      "provider_mate": null,
+      "hit": false
+    },
+    {
+      "id": 23,
+      "category": "lever",
+      "fen": "r1bqk2r/pp2bppp/2p5/3pP3/P2Q1P2/2N1B3/1PP3PP/R4RK1 b kq - 0 1",
+      "expected": [
+        "f7f6"
+      ],
+      "move": "f7f6",
+      "legal": true,
+      "wall_ms": 31.585999997332692,
+      "depth": 8,
+      "nodes": 27001,
+      "nps": 871000,
+      "provider_cp": 24,
+      "provider_mate": null,
+      "hit": true
+    },
+    {
+      "id": 24,
+      "category": "lever",
+      "fen": "r2qnrnk/p2b2b1/1p1p2pp/2pPpp2/1PP1P3/PRNBB3/3QNPPP/5RK1 w - - 0 1",
+      "expected": [
+        "f2f4"
+      ],
+      "move": "f2f3",
+      "legal": true,
+      "wall_ms": 28.558699879795313,
+      "depth": 8,
+      "nodes": 27152,
+      "nps": 1005629,
+      "provider_cp": -57,
+      "provider_mate": null,
+      "hit": false
+    }
+  ]
+}

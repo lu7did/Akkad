@@ -171,7 +171,8 @@
         "picoalpha",
         "alphazero-x86",
         "picokeras",
-        "keras"
+        "keras",
+        "minimind-rag"
       ],
       "requires_network": false
     },
@@ -323,6 +324,15 @@
       "players": "*",
       "requires_network": true,
       "factory": "nurse.luminex_eval:make_luminex"
+    },
+    {
+      "id": "minimind-rag",
+      "type": "player",
+      "python": "src/nurse/players/minimind_rag_uci.py",
+      "evaluators": [
+        "null"
+      ],
+      "transport": "legacy"
     }
   ]
 }

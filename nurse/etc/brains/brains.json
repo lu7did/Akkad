@@ -160,7 +160,24 @@
     "timeout": 30000,
     "ELO": 1000
   },
-
+  "chimera": {
+    "type": "uci",
+    "evaluator": "null",
+    "player": {
+        "windows": "C:/Users/pedro/ufasta/Scripts/python.exe"
+    },
+    "script": "C:/Users/pedro/github/Bobby/akkad/nanoGPT/src/player.py",
+    "args": [
+        "--engine", "C:/Users/pedro/github/Bobby/stockfish/stockfish.exe",
+        "--device", "xpu",
+        "--depth", "10",
+        "--k", "10",
+        "--audit",
+        "--timeout", "15000"
+    ],
+    "tmax": 15000,
+    "timeout": 60000
+  },
   "polly": {
     "type": "nurse",
     "player": "sargon-plus",
@@ -391,8 +408,8 @@
       "rating_elo": 1000,
       "comentario": "Motor corriendo en ARM RP2350 512K RAM 4M Flash @ 220 MHz (overclock) picoPixie"
  },
-  
-"fishy": {
+
+ "fishy": {
       "type": "uci",
       "player": {
         "windows": "../../../stockfish/stockfish.exe",
@@ -400,9 +417,31 @@
         "macOS": "/usr/local/bin/stockfish"
       },
       "evaluator": "null",
+      "Depth": 4,
       "timeout": 30000,
-      "tmax" : 8000,
-      "ELO": 3000
+      "tmax": 15000,
+      "ELO": 2000
+  },
+    "minimind-rag": {
+      "type": "uci",
+      "player": {
+        "windows": "python.exe",
+        "debian": "python3",
+        "macOS": "python3"
+      },
+      "script": "../../src/nurse/players/minimind_rag_uci.py",
+      "engine_name": "minimind-rag",
+      "evaluator": "null",
+      "args": [
+        "--device",
+        "auto",
+        "--depth",
+        "8",
+        "--timeout",
+        "5000"
+      ],
+      "tmax": 5000,
+      "timeout": 60000
     }
   }
 }

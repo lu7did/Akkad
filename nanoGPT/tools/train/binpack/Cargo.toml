@@ -1,0 +1,6 @@
+[package]
+name = "kraken-binpack"
+version = "0.1.32"
+edition = "2021"
+[dependencies]
+sfbinpack = "=0.6.5"

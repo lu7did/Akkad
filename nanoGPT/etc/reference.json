@@ -1,0 +1,112 @@
+{
+  "source": "KinGPT_reference.json v0.1.22 (real XPU checkpoint)",
+  "signature": {
+    "weights": "156cfbe75523adc21eae0e763866115db21e96228362fd47345ba5de6f9dc25c",
+    "meta": "2e463955911e0fe6bf254b02a9f6fafdf53e4bae3dd191d0dc5df1fd76088f8b",
+    "model_blob": "86003f8f2bb34a7e6386b9353da1c9096405f35f",
+    "device": "xpu",
+    "torch": "2.14.0+xpu",
+    "batch": 8,
+    "scoring": "uci-newline-v1"
+  },
+  "contracts": [
+    {
+      "fen": "5rk1/1p3p2/p3p1P1/7Q/3qP3/3p1P2/PP4rP/3R3K w - - 0 26",
+      "moves": [
+        "h5h7",
+        "a2a3",
+        "a2a4",
+        "b2b3",
+        "b2b4"
+      ],
+      "scores": {
+        "h5h7": -0.039998073130846024,
+        "a2a3": -11.747227668762207,
+        "a2a4": -13.938880920410156,
+        "b2b3": -10.573148727416992,
+        "b2b4": -12.371737480163574
+      },
+      "reference_error": 1.2503165635280311e-05,
+      "permutation_error": 0.0,
+      "cpu_error": 1.9073486328125e-05
+    },
+    {
+      "fen": "3r3r/pp5k/3pp2b/4p2q/4N1R1/8/PPP2PPP/1K1R4 w - - 0 25",
+      "moves": [
+        "e4f6",
+        "a2a3",
+        "a2a4",
+        "b1a1",
+        "b2b3"
+      ],
+      "scores": {
+        "e4f6": -0.009536243975162506,
+        "a2a3": -14.838552474975586,
+        "a2a4": -12.755000114440918,
+        "b1a1": -13.51305866241455,
+        "b2b3": -13.17374324798584
+      },
+      "reference_error": 4.891534899797989e-06,
+      "permutation_error": 0.0,
+      "cpu_error": 1.049041748046875e-05
+    },
+    {
+      "fen": "6r1/ppp1P3/8/3R4/4k2p/1BP1Bn1K/PP6/8 b - - 2 33",
+      "moves": [
+        "g8g3",
+        "a7a5",
+        "a7a6",
+        "b7b5",
+        "b7b6"
+      ],
+      "scores": {
+        "g8g3": -0.01190466433763504,
+        "a7a5": -11.362496376037598,
+        "a7a6": -14.056230545043945,
+        "b7b5": -10.367093086242676,
+        "b7b6": -12.22385025024414
+      },
+      "reference_error": 1.0668773022359801e-05,
+      "permutation_error": 0.0,
+      "cpu_error": 7.62939453125e-06
+    },
+    {
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e2e4",
+        "a2a3",
+        "a2a4",
+        "b1a3",
+        "b1c3"
+      ],
+      "scores": {
+        "e2e4": -1.7834968566894531,
+        "a2a3": -8.197021484375,
+        "a2a4": -6.758061408996582,
+        "b1a3": -7.071012496948242,
+        "b1c3": -1.4191831350326538
+      },
+      "reference_error": 7.88619513514277e-06,
+      "permutation_error": 0.0,
+      "cpu_error": 1.1920928955078125e-05
+    },
+    {
+      "fen": "7k/P7/8/8/8/8/8/7K w - - 0 1",
+      "moves": [
+        "a7a8q",
+        "a7a8b",
+        "a7a8n",
+        "a7a8r"
+      ],
+      "scores": {
+        "a7a8q": -0.005466839764267206,
+        "a7a8b": -20.337642669677734,
+        "a7a8n": -11.2625093460083,
+        "a7a8r": -5.2485151290893555
+      },
+      "reference_error": 9.291895366914105e-06,
+      "permutation_error": 0.0,
+      "cpu_error": 1.71661376953125e-05
+    }
+  ]
+}

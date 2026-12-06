@@ -1,0 +1,200 @@
+[Event "MiniMind vs Stockfish"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "MiniMind"]
+[Black "Stockfish"]
+[Result "0-1"]
+
+1. d4 d6 2. c4 c6 3. Nc3 Nf6 4. e4 c5 5. Nf3 Nc6 6. d5 Nb8 7. Bd3 e5 8. Nd2 h6 9. O-O Nbd7 10. Nf3 g6 11. Re1 h5 12. Nd2 b6 13. Nf1 Bh6 14. h3 Ng8 15. Be3 a5 16. a3 h4 17. f4 Bxf4 18. Bxf4 exf4 19. Kh1 Qg5 20. Ne3 fxe3 21. Qf3 Qf6 22. Qxe3 Ne5 23. Be2 Ba6 24. b3 Qg7 25. Nb5 Bxb5 26. cxb5 Qh6 27. Rad1 Ke7 28. Qf2 Qg5 29. b4 Nh6 30. bxc5 Rab8 31. c6 Qf6 32. Qd4 Kf8 33. Bf3 Qf4 34. Be2 Qg5 35. Bf3 Kg7 36. Be2 Qe7 37. Bf3 Kh7 38. Be2 Rhg8 39. Bf3 f6 40. Be2 f5 41. exf5 Nxf5 42. Bf3 Qg5 43. Be2 Qg3 44. Bf3 Rbe8 45. Be2 Rgf8 46. Bf3 Nxd4 47. Kg1 Nexf3+ 48. Kh1 Rxe1+ 49. Rxe1 Qh2# 0-1
+
+[Event "MiniMind vs Stockfish"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Stockfish"]
+[Black "MiniMind"]
+[Result "1-0"]
+
+1. Nf3 Nf6 2. d4 d5 3. c4 dxc4 4. Qa4+ Nc6 5. Qxc4 Bf5 6. Bd2 e6 7. g3 Bb4 8. Bxb4 Qe7 9. Bd2 Ne4 10. Qb3 Nxd2 11. Kxd2 O-O 12. Qa3 Rfd8 13. Ke1 b6 14. Nc3 Rd7 15. Qa4 Rad8 16. a3 a6 17. Bg2 b5 18. Qxa6 b4 19. Qxc6 bxa3 20. b3 Be4 21. Nxe4 Rxd4 22. Nc3 Rd2 23. Ne5 Rb2 24. Nd3 Rb1+ 25. Nxb1 Qd7 26. Qxd7 Rxd7 27. Bc6 Rxd3 28. Nxa3 Rxb3 29. Nb1 Rb2 30. Ra8+ Rb8 31. Rxb8# 1-0
+
+[Event "MiniMind vs Stockfish"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "MiniMind"]
+[Black "Stockfish"]
+[Result "0-1"]
+
+1. d4 d6 2. c4 e5 3. d5 Nf6 4. Nc3 Na6 5. Nf3 Nc5 6. e4 a6 7. Nxe5 Nfxe4 8. Nf3 Be7 9. Nxe4 Nxe4 10. Bd3 Ng5 11. O-O O-O 12. Nxg5 Bxg5 13. Bxg5 Qxg5 14. Rc1 Qd8 15. f4 Qf6 16. f5 b6 17. Qf3 Bd7 18. Qg3 a5 19. Qh3 Rae8 20. Rc3 a4 21. Kh1 Re7 22. Be4 Rxe4 23. Qh4 Qxh4 24. f6 Re1 25. Rxe1 Qxe1# 0-1
+
+[Event "MiniMind vs Stockfish"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Stockfish"]
+[Black "MiniMind"]
+[Result "1-0"]
+
+1. d4 Nf6 2. e3 d5 3. Nf3 e6 4. Bd3 Bd6 5. c4 O-O 6. Nbd2 c5 7. cxd5 exd5 8. h3 Nc6 9. O-O Re8 10. Bc2 cxd4 11. Nb3 dxe3 12. a3 Bg4 13. hxg4 Qe7 14. g5 h6 15. gxf6 gxf6 16. Bxe3 Kg7 17. Nbd4 Rec8 18. Re1 Re8 19. g3 Nxd4 20. Nxd4 Rec8 21. Bf5 Re8 22. Qg4+ Kh8 23. Qh4 Kg8 24. Qxh6 Rac8 25. Qh5 Bxa3 26. Qh7+ Kf8 27. Bh6# 1-0
+
+[Event "MiniMind vs Stockfish"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "MiniMind"]
+[Black "Stockfish"]
+[Result "0-1"]
+
+1. d4 e6 2. c4 d5 3. Nc3 h6 4. Nf3 dxc4 5. e4 Nd7 6. Bxc4 Bb4 7. O-O a6 8. a3 Ba5 9. Qe2 Bxc3 10. bxc3 Ne7 11. Rd1 b6 12. Bd3 O-O 13. Qe3 Rb8 14. Rb1 Ng6 15. Bd2 c5 16. d5 Bb7 17. dxe6 fxe6 18. h3 Qc7 19. Be2 Rf7 20. e5 Nf4 21. Nd4 cxd4 22. cxd4 Nf8 23. Bc3 Nxe2+ 24. Kf1 Bxg2+ 25. Kxe2 Bd5 26. Bd2 Bc4+ 27. Qd3 Rc8 28. Qxc4 Qxc4+ 29. Ke3 Rf3+ 30. Kxf3 Qa2 31. Rb2 Qxa3+ 32. Bc3 Qxc3+ 33. Ke4 Qc6+ 34. d5 Qa4+ 35. Kf3 Rc3+ 36. Kg2 Qxd1 37. dxe6 Qd5+ 38. Kf1 Qd3+ 39. Ke1 Rc1# 0-1
+
+[Event "MiniMind vs Stockfish"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Stockfish"]
+[Black "MiniMind"]
+[Result "1-0"]
+
+1. d4 Nf6 2. Nf3 d5 3. c4 dxc4 4. Qc2 e6 5. g3 Nc6 6. Bg2 Bd7 7. Qxc4 Be7 8. Nbd2 O-O 9. Ne5 Nd5 10. Nxc6 Bxc6 11. e4 Nf6 12. O-O Re8 13. Rd1 Qd7 14. b3 Rad8 15. e5 Nd5 16. Qc2 f5 17. Bb2 Bg5 18. Ba3 Nf6 19. exf6 gxf6 20. Nf3 Kg7 21. Qb2 Re7 22. Bh1 Bh6 23. Bc5 e5 24. a4 exd4 25. Bxe7 d3 26. Bb4 d2 27. Bxd2 Bxd2 28. Rxd2 Kf7 29. Ng5+ fxg5 30. Rxd7+ Rxd7 31. Qe2 b6 32. Qa2 Ke6 33. Qe2+ Kd6 34. Rd1+ Bd5 35. Rxd5+ Kc6 36. Qc4+ Kb7 37. Rxd7+ Kb8 38. Rd8# 1-0
+
+[Event "MiniMind vs Stockfish"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "MiniMind"]
+[Black "Stockfish"]
+[Result "0-1"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Bf5 4. cxd5 Bxb1 5. Qa4 Be4 6. dxc6 Bxc6 7. e4 Nf6 8. e5 e6 9. exf6 Bxa4 10. Bd3 gxf6 11. O-O a6 12. Be3 Bg7 13. Rad1 Bd7 14. Rfe1 O-O 15. Ne5 Bb5 16. Ng4 f5 17. Nh6+ Bxh6 18. Bxh6 Qf6 19. Bxf8 f4 20. Bg7 Qg5 21. Bh6 Qh4 22. Bxf4 Qxf4 23. Bxb5 axb5 24. g3 Qd6 25. d5 Qb6 26. dxe6 b4 27. exf7+ Kxf7 28. Re7+ Kg8 29. Rdd7 Nxd7 30. Rxd7 b3 31. axb3 Ra1+ 32. Kg2 Qc6+ 33. Rd5 Qxd5+ 34. f3 b5 35. Kf2 Qd2# 0-1
+
+[Event "MiniMind vs Stockfish"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Stockfish"]
+[Black "MiniMind"]
+[Result "1-0"]
+
+1. e4 c5 2. Nf3 d6 3. c3 Nf6 4. Qe2 g6 5. g3 Bg7 6. d4 cxd4 7. Nxd4 Nc6 8. Nxc6 bxc6 9. h3 Bb7 10. Bg2 O-O 11. Nd2 Rc8 12. Rb1 d5 13. e5 Nd7 14. O-O Qc7 15. e6 fxe6 16. Nf3 Rf7 17. Ng5 e5 18. Nxf7 Kxf7 19. Rd1 Nf6 20. b4 a5 21. a4 axb4 22. Rxb4 Rb8 23. Be3 Rc8 24. a5 e6 25. a6 Bxa6 26. Qxa6 Rb8 27. Ra1 Rxb4 28. cxb4 e4 29. Rc1 h5 30. Bf1 h4 31. gxh4 Ke8 32. Bg2 Qd6 33. b5 cxb5 34. Qc8+ Ke7 35. Rc7+ Qxc7 36. Qxc7+ Ke8 37. Qxg7 g5 38. Qxf6 gxh4 39. Qxe6+ Kf8 40. Bh6# 1-0
+
+[Event "MiniMind vs Stockfish"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "MiniMind"]
+[Black "Stockfish"]
+[Result "0-1"]
+
+1. d4 e6 2. c4 Nc6 3. Nc3 Bb4 4. Nf3 h6 5. e3 Bxc3+ 6. bxc3 Nf6 7. Bd3 d6 8. O-O O-O 9. Qc2 Re8 10. Rd1 b6 11. a4 Na5 12. h3 Ba6 13. Re1 e5 14. d5 Bxc4 15. Bxc4 Nxc4 16. Qd1 Rc8 17. Qc2 Qd7 18. Qd1 Qf5 19. Qc2 Qe4 20. Qxe4 Nxe4 21. Ba3 f6 22. Nd2 Nexd2 23. Re2 Nb3 24. Rc1 e4 25. Bb2 Nba5 26. Ba3 Re5 27. Bb2 Rxd5 28. Rd2 Rc5 29. Ba3 Nxa3 30. Rd4 Re8 31. Rcd1 N5c4 32. Rxc4 Kf7 33. Rdd4 Rxc4 34. Rxc4 Nxc4 35. Kf1 Rd8 36. Ke2 Re8 37. g4 Re5 38. Kd1 c5 39. Kc2 b5 40. axb5 Kg8 41. Kd1 Kf7 42. Ke1 d5 43. Ke2 g5 44. b6 Nxb6 45. Kd2 Kg7 46. Ke1 c4 47. Kd2 Kg6 48. Ke1 Kh7 49. Ke2 Re8 50. Kd2 Na4 51. Ke1 h5 52. Kd2 Ra8 53. gxh5 Nb6 54. Ke1 Na4 55. Ke2 Nc5 56. h6 a5 57. Kd2 Nb3+ 58. Ke1 a4 59. Ke2 a3 60. h4 Nc1+ 61. Kd2 Nb3+ 62. Ke1 a2 63. hxg5 a1=Q+ 64. Ke2 Ra2# 0-1
+
+[Event "MiniMind vs Stockfish"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Stockfish"]
+[Black "MiniMind"]
+[Result "1-0"]
+
+1. Nf3 Nf6 2. c3 d5 3. g3 g6 4. Qa4+ c6 5. d4 Bg7 6. Bg2 O-O 7. Qb3 Bg4 8. Ne5 c5 9. Nxg4 cxd4 10. Nxf6+ exf6 11. a4 dxc3 12. Nxc3 Nc6 13. e3 Re8 14. O-O a5 15. Bxd5 Qxd5 16. Nxd5 b5 17. Ne7+ Rxe7 18. Qxb5 f5 19. Qe2 f4 20. Ra3 fxg3 21. fxg3 Re5 22. Qg4 Bf8 23. Ra1 Bc5 24. Qf3 Bd4 25. Qxc6 Bxe3+ 26. Rf2 Bxf2+ 27. Kxf2 Rc8 28. Qxc8+ Kg7 29. Bh6+ Kf6 30. Qd8+ Kf5 31. g4+ Kxg4 32. Qd1+ Kf5 33. Qd7+ Kf6 34. Qd6+ Kf5 35. Rf1 g5 36. Kg1+ Kg4 37. b3 Kh5 38. Qxe5 Kh4 39. Qg3+ Kh5 40. Qxg5# 1-0
+
+[Event "MiniMind vs Stockfish"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "MiniMind"]
+[Black "Stockfish"]
+[Result "0-1"]
+
+1. d4 d5 2. c4 Nf6 3. Nc3 c6 4. Nf3 Bg4 5. e3 e6 6. Qb3 Qb6 7. cxd5 Qxb3 8. dxe6 Qxc3+ 9. Bd2 Qc1+ 10. Ke2 Qc4+ 11. Kd1 Bxf3+ 12. gxf3 Qxe6 13. Bg2 Qe7 14. Rc1 Qd7 15. Rb1 a6 16. Bc3 c5 17. d5 Nxd5 18. Ke2 Qb5+ 19. Kd1 Qc6 20. Kc2 f5 21. Rhd1 Nxc3 22. bxc3 h5 23. h4 Qa4+ 24. Kd2 Nd7 25. Rxb7 g6 26. Rxd7 Kxd7 27. Kc1+ Ke8 28. Kb1 c4 29. Ka1 Qxd1+ 30. Kb2 Rb8# 0-1
+
+[Event "MiniMind vs Stockfish"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Stockfish"]
+[Black "MiniMind"]
+[Result "1-0"]
+
+1. Nf3 Nf6 2. d4 d5 3. e3 e6 4. Nbd2 Bd6 5. c4 dxc4 6. e4 O-O 7. e5 Bxe5 8. Nxe5 Nc6 9. Ndxc4 Nxe5 10. dxe5 Nd5 11. Qb3 c5 12. a4 Qc7 13. a5 Rd8 14. Be2 Nb4 15. f4 Nc6 16. Ra3 Rb8 17. Kf2 Nxa5 18. Qe3 b6 19. Nxa5 Ra8 20. Nb3 Rb8 21. Ra1 Bb7 22. h4 Bc6 23. Rh3 Re8 24. Bc4 Red8 25. Rg3 Ra8 26. Bf1 Re8 27. Kg1 Rad8 28. Nd2 Rxd2 29. Bxd2 Rd8 30. Qe1 Rxd2 31. h5 b5 32. b3 c4 33. h6 Rb2 34. Rxg7+ Kf8 35. Qg3 Ke7 36. bxc4 bxc4 37. Qh4+ Kf8 38. Qg3 Ke7 39. Rxf7+ Kxf7 40. Qg7+ Ke8 41. Qxc7 Rb1 42. Qc8+ Ke7 43. Rxa7+ Rb7 44. Rxb7+ Bxb7 45. Qxb7+ Kd8 46. Qb8+ Kd7 47. Qa7+ Kc6 48. Qa6+ Kd5 49. Qxc4# 1-0
+
+[Event "MiniMind vs Stockfish"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "MiniMind"]
+[Black "Stockfish"]
+[Result "0-1"]
+
+1. d4 d6 2. c4 c6 3. Nc3 Nf6 4. e4 g6 5. Nf3 Bg4 6. Be2 e5 7. dxe5 Ng8 8. exd6 Bxd6 9. O-O Bc7 10. Qc2 Qe7 11. h3 Bxf3 12. Bxf3 Nf6 13. e5 Nfd7 14. Bf4 Nxe5 15. Rad1 Nxf3+ 16. gxf3 O-O 17. c5 Nd7 18. Rxd7 Qxd7 19. Rd1 Qc8 20. Qe4 Bb8 21. Qd4 f6 22. Ne4 Bxf4 23. Nxf6+ Rxf6 24. Qxf4 Qe6 25. Kg2 Qxh3+ 26. Kxh3 Rxf4 27. Kh2 Re8 28. Kg3 Rf7 29. f4 Kg7 30. f3 b6 31. Rd6 Re1 32. Kf2 Re8 33. Rxc6 Rxf4 34. Rxb6 axb6 35. c6 Rff8 36. c7 g5 37. c8=Q Rxc8 38. Ke2 b5 39. Kd3 Kh6 40. Kd4 Rxf3 41. Kd5 Rcf8 42. Kd4 g4 43. Kd5 g3 44. Kd4 g2 45. a4 g1=Q+ 46. Ke4 Qe3+ 47. Kd5 Qd2+ 48. Ke4 Re3# 0-1
+
+[Event "MiniMind vs Stockfish"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Stockfish"]
+[Black "MiniMind"]
+[Result "1-0"]
+
+1. c4 Nf6 2. d4 e6 3. Nf3 d5 4. Nc3 Be7 5. Qc2 O-O 6. Bd2 c5 7. cxd5 Nxd5 8. a3 cxd4 9. Nxd4 Nc6 10. e3 Re8 11. Nxc6 bxc6 12. Nxd5 cxd5 13. Be2 Bf6 14. O-O Ba6 15. Bxa6 Rc8 16. Qd3 Qb6 17. Qe2 Rc7 18. Rad1 h6 19. b4 Rce7 20. Kh1 Rc7 21. Bd3 Rce7 22. f4 Rc7 23. Bb1 d4 24. Qf3 dxe3 25. Qxe3 a5 26. Qh3 axb4 27. Bxb4 Qxb4 28. Bh7+ Kxh7 29. Qd3+ Qe4 30. Qxe4+ Kg8 31. Qe2 Rec8 32. Qh5 Rc3 33. Qb5 R3c5 34. Qa6 Rc2 35. Rb1 Re2 36. h3 Re1 37. Rfxe1 Rd8 38. Qb7 Rb8 39. Qxb8+ Kh7 40. a4 Bg5 41. Rec1 Bxf4 42. Qb3 Kg8 43. Rd1 Kh7 44. g3 Bxg3 45. Rd2 Kg8 46. Rc2 Be5 47. Rd1 Bd4 48. Rc8+ Kh7 49. Rb1 Bf2 50. Kg2 Bd4 51. Qd3+ f5 52. Qb3 Bf6 53. Rf8 Kg6 54. Qb8 Kh7 55. Rh8+ Kg6 56. Qe8+ Kg5 57. Rg1 Kf4 58. Qxe6 g5 59. Rf1# 1-0
+
+[Event "MiniMind vs Stockfish"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "MiniMind"]
+[Black "Stockfish"]
+[Result "0-1"]
+
+1. d4 d5 2. c4 c6 3. Nf3 e6 4. Nc3 Nf6 5. e3 Nbd7 6. Qc2 Bb4 7. Bd3 b6 8. O-O O-O 9. a3 Bd6 10. b3 e5 11. dxe5 Bxe5 12. e4 dxc4 13. bxc4 Bd6 14. Rd1 Ne5 15. Nxe5 Bxe5 16. Bb2 Qe8 17. Rac1 h5 18. h3 Nd7 19. Be2 g6 20. Na4 Rb8 21. Bxe5 Qxe5 22. Bf3 Qg5 23. Re1 Rd8 24. c5 Re8 25. Rb1 Ne5 26. Be2 b5 27. Nb6 axb6 28. Bxh5 Qf4 29. Bf3 bxc5 30. Be2 Bb7 31. Bg4 c4 32. Rbd1 Nxg4 33. hxg4 Rbd8 34. Qe2 Qc7 35. Qe3 Bc8 36. Qc3 Bxg4 37. Ra1 Re5 38. Qxc4 Rg5 39. Qc3 Qf4 40. e5 Rh5 41. Qg3 g5 42. Qxf4 gxf4 43. g3 Bf3 44. gxf4 Rh1# 0-1
+
+[Event "MiniMind vs Stockfish"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Stockfish"]
+[Black "MiniMind"]
+[Result "1-0"]
+
+1. Nf3 Nf6 2. c4 e6 3. a3 d5 4. Nc3 Be7 5. cxd5 exd5 6. e3 O-O 7. d4 c6 8. Qb3 Re8 9. Qc2 Bf5 10. Qxf5 Nbd7 11. g3 Nf8 12. Bg2 Bd6 13. Qb1 Ne6 14. Qa2 Qc7 15. Qb3 Nxd4 16. Nxd4 Be5 17. Nce2 Rad8 18. h4 a5 19. h5 Ne4 20. Qc2 Nc5 21. a4 Ne4 22. h6 Nc5 23. hxg7 Ne4 24. Nf3 Nd6 25. Qxh7# 1-0
+
+[Event "MiniMind vs Stockfish"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "MiniMind"]
+[Black "Stockfish"]
+[Result "0-1"]
+
+1. d4 Nf6 2. c4 c5 3. d5 e6 4. Nc3 h6 5. Nf3 d6 6. e4 Qa5 7. Bd3 e5 8. O-O g6 9. Re1 Qd8 10. Nd2 Bg7 11. Nf3 Bg4 12. h3 Bh5 13. Nd2 Bxd1 14. Nf3 Ba4 15. Be3 g5 16. Nd2 Bd7 17. f3 O-O 18. b3 Nh7 19. a4 a5 20. Nb5 Ra6 21. Na7 f5 22. Nb5 f4 23. Bf2 Rf7 24. Na7 Rf6 25. Rab1 Rxa7 26. Rbd1 Kf7 27. Nf1 Qf8 28. Bh4 g4 29. hxg4 Kg8 30. Be2 h5 31. g5 Rf7 32. g6 Ra6 33. Ng3 Rf6 34. Nf1 Rxg6 35. Bd3 Bh6 36. Kh2 Ra8 37. Ne3 Rf6 38. Ng4 hxg4 39. fxg4 Bg5 40. Bg3 fxg3+ 41. Kxg3 b5 42. axb5 a4 43. bxa4 Rh6 44. Rh1 Qf4# 0-1
+
+[Event "MiniMind vs Stockfish"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Stockfish"]
+[Black "MiniMind"]
+[Result "1-0"]
+
+1. c4 Nf6 2. Nc3 d5 3. cxd5 Nxd5 4. Nf3 Nxc3 5. bxc3 e6 6. Qc2 Be7 7. Bb2 c5 8. g3 Nc6 9. Bg2 O-O 10. O-O b6 11. Rfd1 Rb8 12. d4 cxd4 13. Rac1 dxc3 14. Qxc3 Ba6 15. Qxg7# 1-0
+
+[Event "MiniMind vs Stockfish"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "MiniMind"]
+[Black "Stockfish"]
+[Result "0-1"]
+
+1. d4 d6 2. c4 c5 3. d5 e6 4. Nc3 Nf6 5. Nf3 Na6 6. g3 exd5 7. cxd5 Rb8 8. Bg2 Be7 9. O-O O-O 10. Nd2 Re8 11. Nde4 h6 12. Nxf6+ Bxf6 13. Be3 Nc7 14. Rc1 b5 15. b3 a5 16. Qd2 Bf5 17. Nxb5 Rxb5 18. Rfd1 Na8 19. Rc2 Bh7 20. Rc3 Rb8 21. Rc4 g5 22. Bxg5 Rb4 23. Be3 Rxc4 24. bxc4 h5 25. Bg5 Nb6 26. Bxf6 Qxf6 27. Qc3 Qxc3 28. Bf1 Qxc4 29. e3 Qc3 30. Bc4 Nxc4 31. Kg2 Na3 32. Ra1 Be4+ 33. f3 Qd2+ 34. Kf1 Bd3+ 35. Kg1 Qxe3+ 36. Kg2 a4 37. f4 Qe4+ 38. Kf2 Qd4+ 39. Kg2 Be4+ 40. Kf1 Qxa1+ 41. Ke2 Bxd5+ 42. Kd2 Qe1+ 43. Kd3 Re3# 0-1
+
+[Event "MiniMind vs Stockfish"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Stockfish"]
+[Black "MiniMind"]
+[Result "1-0"]
+
+1. c4 Nf6 2. e3 e6 3. a3 d5 4. b4 Bd6 5. Bb2 O-O 6. c5 Bxc5 7. bxc5 Nc6 8. Be2 Re8 9. d4 e5 10. h4 exd4 11. Bxd4 Be6 12. Nf3 Qd7 13. Nc3 Re7 14. Nh2 h6 15. Nf1 Nxd4 16. Qxd4 b6 17. Ng3 bxc5 18. Qf4 d4 19. Nce4 Rd8 20. Nxf6+ gxf6 21. Nh5 dxe3 22. Rd1 c4 23. O-O f5 24. Qg3+ Kf8 25. Rxd7 Rexd7 26. fxe3 Ke7 27. Qg7 f4 28. Qe5 fxe3 29. Qf6+ Ke8 30. Ng7+ Kf8 31. Nxe6+ Kg8 32. Qg7# 1-0
+

@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*.part
+assets/chimera/*.pt
+assets/chimera/meta.pkl
+assets/chimera/manifest.json
+tools/train/upstream/
+data/*.json
+data/*.json.lock
+data/*.tmp
+
+# Kraken generated artifacts, never commit weights or datasets
+assets/kraken/
+data/raw/
+data/*.jsonl
+data/*.bin
+data/*.sqlite*
+data/*.log
+data/kraken_build/
+tools/train/binpack/target/
