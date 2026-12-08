@@ -1,9 +1,9 @@
 """Frozen upstream nanoGPT inference; original Chimera or explicitly exported Kraken."""
-import contextlib, hashlib, importlib.util, io, json, math, pickle, sys
+import contextlib, hashlib, importlib.util, io, json, math, pickle, re, sys
 from pathlib import Path
 from collections import defaultdict
 
-VERSION='0.1.32'
+VERSION='0.1.36'
 ROOT=Path(__file__).resolve().parents[1]
 ASSETS=ROOT/'assets'/'chimera'
 UPSTREAM=ROOT/'tools'/'train'/'upstream'
@@ -57,14 +57,19 @@ class NanoGPT:
         self.assets=Path(assets); self.device=device_for(device); self.batch=int(batch)
         if self.batch<1: raise ValueError('batch must be positive')
         source=UPSTREAM/'model.py'
-        is_kraken=self.assets.resolve()==(ROOT/'assets'/'kraken').resolve()
+        asset_dir=self.assets.resolve()
+        kraken_dir=(ROOT/'assets'/'kraken').resolve()
+        preview_match=re.fullmatch(r'epoch-([0-9]{3,})-([0-9a-f]{12})',asset_dir.name) if asset_dir.parent==kraken_dir/'preview' else None
+        is_kraken=asset_dir==kraken_dir or preview_match is not None
         weights=Path(weights) if weights else self.assets/('kraken.pt' if is_kraken else WEIGHTS)
         if git_blob(source.read_bytes())!=MODEL_BLOB: raise ValueError('upstream model.py blob mismatch')
         manifest=json.loads((self.assets/'manifest.json').read_text(encoding='utf-8'))
         if manifest.get('revision')!=REVISION or manifest.get('model_blob')!=MODEL_BLOB: raise ValueError('setup manifest revision mismatch; run run_setup.ps1')
         if is_kraken:
             if weights.resolve()!=(self.assets/'kraken.pt').resolve() or manifest.get('kind')!='kraken-finetune' or manifest.get('parent_weights')!=WEIGHTS_SHA:
-                raise ValueError('Kraken requires explicitly exported assets/kraken/kraken.pt and provenance manifest')
+                raise ValueError('Kraken requires explicitly exported kraken.pt and provenance manifest')
+            if preview_match and (manifest.get('preview') is not True or manifest.get('best_epoch')!=int(preview_match[1]) or not re.fullmatch(r'[0-9a-f]{64}',str(manifest.get('source_checkpoint_sha256',''))) or manifest['source_checkpoint_sha256'][:12]!=preview_match[2]):
+                raise ValueError('Kraken preview provenance mismatch')
             if manifest['files'].get('kraken.pt',{}).get('size',manifest['files'].get('kraken.pt',{}).get('bytes'))!=weights.stat().st_size:
                 raise ValueError('Kraken weights size mismatch')
         elif sha256(weights)!=WEIGHTS_SHA or weights.stat().st_size!=WEIGHTS_SIZE: raise ValueError('not the validated Chimera checkpoint')

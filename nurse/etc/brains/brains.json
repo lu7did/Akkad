@@ -178,6 +178,25 @@
     "tmax": 15000,
     "timeout": 60000
   },
+  "kraken": {
+    "type": "uci",
+    "evaluator": "null",
+    "player": {
+        "windows": "C:/Users/pedro/ufasta/Scripts/python.exe"
+    },
+    "script": "C:/Users/pedro/github/Bobby/akkad/nanoGPT/src/player.py",
+    "args": [
+        "--assets" ,  "C:/Users/pedro/github/bobby/akkad/nanoGPT/assets/kraken/preview/epoch-001-6f624118a8b2",    
+        "--engine", "C:/Users/pedro/github/Bobby/stockfish/stockfish.exe",
+        "--device", "xpu",
+        "--depth", "10",
+        "--k", "10",
+        "--audit",
+        "--timeout", "15000"
+    ],
+    "tmax": 15000,
+    "timeout": 60000
+  },
   "polly": {
     "type": "nurse",
     "player": "sargon-plus",
@@ -417,7 +436,7 @@
         "macOS": "/usr/local/bin/stockfish"
       },
       "evaluator": "null",
-      "Depth": 4,
+      "Depth": 6,
       "timeout": 30000,
       "tmax": 15000,
       "ELO": 2000
