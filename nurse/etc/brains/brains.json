@@ -169,6 +169,7 @@
     "script": "C:/Users/pedro/github/Bobby/akkad/nanoGPT/src/player.py",
     "args": [
         "--engine", "C:/Users/pedro/github/Bobby/stockfish/stockfish.exe",
+        "--assets" ,  "C:/Users/pedro/github/bobby/akkad/nanoGPT/assets/chimera",    
         "--device", "xpu",
         "--depth", "10",
         "--k", "10",
@@ -187,6 +188,82 @@
     "script": "C:/Users/pedro/github/Bobby/akkad/nanoGPT/src/player.py",
     "args": [
         "--assets" ,  "C:/Users/pedro/github/bobby/akkad/nanoGPT/assets/kraken/preview/epoch-001-6f624118a8b2",    
+        "--engine", "C:/Users/pedro/github/Bobby/stockfish/stockfish.exe",
+        "--device", "xpu",
+        "--depth", "10",
+        "--k", "10",
+        "--audit",
+        "--timeout", "15000"
+    ],
+    "tmax": 15000,
+    "timeout": 60000
+  },
+  "kraken4": {
+    "type": "uci",
+    "evaluator": "null",
+    "player": {
+        "windows": "C:/Users/pedro/ufasta/Scripts/python.exe"
+    },
+    "script": "C:/Users/pedro/github/Bobby/akkad/nanoGPT/src/player.py",
+    "args": [
+        "--assets", "C:/Users/pedro/github/Bobby/Akkad/nanoGPT/assets/kraken/preview/epoch-004-577852762e4c",
+        "--engine", "C:/Users/pedro/github/Bobby/stockfish/stockfish.exe",
+        "--device", "xpu",
+        "--depth", "10",
+        "--k", "10",
+        "--audit",
+        "--timeout", "15000"
+    ],
+    "tmax": 15000,
+    "timeout": 60000
+  },
+  "kraken5": {
+    "type": "uci",
+    "evaluator": "null",
+    "player": {
+        "windows": "C:/Users/pedro/ufasta/Scripts/python.exe"
+    },
+    "script": "C:/Users/pedro/github/Bobby/akkad/nanoGPT/src/player.py",
+    "args": [
+        "--assets", "C:/Users/pedro/github/Bobby/Akkad/nanoGPT/assets/kraken/preview/epoch-005-00ad67a560db", 
+        "--engine", "C:/Users/pedro/github/Bobby/stockfish/stockfish.exe",
+        "--device", "xpu",
+        "--depth", "10",
+        "--k", "10",
+        "--audit",
+        "--timeout", "15000"
+    ],
+    "tmax": 15000,
+    "timeout": 60000
+  },
+  "kraken6": {
+    "type": "uci",
+    "evaluator": "null",
+    "player": {
+        "windows": "C:/Users/pedro/ufasta/Scripts/python.exe"
+    },
+    "script": "C:/Users/pedro/github/Bobby/akkad/nanoGPT/src/player.py",
+    "args": [
+        "--assets", "C:/Users/pedro/github/Bobby/Akkad/nanoGPT/assets/kraken/preview/epoch-006-9ae5a9dd699c",
+        "--engine", "C:/Users/pedro/github/Bobby/stockfish/stockfish.exe",
+        "--device", "xpu",
+        "--depth", "10",
+        "--k", "10",
+        "--audit",
+        "--timeout", "15000"
+    ],
+    "tmax": 15000,
+    "timeout": 60000
+  },
+  "kraken7": {
+    "type": "uci",
+    "evaluator": "null",
+    "player": {
+        "windows": "C:/Users/pedro/ufasta/Scripts/python.exe"
+    },
+    "script": "C:/Users/pedro/github/Bobby/akkad/nanoGPT/src/player.py",
+    "args": [
+        "--assets", "C:/Users/pedro/github/Bobby/Akkad/nanoGPT/assets/kraken/preview/epoch-007-7186a2d3b0a1",
         "--engine", "C:/Users/pedro/github/Bobby/stockfish/stockfish.exe",
         "--device", "xpu",
         "--depth", "10",

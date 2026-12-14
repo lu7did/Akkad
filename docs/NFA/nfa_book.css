@@ -1,0 +1,168 @@
+
+.chapter-cover {
+    page-break-before: always;
+    page-break-after: always;
+    break-before: page;
+    break-after: page;
+    text-align: right;
+    padding-top: 30px;
+}
+
+.chapter-number {
+    font-family: Arial, sans-serif;
+    font-size: 80pt;
+    font-weight: bold;
+    line-height: 1.1;
+    color: #263746;
+}
+
+.chapter-rule {
+    border: none;
+    border-top: 4px solid #263746;
+    margin-top: 15px;
+    margin-bottom: 30px;
+}
+
+.chapter-title {
+    font-family: Arial, sans-serif;
+    font-size: 32pt;
+    font-weight: bold;
+    line-height: 1.2;
+    color: #263746;
+    margin-top: 20px;
+}
+
+.chapter-description {
+    font-size: 14pt;
+    color: #606060;
+    margin-top: 20px;
+    line-height: 1.5;
+}
+
+.chapter-image {
+    text-align: center;
+    margin-top: 35px;
+    margin-bottom: 35px;
+}
+
+.chapter-image img {
+    max-width: 75%;
+    max-height: 280px;
+    object-fit: contain;
+}
+
+.chapter-quote {
+    font-family: Georgia, serif;
+    font-size: 15pt;
+    font-style: italic;
+    color: #505050;
+    line-height: 1.6;
+    margin-top: 40px;
+    margin-left: 20%;
+}
+
+.chapter-author {
+    font-family: Georgia, serif;
+    font-size: 12pt;
+    color: #606060;
+    margin-top: 15px;
+}
+
+.chapter-footer {
+    border: none;
+    border-top: 1px solid #909090;
+    margin-top: 40px;
+}
+
+
+
+/* ============================================================ */
+/* PORTADAS DE SECCIONES                                        */
+/* ============================================================ */
+
+.section-cover {
+    page-break-before: always;
+    page-break-after: always;
+    break-before: page;
+    break-after: page;
+    text-align: center;
+    padding-top: 40px;
+}
+.section-label {
+    font-family: Arial, sans-serif;
+    font-size: 24pt;
+    font-weight: normal;
+    letter-spacing: 10px;
+    color: #263746;
+}
+
+.section-number {
+    font-family: Arial, sans-serif;
+    font-size: 110pt;
+    font-weight: bold;
+    line-height: 1.1;
+    color: #263746;
+    margin-top: 10px;
+}
+
+.section-rule {
+    border: none;
+    border-top: 5px solid #263746;
+    width: 85%;
+    margin: 25px auto;
+}
+
+.section-title {
+    font-family: Arial, sans-serif;
+    font-size: 38pt;
+    font-weight: bold;
+    line-height: 1.2;
+    color: #263746;
+    margin-top: 25px;
+}
+
+.section-description {
+    font-family: Georgia, serif;
+    font-size: 15pt;
+    line-height: 1.5;
+    color: #606060;
+    margin: 25px 10%;
+}
+
+.section-image {
+    text-align: center;
+    margin-top: 35px;
+    margin-bottom: 35px;
+}
+
+.section-image img {
+    max-width: 85%;
+    max-height: 280px;
+    object-fit: contain;
+}
+
+.section-quote {
+    font-family: Georgia, serif;
+    font-size: 16pt;
+    font-style: italic;
+    line-height: 1.6;
+    color: #505050;
+    margin: 35px 12% 0 12%;
+}
+
+.section-author {
+    font-family: Georgia, serif;
+    font-size: 12pt;
+    color: #606060;
+    margin-top: 15px;
+    text-align: right;
+    margin-right: 12%;
+}
+
+.section-footer {
+    border: none;
+    border-top: 2px solid #263746;
+    width: 85%;
+    margin: 35px auto;
+}
+

@@ -105,3 +105,7 @@ C:\Users\pedro\github\bobby\akkad\AlphaZero\build\onnxruntime_providers_shared.d
 /picoSargon/ARM/build-pico2-w-twins/
 /picoSargon/ARM/build-twins/
 /picoAlpha/ARM/
+
+# nanoGPT training assets and recovery
+/nanoGPT/assets/
+/nanoGPT/kraken-rescue-*/

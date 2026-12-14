@@ -1,0 +1,15 @@
+Pedro, lo que necesitás se denomina imposición de páginas para impresión y corte (cut and stack). Es una técnica utilizada en encuadernación para imprimir varias páginas por hoja, cortarlas y apilarlas conservando su orden de lectura.
+
+He verificado que el PDF de Nunca Fue Ajedrez contiene 321 páginas originales en formato A4 vertical.
+
+El formato resultante tendrá estas características:
+Característica	Valor
+Papel de impresión	A4 horizontal
+Páginas por cara	2
+Impresión	Doble faz
+Páginas por hoja física	4
+Tamaño final del libro	A5 vertical (148,5 × 210 mm)
+Hojas A4 necesarias	81
+Páginas en blanco de relleno	3
+
+A diferencia de la impresión convencional de dos páginas por hoja, es necesario reordenar las páginas antes de imprimir para que, después del corte, puedan apilarse directamente.
