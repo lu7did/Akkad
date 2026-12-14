@@ -2608,7 +2608,7 @@ Consideremos la siguiente posición, expresada en notación FEN:
 ```
 
 Esta posición se traduce en la siguiente disposición de piezas en el tablero:
-<img src="images/CAP03-FIG1_Tablero.jpg" alt="Tablero">
+<img src="images/CAP03-FIG1_Tablero.jpg" style="width: 400px; height: 300px; object-fit: contain;" alt="Tablero">
 
 
 
