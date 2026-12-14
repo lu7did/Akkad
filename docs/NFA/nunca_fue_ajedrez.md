@@ -2604,7 +2604,13 @@ Consideremos la siguiente posición, expresada en notación FEN:
 
 ```
 6k1/5ppp/8/8/8/5q2/5PPP/6KQ w - - 0 1
+
 ```
+
+Esta posición se traduce en la siguiente disposición de piezas en el tablero:
+<img src="images/CAP03-FIG1_Tablero.jpg" alt="Tablero">
+
+
 
 Posición de ejemplo: juegan las blancas
 
@@ -3218,8 +3224,8 @@ El aprendizaje por refuerzos como estrategia de adquisición de un dominio
 </div>
 
 <div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
+"Si puedes resolverlo, es un ejercicio; de lo contrario, es un problema de investigación."
+Richard Bellman, al ser consultado sobre cómo distinguir los ejercicios fáciles de los problemas abiertos al final de los capítulos de su libro.
 </div>
 
 <div class="chapter-author">
