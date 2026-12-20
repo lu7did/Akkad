@@ -340,22 +340,20 @@ El problema
 </h1>
 
 <div class="section-description">
-Fundamentos, arquitecturas y mecanismos de aprendizaje
-aplicados a la resolución de problemas complejos.
+Fundamentos, descripción del juego, estrategias y dificultades.
 </div>
 
 <div class="section-image">
-<img src="images/seccion_02.png"
-     alt="Inteligencia artificial">
+<img src="images/seccion_02.jpg"
+     alt="El ajedrez como contexto de uso">
 </div>
 
 <div class="section-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
+“Los errores están todos ahí en el tablero, esperando ser cometidos. Savielly Tartakower.”
 </div>
 
 <div class="section-author">
-— Lorem Ipsum
+Dr. Pedro E. Colla
 </div>
 
 <hr class="section-footer">
@@ -386,16 +384,15 @@ Introducción
 </h1>
 
 <div class="chapter-description">
-Descripción del problema, la solución de batallas.
+Algunos conceptos preliminares
 </div>
 
 <div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
+<img src="images/CAP01B.jpg" alt="Conceptos preliminares">
 </div>
 
 <div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
+"El tablero de ajedrez es el mundo, las piezas son los fenómenos del universo, y las reglas del juego son lo que llamamos las leyes de la Naturaleza." Thomas Henry Huxley (1868):
 </div>
 
 <div class="chapter-author">
@@ -751,7 +748,7 @@ Se utilizaba una función de *Evaluación Estática* de manera que cuando el mot
 
 
 |Pieza|	Valor en Microchess (Medios Peones)|
-|-----|------------------------------------|
+| :---: | :---------------------------------: |
 |Rey	|11|
 |Reina	|10|
 |Torre	|6|
@@ -767,7 +764,7 @@ y la ocupación del centro del tablero. El movimiento con la puntuación final p
 Microchess debe ser juzgado bajo el prisma de su contexto técnico:
 
 |Criterio                    |	Microchess (1976)            |	Sargon (1978) / Sargon II (1979) |	Motores Modernos (Ej. Stockfish) |
-|----------------------------|-------------------------------|-----------------------------------|---------------------------------------|
+| :-------------------------: | :---------------------------:| :-------------------------------: | :-----------------------------------: |
 |Fuerza Estimada (Elo)	     |~1100 Elo (Nivel Principiante) |~1500 - 1800 Elo (Nivel Club)      |	>3500 Elo (Superhumano)          |
 |Profundidad de Búsqueda     |Hasta 3 plies                  |	4 - 6 plies habitualmente        |	>30 plies con facilidad          |
 |Consumo de Memoria	     |< 1 KB RAM                     |~8 KB - 16 KB RAM	                 |  Gigabytes de Tablas de Transposición |
@@ -845,16 +842,15 @@ Las reglas del ajedrez
 </h1>
 
 <div class="chapter-description">
-Descripción del dominio, el ajedrez como un problema de decisión con visibilidad perfecta.
+Las reglas del ajedrez.
 </div>
 
 <div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
+<img src="images/CAP01.jpg" alt="Las reglas del ajedrez">
 </div>
 
 <div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
+"En el tablero de ajedrez luchan las mentiras y la hipocresía, pero solo sobreviven por un instante bajo el rigor de sus reglas" Lasker, 1925
 </div>
 
 <div class="chapter-author">
@@ -887,7 +883,7 @@ El tablero de ajedrez es una cuadrícula perfecta de 8x8 casillas, alternadas en
 Cada jugador comienza la partida con un ejército de 16 piezas (32 piezas en total sobre el tablero).
 
 |Pieza		|Cantidad por jugador	|Valor sugerido (en puntos)|
-|---------------|-----------------------|--------------------------|
+| :------------: | :--------------------: | :-----------------------: |
 |Peón		|8			|1	                   |
 |Caballo	|2			|3                         |
 |Alfil		|2         		|3                         |
@@ -1089,6 +1085,8 @@ La posición inicial del ajedrez en formato FEN se escribe así:
 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
 ```
 
+<img src="images/CAP02-FIG1_Tablero.jpg" style="width: 400px; height: 300px; object-fit: contain;" alt="Tablero">
+
 Donde la w indica que juegan blancas, y KQkq indica que ambos bandos aún pueden enrocar en ambos lados.
 
 ## Notación EPD (Extended Position Description)
@@ -1239,6 +1237,7 @@ Comparar el Elo de los mejores humanos con el de las computadoras actuales demue
 entre la inteligencia humana y los motores de ajedrez es absoluta e insalvable.
 Mientras que los humanos medimos el progreso en pequeños márgenes, las máquinas han entrado en una escala
 de fuerza completamente diferente. 
+
 [1](https://www.quora.com/What-kind-of-ELO-rating-would-a-computer-bot-like-Stockfish-need-to-beat-Magnus-Carlson-everytime), 
 [2](https://vocal.media/education/can-a-human-beat-the-best-chess-computer), 
 [3](https://mychessplan.com/stockfish-vs-leela-chess-zero-adult-improver-engine-audit-2026/)
@@ -1846,22 +1845,19 @@ Los algoritmos
 </h1>
 
 <div class="section-description">
-Fundamentos, arquitecturas y mecanismos de aprendizaje
-aplicados a la resolución de problemas complejos.
+Retrospectiva sobre los distintos enfoques algoritmicos para resolver problemas de ajedrez 
 </div>
 
 <div class="section-image">
-<img src="images/seccion_02.png"
-     alt="Inteligencia artificial">
+<img src="images/seccion_02B.jpg" alt="Los algoritmos">
 </div>
 
 <div class="section-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
+"Si uno pudiera explicar con absoluta claridad en qué consiste una 'buena jugada' o una 'buena posición', programar una computadora para jugar al ajedrez sería trivial; el problema es que ni siquiera los maestros saben exactamente cómo lo hacen." Alan Turing (1948)
 </div>
 
 <div class="section-author">
-— Lorem Ipsum
+Dr. Pedro E. Colla
 </div>
 
 <hr class="section-footer">
@@ -1892,16 +1888,16 @@ El algoritmo MiniMax
 </h1>
 
 <div class="chapter-description">
-El algoritmode búsqueda consistente (e implacable).
+El algoritmo de búsqueda consistente e implacable.
 </div>
 
 <div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
+<img src="images/CAP03.jpg" alt="Minimax Alpha-Beta">
 </div>
 
 <div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
+"Cuando encuentras una refutación clara a una jugada, dejas de analizarla." John McCarthy (1956)
+
 </div>
 
 <div class="chapter-author">
@@ -2634,33 +2630,21 @@ El ejemplo ilustra por qué la generación de jugadas legales y la detección de
 
 Supongamos que un motor analiza una posición más equilibrada y considera las siguientes jugadas candidatas:
 
-| Jugada | Evaluación Minimax hipotética |
-| :----: | :---------------------------: |
-| e4     | +35 cp                        |
-| d4     | +24 cp                        |
-| Nf3    | +18 cp                        |
-| c4     | +28 cp                        |
 
-Estos valores son exclusivamente ilustrativos; no corresponden a la salida medida de un motor específico.
+| Jugada | Evaluación (cp)  |
+| :----: | :--------------: |
+| g2f3   |    +776          |
+| h2h3   |      +2          |
+| h2h4   |      +1          |
+| g2g3   |      +0          |
+| g2g4   |    -386          |
+| g1f1   |     -M1          |
 
-Desde la perspectiva de las blancas:
 
-$$V(\text{e4})=35$$
-
-$$V(\text{d4})=24$$
-
-$$V(\text{Nf3})=18$$
-
-$$V(\text{c4})=28$$
-
-La jugada seleccionada es:
-
-$$a^*=\arg\max(35,24,18,28)$$
-
-$$\boxed{a^*=\text{e4}}$$
-
-Es esencial interpretar correctamente el resultado: el motor no asegura que e4 gane la partida, ni que sea la mejor jugada en términos absolutos. 
-Afirma que, dentro de su horizonte de búsqueda y según su evaluador, e4 resulta preferible a las demás alternativas.
+Es esencial interpretar correctamente el resultado: el motor no asegura que una jugada gane la partida, ni que sea la mejor jugada en términos absolutos. 
+Afirma que, dentro de su horizonte de búsqueda y según su evaluador, **g3f3** resulta preferible a las demás alternativas. El algoritmo del motor debería
+elegir la jugada mas adecuada para la vista que evalúa o la mas negativa para el oponente. En éste ejemplo, trivial si se quiere, **g2f3** prácticamente
+elimina las chances de las negras de ganar al perder su dama, mientras que **g1f1** es catastrófica para las blancas pues significa jaque mate en una jugada.
 
 ## Negamax: una formulación más eficiente
 
@@ -3220,12 +3204,11 @@ El aprendizaje por refuerzos como estrategia de adquisición de un dominio
 </div>
 
 <div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
+<img src="images/BELLMAN.jpg" alt="Ecuación de Bellman">
 </div>
 
 <div class="chapter-quote">
-"Si puedes resolverlo, es un ejercicio; de lo contrario, es un problema de investigación."
-Richard Bellman, al ser consultado sobre cómo distinguir los ejercicios fáciles de los problemas abiertos al final de los capítulos de su libro.
+«La búsqueda hacia adelante de varios pasos de AlphaZero es, en esencia, un paso de iteración de valores sobre la ecuación de Bellman utilizando una red neuronal como aproximación del costo terminal» Dimitri Bertsekas 2021
 </div>
 
 <div class="chapter-author">
@@ -5005,16 +4988,15 @@ Redes neuronales
 </h1>
 
 <div class="chapter-description">
-Descripción del problema, la solución de batallas.
+Arquitecturas y configuraciones de redes neuronales útiles en ajedrez.
 </div>
 
 <div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
+<img src="images/CAP05.jpg" alt="Redes Neuronales">
 </div>
 
 <div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
+"El ajedrez es un problema de reconocimiento de patrones tanto como de cálculo; las redes neuronales permiten capturar esa intuición posicional sin depender de características diseñadas a mano por humanos" Matthew Lai (creador de Giraffe, 2015 — pionero de redes neuronales profundas en ajedrez)
 </div>
 
 <div class="chapter-author">
@@ -9669,12 +9651,11 @@ Imitando la selección natural.
 </div>
 
 <div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
+<img src="images/CAP06.jpg" alt="Algoritmos genéticos">
 </div>
 
 <div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
+«Los programas informáticos que evolucionan de manera similar a la selección natural pueden resolver problemas complejos que ni siquiera sus creadores comprenden por completo» John H. Holland (1992)
 </div>
 
 <div class="chapter-author">
@@ -10143,7 +10124,7 @@ Se pueden entonces plantear estudiar dos formas complementarias de aproximar una
 
 
 <!-- ============================================================ -->
-<!-- CAP 07 - ARQUITECTURAS COOPERATIVAS                          -->
+<!-- CAP 07 - ARQUITECTURAS DISTRIBUIDAS COOPERATIVAS             -->
 <!-- ============================================================ -->
 
 <div class="chapter-cover">
@@ -10155,20 +10136,19 @@ CAP 07
 <hr class="chapter-rule">
 
 <h1 class="chapter-title" id="cap07">
-Arquitecturas cooperativas
+Arquitecturas distribuidas cooperativas
 </h1>
 
 <div class="chapter-description">
-La comunidad de las mentes.
+A cada cual de acuerdo a sus necesidades, de cada cual de acuerdo a sus posibilidades
 </div>
 
 <div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
+<img src="images/CAP07.jpg" alt="Arquitecturas cooperativas">
 </div>
 
 <div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
+«Para escalar de una máquina a un sistema masivamente paralelo, los nodos deben cooperar dinámicamente; si cada procesador busca a ciegas sin compartir sus hallazgos alfa-beta, el poder distribuido se desperdicia» Feng-hsiung Hsu, arquitecto de Deep Blue, 1997
 </div>
 
 <div class="chapter-author">
@@ -10183,7 +10163,7 @@ Dr. Pedro E. Colla
 <!-- FIN PORTADA CAP 08 - ARQUITECTURAS COOPERATIVAS              -->
 <!-- ============================================================ -->
 
-# CAP 08 Arquitecturas cooperativas 
+# CAP 08 Arquitecturas distribuidas
 
 Las arquitecturas anteriores expresan potencias variadas para la resolución del problema
 
@@ -10275,6 +10255,9 @@ Ejemplo inicial:
 ```text
 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
 ```
+Esta posición se traduce en la siguiente disposición de piezas en el tablero:
+<img src="images/CAP08-FIG1_Tablero.jpg" style="width: 400px; height: 300px; object-fit: contain;" alt="Tablero">
+
 
 - **Piezas:** ocho filas de rango 8 a 1; mayúsculas blancas, minúsculas negras, dígitos para casillas vacías.
 - **Turno:** `w` o `b`.
@@ -10591,7 +10574,7 @@ El servicio Stockfish Online v2 no devuelve el FEN de la posición analizada. Po
 También se utilizan identificadores de generación para evitar que respuestas o callbacks tardíos afecten solicitudes posteriores.
 
 <!-- ============================================================ -->
-<!-- CAP 08 - INTELIGENCIA EN COLMENA                        -->
+<!-- CAP 09 - INTELIGENCIA EN COLMENA                        -->
 <!-- ============================================================ -->
 
 <div class="chapter-cover">
@@ -10607,7 +10590,7 @@ Inteligencia en colmena
 </h1>
 
 <div class="chapter-description">
-Descripción del problema, la solución de batallas.
+Enfoque jerarquico cooperativo de colmena, la solución de batallas.
 </div>
 
 <div class="chapter-image">
@@ -10615,8 +10598,7 @@ Descripción del problema, la solución de batallas.
 </div>
 
 <div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
+«Partes simples, conectadas adecuadamente en un enjambre, producen resultados inteligentes» Kevin Kelly, Out of Control, 1994
 </div>
 
 <div class="chapter-author">
@@ -10628,7 +10610,7 @@ Dr. Pedro E. Colla
 </div>
 
 <!-- ============================================================ -->
-<!-- FIN PORTADA CAP 08 - INTELIGENCIA EN COLMENA                   -->
+<!-- FIN PORTADA CAP 09 - INTELIGENCIA EN COLMENA                   -->
 <!-- ============================================================ -->
 # CAP 09 Inteligencia en colmena
 
@@ -10878,16 +10860,15 @@ Uso de Modelos Transformadores de Lenguaje (LLM) como motor
 </h1>
 
 <div class="chapter-description">
-Descripción del problema, la solución de batallas.
+Todo lo que se requiere es atención.
 </div>
 
 <div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
+<img src="images/CAP10.jpg" alt="Large Language Models (LLM)">
 </div>
 
 <div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
+«Solo veo una jugada por delante, pero siempre es la correcta» ("I see only one move ahead, but it is always the correct one"). José Raúl Capablanca
 </div>
 
 <div class="chapter-author">
@@ -11132,8 +11113,7 @@ FEN expandido:
 ```text
 rnbqkbnrpppppppp................................PPPPPPPPRNBQKBNR w KQkq -
 ```
-
-![Tablero de entrada](images/18-tablero.png)
+<img src="images/CAP10-FIG1_Tablero.jpg" style="width: 400px; height: 300px; object-fit: contain;" alt="Tablero">
 
 *Figura 9. El tablero contiene exactamente 64 caracteres, recorridos por filas desde a8 hasta h1. Las letras son símbolos, no números de material.*
 
@@ -12191,16 +12171,15 @@ Aumentando la realidad, mecanismo RAG
 </h1>
 
 <div class="chapter-description">
-Descripción del problema, la solución de batallas.
+Como aumentar las capacidades externamente.
 </div>
 
 <div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
+<img src="images/CAP11.jpg" alt="Mecanismo RAG">
 </div>
 
 <div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
+«Recuperar pares de jugadas candidatas y justificaciones anotadas desde una base de conocimiento vectorial a partir de la posición actual (FEN), filtrándolas según la dinámica del tablero, obliga al modelo generativo a abandonar las alucinaciones y adoptar un razonamiento estratégico alineado con la realidad de la partida»  Rationale Reranking for RAG (Chu, Wang, Zhu & Yao)
 </div>
 
 <div class="chapter-author">
@@ -12234,16 +12213,15 @@ Agentes
 </h1>
 
 <div class="chapter-description">
-Descripción del problema, la solución de batallas.
+Uso de agentes para implementar el juego de ajedrez
 </div>
 
 <div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
+<img src="images/CAP12.jpg" alt="Agentes de IA">
 </div>
 
 <div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
+«El problema no es diseñar una máquina que juegue al ajedrez perfecto, sino una que tome decisiones razonables por sí misma frente a la complejidad del tablero». Claude Shannon (1950)
 </div>
 
 <div class="chapter-author">
@@ -12260,7 +12238,7 @@ Dr. Pedro E. Colla
 # CAP 12 Agentes
 
 <!-- ============================================================ -->
-<!-- CAP 13 - Model context Protocol (MCP) AGENTES                                 -->
+<!-- CAP 13 - Model context Protocol (MCP)                        -->
 <!-- ============================================================ -->
 
 <div class="chapter-cover">
@@ -12276,16 +12254,15 @@ Model Context Protocol (MCP)
 </h1>
 
 <div class="chapter-description">
-Descripción del problema, la solución de batallas.
+Model Context Protocol (MCP) es un estándar abierto (impulsado originalmente por Anthropic) que actúa como un "puerto USB-C" universal para conectar modelos de lenguaje (LLM) con fuentes de datos, herramientas y sistemas externos.
 </div>
 
 <div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
+<img src="images/CAP13.jpg" alt="Model Context Protocol (MCP)">
 </div>
 
 <div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
+«Ningún hombre es una isla entera por sí mismo; cada hombre es una pieza del continente, una parte del todo». John Donne (1624)
 </div>
 
 <div class="chapter-author">
@@ -12297,7 +12274,7 @@ Dr. Pedro E. Colla
 </div>
 
 <!-- ============================================================ -->
-<!-- FIN PORTADA CAP 12 - AGENTES                   -->
+<!-- FIN PORTADA CAP 13 - MCP                                     -->
 <!-- ============================================================ -->
 # CAP 13 Model Context Protocol (MCP)
 
@@ -12326,22 +12303,19 @@ Los motores
 </h1>
 
 <div class="section-description">
-Fundamentos, arquitecturas y mecanismos de aprendizaje
-aplicados a la resolución de problemas complejos.
+Un motor de ajedrez es un programa informático especializado que analiza millones de posibles jugadas futuras y evalúa cada posición del tablero para encontrar el mejor movimiento óptimo.
 </div>
 
 <div class="section-image">
-<img src="images/seccion_02.png"
-     alt="Inteligencia artificial">
+<img src="images/seccion_03.png" alt="Motores de ajedrez">
 </div>
 
 <div class="section-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
+«Hay que jugar un ajedrez sólido y posicional, porque cualquier error será castigado por la máquina con mucha más severidad que por un jugador humano» Kasparov (1996)
 </div>
 
 <div class="section-author">
-— Lorem Ipsum
+— Dr. Pedro E. Colla
 </div>
 
 <hr class="section-footer">
@@ -12374,12 +12348,11 @@ El amanecer de los motores.
 </div>
 
 <div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
+<img src="images/CAP14.jpg" alt="Algoritmos genéticos">
 </div>
 
 <div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
+«Era un programa para darle vida al KIM-1; algo para mostrarles a amigos y familiares que no era solo un juguete ni un montón inútil de cables y luces LED parpadeantes, sino una computadora poderosa capaz de jugar al ajedrez», Peter R. Jennings (1976) 
 </div>
 
 <div class="chapter-author">
@@ -12391,7 +12364,7 @@ Dr. Pedro E. Colla
 </div>
 
 <!-- ============================================================ -->
-<!-- FIN PORTADA CAP 01 - INTRODUCCION                   -->
+<!-- FIN PORTADA CAP 14 - INTRODUCCION                   -->
 <!-- ============================================================ -->
 # CAP 14 Microcess (1979)
 
@@ -12858,12 +12831,11 @@ Descripción del problema, la solución de batallas.
 </div>
 
 <div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
+<img src="images/CAP15.jpg" alt="Algoritmos genéticos">
 </div>
 
 <div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
+«El ajedrez fue nuestra puerta de entrada a la informática doméstica» Kathe Spracklen, cocreadora de Sargon (1978)
 </div>
 
 <div class="chapter-author">
@@ -13692,12 +13664,11 @@ Descripción del problema, la solución de batallas.
 </div>
 
 <div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
+<img src="images/CAP16.jpg" alt="Algoritmos genéticos">
 </div>
 
 <div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
+«Estaba construida con componentes comerciales estándar y su único uso militar posible sería arrojarla desde un avión; así tal vez podrías matar a alguien», bromeó Ken Thompson (cocreador de UNIX y diseñador de Belle junto a Joe Condon en Bell Labs) en 1982, cuando la aduana estadounidense confiscó la máquina por considerarla tecnología de exportación restringida
 </div>
 
 <div class="chapter-author">
@@ -13812,16 +13783,15 @@ Monte Carlo Tree Search (MCTS)
 </h1>
 
 <div class="chapter-description">
-Descripción del problema, la solución de batallas.
+La evaluación Monte Carlo consiste en estimar una posición promediando el resultado de varias continuaciones aleatorias, y puede servir como función de evaluación en las hojas de un árbol min-max
 </div>
 
 <div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
+<img src="images/CAP17.jpg" alt="AlphaZero (MCTS)">
 </div>
 
 <div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
+«Incluso si me convierto en el número uno, ya no estoy en la cima. Existe una entidad que no puede ser derrotada» Lee Sedol al anunciar su retiro profesional del Go (noviembre de 2019)
 </div>
 
 <div class="chapter-author">
@@ -15645,16 +15615,15 @@ Stockfish, "the beast"
 </h1>
 
 <div class="chapter-description">
-Descripción del problema, la solución de batallas.
+Motor stockfish, descripción, funcionamiento, avances.
 </div>
 
 <div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
+<img src="images/CAP18.jpg" alt="Stockfish">
 </div>
 
 <div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
+«No tengo ninguna oportunidad contra el motor de mi teléfono» Magnus Carlsen en una entrevista con JRE.
 </div>
 
 <div class="chapter-author">
@@ -17104,16 +17073,15 @@ Leela Chess Zero (LC0)
 </h1>
 
 <div class="chapter-description">
-Descripción del problema, la solución de batallas.
+Leela Chess Zero: un esfuerzo distribuido y de código abierto para reproducir el AlphaZero de DeepMind.
 </div>
 
 <div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
+<img src="images/CAP19.jpg" alt="Leela Chess Zero (LC0)">
 </div>
 
 <div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
+«Aprendió ajedrez únicamente jugando contra sí misma sin sesgos humanos, desarrollando una comprensión profunda de la estrategia a largo plazo y las estructuras de peones» manifiesto del proyecto Lc0
 </div>
 
 <div class="chapter-author">
@@ -17125,7 +17093,7 @@ Dr. Pedro E. Colla
 </div>
 
 <!-- ============================================================ -->
-<!-- FIN PORTADA CAP 18 - LEELA CHESS ZERO (LC0)                 -->
+<!-- FIN PORTADA CAP 19 - LEELA CHESS ZERO (LC0)                 -->
 <!-- ============================================================ -->
 # CAP 19 Leela Chess Zero (LC0)
 
@@ -17673,7 +17641,7 @@ CAP 20
 <hr class="chapter-rule">
 
 <h1 class="chapter-title" id="cap20">
-Arquitectura Akkad
+Arquitectura Akkad, plataforma de experimentación
 </h1>
 
 <div class="chapter-description">
@@ -17681,12 +17649,11 @@ Descripción del problema, la solución de batallas.
 </div>
 
 <div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
+<img src="images/sargon-nnue.png" alt="Akkad">
 </div>
 
 <div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
+«Lo que llamamos azar es nuestra ignorancia de la compleja maquinaria de la causalidad» Jorge Luis Bordge
 </div>
 
 <div class="chapter-author">
@@ -17698,7 +17665,7 @@ Dr. Pedro E. Colla
 </div>
 
 <!-- ============================================================ -->
-<!-- FIN PORTADA CAP 19 - Arquitectura Akkad                   -->
+<!-- FIN PORTADA CAP 20 - Arquitectura Akkad                   -->
 <!-- ============================================================ -->
 # CAP 20 Arquitectura Akkad
 

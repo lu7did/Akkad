@@ -8,7 +8,11 @@
         "evaluator": "MCTSE",
         "network": "../../../picoAlpha/assets/checkpoints/best_int8.pt"
       },
-      "arguments": {"sims": 200, "depth": 12, "cpuct": 1.4},
+      "arguments": {
+        "sims": 200,
+        "depth": 12,
+        "cpuct": 1.4
+      },
       "tmax": 15000,
       "timeout": 30000,
       "ELO": 900
@@ -33,15 +37,15 @@
       "type": "nurse",
       "player": "sargon-plus",
       "evaluator": {
-         "evaluator": "bullet",
-         "network": "C:/Users/pedro/github/Bobby/Akkad/picoBit/assets/raw.bin"
+        "evaluator": "bullet",
+        "network": "C:/Users/pedro/github/Bobby/Akkad/picoBit/assets/raw.bin"
       },
       "Depth": 2,
       "QDepth": 2,
       "tmax": 15000,
       "timeout": 30000,
       "ELO": 1000
-},
+    },
     "bitty": {
       "type": "nurse",
       "player": "sargon-plus",
@@ -49,463 +53,653 @@
         "evaluator": "bnn",
         "network": "C:/Users/pedro/github/Bobby/Akkad/picoBit/assets/bnn-bullet-001.bnn"
       },
-   "Depth": 2,
-   "QDepth": 2,
-   "tmax": 15000,
-   "timeout": 30000,
-   "ELO": 1000
-   },
+      "Depth": 2,
+      "QDepth": 2,
+      "tmax": 15000,
+      "timeout": 30000,
+      "ELO": 1000
+    },
     "dalma": {
       "type": "uci",
-      "evaluator" : "null",
+      "evaluator": "null",
       "player": {
-         "windows": "C:/Users/pedro/github/bobby/akkad/picoAlpha/X86/build/picoAlpha.exe",
-         "debian": "",
-         "macOS": ""
+        "windows": "C:/Users/pedro/github/bobby/akkad/picoAlpha/X86/build/picoAlpha.exe",
+        "debian": "",
+        "macOS": ""
       },
       "args": {
         "windows": [
-           "--network", "C:/Users/pedro/github/bobby/akkad/picoAlpha/assets/dalia_20261115B_int8.bin",
-           "--depth", "12",
-           "--timeout", "15000",
-           "--sim", "8000"
+          "--network",
+          "C:/Users/pedro/github/bobby/akkad/picoAlpha/assets/dalia_20261115B_int8.bin",
+          "--depth",
+          "12",
+          "--timeout",
+          "15000",
+          "--sim",
+          "8000"
         ],
-         "debian": [
-           "--network", "{network}",
-           "--depth", "12",
-           "--timeout", "15000",
-           "--sim", "1200",
-           "--cpuct", "1.5"
-         ],
-         "macOS": [
-           "--network", "{network}",
-           "--depth", "12",
-           "--timeout", "15000",
-           "--sim", "1200",
-           "--cpuct", "1.5"
-         ]
+        "debian": [
+          "--network",
+          "{network}",
+          "--depth",
+          "12",
+          "--timeout",
+          "15000",
+          "--sim",
+          "1200",
+          "--cpuct",
+          "1.5"
+        ],
+        "macOS": [
+          "--network",
+          "{network}",
+          "--depth",
+          "12",
+          "--timeout",
+          "15000",
+          "--sim",
+          "1200",
+          "--cpuct",
+          "1.5"
+        ]
       },
-     "uci_options": {
-         "UCI_LimitStrength": true,
-         "UCI_Elo": 1800,
-         "Threads": 1,
-         "Hash": 64
-     },
-     "tmax": 10000,
-     "timeout": 60000,
-     "ELO": 400
-  },
+      "uci_options": {
+        "UCI_LimitStrength": true,
+        "UCI_Elo": 1800,
+        "Threads": 1,
+        "Hash": 64
+      },
+      "tmax": 10000,
+      "timeout": 60000,
+      "ELO": 400
+    },
     "emma": {
       "type": "uci",
-      "evaluator" : "null",
+      "evaluator": "null",
       "player": {
-         "windows": "C:/Users/pedro/github/bobby/akkad/AlphaZero/X86/build/AlphaZero.exe",
-         "debian": "/home/pi/chess/akkad/AlphaZero/debian/build/AlphaZero",
-         "macOS": "/Users/pedrocolla/akkad/AlphaZero/macOS/build/AlphaZero"
+        "windows": "C:/Users/pedro/github/bobby/akkad/AlphaZero/X86/build/AlphaZero.exe",
+        "debian": "/home/pi/chess/akkad/AlphaZero/debian/build/AlphaZero",
+        "macOS": "/Users/pedrocolla/akkad/AlphaZero/macOS/build/AlphaZero"
       },
       "args": {
-         "windows": [
-           "--weights", "C:/Users/pedro/github/bobby/akkad/AlphaZero/assets/t1-256x10-distilled-swa-2432500.pb.gz",
-           "--backend", "onnx-dml",
-           "--backend-options", "gpu=0",
-           "--simulations", "1200",
-           "--cpuct", "1.5"
-         ],
-         "debian": [
-           "--weights", "{network}",
-           "--backend", "eigen",
-           "--backend-options", "",
-           "--simulations", "1200",
-           "--cpuct", "1.5"
-         ],
-         "macOS": [
-           "--weights", "{network}",
-           "--backend", "eigen",
-           "--backend-options", "",
-           "--simulations", "1200",
-           "--cpuct", "1.5"
-         ]
-     },
-     "uci_options": {
-         "UCI_LimitStrength": true,
-         "UCI_Elo": 1800,
-         "Threads": 1,
-         "Hash": 64
-     },
-     "tmax": 10000,
-     "timeout": 60000,
-     "ELO": 400
-  },
-  "genus_classic": {
-    "type": "nurse",
-    "player": "sargon",
-    "evaluator": "classic",
-    "Depth": 3,
-    "QDepth": 2,
-    "tmax": 15000,
-    "timeout": 30000,
-    "ELO": 1000
-  },
-
-  "luminex": {
-    "type": "nurse",
-    "player": "sargon-plus",
-    "evaluator": {
-      "evaluator": "luminex",
-      "network": "../assets/luminex/luminex-nnue-32.bin"
-    },
-    "Depth": 4,
-    "QDepth": 4,
-    "tmax": 15000,
-    "timeout": 30000,
-    "ELO": 1000
-  },
-  "chimera": {
-    "type": "uci",
-    "evaluator": "null",
-    "player": {
-        "windows": "C:/Users/pedro/ufasta/Scripts/python.exe"
-    },
-    "script": "C:/Users/pedro/github/Bobby/akkad/nanoGPT/src/player.py",
-    "args": [
-        "--engine", "C:/Users/pedro/github/Bobby/stockfish/stockfish.exe",
-        "--assets" ,  "C:/Users/pedro/github/bobby/akkad/nanoGPT/assets/chimera",    
-        "--device", "xpu",
-        "--depth", "10",
-        "--k", "10",
-        "--audit",
-        "--timeout", "15000"
-    ],
-    "tmax": 15000,
-    "timeout": 60000
-  },
-  "kraken": {
-    "type": "uci",
-    "evaluator": "null",
-    "player": {
-        "windows": "C:/Users/pedro/ufasta/Scripts/python.exe"
-    },
-    "script": "C:/Users/pedro/github/Bobby/akkad/nanoGPT/src/player.py",
-    "args": [
-        "--assets" ,  "C:/Users/pedro/github/bobby/akkad/nanoGPT/assets/kraken/preview/epoch-001-6f624118a8b2",    
-        "--engine", "C:/Users/pedro/github/Bobby/stockfish/stockfish.exe",
-        "--device", "xpu",
-        "--depth", "10",
-        "--k", "10",
-        "--audit",
-        "--timeout", "15000"
-    ],
-    "tmax": 15000,
-    "timeout": 60000
-  },
-  "kraken4": {
-    "type": "uci",
-    "evaluator": "null",
-    "player": {
-        "windows": "C:/Users/pedro/ufasta/Scripts/python.exe"
-    },
-    "script": "C:/Users/pedro/github/Bobby/akkad/nanoGPT/src/player.py",
-    "args": [
-        "--assets", "C:/Users/pedro/github/Bobby/Akkad/nanoGPT/assets/kraken/preview/epoch-004-577852762e4c",
-        "--engine", "C:/Users/pedro/github/Bobby/stockfish/stockfish.exe",
-        "--device", "xpu",
-        "--depth", "10",
-        "--k", "10",
-        "--audit",
-        "--timeout", "15000"
-    ],
-    "tmax": 15000,
-    "timeout": 60000
-  },
-  "kraken5": {
-    "type": "uci",
-    "evaluator": "null",
-    "player": {
-        "windows": "C:/Users/pedro/ufasta/Scripts/python.exe"
-    },
-    "script": "C:/Users/pedro/github/Bobby/akkad/nanoGPT/src/player.py",
-    "args": [
-        "--assets", "C:/Users/pedro/github/Bobby/Akkad/nanoGPT/assets/kraken/preview/epoch-005-00ad67a560db", 
-        "--engine", "C:/Users/pedro/github/Bobby/stockfish/stockfish.exe",
-        "--device", "xpu",
-        "--depth", "10",
-        "--k", "10",
-        "--audit",
-        "--timeout", "15000"
-    ],
-    "tmax": 15000,
-    "timeout": 60000
-  },
-  "kraken6": {
-    "type": "uci",
-    "evaluator": "null",
-    "player": {
-        "windows": "C:/Users/pedro/ufasta/Scripts/python.exe"
-    },
-    "script": "C:/Users/pedro/github/Bobby/akkad/nanoGPT/src/player.py",
-    "args": [
-        "--assets", "C:/Users/pedro/github/Bobby/Akkad/nanoGPT/assets/kraken/preview/epoch-006-9ae5a9dd699c",
-        "--engine", "C:/Users/pedro/github/Bobby/stockfish/stockfish.exe",
-        "--device", "xpu",
-        "--depth", "10",
-        "--k", "10",
-        "--audit",
-        "--timeout", "15000"
-    ],
-    "tmax": 15000,
-    "timeout": 60000
-  },
-  "kraken7": {
-    "type": "uci",
-    "evaluator": "null",
-    "player": {
-        "windows": "C:/Users/pedro/ufasta/Scripts/python.exe"
-    },
-    "script": "C:/Users/pedro/github/Bobby/akkad/nanoGPT/src/player.py",
-    "args": [
-        "--assets", "C:/Users/pedro/github/Bobby/Akkad/nanoGPT/assets/kraken/preview/epoch-007-7186a2d3b0a1",
-        "--engine", "C:/Users/pedro/github/Bobby/stockfish/stockfish.exe",
-        "--device", "xpu",
-        "--depth", "10",
-        "--k", "10",
-        "--audit",
-        "--timeout", "15000"
-    ],
-    "tmax": 15000,
-    "timeout": 60000
-  },
-  "polly": {
-    "type": "nurse",
-    "player": "sargon-plus",
-    "evaluator": {
-      "evaluator": "genus-pst",
-      "network": "C:/Users/pedro/github/Bobby/Akkad/picoGen/assets/binpack-grumpy-pgpe-fp32-001/pst/best.json"
-    },
-    "Depth": 2,
-    "QDepth": 2,
-    "tmax": 15000,
-    "timeout": 30000,
-    "ELO": 1000
-  },
-  "dolly": {
-    "type": "nurse",
-    "player": "sargon-plus",
-    "evaluator": {
-      "evaluator": "genus-nnue",
-      "network": "C:/Users/pedro/github/Bobby/Akkad/picoGen/assets/binpack-grumpy-pgpe-fp32-001/nnue/best.npy"
-  },
-    "Depth": 2,
-    "QDepth": 2,
-    "tmax": 15000,
-    "timeout": 30000,
-    "ELO": 1000
-  },
-
-  "dalia": {
-    "type": "nurse",
-    "player": "mctsp",
-    "evaluator": {
-       "evaluator": "mctse",
-       "network": "C:/Users/pedro/github/Bobby/Akkad/picoAlpha/assets/best_int8.bin"
-    },
-    "arguments": {
-       "sims": 10000,
-       "depth": 20,
-       "cpuct": 1.5
-    },
-    "Depth": 20,
-    "tmax": 15000,
-    "timeout": 30000,
-    "ELO": 1000
-   },
-  "amelie": {
-      "type": "uci",
-      "evaluator" : "null",
-      "player": {
-         "windows": "C:/Users/pedro/github/bobby/akkad/AlphaZero/X86/build/AlphaZero.exe",
-         "debian": "/home/pi/chess/akkad/AlphaZero/debian/build/AlphaZero",
-         "macOS": "/Users/pedrocolla/akkad/AlphaZero/macOS/build/AlphaZero"
+        "windows": [
+          "--weights",
+          "C:/Users/pedro/github/bobby/akkad/AlphaZero/assets/t1-256x10-distilled-swa-2432500.pb.gz",
+          "--backend",
+          "onnx-dml",
+          "--backend-options",
+          "gpu=0",
+          "--simulations",
+          "1200",
+          "--cpuct",
+          "1.5"
+        ],
+        "debian": [
+          "--weights",
+          "{network}",
+          "--backend",
+          "eigen",
+          "--backend-options",
+          "",
+          "--simulations",
+          "1200",
+          "--cpuct",
+          "1.5"
+        ],
+        "macOS": [
+          "--weights",
+          "{network}",
+          "--backend",
+          "eigen",
+          "--backend-options",
+          "",
+          "--simulations",
+          "1200",
+          "--cpuct",
+          "1.5"
+        ]
       },
-      "args": {
-         "windows": [
-           "--weights", "C:/Users/pedro/github/bobby/akkad/AlphaZero/assets/t1-256x10-distilled-swa-2432500.pb.gz",
-           "--backend", "onnx-dml",
-           "--backend-options", "gpu=0",
-           "--simulations", "1200",
-           "--cpuct", "1.5"
-         ],
-         "debian": [
-           "--weights", "/home/pi/chess/akkad/AlphaZero/assets/t1-256x10-distilled-swa-2432500.pb.gz",
-           "--backend", "eigen",
-           "--backend-options", "",
-           "--simulations", "1200",
-           "--cpuct", "1.5"
-         ],
-         "macOS": [
-           "--weights", "/Users/pedrocolla/akkad/AlphaZero/assets/t1-256x10-distilled-swa-2432500.pb.gz",
-           "--backend", "eigen",
-           "--backend-options", "",
-           "--simulations", "1200",
-           "--cpuct", "1.5"
-         ]
-         },
-     "tmax": 15000,
-     "timeout": 60000,
-     "ELO": 1000
-    },
-  "penelope": {
-      "type": "uci",
-      "evaluator" : "null",
-      "player": {
-         "windows": "C:/Users/pedro/github/bobby/akkad/picoKeras/X86/build/Release/picoKeras.exe",
-         "debian": "/home/pi/chess/akkad/AlphaZero/debian/build/picoKeras",
-         "macOS": "/Users/pedrocolla/akkad/AlphaZero/macOS/build/picoKeras"
+      "uci_options": {
+        "UCI_LimitStrength": true,
+        "UCI_Elo": 1800,
+        "Threads": 1,
+        "Hash": 64
       },
-      "args": {
-         "windows": [
-           "--weights", "C:/Users/pedro/github/bobby/akkad/picoKeras/assets/medium.tf",
-           "--cores", "4",
-           "--depth", "6",
-           "--tmax", "15000"
-         ],
-         "debian": [
-           "--weights", "/home/pi/chess/akkad/picoKeras/assets/medium.tf",
-           "--cores", "4",
-           "--depth", "4",
-           "--tmax", "15000"
-         ],
-         "macOS": [
-           "--weights", "/Users/pedrocolla/akkad/picoKeras/assets/medium.tf",
-           "--cores", "4",
-           "--depth", "4",
-           "--tmax", "15000"
-         ]
-         },
-
+      "tmax": 10000,
+      "timeout": 60000,
+      "ELO": 400
+    },
+    "genus_classic": {
+      "type": "nurse",
+      "player": "sargon",
+      "evaluator": "classic",
+      "Depth": 3,
+      "QDepth": 2,
+      "tmax": 15000,
+      "timeout": 30000,
       "ELO": 1000
     },
-  "pico": {
-      "type": "uci",
-      "evaluator" : "null",
-      "player": {
-         "windows": "C:/Users/pedro/github/bobby/akkad/picoSargon/x86/build/picoSargon.exe",
-         "debian": "/home/pi/chess/akkad/picoSargon/debian/build/picoSargon",
-         "macOS": "/home/pi/chess/akkad/picoSargon/macOS/build/picoSargon"
+    "luminex": {
+      "type": "nurse",
+      "player": "sargon-plus",
+      "evaluator": {
+        "evaluator": "luminex",
+        "network": "../assets/luminex/luminex-nnue-32.bin"
       },
-      "args": {
-         "windows": [
-           "--weights", "C:/Users/pedro/github/bobby/akkad/picoSargon/assets/grumpy.bin"
-         ],
-         "debian": [
-           "--weights","/home/pi/chess/akkad/picoSargon/debian/assets/grumpy.bin"
-         ],
-         "macOS": [
-           "--weights", "/home/pi/chess/akkad/picoSargon/debian/assets/grumpy.bin"
-         ]
-         },
-         "Depth": 4,
-         "QDepth": 4,
-         "tmax": 15000,
-         "timeout": 30000,
-         "uci_options": {
-             "Depth": 4,
-             "QDepth": 4
-        },   
+      "Depth": 4,
+      "QDepth": 4,
+      "tmax": 15000,
+      "timeout": 30000,
       "ELO": 1000
     },
-  "bashful": {
+    "chimera": {
       "type": "uci",
-      "evaluator" : "null",
+      "evaluator": "null",
       "player": {
-         "windows": "C:/Users/pedro/github/bobby/akkad/picoSargon/x86/build/picoSargon.exe",
-         "debian": "/home/pi/chess/akkad/picoSargon/debian/build/picoSargon",
-         "macOS": "/home/pi/chess/akkad/picoSargon/macOS/build/picoSargon"
+        "windows": "C:/Users/pedro/ufasta/Scripts/python.exe"
+      },
+      "script": "C:/Users/pedro/github/Bobby/akkad/nanoGPT/src/player.py",
+      "args": [
+        "--engine",
+        "C:/Users/pedro/github/Bobby/stockfish/stockfish.exe",
+        "--assets",
+        "C:/Users/pedro/github/bobby/akkad/nanoGPT/assets/chimera",
+        "--device",
+        "xpu",
+        "--depth",
+        "10",
+        "--k",
+        "10",
+        "--audit",
+        "--timeout",
+        "15000"
+      ],
+      "tmax": 15000,
+      "timeout": 60000
+    },
+    "kraken": {
+      "type": "uci",
+      "evaluator": "null",
+      "player": {
+        "windows": "C:/Users/pedro/ufasta/Scripts/python.exe"
+      },
+      "script": "C:/Users/pedro/github/Bobby/akkad/nanoGPT/src/player.py",
+      "args": [
+        "--assets",
+        "C:/Users/pedro/github/bobby/akkad/nanoGPT/assets/kraken/preview/epoch-001-6f624118a8b2",
+        "--engine",
+        "C:/Users/pedro/github/Bobby/stockfish/stockfish.exe",
+        "--device",
+        "xpu",
+        "--depth",
+        "10",
+        "--k",
+        "10",
+        "--audit",
+        "--timeout",
+        "15000"
+      ],
+      "tmax": 15000,
+      "timeout": 60000
+    },
+    "kraken4": {
+      "type": "uci",
+      "evaluator": "null",
+      "player": {
+        "windows": "C:/Users/pedro/ufasta/Scripts/python.exe"
+      },
+      "script": "C:/Users/pedro/github/Bobby/akkad/nanoGPT/src/player.py",
+      "args": [
+        "--assets",
+        "C:/Users/pedro/github/Bobby/Akkad/nanoGPT/assets/kraken/preview/epoch-004-577852762e4c",
+        "--engine",
+        "C:/Users/pedro/github/Bobby/stockfish/stockfish.exe",
+        "--device",
+        "xpu",
+        "--depth",
+        "10",
+        "--k",
+        "10",
+        "--audit",
+        "--timeout",
+        "15000"
+      ],
+      "tmax": 15000,
+      "timeout": 60000
+    },
+    "kraken5": {
+      "type": "uci",
+      "evaluator": "null",
+      "player": {
+        "windows": "C:/Users/pedro/ufasta/Scripts/python.exe"
+      },
+      "script": "C:/Users/pedro/github/Bobby/akkad/nanoGPT/src/player.py",
+      "args": [
+        "--assets",
+        "C:/Users/pedro/github/Bobby/Akkad/nanoGPT/assets/kraken/preview/epoch-005-00ad67a560db",
+        "--engine",
+        "C:/Users/pedro/github/Bobby/stockfish/stockfish.exe",
+        "--device",
+        "xpu",
+        "--depth",
+        "10",
+        "--k",
+        "10",
+        "--audit",
+        "--timeout",
+        "15000"
+      ],
+      "tmax": 15000,
+      "timeout": 60000
+    },
+    "kraken6": {
+      "type": "uci",
+      "evaluator": "null",
+      "player": {
+        "windows": "C:/Users/pedro/ufasta/Scripts/python.exe"
+      },
+      "script": "C:/Users/pedro/github/Bobby/akkad/nanoGPT/src/player.py",
+      "args": [
+        "--assets",
+        "C:/Users/pedro/github/Bobby/Akkad/nanoGPT/assets/kraken/preview/epoch-006-9ae5a9dd699c",
+        "--engine",
+        "C:/Users/pedro/github/Bobby/stockfish/stockfish.exe",
+        "--device",
+        "xpu",
+        "--depth",
+        "10",
+        "--k",
+        "10",
+        "--audit",
+        "--timeout",
+        "15000"
+      ],
+      "tmax": 15000,
+      "timeout": 60000
+    },
+    "kraken7": {
+      "type": "uci",
+      "evaluator": "null",
+      "player": {
+        "windows": "C:/Users/pedro/ufasta/Scripts/python.exe"
+      },
+      "script": "C:/Users/pedro/github/Bobby/akkad/nanoGPT/src/player.py",
+      "args": [
+        "--assets",
+        "C:/Users/pedro/github/Bobby/Akkad/nanoGPT/assets/kraken/preview/epoch-007-7186a2d3b0a1",
+        "--engine",
+        "C:/Users/pedro/github/Bobby/stockfish/stockfish.exe",
+        "--device",
+        "xpu",
+        "--depth",
+        "10",
+        "--k",
+        "10",
+        "--audit",
+        "--timeout",
+        "15000"
+      ],
+      "tmax": 15000,
+      "timeout": 60000
+    },
+    "kraken8": {
+      "type": "uci",
+      "evaluator": "null",
+      "player": {
+        "windows": "C:/Users/pedro/ufasta/Scripts/python.exe"
+      },
+      "script": "C:/Users/pedro/github/Bobby/akkad/nanoGPT/src/player.py",
+      "args": [
+        "--assets",
+        "C:/Users/pedro/github/Bobby/Akkad/nanoGPT/assets/kraken/preview/epoch-008-1fa5ba7a880b",
+        "--engine",
+        "C:/Users/pedro/github/Bobby/stockfish/stockfish.exe",
+        "--device",
+        "xpu",
+        "--depth",
+        "10",
+        "--k",
+        "10",
+        "--audit",
+        "--timeout",
+        "15000"
+      ],
+      "tmax": 15000,
+      "timeout": 60000
+    },
+    "kraken9": {
+      "type": "uci",
+      "evaluator": "null",
+      "player": {
+        "windows": "C:/Users/pedro/ufasta/Scripts/python.exe"
+      },
+      "script": "C:/Users/pedro/github/Bobby/akkad/nanoGPT/src/player.py",
+      "args": [
+        "--assets",
+        "C:/Users/pedro/github/Bobby/Akkad/nanoGPT/assets/kraken/preview/epoch-009-5b148dd3727d",
+        "--engine",
+        "C:/Users/pedro/github/Bobby/stockfish/stockfish.exe",
+        "--device",
+        "xpu",
+        "--depth",
+        "10",
+        "--k",
+        "10",
+        "--audit",
+        "--timeout",
+        "15000"
+      ],
+      "tmax": 15000,
+      "timeout": 60000
+    },
+    "kraken10": {
+      "type": "uci",
+      "evaluator": "null",
+      "player": {
+        "windows": "C:/Users/pedro/ufasta/Scripts/python.exe"
+      },
+      "script": "C:/Users/pedro/github/Bobby/akkad/nanoGPT/src/player.py",
+      "args": [
+        "--assets",
+        "C:/Users/pedro/github/Bobby/Akkad/nanoGPT/assets/kraken/preview/epoch-010-a964c1ee2174",
+        "--engine",
+        "C:/Users/pedro/github/Bobby/stockfish/stockfish.exe",
+        "--device",
+        "xpu",
+        "--depth",
+        "10",
+        "--k",
+        "10",
+        "--audit",
+        "--timeout",
+        "15000"
+      ],
+      "tmax": 15000,
+      "timeout": 60000
+    },
+    "polly": {
+      "type": "nurse",
+      "player": "sargon-plus",
+      "evaluator": {
+        "evaluator": "genus-pst",
+        "network": "C:/Users/pedro/github/Bobby/Akkad/picoGen/assets/binpack-grumpy-pgpe-fp32-001/pst/best.json"
+      },
+      "Depth": 2,
+      "QDepth": 2,
+      "tmax": 15000,
+      "timeout": 30000,
+      "ELO": 1000
+    },
+    "dolly": {
+      "type": "nurse",
+      "player": "sargon-plus",
+      "evaluator": {
+        "evaluator": "genus-nnue",
+        "network": "C:/Users/pedro/github/Bobby/Akkad/picoGen/assets/binpack-grumpy-pgpe-fp32-001/nnue/best.npy"
+      },
+      "Depth": 2,
+      "QDepth": 2,
+      "tmax": 15000,
+      "timeout": 30000,
+      "ELO": 1000
+    },
+    "dalia": {
+      "type": "nurse",
+      "player": "mctsp",
+      "evaluator": {
+        "evaluator": "mctse",
+        "network": "C:/Users/pedro/github/Bobby/Akkad/picoAlpha/assets/best_int8.bin"
+      },
+      "arguments": {
+        "sims": 10000,
+        "depth": 20,
+        "cpuct": 1.5
+      },
+      "Depth": 20,
+      "tmax": 15000,
+      "timeout": 30000,
+      "ELO": 1000
+    },
+    "amelie": {
+      "type": "uci",
+      "evaluator": "null",
+      "player": {
+        "windows": "C:/Users/pedro/github/bobby/akkad/AlphaZero/X86/build/AlphaZero.exe",
+        "debian": "/home/pi/chess/akkad/AlphaZero/debian/build/AlphaZero",
+        "macOS": "/Users/pedrocolla/akkad/AlphaZero/macOS/build/AlphaZero"
       },
       "args": {
-         "windows": [
-           "--weights", "C:/Users/pedro/github/bobby/akkad/picoSargon/assets/bashful.bin",
-           "--depth"   ,  "4",
-           "--qdepth"  ,  "4",
-           "--timeout" , "15000"
-         ],
-         "debian": [
-           "--weights","/home/pi/chess/akkad/picoSargon/debian/assets/dopey.bin",
-           "--depth"   ,  "4",
-           "--qdepth"  ,  "4",
-           "--timeout" , "15000"
-         ],
-         "macOS": [
-           "--weights", "/home/pi/chess/akkad/picoSargon/debian/assets/dopey.bin",
-           "--depth"   ,  "4",
-           "--qdepth"  ,  "4",
-           "--timeout" , "15000"
-         ]
-         },
-         "Depth": 4,
-         "QDepth": 4,
-         "tmax": 15000,
-         "timeout": 30000,
-         "uci_options": {
-             "Depth": 4,
-             "QDepth": 4
-        },   
-        "ELO": 1000
+        "windows": [
+          "--weights",
+          "C:/Users/pedro/github/bobby/akkad/AlphaZero/assets/t1-256x10-distilled-swa-2432500.pb.gz",
+          "--backend",
+          "onnx-dml",
+          "--backend-options",
+          "gpu=0",
+          "--simulations",
+          "1200",
+          "--cpuct",
+          "1.5"
+        ],
+        "debian": [
+          "--weights",
+          "/home/pi/chess/akkad/AlphaZero/assets/t1-256x10-distilled-swa-2432500.pb.gz",
+          "--backend",
+          "eigen",
+          "--backend-options",
+          "",
+          "--simulations",
+          "1200",
+          "--cpuct",
+          "1.5"
+        ],
+        "macOS": [
+          "--weights",
+          "/Users/pedrocolla/akkad/AlphaZero/assets/t1-256x10-distilled-swa-2432500.pb.gz",
+          "--backend",
+          "eigen",
+          "--backend-options",
+          "",
+          "--simulations",
+          "1200",
+          "--cpuct",
+          "1.5"
+        ]
+      },
+      "tmax": 15000,
+      "timeout": 60000,
+      "ELO": 1000
     },
-  "sneezy": {
+    "penelope": {
       "type": "uci",
-      "evaluator" : "null",
+      "evaluator": "null",
       "player": {
-         "windows": "C:/Users/pedro/github/bobby/akkad/picoSargon/x86/build/picoSargon.exe",
-         "debian": "/home/pi/chess/akkad/picoSargon/debian/build/picoSargon",
-         "macOS": "/home/pi/chess/akkad/picoSargon/macOS/build/picoSargon"
+        "windows": "C:/Users/pedro/github/bobby/akkad/picoKeras/X86/build/Release/picoKeras.exe",
+        "debian": "/home/pi/chess/akkad/AlphaZero/debian/build/picoKeras",
+        "macOS": "/Users/pedrocolla/akkad/AlphaZero/macOS/build/picoKeras"
       },
       "args": {
-         "windows": [
-           "--weights", "C:/Users/pedro/github/bobby/akkad/picoSargon/assets/sneezy.bin",
-           "--depth"   ,  "4",
-           "--qdepth"  ,  "4",
-           "--timeout" , "15000"
-         ],
-         "debian": [
-           "--weights","/home/pi/chess/akkad/picoSargon/debian/assets/sneezy.bin",
-           "--depth"   ,  "4",
-           "--qdepth"  ,  "4",
-           "--timeout" , "15000"
-         ],
-         "macOS": [
-           "--weights", "/home/pi/chess/akkad/picoSargon/debian/assets/sneezy.bin",
-           "--depth"   ,  "4",
-           "--qdepth"  ,  "4",
-           "--timeout" , "15000"
-         ]
-         },
-         "Depth": 4,
-         "QDepth": 4,
-         "tmax": 15000,
-         "timeout": 30000,
-         "uci_options": {
-             "Depth": 4,
-             "QDepth": 4
-        },   
-        "ELO": 1000
+        "windows": [
+          "--weights",
+          "C:/Users/pedro/github/bobby/akkad/picoKeras/assets/medium.tf",
+          "--cores",
+          "4",
+          "--depth",
+          "6",
+          "--tmax",
+          "15000"
+        ],
+        "debian": [
+          "--weights",
+          "/home/pi/chess/akkad/picoKeras/assets/medium.tf",
+          "--cores",
+          "4",
+          "--depth",
+          "4",
+          "--tmax",
+          "15000"
+        ],
+        "macOS": [
+          "--weights",
+          "/Users/pedrocolla/akkad/picoKeras/assets/medium.tf",
+          "--cores",
+          "4",
+          "--depth",
+          "4",
+          "--tmax",
+          "15000"
+        ]
+      },
+      "ELO": 1000
     },
- "mombee": {
-      "type" : "external",
+    "pico": {
+      "type": "uci",
+      "evaluator": "null",
+      "player": {
+        "windows": "C:/Users/pedro/github/bobby/akkad/picoSargon/x86/build/picoSargon.exe",
+        "debian": "/home/pi/chess/akkad/picoSargon/debian/build/picoSargon",
+        "macOS": "/home/pi/chess/akkad/picoSargon/macOS/build/picoSargon"
+      },
+      "args": {
+        "windows": [
+          "--weights",
+          "C:/Users/pedro/github/bobby/akkad/picoSargon/assets/grumpy.bin"
+        ],
+        "debian": [
+          "--weights",
+          "/home/pi/chess/akkad/picoSargon/debian/assets/grumpy.bin"
+        ],
+        "macOS": [
+          "--weights",
+          "/home/pi/chess/akkad/picoSargon/debian/assets/grumpy.bin"
+        ]
+      },
+      "Depth": 4,
+      "QDepth": 4,
+      "tmax": 15000,
+      "timeout": 30000,
+      "uci_options": {
+        "Depth": 4,
+        "QDepth": 4
+      },
+      "ELO": 1000
+    },
+    "bashful": {
+      "type": "uci",
+      "evaluator": "null",
+      "player": {
+        "windows": "C:/Users/pedro/github/bobby/akkad/picoSargon/x86/build/picoSargon.exe",
+        "debian": "/home/pi/chess/akkad/picoSargon/debian/build/picoSargon",
+        "macOS": "/home/pi/chess/akkad/picoSargon/macOS/build/picoSargon"
+      },
+      "args": {
+        "windows": [
+          "--weights",
+          "C:/Users/pedro/github/bobby/akkad/picoSargon/assets/bashful.bin",
+          "--depth",
+          "4",
+          "--qdepth",
+          "4",
+          "--timeout",
+          "15000"
+        ],
+        "debian": [
+          "--weights",
+          "/home/pi/chess/akkad/picoSargon/debian/assets/dopey.bin",
+          "--depth",
+          "4",
+          "--qdepth",
+          "4",
+          "--timeout",
+          "15000"
+        ],
+        "macOS": [
+          "--weights",
+          "/home/pi/chess/akkad/picoSargon/debian/assets/dopey.bin",
+          "--depth",
+          "4",
+          "--qdepth",
+          "4",
+          "--timeout",
+          "15000"
+        ]
+      },
+      "Depth": 4,
+      "QDepth": 4,
+      "tmax": 15000,
+      "timeout": 30000,
+      "uci_options": {
+        "Depth": 4,
+        "QDepth": 4
+      },
+      "ELO": 1000
+    },
+    "sneezy": {
+      "type": "uci",
+      "evaluator": "null",
+      "player": {
+        "windows": "C:/Users/pedro/github/bobby/akkad/picoSargon/x86/build/picoSargon.exe",
+        "debian": "/home/pi/chess/akkad/picoSargon/debian/build/picoSargon",
+        "macOS": "/home/pi/chess/akkad/picoSargon/macOS/build/picoSargon"
+      },
+      "args": {
+        "windows": [
+          "--weights",
+          "C:/Users/pedro/github/bobby/akkad/picoSargon/assets/sneezy.bin",
+          "--depth",
+          "4",
+          "--qdepth",
+          "4",
+          "--timeout",
+          "15000"
+        ],
+        "debian": [
+          "--weights",
+          "/home/pi/chess/akkad/picoSargon/debian/assets/sneezy.bin",
+          "--depth",
+          "4",
+          "--qdepth",
+          "4",
+          "--timeout",
+          "15000"
+        ],
+        "macOS": [
+          "--weights",
+          "/home/pi/chess/akkad/picoSargon/debian/assets/sneezy.bin",
+          "--depth",
+          "4",
+          "--qdepth",
+          "4",
+          "--timeout",
+          "15000"
+        ]
+      },
+      "Depth": 4,
+      "QDepth": 4,
+      "tmax": 15000,
+      "timeout": 30000,
+      "uci_options": {
+        "Depth": 4,
+        "QDepth": 4
+      },
+      "ELO": 1000
+    },
+    "mombee": {
+      "type": "external",
       "player": "external",
       "evaluator": "null",
       "url": "localhost:6250",
       "rating_elo": 1000
- },
- "pixie": {
-      "type" : "external",
+    },
+    "pixie": {
+      "type": "external",
       "player": "external",
       "evaluator": "null",
       "url": "picolichess.local:6210",
       "rating_elo": 1000,
       "comentario": "Motor corriendo en ARM RP2350 512K RAM 4M Flash @ 220 MHz (overclock) picoPixie"
- },
-
- "fishy": {
+    },
+    "fishy": {
       "type": "uci",
       "player": {
         "windows": "../../../stockfish/stockfish.exe",
@@ -517,7 +711,7 @@
       "timeout": 30000,
       "tmax": 15000,
       "ELO": 2000
-  },
+    },
     "minimind-rag": {
       "type": "uci",
       "player": {
@@ -538,6 +732,66 @@
       ],
       "tmax": 5000,
       "timeout": 60000
+    },
+    "picobit-fp32": {
+      "type": "nurse",
+      "player": "sargon-plus",
+      "evaluator": {
+        "evaluator": "picoBit",
+        "network": "C:/Users/pedro/github/Bobby/Akkad/picoBit/data/residual_nnue_fp32/20261216-132933-000809/quantization/fp32/weights.npz"
+      },
+      "Depth": 2,
+      "QDepth": 2,
+      "tmax": 15000,
+      "timeout": 30000
+    },
+    "picobit-int16": {
+      "type": "nurse",
+      "player": "sargon-plus",
+      "evaluator": {
+        "evaluator": "picoBit",
+        "network": "C:/Users/pedro/github/Bobby/Akkad/picoBit/data/residual_nnue_fp32/20261216-132933-000809/quantization/int16/weights.npz"
+      },
+      "Depth": 2,
+      "QDepth": 2,
+      "tmax": 15000,
+      "timeout": 30000
+    },
+    "picobit-int8": {
+      "type": "nurse",
+      "player": "sargon-plus",
+      "evaluator": {
+        "evaluator": "picoBit",
+        "network": "C:/Users/pedro/github/Bobby/Akkad/picoBit/data/residual_nnue_fp32/20261216-132933-000809/quantization/int8/weights.npz"
+      },
+      "Depth": 2,
+      "QDepth": 2,
+      "tmax": 15000,
+      "timeout": 30000
+    },
+    "picobit-int4": {
+      "type": "nurse",
+      "player": "sargon-plus",
+      "evaluator": {
+        "evaluator": "picoBit",
+        "network": "C:/Users/pedro/github/Bobby/Akkad/picoBit/data/residual_nnue_fp32/20261216-132933-000809/quantization/int4/weights.npz"
+      },
+      "Depth": 2,
+      "QDepth": 2,
+      "tmax": 15000,
+      "timeout": 30000
+    },
+    "picobit-bit": {
+      "type": "nurse",
+      "player": "sargon-plus",
+      "evaluator": {
+        "evaluator": "picoBit",
+        "network": "C:/Users/pedro/github/Bobby/Akkad/picoBit/data/residual_nnue_fp32/20261216-132933-000809/quantization/bit/weights.npz"
+      },
+      "Depth": 2,
+      "QDepth": 2,
+      "tmax": 15000,
+      "timeout": 30000
     }
   }
 }

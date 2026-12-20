@@ -1,5 +1,6 @@
-"""Kraken v0.1.36: compatible epoch checkpoints and transactional recovery."""
+"""Kraken v0.1.37: compatible epoch checkpoints, transactional recovery and extensions."""
 from kraken_common import *
+from kraken_extension import resolve_extensions, extension_for_epoch, scheduled_lr
 import contextlib, importlib.util, io, numpy as np, torch, signal
 from backend import EXPECTED_CONFIG, UPSTREAM, WEIGHTS_SHA, META_SHA, MODEL_BLOB, REVISION, device_for, sync
 
@@ -78,9 +79,9 @@ def evaluate(model,ds,batch,device,dtype,label):
     return loss_sum/done
 
 
-def train_epoch(model,ds,opt,a,device,epoch,resume=None,checkpoint=None,interval=CHECKPOINT_SECONDS):
-    model.train(); rng=np.random.default_rng(a.seed+epoch); order=rng.permutation(ds.blocks); stride=a.batch*a.grad_accum; steps=(ds.blocks+stride-1)//stride; total_steps=steps*a.epochs
-    bar=Progress(f'Epoch {epoch:02d}/{a.epochs:02d} train',ds.n,'target tokens')
+def train_epoch(model,ds,opt,a,device,epoch,resume=None,checkpoint=None,interval=CHECKPOINT_SECONDS,extension=None):
+    model.train(); rng=np.random.default_rng(a.seed+epoch); order=rng.permutation(ds.blocks); stride=a.batch*a.grad_accum; steps=(ds.blocks+stride-1)//stride; target=extension['target_epoch'] if extension else a.epochs
+    bar=Progress(f'Epoch {epoch:02d}/{target:02d} train',ds.n,'target tokens')
     total=0.; done=0; first_step=0; lr=None
     if resume is not None:
         first_step=resume['next_step']; done=resume['done']; total=resume['loss_sum']; lr=resume['lr']
@@ -102,7 +103,7 @@ def train_epoch(model,ds,opt,a,device,epoch,resume=None,checkpoint=None,interval
     try:
         for j in range(first_step,steps):
             i=j*stride; ids=order[i:i+stride]; group_tokens=ds.token_count(ids); opt.zero_grad(set_to_none=True)
-            frac=((epoch-1)*steps+j)/max(1,total_steps-1); lr=a.min_lr+(a.lr-a.min_lr)*.5*(1+math.cos(math.pi*frac))
+            lr=scheduled_lr(epoch,j,steps,a.epochs,a.lr,a.min_lr,extension)
             for g in opt.param_groups: g['lr']=lr
             for k in range(0,len(ids),a.batch):
                 x,y,n=ds.batch(ids[k:k+a.batch],device)
@@ -241,7 +242,7 @@ class Recovery:
 
 
 def add_train_args(p):
-    p.add_argument('--device',default='xpu'); p.add_argument('--epochs',type=int,default=10); p.add_argument('--patience',type=int,default=2); p.add_argument('--lr',type=float,default=3e-4); p.add_argument('--min-lr',type=float,default=3e-5); p.add_argument('--batch',type=int,default=16); p.add_argument('--grad-accum',type=int,default=4); p.add_argument('--dtype',choices=['fp32','bf16'],default='bf16'); p.add_argument('--weight-decay',type=float,default=.1); p.add_argument('--clip',type=float,default=1.0); return p
+    p.add_argument('--device',default='xpu'); p.add_argument('--epochs',type=int,default=10); p.add_argument('--patience',type=int,default=2); p.add_argument('--lr',type=float,default=3e-4); p.add_argument('--min-lr',type=float,default=3e-5); p.add_argument('--batch',type=int,default=16); p.add_argument('--grad-accum',type=int,default=4); p.add_argument('--dtype',choices=['fp32','bf16'],default='bf16'); p.add_argument('--weight-decay',type=float,default=.1); p.add_argument('--clip',type=float,default=1.0); p.add_argument('--extend',type=int,default=None,help='Extend a completed plan to this absolute epoch'); p.add_argument('--extend-min-lr',type=float,default=None,help='Final LR of a new extension (default: last LR / 3)'); return p
 
 
 def config(a,prepared):
@@ -254,7 +255,7 @@ def ensure_args(a):
 
 def main():
     a=add_train_args(parser('Fine-tune Kraken; resume matching epoch or recovery checkpoint')).parse_args(); ensure_args(a); ensure_dirs(); p=plan(a); original,meta,_=original_assets(); device=device_for(a.device); a.device=device
-    print('Kraken trainer v0.1.36: periodic recovery every 15 minutes; checkpoint before verify',flush=True)
+    print('Kraken trainer v0.1.37: periodic recovery every 15 minutes; checkpoint before verify; persistent extensions',flush=True)
     prep=require_stage('kraken_prepare',p); paths={s:check_meta(prep['inputs'][s]) for s in ('train','val')}; datasets={s:TokenBlocks(paths[s],prep['tokens'][s]) for s in paths}; cfg=config(a,prep)
     statepath=DATA/'kraken_training.json'; previous=None
     if statepath.exists():
@@ -263,7 +264,18 @@ def main():
         start=check_meta(previous['latest']); history=previous['history']; best_epoch=previous['best_epoch']; best_loss=previous['best_loss']; stale=previous['stale_epochs']; first=history[-1]['epoch']+1; parent=previous['latest']['sha256']
     else:
         start=original; history=[]; best_epoch=0; best_loss=float('inf'); stale=0; first=1; parent=WEIGHTS_SHA
-    recovery=Recovery(cfg,first,parent,datasets['train'],a)
+    extensions,target,new_extension=resolve_extensions(previous,a.epochs,a.extend,a.extend_min_lr)
+    active=extension_for_epoch(extensions,first)
+    # Keep legacy config unchanged for complete checkpoints and MON 10.
+    # Bind recovery slots to the exact extension schedule as well as the original config.
+    def recovery_config(epoch):
+        segment=extension_for_epoch(extensions,epoch)
+        return dict(cfg,extension=segment) if segment else cfg
+    if new_extension:
+        previous=dict(previous,extensions=extensions,complete=False,stop_reason=None)
+    if active:
+        print(f'[EXTEND] epoch={first} target={target} start_lr={active["start_lr"]:.9g} min_lr={active["min_lr"]:.9g}',flush=True)
+    recovery=Recovery(recovery_config(first),first,parent,datasets['train'],a)
     restored=None if previous and previous['complete'] else recovery.load(device)
     if previous is None:
         existing=list(CK.glob('epoch-*.pt'))
@@ -279,7 +291,7 @@ def main():
             torch.manual_seed(a.seed)
             if device!='cpu': getattr(torch,device).manual_seed_all(a.seed)
         model,loaded=load_model(start,device); cursor=None
-        if previous and (loaded.get('kraken_config')!=cfg or loaded.get('epoch')!=first-1): raise RuntimeError('Checkpoint metadata mismatch')
+        if previous and (loaded.get('kraken_config')!=cfg or loaded.get('epoch')!=first-1 or loaded.get('kraken_extension')!=extension_for_epoch(extensions,first-1)): raise RuntimeError('Checkpoint metadata mismatch')
         if previous:
             assert_finite(loaded['model'],'model'); assert_finite(loaded['optimizer'],'optimizer')
             print(f'[RESUME] {start.name} validated_epoch={first-1}; next_epoch={first}',flush=True)
@@ -291,30 +303,38 @@ def main():
     if previous:
         best=CK/f'epoch-{best_epoch:03d}.pt'
         if not (CK/'best.pt').exists() or digest(CK/'best.pt')!=digest(best): atomic_copy(best,CK/'best.pt')
-    for epoch in range(first,a.epochs+1):
+    # Publish a new plan only after its parent, model, optimizer and RNG are restored.
+    # A subsequent MON 9 without --extend resumes this plan automatically.
+    if new_extension:
+        backup=DATA/f'kraken_training.pre-extension-{first-1:03d}.json'
+        if not backup.exists(): atomic_copy(statepath,backup)
+        atomic_json(statepath,previous)
+    # Completed plans (including early stops) must never start another epoch implicitly.
+    for epoch in range(first,target+1) if not (previous and previous['complete']) else ():
         if stale>=a.patience: break
         begin=time.monotonic()
-        if epoch!=first: recovery=Recovery(cfg,epoch,parent,datasets['train'],a)
+        if epoch!=first: recovery=Recovery(recovery_config(epoch),epoch,parent,datasets['train'],a)
+        segment=extension_for_epoch(extensions,epoch)
         def persist(c): recovery.save(model,opt,device,c)
         if cursor is None or cursor['phase']=='train':
-            tl,lr=train_epoch(model,datasets['train'],opt,a,device,epoch,resume=cursor,checkpoint=persist)
+            tl,lr=train_epoch(model,datasets['train'],opt,a,device,epoch,resume=cursor,checkpoint=persist,extension=segment)
             # The final optimizer step has already committed a recovery checkpoint.
             # Use its exact accumulated loss (not rounded telemetry) for the next phase.
             cursor=read_json(recovery.manifest(recovery.slot))['cursor']
         else:
             tl=cursor['loss_sum']/cursor['done']; lr=cursor['lr']
         if cursor['phase']=='verify':
-            vl=evaluate(model,datasets['train'],a.batch,device,a.dtype,f'Epoch {epoch:02d}/{a.epochs:02d} verify')
+            vl=evaluate(model,datasets['train'],a.batch,device,a.dtype,f'Epoch {epoch:02d}/{target:02d} verify')
             cursor=dict(cursor,phase='validate',verify_loss=vl)
             persist(cursor)
         else: vl=cursor['verify_loss']
-        al=evaluate(model,datasets['val'],a.batch,device,a.dtype,f'Epoch {epoch:02d}/{a.epochs:02d} validate')
+        al=evaluate(model,datasets['val'],a.batch,device,a.dtype,f'Epoch {epoch:02d}/{target:02d} validate')
         improved=al<best_loss
         if improved: best_loss=al; best_epoch=epoch; stale=0
         else: stale+=1
         row=dict(epoch=epoch,train_loss=tl,verify_loss=vl,validate_loss=al,lr=lr,improved=improved,stale_epochs=stale,seconds=time.monotonic()-begin); history.append(row)
-        checkpoint=CK/f'epoch-{epoch:03d}.pt'; info=save_pt(checkpoint,dict(model=model.state_dict(),model_args=EXPECTED_CONFIG,optimizer=opt.state_dict(),epoch=epoch,kraken_config=cfg,rng=rng_state(device),history=history,best_epoch=best_epoch,best_loss=best_loss,stale_epochs=stale))
-        previous=dict(config=cfg,history=history,best_epoch=best_epoch,best_loss=best_loss,stale_epochs=stale,latest=info,complete=(epoch==a.epochs or stale>=a.patience),stop_reason='patience' if stale>=a.patience else 'max_epochs' if epoch==a.epochs else None)
+        checkpoint=CK/f'epoch-{epoch:03d}.pt'; info=save_pt(checkpoint,dict(model=model.state_dict(),model_args=EXPECTED_CONFIG,optimizer=opt.state_dict(),epoch=epoch,kraken_config=cfg,kraken_extension=segment,rng=rng_state(device),history=history,best_epoch=best_epoch,best_loss=best_loss,stale_epochs=stale))
+        previous=dict(config=cfg,history=history,best_epoch=best_epoch,best_loss=best_loss,stale_epochs=stale,latest=info,extensions=extensions,complete=(epoch==target or stale>=a.patience),stop_reason='patience' if stale>=a.patience else 'max_epochs' if epoch==target else None)
         atomic_json(statepath,previous)
         if improved: atomic_copy(checkpoint,CK/'best.pt')
         print(f'Epoch {epoch}: train={tl:.6f} verify={vl:.6f} validate={al:.6f} best={best_loss:.6f} (epoch {best_epoch}) patience={stale}/{a.patience}',flush=True)
@@ -323,7 +343,7 @@ def main():
     best=CK/f'epoch-{previous["best_epoch"]:03d}.pt'
     if not (CK/'best.pt').exists() or digest(CK/'best.pt')!=digest(best): atomic_copy(best,CK/'best.pt')
     if not previous['complete']: raise RuntimeError('Training not completed; resume MON 9')
-    if previous['stop_reason']=='patience': print(f'\nEarly stop: {len(history)}/{a.epochs} epochs, best epoch {best_epoch}; ETA=00:00:00 (stopped)',flush=True)
-    original_assets(); stage_manifest('kraken_train',p,{'best':metadata(CK/'best.pt'),'state':metadata(statepath)},{'config':cfg,'best_epoch':best_epoch,'best_loss':best_loss,'epochs_completed':len(history),'stop_reason':previous['stop_reason']})
+    if previous['stop_reason']=='patience': print(f'\nEarly stop: {len(history)}/{target} epochs, best epoch {best_epoch}; ETA=00:00:00 (stopped)',flush=True)
+    original_assets(); stage_manifest('kraken_train',p,{'best':metadata(CK/'best.pt'),'state':metadata(statepath)},{'config':cfg,'best_epoch':best_epoch,'best_loss':best_loss,'epochs_completed':len(history),'extensions':extensions,'target_epochs':target,'stop_reason':previous['stop_reason']})
 
 if __name__=='__main__': main()

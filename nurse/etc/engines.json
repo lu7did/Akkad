@@ -333,6 +333,14 @@
         "null"
       ],
       "transport": "legacy"
+    },
+    {
+      "id": "picoBit",
+      "type": "evaluator",
+      "python": "src/nurse/evaluators/picobit.py",
+      "players": "*",
+      "requires_network": true,
+      "factory": "nurse.picobit_eval:make_picobit"
     }
   ]
 }
