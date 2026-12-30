@@ -29590,6 +29590,28 @@
       "modalidad": "standard",
       "rated": true,
       "motor": "picoSargon v0.2.51"
+    },
+    {
+      "id": "2026-12-30T16:28:41.858549+00:00:44",
+      "fics_game": 44,
+      "fecha_inicio_utc": "2026-12-30T16:28:41.858549+00:00",
+      "fecha_fin_utc": "2026-12-30T16:48:21.936486+00:00",
+      "usuario_propio": "picoSargon",
+      "elo_propio": 1781,
+      "color_propio": "negras",
+      "usuario_contrincante": "JavaKnight",
+      "elo_contrincante": 2098,
+      "color_contrincante": "blancas",
+      "resultado": 0.0,
+      "resultado_fics": "1-0",
+      "razon": "(JavaKnight vs. picoSargon) picoSargon checkmated",
+      "cantidad_movidas": 86,
+      "cantidad_medias_jugadas": 171,
+      "tiempo_segundos": 1180.078,
+      "control_tiempo": "15+0",
+      "modalidad": "standard",
+      "rated": true,
+      "motor": "picoSargon v0.2.51"
     }
   ]
 }

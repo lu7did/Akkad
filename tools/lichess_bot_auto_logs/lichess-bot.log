@@ -14617,3 +14617,41 @@ requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=44
 2026-12-30 13:31:49,248 lib.engine_wrapper (engine_wrapper.py:334) INFO Speed: 2.2Knps
 2026-12-30 13:31:49,515 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "POST /api/bot/game/WI2NGpdA/move/b8c6?offeringDraw=false HTTP/1.1" 200 11
 2026-12-30 13:31:49,538 lib.lichess_bot (lichess_bot.py:864) DEBUG Game state: {'type': 'gameState', 'moves': 'e2e4 g8f6 e4e5 f6d5 d2d4 b8c6', 'wtime': 1799530, 'btime': 1779390, 'winc': 1000, 'binc': 1000, 'status': 'started'}
+2026-12-30 13:32:10,509 lib.lichess_bot (lichess_bot.py:864) DEBUG Game state: {'type': 'gameState', 'moves': 'e2e4 g8f6 e4e5 f6d5 d2d4 b8c6 b1c3', 'wtime': 1779560, 'btime': 1779390, 'winc': 1000, 'binc': 1000, 'status': 'started'}
+2026-12-30 13:32:10,510 lib.lichess_bot (lichess_bot.py:855) INFO 
+2026-12-30 13:32:10,511 lib.lichess_bot (lichess_bot.py:856) INFO move: 4
+2026-12-30 13:32:10,511 lib.engine_wrapper (engine_wrapper.py:726) INFO Searching for wtime 1779560 btime 1777389 for game WI2NGpdA
+2026-12-30 13:32:10,514 chess.engine (engine.py:950) DEBUG <UciProtocol (pid=4026)>: << position startpos moves e2e4 g8f6 e4e5 f6d5 d2d4 b8c6 b1c3
+2026-12-30 13:32:10,514 chess.engine (engine.py:950) DEBUG <UciProtocol (pid=4026)>: << go wtime 1779560 btime 1777389 winc 1000 binc 1000
+2026-12-30 13:32:10,713 chess.engine (engine.py:976) DEBUG <UciProtocol (pid=4026)>: >> info string SEARCH begin id=226 budget_ms=15000
+2026-12-30 13:32:13,095 chess.engine (engine.py:976) DEBUG <UciProtocol (pid=4026)>: >> info ply 7 depth 5 score cp 119 nodes 5442 time 2374 nps 2292
+2026-12-30 13:32:13,097 chess.engine (engine.py:976) DEBUG <UciProtocol (pid=4026)>: >> bestmove d5c3
+2026-12-30 13:32:13,103 lib.engine_wrapper (engine_wrapper.py:334) INFO Source: Engine
+2026-12-30 13:32:13,104 lib.engine_wrapper (engine_wrapper.py:334) INFO Evaluation: 1.19
+2026-12-30 13:32:13,106 lib.engine_wrapper (engine_wrapper.py:334) INFO Depth: 5
+2026-12-30 13:32:13,107 lib.engine_wrapper (engine_wrapper.py:334) INFO Nodes: 5.4K
+2026-12-30 13:32:13,108 lib.engine_wrapper (engine_wrapper.py:334) INFO Speed: 2.3Knps
+2026-12-30 13:32:13,385 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "POST /api/bot/game/WI2NGpdA/move/d5c3?offeringDraw=false HTTP/1.1" 200 11
+2026-12-30 13:32:13,405 lib.lichess_bot (lichess_bot.py:864) DEBUG Game state: {'type': 'gameState', 'moves': 'e2e4 g8f6 e4e5 f6d5 d2d4 b8c6 b1c3 d5c3', 'wtime': 1779560, 'btime': 1777490, 'winc': 1000, 'binc': 1000, 'status': 'started'}
+2026-12-30 13:32:18,261 lib.lichess_bot (lichess_bot.py:864) DEBUG Game state: {'type': 'gameState', 'moves': 'd2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 e7e6 c1g5 h7h6 g5h4 d5c4 e2e4 g7g5 h4g3 b7b5 f1e2 c8b7 h2h4 g5g4 f3e5 b8d7 e5d7', 'wtime': 1753410, 'btime': 1643330, 'winc': 2000, 'binc': 2000, 'status': 'started'}
+2026-12-30 13:32:18,263 lib.lichess_bot (lichess_bot.py:855) INFO 
+2026-12-30 13:32:18,264 lib.lichess_bot (lichess_bot.py:856) INFO move: 12
+2026-12-30 13:32:18,264 lib.engine_wrapper (engine_wrapper.py:726) INFO Searching for wtime 1753410 btime 1641329 for game Akx0cgml
+2026-12-30 13:32:18,267 chess.engine (engine.py:950) DEBUG <UciProtocol (pid=3963)>: << position startpos moves d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 e7e6 c1g5 h7h6 g5h4 d5c4 e2e4 g7g5 h4g3 b7b5 f1e2 c8b7 h2h4 g5g4 f3e5 b8d7 e5d7
+2026-12-30 13:32:18,267 chess.engine (engine.py:950) DEBUG <UciProtocol (pid=3963)>: << go wtime 1753410 btime 1641329 winc 2000 binc 2000
+2026-12-30 13:32:37,402 chess.engine (engine.py:976) DEBUG <UciProtocol (pid=3963)>: >> info ply 23 depth 0 score cp -18 nodes 143 time 19132 nps 7 string ALPHAZERO simulations=140 tree_nodes=143 elapsed_ms=19132 best_visits=85 q=0.0463684 batch_size=8 cores=3 batches=19 evals=140 nn_ms=50631 stop=time
+2026-12-30 13:32:37,403 chess.engine (engine.py:976) DEBUG <UciProtocol (pid=3963)>: >> bestmove d8d7
+2026-12-30 13:32:37,405 lib.engine_wrapper (engine_wrapper.py:334) INFO Source: Engine
+2026-12-30 13:32:37,406 lib.engine_wrapper (engine_wrapper.py:334) INFO Evaluation: -0.18
+2026-12-30 13:32:37,407 lib.engine_wrapper (engine_wrapper.py:334) INFO Depth: 0
+2026-12-30 13:32:37,407 lib.engine_wrapper (engine_wrapper.py:334) INFO Nodes: 143
+2026-12-30 13:32:37,408 lib.engine_wrapper (engine_wrapper.py:334) INFO Speed: 7nps
+2026-12-30 13:32:37,841 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "POST /api/bot/game/Akx0cgml/move/d8d7?offeringDraw=false HTTP/1.1" 200 11
+2026-12-30 13:32:37,845 lib.lichess_bot (lichess_bot.py:864) DEBUG Game state: {'type': 'gameState', 'moves': 'd2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 e7e6 c1g5 h7h6 g5h4 d5c4 e2e4 g7g5 h4g3 b7b5 f1e2 c8b7 h2h4 g5g4 f3e5 b8d7 e5d7 d8d7', 'wtime': 1753410, 'btime': 1625870, 'winc': 2000, 'binc': 2000, 'status': 'started'}
+2026-12-30 13:32:45,338 lib.lichess_bot (lichess_bot.py:864) DEBUG Game state: {'type': 'gameState', 'moves': 'e2e4 g8f6 e4e5 f6d5 d2d4 b8c6 b1c3 d5c3 d1f3', 'wtime': 1748630, 'btime': 1777490, 'winc': 1000, 'binc': 1000, 'status': 'started'}
+2026-12-30 13:32:45,339 lib.lichess_bot (lichess_bot.py:855) INFO 
+2026-12-30 13:32:45,339 lib.lichess_bot (lichess_bot.py:856) INFO move: 5
+2026-12-30 13:32:45,340 lib.engine_wrapper (engine_wrapper.py:726) INFO Searching for wtime 1748630 btime 1775489 for game WI2NGpdA
+2026-12-30 13:32:45,343 chess.engine (engine.py:950) DEBUG <UciProtocol (pid=4026)>: << position startpos moves e2e4 g8f6 e4e5 f6d5 d2d4 b8c6 b1c3 d5c3 d1f3
+2026-12-30 13:32:45,343 chess.engine (engine.py:950) DEBUG <UciProtocol (pid=4026)>: << go wtime 1748630 btime 1775489 winc 1000 binc 1000
+2026-12-30 13:32:45,525 chess.engine (engine.py:976) DEBUG <UciProtocol (pid=4026)>: >> info string SEARCH begin id=227 budget_ms=15000
