@@ -1050,7 +1050,7 @@ Ejemplo real de un archivo PGN (El famoso "Mate del Pastor"):
 [Black "Jugador Negro"]
 [Result "1-0"]
 
-1. e4 e5 2. Ac4 Cc6 3. Dh5 Cf6 4. Dxf7# 1-0
+ e4 e5 2. Ac4 Cc6 3. Dh5 Cf6 4. Dxf7# 1-0
 </div>
 
 ### Notación Descriptiva (El Sistema Antiguo)
@@ -1066,8 +1066,8 @@ Reglas principales:
 Ejemplo de comparación (Algebraica vs Descriptiva):
 
 Imagina el primer movimiento típico del peón de rey:
-• En Algebraica: 1. e4 (Fácil, la casilla e4 es fija para ambos).
-• En Descriptiva: 1. P4R (Significa: "Peón a la cuarta casilla del Rey"). Si las negras responden avanzando su peón equivalentemente, en descriptiva también se escribe 1. ... P4R (porque para el negro, es su propia cuarta fila). En algebraica, ese movimiento negro sería 1. ... e5.
+• En Algebraica:  e4 (Fácil, la casilla e4 es fija para ambos).
+• En Descriptiva:  P4R (Significa: "Peón a la cuarta casilla del Rey"). Si las negras responden avanzando su peón equivalentemente, en descriptiva también se escribe  ... P4R (porque para el negro, es su propia cuarta fila). En algebraica, ese movimiento negro sería 1. ... e5.
 
 ### Notación FEN (Forsyth-Edwards Notation)
 
@@ -1097,20 +1097,20 @@ Fue creada a principios de la década de 1990 por **Steven J. Edwards** (tambié
 
 Una línea en formato EPD consta de **cuatro campos obligatorios** seguidos de **operaciones opcionales** separadas por punto y coma (`;`):
 
-1. **Colocación de piezas:** Fila por fila desde la 8 hasta la 1 (mayúsculas para blancas, minúsculas para negras y números para casillas vacías).
-2. **Turno activo:** `w` (juegan blancas) o `b` (juegan negras).
-3. **Disponibilidad de enroque:** `KQkq` (o `-` si ninguno está disponible).
-4. **Casilla de captura al paso (*en passant*):** En notación algebraica (o `-` si no aplica).
-5. **Operaciones (Opcionales):** Comandos específicos compuestos por un código de operación (*opcode*) y uno o más operandos, terminados en `;`.
+* 1️⃣ **Colocación de piezas:** Fila por fila desde la 8 hasta la 1 (mayúsculas para blancas, minúsculas para negras y números para casillas vacías).
+* 2️⃣ **Turno activo:** `w` (juegan blancas) o `b` (juegan negras).
+* 3️⃣ **Disponibilidad de enroque:** `KQkq` (o `-` si ninguno está disponible).
+* 4️⃣ **Casilla de captura al paso (*en passant*):** En notación algebraica (o `-` si no aplica).
+* 5️⃣ **Operaciones (Opcionales):** Comandos específicos compuestos por un código de operación (*opcode*) y uno o más operandos, terminados en `;`.
 
 > **Nota:** A diferencia de la notación FEN, el formato EPD **omite** los contadores de medios movimientos y del número de jugada total, ya que se enfoca en posiciones independientes y no en el historial de una partida.
 
-### 1. Posición inicial estándar (sin operaciones)
+### Posición inicial estándar (sin operaciones)
 ```text
 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -
 ```
 
-### 2. Posición de prueba táctica (con operaciones)
+### Posición de prueba táctica (con operaciones)
 En este ejemplo se indica la mejor jugada (`bm`) y un identificador de prueba (`id`):
 ```text
 1r1q1rk1/2p2ppp/p1p5/4P3/2P5/1P3N2/P4PPP/3R1RK1 w - - bm Rxd8; id "Tactica 01";
@@ -1118,7 +1118,7 @@ En este ejemplo se indica la mejor jugada (`bm`) y un identificador de prueba (`
 * **`bm Rxd8;`** (*Best Move*): Indica que la mejor jugada para las blancas es Torre por Dama.
 * **`id "Tactica 01";`**: Etiqueta el nombre de la posición dentro de una base de datos.
 
-### 3. Posición con evaluación de motor y comentario
+### Posición con evaluación de motor y comentario
 ```text
 r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - ce +25; c0 "Apertura Española o Italiana";
 ```
@@ -1166,9 +1166,9 @@ Donde:
 📝 Ejemplo de Probabilidad:
 
 Imagina una partida entre Jugador A (Elo 1800) y Jugador B (Elo 1600). La diferencia es de 200 puntos.
-1. Aplicamos la fórmula: $E_A = \frac{1}{1 + 10^{\frac{1600 - 1800}{400}}} = \frac{1}{1 + 10^{-0.5}}$
-2. $10^{-0.5} \approx 0.3162$
-3. $E_A = \frac{1}{1 + 0.3162} \approx 0.76$
+* 1️⃣ Aplicamos la fórmula: $E_A = \frac{1}{1 + 10^{\frac{1600 - 1800}{400}}} = \frac{1}{1 + 10^{-0.5}}$
+* 2️⃣ $10^{-0.5} \approx 0.3162$
+* 3️⃣ $E_A = \frac{1}{1 + 0.3162} \approx 0.76$
 Resultado: El Jugador A tiene una expectativa del 76% (0.76 puntos esperados). Esto significa que si juegan 10 partidas, se espera matemáticamente que el Jugador A sume 7.6 puntos (por ejemplo, 7 victorias, 1 empate y 2 derrotas). Por consiguiente, la expectativa del Jugador B ($E_{B}$) es el complemento: $1 - 0.76 = 0.24$(24%).
 
 ### 🧮 Cómo se calcula el intercambio de Elo tras una partida
@@ -1219,13 +1219,20 @@ Donde $P$ es la proporción de puntos obtenidos (Puntos ganados / Puntos totales
 📝 Ejemplo Basado en Proporción:
 
 Dos amigos juegan un match de 20 partidas. El Jugador A obtiene 15 puntos (combinando victorias y empates) y el Jugador B obtiene 5 puntos.
-1. Calculamos la proporción de A: 
+
+
+
+
+
+
+
+* 1️⃣ Calculamos la proporción de A: 
    $P = \frac{15}{20} = 0.75$ (75% de los puntos).
-2. Aplicamos la fórmula inversa: 
+* 2️⃣ Aplicamos la fórmula inversa: 
    $\Delta R = 400 \times \log_{10}\left(\frac{0.75}{1 - 0.75}\right)$
    $\Delta{R} = 400 \times \log_{10}\left(\frac{0.75}{0.25}\right) = 400 \times \log_{10}(3)$
-3. Como $\log_{10}(3) \approx 0.4771$:
-4. $\Delta{R} = 400 \times 0.4771 \approx \mathbf{190.8}$
+* 3️⃣ Como $\log_{10}(3) \approx 0.4771$:
+* 4️⃣ $\Delta{R} = 400 \times 0.4771 \approx \mathbf{190.8}$
 
 Resultado: Basado puramente en el desempeño de este match, el rendimiento del Jugador A estuvo 191 puntos de Elo por encima del Jugador B. Si el Jugador B tuviera un Elo estimado de 1500, el Jugador A jugó al nivel de un Elo de 1691.
 
@@ -1380,18 +1387,20 @@ Caso Motor A: Stockfish (Corriendo en una Laptop Modesta)
 * Hardware: CPU 4 núcleos, 2.5 GHz, 8 GB RAM.
 * Rendimiento: Genera 2,000,000 de nodos por segundo (2 MNPS).
 * Elo Medido en el torneo: 3300.
-	1. $F_H = \log_{2}(2,000,000 / 1,000,000) = \log_{2}(2) = 1$
-	2. $C_{Elo} = 1 \times 60 = 60$ puntos de ventaja por hardware.
-	3. $Elo_{Base} = 3300 - 60 = \mathbf{3240}$
+  
+	*  $F_H = \log_{2}(2,000,000 / 1,000,000) = \log_{2}(2) = 1$
+	*  $C_{Elo} = 1 \times 60 = 60$ puntos de ventaja por hardware.
+	*  $Elo_{Base} = 3300 - 60 = \mathbf{3240}$
 
 Caso Motor B: Leela Chess Zero (Corriendo en una PC Gamer de Gama Alta)
 
 * Hardware: CPU 16 núcleos, 5.0 GHz, 64 GB RAM, Tarjeta Gráfica dedicada (GPU RTX 4090).
 * Rendimiento: Gracias a su potente GPU, su equivalencia de procesamiento alcanza los 16,000,000 de nodos por segundo (16 MNPS).
 * Elo Medido en el torneo: 3450 (Ganó el torneo).
-	1. $F_H = \log_{2}(16,000,000 / 1,000,000) = \log_{2}(16) = 4$
-	2. $C_{Elo} = 4 \times 60 = 240$ puntos de ventaja por hardware.
-	3. $Elo_{Base} = 3450 - 240 = \mathbf{3210}$
+  
+	*  $F_H = \log_{2}(16,000,000 / 1,000,000) = \log_{2}(16) = 4$
+	*  $C_{Elo} = 4 \times 60 = 240$ puntos de ventaja por hardware.
+	*  $Elo_{Base} = 3450 - 240 = \mathbf{3210}$
 
 🏆 Conclusión del Algoritmo
 
@@ -1654,7 +1663,7 @@ Cuando [Ivan Bratko](https://www.google.com/search?kgmid=%2Fm%2F02vnx7k&q=Ivan+B
 
 Los tipos de debilidades específicas que el factor B dejó al descubierto en los motores de los 80 incluyen:
 
-1. El "Efecto Horizonte" posicional
+1️⃣ El "Efecto Horizonte" posicional
 
 Las computadoras de los 80 dependían casi exclusivamente de la "fuerza bruta" (calcular millones de jugadas por segundo en un árbol de variantes continuo). 
 
@@ -1664,7 +1673,7 @@ Las computadoras de los 80 dependían casi exclusivamente de la "fuerza bruta" (
 • La debilidad: En las posiciones posicionales (bloque Lever), la solución requería maniobras lentas o mantener la tensión de peones sin ganancias inmediatas.
 • Debido a que el beneficio estratégico real se encontraba más allá del número de jugadas que la máquina podía calcular (su "horizonte"), el motor no detectaba ninguna ventaja a corto plazo y descartaba la jugada correcta.
 
-2. Sesgo extremo hacia las capturas (Codicia algorítmica)
+2️⃣ Sesgo extremo hacia las capturas (Codicia algorítmica)
 
 Para optimizar el tiempo de procesamiento, los programadores ordenaban las listas de jugadas candidatas priorizando los intercambios materiales. 
 
@@ -1674,13 +1683,13 @@ Para optimizar el tiempo de procesamiento, los programadores ordenaban las lista
 
 [1](https://www.sci.brooklyn.cuny.edu/~kopec/Publications/THE%20BRATKO-KOPEC%20TEST%20RECALIBRATED.htm)
 
-1. Incapacidad para evaluar planes a largo plazo
+3️⃣ Incapacidad para evaluar planes a largo plazo
 
 Las funciones de evaluación de los años 80 asignaban valores numéricos rígidos (ej. un peón vale 1, un caballo 3, etc.) combinados con reglas geométricas básicas (como duplicar torres en una columna abierta).
 
 * La debilidad: Las máquinas eran incapaces de entender conceptos abstractos como "mayoría de peones en el flanco de dama" o "restricción de espacio a largo plazo". El bloque de problemas posicionales demostró que, aunque un motor pudiera calcular a gran profundidad táctica, su capacidad para valorar la posición final resultante era defectuosa, inclinándose sistemáticamente por la opción incorrecta si no había amenazas directas de mate o pérdida de material.
 
-4. Vulnerabilidad ante sacrificios intuitivos humanos
+4️⃣ Vulnerabilidad ante sacrificios intuitivos humanos
 
 El test demostró que las máquinas fallaban en resolver ciertas posiciones de ataque donde el bando fuerte sacrificaba una pieza sin una variante forzada de mate a la vista. Un humano maestro encontraba la jugada de sacrificio por intuición y conceptos tácticos generales. La computadora, al no ver un mate en 5 o 6 jugadas forzadas, asumía erróneamente que perder material la dejaba en desventaja y decidía no sacrificar, perdiendo la oportunidad de ganar la partida.
 
@@ -1976,10 +1985,10 @@ La posición resultante tendrá un peón blanco en e4, corresponderá mover a la
 
 El ajedrez es un juego:
 
-1. De dos jugadores.
-2. De información perfecta: ambos conocen la posición completa.
-3. Determinista: una jugada legal tiene un resultado definido.
-4. De suma cero, si se modelan los resultados como ganancia de un jugador y pérdida equivalente del otro.
+* 1️⃣ De dos jugadores.
+* 2️⃣ De información perfecta: ambos conocen la posición completa.
+* 3️⃣ Determinista: una jugada legal tiene un resultado definido.
+* 4️⃣ De suma cero, si se modelan los resultados como ganancia de un jugador y pérdida equivalente del otro.
 
 Podemos definir una utilidad terminal desde la perspectiva de las blancas:
 
@@ -2031,7 +2040,7 @@ $$b=35$$
 obtenemos:
 
 | Profundidad (ply) | Posiciones hoja aproximadas |
-| ----------------- | --------------------------- |
+| :---------------: | :-------------------------: |
 | 1                 | 35                          |
 | 2                 | 1.225                       |
 | 3                 | 42.875                      |
@@ -2184,7 +2193,6 @@ $\text{Evaluador clásico o NNUE} \longrightarrow \text{estimación del valor de
 Una red neuronal más precisa puede mejorar la decisión sin cambiar la estructura fundamental del algoritmo de búsqueda.
 
 ## La poda (prunning) Alfa-Beta
-
 
 Minimax examina todas las alternativas hasta la profundidad establecida, incluso cuando algunas de ellas ya no pueden influir en la selección final.
 La observación fundamental de *Alfa-Beta* es que no siempre necesitamos conocer el valor exacto de una rama.
@@ -2606,8 +2614,6 @@ Consideremos la siguiente posición, expresada en notación FEN:
 Esta posición se traduce en la siguiente disposición de piezas en el tablero:
 <img src="images/CAP03-FIG1_Tablero.jpg" style="width: 400px; height: 300px; object-fit: contain;" alt="Tablero">
 
-
-
 Posición de ejemplo: juegan las blancas
 
 Las blancas tienen el turno. La dama negra en f3 amenaza al rey blanco, por lo que la búsqueda debe considerar únicamente respuestas legales.
@@ -2897,7 +2903,7 @@ Generación o antigüedad
 Una tabla de transposiciones debe distinguir entre valores exactos y cotas.
 
 | Tipo       | Interpretación                                                    |
-| ---------- | ----------------------------------------------------------------- |
+| :--------: | ----------------------------------------------------------------- |
 | EXACT      | Valor Minimax calculado exactamente al horizonte correspondiente. |
 | LOWERBOUND | El valor verdadero es mayor o igual que el valor almacenado.      |
 | UPPERBOUND | El valor verdadero es menor o igual que el valor almacenado.      |
@@ -3071,7 +3077,7 @@ Ya se mencionó la posibilidad de utilizar redes neuronales pequenas en sistemas
 Supongamos dos evaluadores:
 
 | Característica                             | Evaluador A | Evaluador B |
-| ------------------------------------------ | ----------- | ----------- |
+| ------------------------------------------ | :---------: | :---------: |
 | Tiempo por evaluación                      | 10 μs       | 100 μs      |
 | Precisión heurística                       | Moderada    | Mayor       |
 | Evaluaciones por segundo, sin otros costos | 100.000     | 10.000      |
@@ -19296,17 +19302,17 @@ Evaluación
 </h1>
 
 <div class="chapter-description">
-Descripción del problema, la solución de batallas.
+¿Como evaluar la performance ajedrecistica de un motor?
 </div>
 
 <div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
+<img src="images/CAP21.jpg" alt="Evaluación">
 </div>
 
 <div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
+"El proceso de puntuar a los jugadores puede compararse con medir la posición de un corcho que sube y baja en la superficie de un agua agitada, con una regla atada a una cuerda que se balancea con el viento." Arpad Elo (Chess Life, 1962)
 </div>
+
 
 <div class="chapter-author">
 Dr. Pedro E. Colla
@@ -19680,16 +19686,16 @@ Portabilidad
 </h1>
 
 <div class="chapter-description">
-Descripción del problema, la solución de batallas.
+Portabilidad de la plataforma de implementación.
 </div>
 
 <div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
+<img src="images/CAP22.jpg" alt="Portabilidad">
 </div>
 
 <div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
+"Escríbelo una vez, ejecútalo en cualquier parte... depúralo en todos lados."
+— Broma clásica de la industria del software (parodia del lema de Sun Microsystems, 1995)
 </div>
 
 <div class="chapter-author">
@@ -21305,7 +21311,7 @@ Puesto a competir en la plataforma *lichess.org* alcanza una performance promedi
 # CAP 23 Entrenamiento
 
 <!-- ============================================================ -->
-<!-- CAP 22 - ENTRENAMIENTO                                 -->
+<!-- CAP 23 - ENTRENAMIENTO                                 -->
 <!-- ============================================================ -->
 
 <div class="chapter-cover">
@@ -21321,16 +21327,16 @@ Entrenamiento
 </h1>
 
 <div class="chapter-description">
-Descripción del problema, la solución de batallas.
+Los mecanismos de entrenamiento, estrategias.
 </div>
 
 <div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
+<img src="images/CAP23.jpg" alt="Algoritmos genéticos">
 </div>
 
 <div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
+"Partiendo de cero y con solo las reglas del juego, se convirtió en la mayor entidad ajedrecística que jamás haya existido en apenas 9 horas."
+— Demis Hassabis (sobre el autoentrenamiento de AlphaZero, 2017)
 </div>
 
 <div class="chapter-author">
@@ -21799,9 +21805,13 @@ El forward FP32 conserva la suma de características, los acumuladores, las acti
 
 En cada epoch se realizan tres operaciones lógicamente separadas:
 
-1. **TRAIN (8.000 posiciones):** actualización de los parámetros tras cada lote. Su MSE es un promedio *online*, calculado mientras los pesos cambian, **no** es una evaluación de un modelo único congelado.
-2. **VERIFY (8.000 posiciones):** con los pesos finales del epoch ya fijos, se mide la misma muestra tanto con forward FP32 como con **evaluación entera INT6 exacta**.
-3. **VALID (2.000 posiciones):** se utiliza exclusivamente la muestra reservada; se miden FP32 e INT6 de nuevo. No se calculan gradientes con estas posiciones.
+
+
+
+
+1️⃣ **TRAIN (8.000 posiciones):** actualización de los parámetros tras cada lote. Su MSE es un promedio *online*, calculado mientras los pesos cambian, **no** es una evaluación de un modelo único congelado.
+2️⃣ **VERIFY (8.000 posiciones):** con los pesos finales del epoch ya fijos, se mide la misma muestra tanto con forward FP32 como con **evaluación entera INT6 exacta**.
+3️⃣ **VALID (2.000 posiciones):** se utiliza exclusivamente la muestra reservada; se miden FP32 e INT6 de nuevo. No se calculan gradientes con estas posiciones.
 
 El mejor `FP32` se guarda en `dopey_best_fp32.pt` según el `MSE(value)` de selección. En paralelo se evalúa la **cuantización directa** del FP32 y se conserva `dopey_best_quant.pt` cuando mejora el criterio de validación de la evaluación entera. El historial completo se guarda en `picoSargon/data/dopey_history.json`.
 
@@ -21904,16 +21914,16 @@ Infraestructura
 </h1>
 
 <div class="chapter-description">
-Descripción del problema, la solución de batallas.
+Infraestructura necesaria para evaluar esfuerzos computacionales
 </div>
 
 <div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
+<img src="images/CAP24.jpg" alt="Algoritmos genéticos">
 </div>
 
 <div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
+"Los motores modernos ya no se programan; se cultivan en granjas de servidores donde millones de partidas de autojuego actúan como selección natural y filtro estadístico."
+— Principio del marco de pruebas distribuidas de Stockfish (Fishtest) (sobre la infraestructura de validación continua)
 </div>
 
 <div class="chapter-author">
@@ -21963,13 +21973,9 @@ Descripción del problema, la solución de batallas.
 </div>
 
 <div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
+<img src="images/APPENDIX.jpg" alt="Appendix">
 </div>
 
-<div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
-</div>
 
 <div class="chapter-author">
 Dr. Pedro E. Colla
