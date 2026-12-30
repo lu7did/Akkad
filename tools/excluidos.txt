@@ -11,11 +11,16 @@ nanoGPT/assets
 nanoGPT/data
 nanoGPT/tools/train/binpack
 nanoGPT/tools/train/upstream
+nanoGPT/kraken-rescue-20261208-143119
+nanoGPT/kraken-rescue-20261208-143119
+nanoGPT/kraken-rescue-20261208-130644
 nurse/bullet
 picoBit/assets
 picoBit/data
 picoGen/tools/train/archive
 picoGen/tools/train/binpack
+picoGen/tools/train/grumpy_genesis
+picoGen/tools/train/picoBit_train_archive
 nurse/data
 picoAlpha/crypt
 picoAlpha/assets
@@ -64,3 +69,4 @@ picoSargon/ARM/build
 picoSargon/ARM/build-pico2-w-twins
 picoSargon/ARM/build-twins
 picoAlpha/ARM
+picoAlpha/x86/build

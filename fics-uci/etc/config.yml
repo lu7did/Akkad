@@ -20,6 +20,10 @@ rated: true
 unrated: true
 # Solo jugadores con Elo numérico conocido; no confundir con partidas rated.
 ratedonly: false
+# Límites opcionales de Elo del rival; inclusivos. null = sin límite.
+# Elo indefinido: no se aplica el rango; siguen vigentes los demás filtros.
+ELO_MIN: null
+ELO_MAX: null
 # Tipos FICS: standard, blitz, lightning, untimed.
 # Alias aceptados: classical -> standard; bullet -> lightning.
 types: [standard, blitz, lightning]

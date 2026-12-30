@@ -29,7 +29,7 @@ except ImportError:
 
 from draw_policy import parse_policy, clock_pct, parse_score
 
-VERSION = "0.2.33"
+VERSION = "0.2.34"
 
 VERBOSE = False
 
@@ -655,7 +655,7 @@ class Bridge:
         self.uci_deadline = None
         self.uci_retry_at = None
         self.pending_challenge = None
-        self.pending_challenge_elo_ok = False
+        self.pending_challenge_elo = None
         self.uci_last_error = None
         self.game_type = None
         self.game_time_control = None
@@ -800,6 +800,26 @@ class Bridge:
 
     def ratedonly_decline(self, player):
         log("🚫", "BRIDGE", f"Rechazando desafío de {player}: ratedonly (Elo indefinido)")
+        self.fics.send(f"decline {player}")
+
+    def elo_range_reason(self, elo):
+        """Reject known Elo outside the optional inclusive bounds; unknown is neutral."""
+        if elo is None:
+            return None
+        minimum = getattr(self.a, "ELO_MIN", None)
+        maximum = getattr(self.a, "ELO_MAX", None)
+        if minimum is not None and elo < minimum:
+            return f"Elo {elo} < ELO_MIN {minimum}"
+        if maximum is not None and elo > maximum:
+            return f"Elo {elo} > ELO_MAX {maximum}"
+        return None
+
+    def elo_range_decline(self, player, reason):
+        # A newer challenge from the same player can supersede a queued one.
+        if self.pending_challenge and self.pending_challenge.casefold() == player.casefold():
+            self.pending_challenge = None
+            self.pending_challenge_elo = None
+        log("🚫", "BRIDGE", f"Rechazando desafío de {player}: {reason}")
         self.fics.send(f"decline {player}")
 
     def ignore_seek_user(self, player, number):
@@ -1053,7 +1073,7 @@ class Bridge:
         self.fics_login_deadline = None
         self.fics_resync = True
         self.pending_challenge = None
-        self.pending_challenge_elo_ok = False
+        self.pending_challenge_elo = None
         self.challenge_name = None
         self.challenge_buffer = ""
         self.seeks.clear()
@@ -1195,6 +1215,9 @@ class Bridge:
             f"{m['rating']} {m['kind']}")
         if getattr(self.a, "ratedonly", False) and self.seeks[number]["elo"] is None:
             log("🚫", "SEEK", f"Oferta #{number} de {m['user']} ignorada: ratedonly (Elo indefinido)")
+        reason = self.elo_range_reason(self.seeks[number]["elo"])
+        if reason is not None:
+            log("🚫", "SEEK", f"Oferta #{number} de {m['user']} ignorada: {reason}")
         if self.throtle_active():
             log("⏳", "SEEK", f"No solicitar oferta #{number}: throtle "
                 f"({self.throtle_remaining_ms()} ms restantes)")
@@ -1234,6 +1257,9 @@ class Bridge:
         log("📢", "SEEK", f"#{number} {offer['player']} {offer['minutes']}+{offer['increment']} {label} {offer['type']}")
         if getattr(self.a, "ratedonly", False) and offer["elo"] is None:
             log("🚫", "SEEK", f"Oferta #{number} de {offer['player']} ignorada: ratedonly (Elo indefinido)")
+        reason = self.elo_range_reason(offer["elo"])
+        if reason is not None:
+            log("🚫", "SEEK", f"Oferta #{number} de {offer['player']} ignorada: {reason}")
         if self.throtle_active():
             log("⏳", "SEEK", f"No solicitar oferta #{number}: throtle "
                 f"({self.throtle_remaining_ms()} ms restantes)")
@@ -1253,6 +1279,7 @@ class Bridge:
             and (not self.username or offer["player"].lower() != self.username.lower())
             and not self.blocked_request(offer["player"])
             and (not getattr(self.a, "ratedonly", False) or offer.get("elo") is not None)
+            and self.elo_range_reason(offer.get("elo")) is None
             and not self.repeat_blocked(offer["player"])
             and offer["type"] in ("lightning", "blitz", "standard")
             and time.monotonic() >= self.seek_retry_after.get(offer["number"], 0)
@@ -1411,6 +1438,13 @@ class Bridge:
             self.challenge_buffer += " " + line
         else:
             return
+        elo = challenge_elo(self.challenge_name, self.challenge_buffer)
+        reason = self.elo_range_reason(elo)
+        if reason is not None:
+            self.elo_range_decline(self.challenge_name, reason)
+            self.challenge_name = None
+            self.challenge_buffer = ""
+            return
         terms = self.challenge_buffer.lower()
         if not re.search(r"\b(?:rated|unrated)\b", terms):
             return
@@ -1424,7 +1458,7 @@ class Bridge:
         )
         if compatible:
             who = self.challenge_name
-            if getattr(self.a, "ratedonly", False) and challenge_elo(who, self.challenge_buffer) is None:
+            if getattr(self.a, "ratedonly", False) and elo is None:
                 self.ratedonly_decline(who)
                 self.challenge_name = None
                 self.challenge_buffer = ""
@@ -1445,7 +1479,7 @@ class Bridge:
                     self.fics.send(f"accept {who}")
             else:
                 self.pending_challenge = who
-                self.pending_challenge_elo_ok = challenge_elo(who, self.challenge_buffer) is not None
+                self.pending_challenge_elo = elo
         else:
             log("🚫", "BRIDGE", f"Rechazando desafío de {self.challenge_name}")
             self.fics.send(f"decline {self.challenge_name}")
@@ -1642,11 +1676,14 @@ class Bridge:
             self.uci_deadline = None
             if self.pending_challenge:
                 who = self.pending_challenge
-                elo_ok = self.pending_challenge_elo_ok
+                elo = self.pending_challenge_elo
                 self.pending_challenge = None
-                self.pending_challenge_elo_ok = False
-                if getattr(self.a, "ratedonly", False) and not elo_ok:
+                self.pending_challenge_elo = None
+                reason = self.elo_range_reason(elo)
+                if getattr(self.a, "ratedonly", False) and elo is None:
                     self.ratedonly_decline(who)
+                elif reason is not None:
+                    self.elo_range_decline(who, reason)
                 elif self.blocked_accept(who):
                     self.decline_blocked_user(who)
                 elif self.throtle_active():
@@ -1847,6 +1884,7 @@ class Bridge:
                         if self.pending_challenge:
                             self.fics.send(f"decline {self.pending_challenge}")
                             self.pending_challenge = None
+                            self.pending_challenge_elo = None
                         self.release_seek("Motor UCI sin readyok")
                         self.disconnect_uci(reason="Timeout de inicialización")
                         self.schedule_uci_retry("Handshake UCI agotado")
@@ -1893,6 +1931,10 @@ def main():
         raise argparse.ArgumentTypeError("Se esperaba true/false")
     for key in ("accept", "rated", "unrated"):
         p.add_argument("--" + key, nargs="?", const=True, type=boolean, default=None)
+    p.add_argument("--ELO_MIN", "--elo-min", "--elo_min", type=int, default=None,
+                   help="Elo mínimo del rival (inclusive; omitido: sin mínimo)")
+    p.add_argument("--ELO_MAX", "--elo-max", "--elo_max", type=int, default=None,
+                   help="Elo máximo del rival (inclusive; omitido: sin máximo)")
     p.add_argument("--types", nargs="+", default=None,
                    help="FICS: standard blitz lightning bullet classical untimed")
     a = p.parse_args()
@@ -1917,7 +1959,7 @@ def main():
         if not isinstance(config, dict):
             p.error(f"Configuracion YAML invalida (se esperaba mapa): {config_file}")
     defaults = dict(ip="127.0.0.1", port=6110, ip_fics="freechess.org", port_fics=5000,
-                    throtle=-1, repeat=60, ratedonly=False,
+                    throtle=-1, repeat=60, ratedonly=False, ELO_MIN=None, ELO_MAX=None,
                     user="guest", password="", interface="", accept=True, rated=True, unrated=True, verbose=False,
                     types=["standard", "blitz", "lightning", "bullet", "classical"],
                     movetime=0, engine_timeout=90.0, connect_timeout=15.0,
@@ -1947,6 +1989,12 @@ def main():
         p.error("config.yml: throtle debe ser un entero en milisegundos >= -1")
     if isinstance(a.repeat, bool) or not isinstance(a.repeat, int) or a.repeat < 0:
         p.error("config.yml: repeat debe ser un entero en minutos >= 0")
+    for key in ("ELO_MIN", "ELO_MAX"):
+        value = getattr(a, key)
+        if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value < 0):
+            p.error(f"{key} debe ser un entero >= 0 o null (sin límite)")
+    if a.ELO_MIN is not None and a.ELO_MAX is not None and a.ELO_MIN > a.ELO_MAX:
+        p.error("ELO_MIN no puede superar ELO_MAX")
     a.type = str(config.get("type", "tcp")).strip().lower()
     if a.type not in ("tcp", "uci"):
         p.error("config.yml: type debe ser tcp o uci")
@@ -2012,6 +2060,8 @@ def main():
                        else f"throtle={a.throtle} ms (espera después de última partida; "
                             "bloquea desafíos entrantes y match saliente)"))
     log("⚙️", "APP", f"ratedonly={'ON (solo rivales con Elo conocido)' if a.ratedonly else 'OFF'}")
+    log("⚙️", "APP", f"ELO_MIN={a.ELO_MIN if a.ELO_MIN is not None else 'sin límite'} "
+        f"ELO_MAX={a.ELO_MAX if a.ELO_MAX is not None else 'sin límite'} (solo Elo conocido)")
     log("⏳", "APP", ("repeat=0 (desactivado)" if a.repeat == 0
                        else f"repeat={a.repeat} min (bloqueo por rival, solo sesion)"))
     log("🤝", "DRAW", f"cooldown_ms={a.draw_policy.cooldown_ms}")
