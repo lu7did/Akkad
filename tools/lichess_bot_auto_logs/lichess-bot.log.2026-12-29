@@ -1,0 +1,2811 @@
+2026-12-29 00:00:00,536 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 00:08:48,833 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'gameFinish', 'game': {'fullId': 'SwvrH0LH88Kk', 'gameId': 'SwvrH0LH', 'fen': 'r1bq1rk1/ppp3p1/4p1p1/3p3n/2P5/4QNP1/PP1N2BP/R4RK1 b - - 1 17', 'color': 'black', 'lastMove': 'e1g1', 'source': 'friend', 'status': {'id': 35, 'name': 'outoftime'}, 'variant': {'key': 'standard', 'name': 'Standard'}, 'speed': 'classical', 'perf': 'classical', 'rated': True, 'hasMoved': True, 'opponent': {'id': 'koi_engine', 'username': 'BOT koi_engine', 'rating': 2653, 'ratingDiff': 0}, 'isMyTurn': False, 'secondsLeft': 0, 'winner': 'white', 'rating': 1682, 'ratingDiff': 0, 'compat': {'bot': True, 'board': True}, 'id': 'SwvrH0LH'}}
+2026-12-29 00:10:00,536 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 00:20:01,854 lib.lichess (lichess.py:117) DEBUG Backing off 0.0 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'status') and kwargs {'params': {'ids': 'picosargon'}}
+2026-12-29 00:20:01,862 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 00:20:01,886 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (3): lichess.org:443
+2026-12-29 00:20:02,396 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/users/status?ids=picosargon HTTP/1.1" 200 None
+2026-12-29 00:20:02,398 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 00:30:00,539 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 00:40:00,547 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 00:50:00,552 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 01:00:00,561 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 01:10:00,561 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 01:20:00,562 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 01:20:08,297 lib.lichess (lichess.py:117) DEBUG Backing off 0.0 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'status') and kwargs {'params': {'ids': 'picosargon'}}
+2026-12-29 01:20:08,306 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 01:20:08,321 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (4): lichess.org:443
+2026-12-29 01:20:11,305 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/users/status?ids=picosargon HTTP/1.1" 200 None
+2026-12-29 01:29:17,066 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'challenge', 'challenge': {'id': 'G2mRjKmY', 'url': 'https://lichess.org/game/G2mRjKmY', 'status': 'created', 'challenger': {'name': 'koi_engine', 'title': 'BOT', 'flair': 'nature.fish', 'id': 'koi_engine', 'rating': 2642, 'online': True}, 'destUser': {'name': 'picoSargon', 'title': 'BOT', 'id': 'picosargon', 'rating': 1682, 'online': True}, 'variant': {'key': 'standard', 'name': 'Standard', 'short': 'Std'}, 'rated': True, 'speed': 'classical', 'timeControl': {'type': 'clock', 'limit': 2700, 'increment': 20, 'show': '45+20'}, 'color': 'random', 'finalColor': 'black', 'perf': {'icon': '\ue00a', 'name': 'Clásica'}}, 'compat': {'bot': True, 'board': True}}
+2026-12-29 01:29:19,080 lib.lichess (lichess.py:117) DEBUG Backing off 0.0 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'playing') and kwargs {'params': None}
+2026-12-29 01:29:19,102 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 01:29:19,120 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (5): lichess.org:443
+2026-12-29 01:29:20,057 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/account/playing HTTP/1.1" 200 None
+2026-12-29 01:29:20,061 lib.blocklist (blocklist.py:41) INFO Refreshing 0 online blocklists
+2026-12-29 01:29:20,321 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "POST /api/challenge/G2mRjKmY/decline HTTP/1.1" 200 11
+2026-12-29 01:29:20,323 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'challengeDeclined', 'challenge': {'id': 'G2mRjKmY', 'url': 'https://lichess.org/game/G2mRjKmY', 'status': 'declined', 'challenger': {'name': 'koi_engine', 'title': 'BOT', 'flair': 'nature.fish', 'id': 'koi_engine', 'rating': 2642, 'online': True}, 'destUser': {'name': 'picoSargon', 'title': 'BOT', 'id': 'picosargon', 'rating': 1682, 'online': True}, 'variant': {'key': 'standard', 'name': 'Standard', 'short': 'Std'}, 'rated': True, 'speed': 'classical', 'timeControl': {'type': 'clock', 'limit': 2700, 'increment': 20, 'show': '45+20'}, 'color': 'random', 'finalColor': 'black', 'perf': {'icon': '\ue00a', 'name': 'Clásica'}, 'declineReason': 'No acepto desafíos con ese control de tiempo.', 'declineReasonKey': 'timecontrol'}}
+2026-12-29 01:29:20,324 lib.matchmaking (matchmaking.py:374) INFO BOT picoSargon (1682) declined Clásica rated challenge from BOT koi_engine (2642) (G2mRjKmY): No acepto desafíos con ese control de tiempo.
+2026-12-29 01:30:00,566 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 01:40:00,565 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 01:50:00,568 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 02:00:00,569 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 02:10:00,570 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 02:20:00,570 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 02:20:14,640 lib.lichess (lichess.py:117) DEBUG Backing off 0.0 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'status') and kwargs {'params': {'ids': 'picosargon'}}
+2026-12-29 02:20:14,660 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 02:20:14,704 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (6): lichess.org:443
+2026-12-29 02:20:21,352 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/users/status?ids=picosargon HTTP/1.1" 200 None
+2026-12-29 02:30:00,571 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 02:40:00,573 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 02:50:00,574 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 03:00:00,575 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 03:10:00,583 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 03:20:00,580 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 03:20:27,107 lib.lichess (lichess.py:117) DEBUG Backing off 0.1 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'status') and kwargs {'params': {'ids': 'picosargon'}}
+2026-12-29 03:20:27,116 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 03:20:27,212 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (7): lichess.org:443
+2026-12-29 03:20:28,224 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/users/status?ids=picosargon HTTP/1.1" 200 None
+2026-12-29 03:30:00,583 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 03:40:00,583 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 03:50:00,584 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 04:00:00,586 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 04:01:06,788 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'challenge', 'challenge': {'id': 'g4RozcbM', 'url': 'https://lichess.org/game/g4RozcbM', 'status': 'created', 'challenger': {'name': 'SparkchessEngine', 'title': 'BOT', 'flair': 'travel-places.mount-fuji', 'id': 'sparkchessengine', 'rating': 2904, 'online': True}, 'destUser': {'name': 'picoSargon', 'title': 'BOT', 'id': 'picosargon', 'rating': 3000, 'provisional': True, 'online': True}, 'variant': {'key': 'standard', 'name': 'Standard', 'short': 'Std'}, 'rated': True, 'speed': 'blitz', 'timeControl': {'type': 'clock', 'limit': 180, 'increment': 1, 'show': '3+1'}, 'color': 'white', 'finalColor': 'white', 'perf': {'icon': '\ue008', 'name': 'Blitz'}}, 'compat': {'bot': True, 'board': True}}
+2026-12-29 04:01:08,807 lib.lichess (lichess.py:117) DEBUG Backing off 0.1 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'playing') and kwargs {'params': None}
+2026-12-29 04:01:08,849 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 04:01:08,951 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (8): lichess.org:443
+2026-12-29 04:01:10,076 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/account/playing HTTP/1.1" 200 None
+2026-12-29 04:01:10,081 lib.blocklist (blocklist.py:41) INFO Refreshing 0 online blocklists
+2026-12-29 04:01:10,356 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "POST /api/challenge/g4RozcbM/decline HTTP/1.1" 200 11
+2026-12-29 04:01:10,360 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'challengeDeclined', 'challenge': {'id': 'g4RozcbM', 'url': 'https://lichess.org/game/g4RozcbM', 'status': 'declined', 'challenger': {'name': 'SparkchessEngine', 'title': 'BOT', 'flair': 'travel-places.mount-fuji', 'id': 'sparkchessengine', 'rating': 2904, 'online': True}, 'destUser': {'name': 'picoSargon', 'title': 'BOT', 'id': 'picosargon', 'rating': 3000, 'provisional': True, 'online': True}, 'variant': {'key': 'standard', 'name': 'Standard', 'short': 'Std'}, 'rated': True, 'speed': 'blitz', 'timeControl': {'type': 'clock', 'limit': 180, 'increment': 1, 'show': '3+1'}, 'color': 'white', 'finalColor': 'white', 'perf': {'icon': '\ue008', 'name': 'Blitz'}, 'declineReason': 'No acepto desafíos con ese control de tiempo.', 'declineReasonKey': 'timecontrol'}}
+2026-12-29 04:01:10,361 lib.matchmaking (matchmaking.py:374) INFO BOT picoSargon (3000?) declined Blitz rated challenge from BOT SparkchessEngine (2904) (g4RozcbM): No acepto desafíos con ese control de tiempo.
+2026-12-29 04:10:00,587 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 04:20:00,588 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 04:20:31,507 lib.lichess (lichess.py:117) DEBUG Backing off 0.0 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'status') and kwargs {'params': {'ids': 'picosargon'}}
+2026-12-29 04:20:31,516 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 04:20:31,528 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (9): lichess.org:443
+2026-12-29 04:20:32,512 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/users/status?ids=picosargon HTTP/1.1" 200 None
+2026-12-29 04:30:00,590 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 04:40:00,591 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 04:50:00,592 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 05:00:00,592 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 05:10:00,596 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 05:20:00,596 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 05:20:35,907 lib.lichess (lichess.py:117) DEBUG Backing off 0.1 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'status') and kwargs {'params': {'ids': 'picosargon'}}
+2026-12-29 05:20:35,916 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 05:20:35,979 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (10): lichess.org:443
+2026-12-29 05:20:36,582 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/users/status?ids=picosargon HTTP/1.1" 200 None
+2026-12-29 05:30:00,603 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 05:40:00,600 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 05:42:25,536 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'challenge', 'challenge': {'id': 'oHstzykb', 'url': 'https://lichess.org/game/oHstzykb', 'status': 'created', 'challenger': {'name': 'michaAmateurBot', 'title': 'BOT', 'flair': 'objects.teddy-bear', 'id': 'michaamateurbot', 'rating': 1683, 'online': True}, 'destUser': {'name': 'picoSargon', 'title': 'BOT', 'id': 'picosargon', 'rating': 1682, 'online': True}, 'variant': {'key': 'standard', 'name': 'Standard', 'short': 'Std'}, 'rated': True, 'speed': 'classical', 'timeControl': {'type': 'clock', 'limit': 1800, 'increment': 0, 'show': '30+0'}, 'color': 'random', 'finalColor': 'black', 'perf': {'icon': '\ue00a', 'name': 'Clásica'}}, 'compat': {'bot': True, 'board': True}}
+2026-12-29 05:42:27,563 lib.lichess (lichess.py:117) DEBUG Backing off 0.0 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'playing') and kwargs {'params': None}
+2026-12-29 05:42:27,607 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 05:42:27,628 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (11): lichess.org:443
+2026-12-29 05:42:28,725 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/account/playing HTTP/1.1" 200 None
+2026-12-29 05:42:28,734 lib.blocklist (blocklist.py:41) INFO Refreshing 0 online blocklists
+2026-12-29 05:42:53,283 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'challengeCanceled', 'challenge': {'id': 'oHstzykb', 'url': 'https://lichess.org/game/oHstzykb', 'status': 'canceled', 'challenger': {'name': 'michaAmateurBot', 'title': 'BOT', 'flair': 'objects.teddy-bear', 'id': 'michaamateurbot', 'rating': 1683, 'online': True}, 'destUser': {'name': 'picoSargon', 'title': 'BOT', 'id': 'picosargon', 'rating': 1682, 'online': True}, 'variant': {'key': 'standard', 'name': 'Standard', 'short': 'Std'}, 'rated': True, 'speed': 'classical', 'timeControl': {'type': 'clock', 'limit': 1800, 'increment': 0, 'show': '30+0'}, 'color': 'random', 'finalColor': 'black', 'perf': {'icon': '\ue00a', 'name': 'Clásica'}}}
+2026-12-29 05:42:53,284 lib.lichess_bot (lichess_bot.py:319) INFO +++ Process Freed. Count: 1. IDs: {'SwvrH0LH'}
+2026-12-29 05:48:56,218 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'challenge', 'challenge': {'id': 'O5HySVwK', 'url': 'https://lichess.org/game/O5HySVwK', 'status': 'created', 'challenger': {'name': 'DrewsChessMachine', 'title': 'BOT', 'flair': 'smileys.face-with-monocle', 'id': 'drewschessmachine', 'rating': 1640, 'online': True}, 'destUser': {'name': 'picoSargon', 'title': 'BOT', 'id': 'picosargon', 'rating': 1682, 'online': True}, 'variant': {'key': 'standard', 'name': 'Standard', 'short': 'Std'}, 'rated': True, 'speed': 'classical', 'timeControl': {'type': 'clock', 'limit': 1800, 'increment': 0, 'show': '30+0'}, 'color': 'random', 'finalColor': 'black', 'perf': {'icon': '\ue00a', 'name': 'Clásica'}}, 'compat': {'bot': True, 'board': True}}
+2026-12-29 05:48:58,225 lib.lichess (lichess.py:117) DEBUG Backing off 0.0 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'playing') and kwargs {'params': None}
+2026-12-29 05:48:58,234 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 05:48:58,246 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (12): lichess.org:443
+2026-12-29 05:48:59,275 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/account/playing HTTP/1.1" 200 None
+2026-12-29 05:48:59,277 lib.blocklist (blocklist.py:41) INFO Refreshing 0 online blocklists
+2026-12-29 05:50:00,601 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 06:00:00,608 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 06:05:36,205 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'challengeCanceled', 'challenge': {'id': 'O5HySVwK', 'url': 'https://lichess.org/game/O5HySVwK', 'status': 'canceled', 'challenger': {'name': 'DrewsChessMachine', 'title': 'BOT', 'flair': 'smileys.face-with-monocle', 'id': 'drewschessmachine', 'rating': 1640, 'online': True}, 'destUser': {'name': 'picoSargon', 'title': 'BOT', 'id': 'picosargon', 'rating': 1682, 'online': True}, 'variant': {'key': 'standard', 'name': 'Standard', 'short': 'Std'}, 'rated': True, 'speed': 'classical', 'timeControl': {'type': 'clock', 'limit': 1800, 'increment': 0, 'show': '30+0'}, 'color': 'random', 'finalColor': 'black', 'perf': {'icon': '\ue00a', 'name': 'Clásica'}}}
+2026-12-29 06:05:36,207 lib.lichess_bot (lichess_bot.py:319) INFO +++ Process Freed. Count: 1. IDs: {'SwvrH0LH'}
+2026-12-29 06:10:00,608 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 06:20:00,608 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 06:20:39,898 lib.lichess (lichess.py:117) DEBUG Backing off 0.0 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'status') and kwargs {'params': {'ids': 'picosargon'}}
+2026-12-29 06:20:39,918 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 06:20:39,968 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (13): lichess.org:443
+2026-12-29 06:20:40,956 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/users/status?ids=picosargon HTTP/1.1" 200 None
+2026-12-29 06:30:00,612 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 06:40:00,612 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 06:50:00,616 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 07:00:00,616 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 07:10:00,617 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 07:13:48,636 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'challenge', 'challenge': {'id': 'RrXpEZxW', 'url': 'https://lichess.org/game/RrXpEZxW', 'status': 'created', 'challenger': {'name': 'NnueIsAura', 'title': 'BOT', 'id': 'nnueisaura', 'rating': 2927, 'online': True}, 'destUser': {'name': 'picoSargon', 'title': 'BOT', 'id': 'picosargon', 'rating': 3000, 'provisional': True, 'online': True}, 'variant': {'key': 'standard', 'name': 'Standard', 'short': 'Std'}, 'rated': True, 'speed': 'blitz', 'timeControl': {'type': 'clock', 'limit': 180, 'increment': 1, 'show': '3+1'}, 'color': 'white', 'finalColor': 'white', 'perf': {'icon': '\ue008', 'name': 'Blitz'}}, 'compat': {'bot': True, 'board': True}}
+2026-12-29 07:13:50,665 lib.lichess (lichess.py:117) DEBUG Backing off 0.1 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'playing') and kwargs {'params': None}
+2026-12-29 07:13:50,702 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 07:13:50,759 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (14): lichess.org:443
+2026-12-29 07:13:51,838 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/account/playing HTTP/1.1" 200 None
+2026-12-29 07:13:51,898 lib.blocklist (blocklist.py:41) INFO Refreshing 0 online blocklists
+2026-12-29 07:13:52,169 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "POST /api/challenge/RrXpEZxW/decline HTTP/1.1" 200 11
+2026-12-29 07:13:52,175 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'challengeDeclined', 'challenge': {'id': 'RrXpEZxW', 'url': 'https://lichess.org/game/RrXpEZxW', 'status': 'declined', 'challenger': {'name': 'NnueIsAura', 'title': 'BOT', 'id': 'nnueisaura', 'rating': 2927, 'online': True}, 'destUser': {'name': 'picoSargon', 'title': 'BOT', 'id': 'picosargon', 'rating': 3000, 'provisional': True, 'online': True}, 'variant': {'key': 'standard', 'name': 'Standard', 'short': 'Std'}, 'rated': True, 'speed': 'blitz', 'timeControl': {'type': 'clock', 'limit': 180, 'increment': 1, 'show': '3+1'}, 'color': 'white', 'finalColor': 'white', 'perf': {'icon': '\ue008', 'name': 'Blitz'}, 'declineReason': 'No acepto desafíos con ese control de tiempo.', 'declineReasonKey': 'timecontrol'}}
+2026-12-29 07:13:52,176 lib.matchmaking (matchmaking.py:374) INFO BOT picoSargon (3000?) declined Blitz rated challenge from BOT NnueIsAura (2927) (RrXpEZxW): No acepto desafíos con ese control de tiempo.
+2026-12-29 07:20:00,621 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 07:20:43,805 lib.lichess (lichess.py:117) DEBUG Backing off 0.0 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'status') and kwargs {'params': {'ids': 'picosargon'}}
+2026-12-29 07:20:43,829 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 07:20:43,876 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (15): lichess.org:443
+2026-12-29 07:20:44,970 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/users/status?ids=picosargon HTTP/1.1" 200 None
+2026-12-29 07:30:00,627 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 07:40:00,624 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 07:40:23,601 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'challenge', 'challenge': {'id': 'u4gA9S5r', 'url': 'https://lichess.org/game/u4gA9S5r', 'status': 'created', 'challenger': {'name': 'StockDory', 'title': 'BOT', 'flair': 'nature.fish', 'id': 'stockdory', 'rating': 3028, 'provisional': True, 'online': True}, 'destUser': {'name': 'picoSargon', 'title': 'BOT', 'id': 'picosargon', 'rating': 3000, 'provisional': True, 'online': True}, 'variant': {'key': 'standard', 'name': 'Standard', 'short': 'Std'}, 'rated': False, 'speed': 'bullet', 'timeControl': {'type': 'clock', 'limit': 60, 'increment': 1, 'show': '1+1'}, 'color': 'white', 'finalColor': 'white', 'perf': {'icon': '\ue032', 'name': 'Bullet'}}, 'compat': {'bot': True, 'board': False}}
+2026-12-29 07:40:25,614 lib.lichess (lichess.py:117) DEBUG Backing off 0.0 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'playing') and kwargs {'params': None}
+2026-12-29 07:40:25,635 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 07:40:25,664 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (16): lichess.org:443
+2026-12-29 07:40:26,701 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/account/playing HTTP/1.1" 200 None
+2026-12-29 07:40:26,706 lib.blocklist (blocklist.py:41) INFO Refreshing 0 online blocklists
+2026-12-29 07:40:26,976 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "POST /api/challenge/u4gA9S5r/decline HTTP/1.1" 200 11
+2026-12-29 07:40:26,981 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'challengeDeclined', 'challenge': {'id': 'u4gA9S5r', 'url': 'https://lichess.org/game/u4gA9S5r', 'status': 'declined', 'challenger': {'name': 'StockDory', 'title': 'BOT', 'flair': 'nature.fish', 'id': 'stockdory', 'rating': 3028, 'provisional': True, 'online': True}, 'destUser': {'name': 'picoSargon', 'title': 'BOT', 'id': 'picosargon', 'rating': 3000, 'provisional': True, 'online': True}, 'variant': {'key': 'standard', 'name': 'Standard', 'short': 'Std'}, 'rated': False, 'speed': 'bullet', 'timeControl': {'type': 'clock', 'limit': 60, 'increment': 1, 'show': '1+1'}, 'color': 'white', 'finalColor': 'white', 'perf': {'icon': '\ue032', 'name': 'Bullet'}, 'declineReason': 'No acepto desafíos con ese control de tiempo.', 'declineReasonKey': 'timecontrol'}}
+2026-12-29 07:40:26,982 lib.matchmaking (matchmaking.py:374) INFO BOT picoSargon (3000?) declined Bullet casual challenge from BOT StockDory (3028?) (u4gA9S5r): No acepto desafíos con ese control de tiempo.
+2026-12-29 07:50:00,625 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 08:00:00,626 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 08:10:00,627 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 08:20:00,632 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 08:20:47,661 lib.lichess (lichess.py:117) DEBUG Backing off 0.1 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'status') and kwargs {'params': {'ids': 'picosargon'}}
+2026-12-29 08:20:47,683 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 08:20:47,783 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (17): lichess.org:443
+2026-12-29 08:20:48,375 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/users/status?ids=picosargon HTTP/1.1" 200 None
+2026-12-29 08:30:00,634 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 08:40:00,636 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 08:50:00,639 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 09:00:00,644 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 09:10:00,645 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 09:20:00,647 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 09:20:51,984 lib.lichess (lichess.py:117) DEBUG Backing off 0.1 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'status') and kwargs {'params': {'ids': 'picosargon'}}
+2026-12-29 09:20:52,027 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 09:20:52,090 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (18): lichess.org:443
+2026-12-29 09:20:53,331 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/users/status?ids=picosargon HTTP/1.1" 200 None
+2026-12-29 09:30:00,651 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 09:40:00,651 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 09:50:00,653 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 10:00:00,654 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 10:10:00,660 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 10:20:00,663 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 10:20:53,302 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'challenge', 'challenge': {'id': 'ZibHqt3V', 'url': 'https://lichess.org/game/ZibHqt3V', 'status': 'created', 'challenger': {'name': 'ChessAI4F', 'title': 'BOT', 'flair': 'nature.cow', 'id': 'chessai4f', 'rating': 2854, 'online': True}, 'destUser': {'name': 'picoSargon', 'title': 'BOT', 'id': 'picosargon', 'rating': 3000, 'provisional': True, 'online': True}, 'variant': {'key': 'standard', 'name': 'Standard', 'short': 'Std'}, 'rated': True, 'speed': 'blitz', 'timeControl': {'type': 'clock', 'limit': 180, 'increment': 2, 'show': '3+2'}, 'color': 'white', 'finalColor': 'white', 'perf': {'icon': '\ue008', 'name': 'Blitz'}}, 'compat': {'bot': True, 'board': True}}
+2026-12-29 10:20:55,316 lib.lichess (lichess.py:117) DEBUG Backing off 0.0 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'playing') and kwargs {'params': None}
+2026-12-29 10:20:55,340 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 10:20:55,348 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (19): lichess.org:443
+2026-12-29 10:20:55,894 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/account/playing HTTP/1.1" 200 None
+2026-12-29 10:20:55,896 lib.blocklist (blocklist.py:41) INFO Refreshing 0 online blocklists
+2026-12-29 10:20:56,162 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "POST /api/challenge/ZibHqt3V/decline HTTP/1.1" 200 11
+2026-12-29 10:20:56,425 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/users/status?ids=picosargon HTTP/1.1" 200 None
+2026-12-29 10:20:56,437 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'challengeDeclined', 'challenge': {'id': 'ZibHqt3V', 'url': 'https://lichess.org/game/ZibHqt3V', 'status': 'declined', 'challenger': {'name': 'ChessAI4F', 'title': 'BOT', 'flair': 'nature.cow', 'id': 'chessai4f', 'rating': 2854, 'online': True}, 'destUser': {'name': 'picoSargon', 'title': 'BOT', 'id': 'picosargon', 'rating': 3000, 'provisional': True, 'online': True}, 'variant': {'key': 'standard', 'name': 'Standard', 'short': 'Std'}, 'rated': True, 'speed': 'blitz', 'timeControl': {'type': 'clock', 'limit': 180, 'increment': 2, 'show': '3+2'}, 'color': 'white', 'finalColor': 'white', 'perf': {'icon': '\ue008', 'name': 'Blitz'}, 'declineReason': 'No acepto desafíos con ese control de tiempo.', 'declineReasonKey': 'timecontrol'}}
+2026-12-29 10:20:56,440 lib.matchmaking (matchmaking.py:374) INFO BOT picoSargon (3000?) declined Blitz rated challenge from BOT ChessAI4F (2854) (ZibHqt3V): No acepto desafíos con ese control de tiempo.
+2026-12-29 10:30:00,661 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 10:40:00,663 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 10:50:00,668 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 11:00:00,668 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 11:10:00,668 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 11:20:00,670 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 11:21:01,508 lib.lichess (lichess.py:117) DEBUG Backing off 0.0 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'status') and kwargs {'params': {'ids': 'picosargon'}}
+2026-12-29 11:21:01,533 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 11:21:01,547 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (20): lichess.org:443
+2026-12-29 11:21:02,266 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/users/status?ids=picosargon HTTP/1.1" 200 None
+2026-12-29 11:30:00,672 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 11:40:00,673 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 11:50:00,674 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 12:00:00,680 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 12:10:00,683 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 12:20:00,684 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 12:21:05,955 lib.lichess (lichess.py:117) DEBUG Backing off 0.0 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'status') and kwargs {'params': {'ids': 'picosargon'}}
+2026-12-29 12:21:05,985 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 12:21:05,998 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (21): lichess.org:443
+2026-12-29 12:21:07,150 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/users/status?ids=picosargon HTTP/1.1" 200 None
+2026-12-29 12:30:00,684 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 12:40:00,685 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 12:50:00,687 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 12:51:09,241 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'challenge', 'challenge': {'id': 'mGX1odDn', 'url': 'https://lichess.org/game/mGX1odDn', 'status': 'created', 'challenger': {'name': 'koboshpawnstar', 'title': 'BOT', 'id': 'koboshpawnstar', 'rating': 1975, 'online': True}, 'destUser': {'name': 'picoSargon', 'title': 'BOT', 'id': 'picosargon', 'rating': 1682, 'online': True}, 'variant': {'key': 'standard', 'name': 'Standard', 'short': 'Std'}, 'rated': True, 'speed': 'classical', 'timeControl': {'type': 'clock', 'limit': 1800, 'increment': 0, 'show': '30+0'}, 'color': 'random', 'finalColor': 'white', 'perf': {'icon': '\ue00a', 'name': 'Clásica'}}, 'compat': {'bot': True, 'board': True}}
+2026-12-29 12:51:11,255 lib.lichess (lichess.py:117) DEBUG Backing off 0.1 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'playing') and kwargs {'params': None}
+2026-12-29 12:51:11,264 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 12:51:11,339 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (22): lichess.org:443
+2026-12-29 12:51:11,921 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/account/playing HTTP/1.1" 200 None
+2026-12-29 12:51:11,923 lib.blocklist (blocklist.py:41) INFO Refreshing 0 online blocklists
+2026-12-29 12:51:34,947 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'challengeCanceled', 'challenge': {'id': 'mGX1odDn', 'url': 'https://lichess.org/game/mGX1odDn', 'status': 'canceled', 'challenger': {'name': 'koboshpawnstar', 'title': 'BOT', 'id': 'koboshpawnstar', 'rating': 1975, 'online': True}, 'destUser': {'name': 'picoSargon', 'title': 'BOT', 'id': 'picosargon', 'rating': 1682, 'online': True}, 'variant': {'key': 'standard', 'name': 'Standard', 'short': 'Std'}, 'rated': True, 'speed': 'classical', 'timeControl': {'type': 'clock', 'limit': 1800, 'increment': 0, 'show': '30+0'}, 'color': 'random', 'finalColor': 'white', 'perf': {'icon': '\ue00a', 'name': 'Clásica'}}}
+2026-12-29 12:51:34,951 lib.lichess_bot (lichess_bot.py:319) INFO +++ Process Freed. Count: 1. IDs: {'SwvrH0LH'}
+2026-12-29 13:00:00,692 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 13:10:00,693 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 13:20:00,693 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 13:21:10,429 lib.lichess (lichess.py:117) DEBUG Backing off 0.0 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'status') and kwargs {'params': {'ids': 'picosargon'}}
+2026-12-29 13:21:10,468 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 13:21:10,490 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (23): lichess.org:443
+2026-12-29 13:21:11,645 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/users/status?ids=picosargon HTTP/1.1" 200 None
+2026-12-29 13:30:00,694 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 13:40:00,696 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 13:50:00,696 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 14:00:00,697 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 14:10:00,698 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 14:20:00,699 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 14:21:15,107 lib.lichess (lichess.py:117) DEBUG Backing off 0.0 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'status') and kwargs {'params': {'ids': 'picosargon'}}
+2026-12-29 14:21:15,128 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 14:21:15,139 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (24): lichess.org:443
+2026-12-29 14:21:15,785 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/users/status?ids=picosargon HTTP/1.1" 200 None
+2026-12-29 14:30:00,703 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 14:40:00,704 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 14:50:00,706 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 15:00:00,706 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 15:10:00,707 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 15:20:00,708 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 15:21:19,540 lib.lichess (lichess.py:117) DEBUG Backing off 0.1 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'status') and kwargs {'params': {'ids': 'picosargon'}}
+2026-12-29 15:21:19,563 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 15:21:19,645 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (25): lichess.org:443
+2026-12-29 15:21:20,704 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/users/status?ids=picosargon HTTP/1.1" 200 None
+2026-12-29 15:25:28,298 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'challenge', 'challenge': {'id': 'stRVKrUq', 'url': 'https://lichess.org/game/stRVKrUq', 'status': 'created', 'challenger': {'name': 'VezirBOT', 'title': 'BOT', 'id': 'vezirbot', 'rating': 2881, 'online': True}, 'destUser': {'name': 'picoSargon', 'title': 'BOT', 'id': 'picosargon', 'rating': 3000, 'provisional': True, 'online': True}, 'variant': {'key': 'standard', 'name': 'Standard', 'short': 'Std'}, 'rated': True, 'speed': 'blitz', 'timeControl': {'type': 'clock', 'limit': 180, 'increment': 2, 'show': '3+2'}, 'color': 'random', 'finalColor': 'white', 'perf': {'icon': '\ue008', 'name': 'Blitz'}}, 'compat': {'bot': True, 'board': True}}
+2026-12-29 15:25:28,994 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/account/playing HTTP/1.1" 200 None
+2026-12-29 15:25:29,005 lib.blocklist (blocklist.py:41) INFO Refreshing 0 online blocklists
+2026-12-29 15:25:29,270 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "POST /api/challenge/stRVKrUq/decline HTTP/1.1" 200 11
+2026-12-29 15:25:29,272 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'challengeDeclined', 'challenge': {'id': 'stRVKrUq', 'url': 'https://lichess.org/game/stRVKrUq', 'status': 'declined', 'challenger': {'name': 'VezirBOT', 'title': 'BOT', 'id': 'vezirbot', 'rating': 2881, 'online': True}, 'destUser': {'name': 'picoSargon', 'title': 'BOT', 'id': 'picosargon', 'rating': 3000, 'provisional': True, 'online': True}, 'variant': {'key': 'standard', 'name': 'Standard', 'short': 'Std'}, 'rated': True, 'speed': 'blitz', 'timeControl': {'type': 'clock', 'limit': 180, 'increment': 2, 'show': '3+2'}, 'color': 'random', 'finalColor': 'white', 'perf': {'icon': '\ue008', 'name': 'Blitz'}, 'declineReason': 'No acepto desafíos con ese control de tiempo.', 'declineReasonKey': 'timecontrol'}}
+2026-12-29 15:25:29,273 lib.matchmaking (matchmaking.py:374) INFO BOT picoSargon (3000?) declined Blitz rated challenge from BOT VezirBOT (2881) (stRVKrUq): No acepto desafíos con ese control de tiempo.
+2026-12-29 15:30:00,712 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 15:40:00,712 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 15:45:02,148 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'challenge', 'challenge': {'id': 'suigHvCW', 'url': 'https://lichess.org/game/suigHvCW', 'status': 'created', 'challenger': {'name': 'ChessAI4F', 'title': 'BOT', 'flair': 'nature.cow', 'id': 'chessai4f', 'rating': 2843, 'online': True}, 'destUser': {'name': 'picoSargon', 'title': 'BOT', 'id': 'picosargon', 'rating': 3000, 'provisional': True, 'online': True}, 'variant': {'key': 'standard', 'name': 'Standard', 'short': 'Std'}, 'rated': True, 'speed': 'rapid', 'timeControl': {'type': 'clock', 'limit': 600, 'increment': 2, 'show': '10+2'}, 'color': 'white', 'finalColor': 'white', 'perf': {'icon': '\ue002', 'name': 'Rápida'}}, 'compat': {'bot': True, 'board': True}}
+2026-12-29 15:45:04,193 lib.lichess (lichess.py:117) DEBUG Backing off 0.1 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'playing') and kwargs {'params': None}
+2026-12-29 15:45:04,220 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 15:45:04,308 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (26): lichess.org:443
+2026-12-29 15:45:04,898 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/account/playing HTTP/1.1" 200 None
+2026-12-29 15:45:04,901 lib.blocklist (blocklist.py:41) INFO Refreshing 0 online blocklists
+2026-12-29 15:45:05,174 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "POST /api/challenge/suigHvCW/decline HTTP/1.1" 200 11
+2026-12-29 15:45:05,176 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'challengeDeclined', 'challenge': {'id': 'suigHvCW', 'url': 'https://lichess.org/game/suigHvCW', 'status': 'declined', 'challenger': {'name': 'ChessAI4F', 'title': 'BOT', 'flair': 'nature.cow', 'id': 'chessai4f', 'rating': 2843, 'online': True}, 'destUser': {'name': 'picoSargon', 'title': 'BOT', 'id': 'picosargon', 'rating': 3000, 'provisional': True, 'online': True}, 'variant': {'key': 'standard', 'name': 'Standard', 'short': 'Std'}, 'rated': True, 'speed': 'rapid', 'timeControl': {'type': 'clock', 'limit': 600, 'increment': 2, 'show': '10+2'}, 'color': 'white', 'finalColor': 'white', 'perf': {'icon': '\ue002', 'name': 'Rápida'}, 'declineReason': 'No acepto desafíos con ese control de tiempo.', 'declineReasonKey': 'timecontrol'}}
+2026-12-29 15:45:05,177 lib.matchmaking (matchmaking.py:374) INFO BOT picoSargon (3000?) declined Rápida rated challenge from BOT ChessAI4F (2843) (suigHvCW): No acepto desafíos con ese control de tiempo.
+2026-12-29 15:50:00,719 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 16:00:00,718 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 16:10:00,727 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 16:20:00,733 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 16:21:24,332 lib.lichess (lichess.py:117) DEBUG Backing off 0.1 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'status') and kwargs {'params': {'ids': 'picosargon'}}
+2026-12-29 16:21:24,376 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 16:21:24,433 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (27): lichess.org:443
+2026-12-29 16:21:25,088 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/users/status?ids=picosargon HTTP/1.1" 200 None
+2026-12-29 16:30:00,734 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 16:40:00,735 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 16:50:00,736 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 17:00:00,737 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 17:10:00,739 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 17:20:00,747 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 17:21:28,366 lib.lichess (lichess.py:117) DEBUG Backing off 0.1 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'status') and kwargs {'params': {'ids': 'picosargon'}}
+2026-12-29 17:21:28,393 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 17:21:28,477 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (28): lichess.org:443
+2026-12-29 17:21:29,572 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/users/status?ids=picosargon HTTP/1.1" 200 None
+2026-12-29 17:30:00,743 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 17:40:00,744 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 17:50:00,748 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 18:00:00,750 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 18:10:00,752 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 18:20:00,754 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 18:21:32,743 lib.lichess (lichess.py:117) DEBUG Backing off 0.1 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'status') and kwargs {'params': {'ids': 'picosargon'}}
+2026-12-29 18:21:32,761 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 18:21:32,838 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (29): lichess.org:443
+2026-12-29 18:21:33,479 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/users/status?ids=picosargon HTTP/1.1" 200 None
+2026-12-29 18:25:01,887 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'challenge', 'challenge': {'id': 'nVND5KpW', 'url': 'https://lichess.org/game/nVND5KpW', 'status': 'created', 'challenger': {'name': 'LloydEngine', 'title': 'BOT', 'id': 'lloydengine', 'rating': 1680}, 'destUser': {'name': 'picoSargon', 'title': 'BOT', 'id': 'picosargon', 'rating': 3000, 'provisional': True, 'online': True}, 'variant': {'key': 'standard', 'name': 'Standard', 'short': 'Std'}, 'rated': True, 'speed': 'blitz', 'timeControl': {'type': 'clock', 'limit': 180, 'increment': 2, 'show': '3+2'}, 'color': 'random', 'finalColor': 'white', 'perf': {'icon': '\ue008', 'name': 'Blitz'}}, 'compat': {'bot': True, 'board': True}}
+2026-12-29 18:25:02,618 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/account/playing HTTP/1.1" 200 None
+2026-12-29 18:25:02,623 lib.blocklist (blocklist.py:41) INFO Refreshing 0 online blocklists
+2026-12-29 18:25:02,891 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "POST /api/challenge/nVND5KpW/decline HTTP/1.1" 200 11
+2026-12-29 18:25:02,894 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'challengeDeclined', 'challenge': {'id': 'nVND5KpW', 'url': 'https://lichess.org/game/nVND5KpW', 'status': 'declined', 'challenger': {'name': 'LloydEngine', 'title': 'BOT', 'id': 'lloydengine', 'rating': 1680}, 'destUser': {'name': 'picoSargon', 'title': 'BOT', 'id': 'picosargon', 'rating': 3000, 'provisional': True, 'online': True}, 'variant': {'key': 'standard', 'name': 'Standard', 'short': 'Std'}, 'rated': True, 'speed': 'blitz', 'timeControl': {'type': 'clock', 'limit': 180, 'increment': 2, 'show': '3+2'}, 'color': 'random', 'finalColor': 'white', 'perf': {'icon': '\ue008', 'name': 'Blitz'}, 'declineReason': 'No acepto desafíos con ese control de tiempo.', 'declineReasonKey': 'timecontrol'}}
+2026-12-29 18:25:02,895 lib.matchmaking (matchmaking.py:374) INFO BOT picoSargon (3000?) declined Blitz rated challenge from BOT LloydEngine (1680) (nVND5KpW): No acepto desafíos con ese control de tiempo.
+2026-12-29 18:30:00,755 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 18:40:00,757 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 18:50:00,760 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 19:00:00,762 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 19:10:00,764 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 19:20:00,765 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 19:21:37,792 lib.lichess (lichess.py:117) DEBUG Backing off 0.0 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'status') and kwargs {'params': {'ids': 'picosargon'}}
+2026-12-29 19:21:37,816 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 19:21:37,829 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (30): lichess.org:443
+2026-12-29 19:21:38,432 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/users/status?ids=picosargon HTTP/1.1" 200 None
+2026-12-29 19:30:00,765 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 19:40:00,770 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 19:50:00,773 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 20:00:00,779 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 20:10:00,780 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 20:20:00,780 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 20:21:42,325 lib.lichess (lichess.py:117) DEBUG Backing off 0.0 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'status') and kwargs {'params': {'ids': 'picosargon'}}
+2026-12-29 20:21:42,334 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 20:21:42,374 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (31): lichess.org:443
+2026-12-29 20:21:43,473 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/users/status?ids=picosargon HTTP/1.1" 200 None
+2026-12-29 20:30:00,781 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 20:40:00,783 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 20:50:00,784 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 21:00:00,791 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 21:10:00,789 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 21:12:40,972 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'challenge', 'challenge': {'id': 'F7o1qdxa', 'url': 'https://lichess.org/game/F7o1qdxa', 'status': 'created', 'challenger': {'name': 'DanerdBot', 'title': 'BOT', 'id': 'danerdbot', 'rating': 1917, 'online': True, 'lag': 3}, 'destUser': {'name': 'picoSargon', 'title': 'BOT', 'id': 'picosargon', 'rating': 1682, 'online': True}, 'variant': {'key': 'standard', 'name': 'Standard', 'short': 'Std'}, 'rated': True, 'speed': 'classical', 'timeControl': {'type': 'clock', 'limit': 900, 'increment': 15, 'show': '15+15'}, 'color': 'random', 'finalColor': 'white', 'perf': {'icon': '\ue00a', 'name': 'Clásica'}}, 'compat': {'bot': True, 'board': True}}
+2026-12-29 21:12:42,987 lib.lichess (lichess.py:117) DEBUG Backing off 0.1 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'playing') and kwargs {'params': None}
+2026-12-29 21:12:43,021 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 21:12:43,090 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (32): lichess.org:443
+2026-12-29 21:12:44,332 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/account/playing HTTP/1.1" 200 None
+2026-12-29 21:12:44,342 lib.blocklist (blocklist.py:41) INFO Refreshing 0 online blocklists
+2026-12-29 21:12:51,173 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'challengeCanceled', 'challenge': {'id': 'F7o1qdxa', 'url': 'https://lichess.org/game/F7o1qdxa', 'status': 'canceled', 'challenger': {'name': 'DanerdBot', 'title': 'BOT', 'id': 'danerdbot', 'rating': 1917, 'online': True, 'lag': 3}, 'destUser': {'name': 'picoSargon', 'title': 'BOT', 'id': 'picosargon', 'rating': 1682, 'online': True}, 'variant': {'key': 'standard', 'name': 'Standard', 'short': 'Std'}, 'rated': True, 'speed': 'classical', 'timeControl': {'type': 'clock', 'limit': 900, 'increment': 15, 'show': '15+15'}, 'color': 'random', 'finalColor': 'white', 'perf': {'icon': '\ue00a', 'name': 'Clásica'}}}
+2026-12-29 21:12:51,176 lib.lichess_bot (lichess_bot.py:319) INFO +++ Process Freed. Count: 1. IDs: {'SwvrH0LH'}
+2026-12-29 21:20:00,789 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 21:21:47,917 lib.lichess (lichess.py:117) DEBUG Backing off 0.1 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'status') and kwargs {'params': {'ids': 'picosargon'}}
+2026-12-29 21:21:47,942 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 21:21:48,004 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (33): lichess.org:443
+2026-12-29 21:21:48,696 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/users/status?ids=picosargon HTTP/1.1" 200 None
+2026-12-29 21:30:00,790 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 21:40:00,791 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 21:50:00,791 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 22:00:00,792 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 22:10:00,793 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 22:20:00,793 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 22:21:54,778 lib.lichess (lichess.py:117) DEBUG Backing off 0.0 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'status') and kwargs {'params': {'ids': 'picosargon'}}
+2026-12-29 22:21:54,802 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 22:21:54,852 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (34): lichess.org:443
+2026-12-29 22:21:55,895 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/users/status?ids=picosargon HTTP/1.1" 200 None
+2026-12-29 22:30:00,794 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 22:40:00,800 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 22:50:00,802 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 23:00:00,808 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 23:10:00,810 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 23:20:00,816 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 23:22:01,256 lib.lichess (lichess.py:117) DEBUG Backing off 0.1 seconds after 1 tries calling function <function Lichess.api_get at 0x7f848e63e0> with args (<lib.lichess.Lichess object at 0x7f84619550>, 'status') and kwargs {'params': {'ids': 'picosargon'}}
+2026-12-29 23:22:01,302 lib.lichess (lichess.py:119) DEBUG Exception: Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "/home/pi/chess/lichess-bot/lib/lichess.py", line 189, in api_get
+    response = self.session.get(url, params=params, timeout=timeout, stream=stream)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/pi/chess/picoSargon/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='lichess.org', port=443): Read timed out. (read timeout=2)
+
+2026-12-29 23:22:01,388 urllib3.connectionpool (connectionpool.py:1081) DEBUG Starting new HTTPS connection (35): lichess.org:443
+2026-12-29 23:22:02,520 urllib3.connectionpool (connectionpool.py:550) DEBUG https://lichess.org:443 "GET /api/users/status?ids=picosargon HTTP/1.1" 200 None
+2026-12-29 23:30:00,817 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 23:40:00,819 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}
+2026-12-29 23:50:00,827 lib.lichess_bot (lichess_bot.py:459) DEBUG Event: {'type': 'correspondence_ping'}

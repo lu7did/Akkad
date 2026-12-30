@@ -7,7 +7,7 @@ engine:
   engine_options:
     weights: /home/pi/chess/akkad/AlphaZero/assets/t1-256x10-distilled-swa-2432500.pb.gz
     backend: eigen
-    simulations: '1400'
+    simulations: '1200'
     cores: '3'
     tmax: '16000'
     timeout: '60000'
