@@ -16076,7 +16076,10 @@ Hive distingue tres clases de recursos: procesos locales (`uci`), motores accesi
 
 Un proceso local se inicia a partir de un ejecutable. Hive establece canales de entrada y salida estándar, inicia el diálogo UCI y espera que el motor indique que está preparado. Un recurso TCP funciona de manera semejante, salvo que el proceso ya está ejecutándose en otro lugar y Hive establece una conexión con él. El equipo, en cambio, reúne dos o más motores para estudiar conjuntamente cada movimiento que recibe.
 
-![Recursos de una colmena](images/05-recursos.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/05-recursos.png" alt="Recursos de una colmena" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
+
 
 *Figura 5. Los procesos locales, los motores TCP y los equipos constituyen unidades de asignación de trabajo. Los miembros de un equipo no participan por separado en el reparto global.*
 
