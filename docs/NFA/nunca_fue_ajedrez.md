@@ -12374,387 +12374,40 @@ Dr. Pedro E. Colla
 <!-- ============================================================ -->
 # CAP 14 Microcess (1979)
 
-**Autor:** Peter Jennings  
-**Año:** 1976  
-**Plataforma original:** MOS Technology KIM-1  
-**Procesador:** MOS 6502, de 8 bits  
-**Lenguaje:** Ensamblador 6502  
-**Distribución original:** Micro-Ware Ltd., Toronto, Canadá  
-**Categoría:** Motor de ajedrez basado en heurísticas, generación secuencial de movimientos y búsqueda táctica selectiva.
+Microchess, desarrollado por Peter Jennings en 1976 y distribuido por Micro-Ware Ltd., fue uno de los primeros programas comerciales de ajedrez para microcomputadoras. Escrito en ensamblador 6502 para el MOS KIM-1, su código original ocupaba 924 bytes y funcionaba con aproximadamente 1 KB de RAM. Su importancia radica en haber demostrado la viabilidad del análisis ajedrecístico bajo restricciones extremas de memoria [1–4].
 
-**Microchess** fue desarrollado por Peter Jennings en 1976 y es considerado uno de los primeros programas comerciales de ajedrez para microcomputadoras personales.
+## Arquitectura
 
-Su primera versión funcionaba en el computador KIM-1, basado en el microprocesador MOS Technology 6502, con aproximadamente 1 KB de memoria disponible.
+- **Representación:** almacenamiento compacto de las posiciones de las piezas, sin mantener copias completas del tablero.
+- **Generación de movimientos (GNM):** recorrido secuencial por pieza, dirección y distancia, con comprobación de obstáculos y límites.
+- **Control (JANUS/STATE):** máquina de estados que reutiliza GNM para examinar candidatos, movilidad, amenazas, respuestas adversarias e intercambios.
+- **Gestión de posiciones:** aplicación y restauración de movimientos mediante una pila.
+- **Evaluación (STRATGY):** función heurística que integra las magnitudes obtenidas durante el análisis.
 
-El código original ocupaba **924 bytes**, mientras que el programa y sus datos utilizaban aproximadamente **1.118 de los 1.152 bytes de RAM disponibles**, según la documentación comercial de la época.
+## Estrategia de juego y algoritmos
 
-El programa podía distribuirse como un listado hexadecimal que el usuario introducía manualmente mediante el teclado del KIM-1. Posteriormente se ofreció su distribución en casete y se desarrollaron adaptaciones para otras plataformas.
+Microchess selecciona la jugada de mayor valoración entre los candidatos examinados. Para cada movimiento, modifica temporalmente la posición, analiza las posibilidades propias y adversarias, estudia los intercambios de material, calcula la puntuación estratégica y restaura el estado original.
 
-La importancia histórica de Microchess no reside en su fuerza ajedrecística, considerablemente inferior a la de los motores modernos, sino en haber demostrado que un computador extremadamente limitado podía generar movimientos, reconocer amenazas, analizar intercambios y seleccionar jugadas mediante una evaluación estratégica.
+Su evaluación considera tres perspectivas: la posición precedente (`P`), las oportunidades propias (`W`) y las respuestas adversarias (`B`). Las principales magnitudes son `MOB` (movilidad, con ponderación doble de los movimientos de dama), `MAXC` (valor máximo de captura), `CC` (valor acumulado de las amenazas) y `CAP0`, `CAP1` y `CAP2` (distintas etapas del análisis de capturas).
 
-Su arquitectura constituye un ejemplo temprano de optimización algorítmica bajo restricciones severas de memoria.
-
-## Arquitectura del computador original
-
-El KIM-1 era una computadora de placa única introducida en 1976.
-
-Sus principales características eran:
-
-| Característica | Descripción |
-|---|---|
-| Procesador | MOS Technology 6502 |
-| Arquitectura | 8 bits |
-| Frecuencia típica | Aproximadamente 1 MHz |
-| Memoria RAM | 1.152 bytes disponibles en la configuración original |
-| Interfaz | Teclado hexadecimal |
-| Visualización | Seis dígitos LED |
-| Almacenamiento | Casete, opcional |
-| Sistema operativo | Monitor residente en ROM |
-
-La limitación fundamental era la memoria.
-
-No resultaba práctico almacenar múltiples tableros, árboles completos de búsqueda ni estructuras auxiliares grandes.
-
-Jennings resolvió el problema mediante una representación compacta de las piezas, generación secuencial de movimientos y un mecanismo de aplicación y restauración de jugadas.
-
-El programa privilegiaba ahorrar memoria, incluso cuando ello significaba repetir cálculos.
-
-## Representación del tablero
-
-Microchess utilizaba una representación numérica compacta de las 64 casillas, compatible con una numeración octal.
-
-Una casilla podía expresarse mediante:
-
-$s=8r+f$
-
-donde:
-
-* $r$ es la fila, entre 0 y 7.
-* $f$ es la columna, entre 0 y 7.
-* $s$ es la posición codificada, entre 0 y 63.
-
-La representación permitía utilizar desplazamientos numéricos para calcular movimientos.
-
-| Pieza o desplazamiento | Incrementos |
-|---|---|
-| Horizontal | $\pm 1$ |
-| Vertical | $\pm 8$ |
-| Diagonal | $\pm 7,\pm 9$ |
-| Caballo | $\pm 6,\pm 10,\pm 15,\pm 17$ |
-
-Estos desplazamientos necesitaban comprobaciones de los límites del tablero para impedir movimientos que atravesaran incorrectamente sus bordes.
-
-Una decisión fundamental fue mantener información sobre las posiciones de las piezas en lugar de conservar múltiples matrices completas de 64 casillas.
-
-Conceptualmente, puede representarse mediante:
-
-$$L=(s_0,s_1,\ldots,s_{31})$$
-
-Cada entrada indica la casilla ocupada por una pieza determinada.
-
-Esta descripción es una abstracción del diseño histórico, no una reconstrucción exacta de todas sus tablas de memoria.
-
-La identificación de las piezas podía depender de su posición en las tablas, mientras que la ocupación de una casilla se determinaba examinando las posiciones registradas.
-
-Esto reducía el almacenamiento necesario, a costa de aumentar el tiempo de consulta.
-
-Microchess utilizaba una pila de movimientos que permitía explorar posiciones hipotéticas y regresar a la posición original.
-
-Para un movimiento:
-
-$$m=(p,a,b,c)$$
-
-donde $p$ identifica la pieza, $a$ su origen, $b$ su destino y $c$ una eventual captura, el procedimiento conceptual era:
-
-1. Registrar la información necesaria para restaurar el estado.
-2. Desplazar la pieza.
-3. Registrar temporalmente la captura, si existía.
-4. Analizar la nueva posición.
-5. Deshacer el movimiento y recuperar las piezas afectadas.
-
-El mecanismo evitaba copiar el tablero completo para cada variante examinada.
-
-La documentación original divide Microchess en tres grandes unidades funcionales.
-
-Responsable de inicializar el juego, interpretar comandos, recibir las jugadas del adversario y presentar las respuestas mediante los dispositivos del KIM-1.
-
-Responsable de determinar los movimientos disponibles y obtener información acerca de:
-
-- Movilidad de las piezas.
-- Amenazas propias y adversarias.
-- Posibles capturas.
-- Continuaciones de una jugada.
-- Respuestas del oponente.
-- Intercambios sucesivos de material.
-
-Responsable de combinar las mediciones anteriores mediante una función matemática y asignar una puntuación a cada jugada candidata.
-
-El programa seleccionaba el movimiento con la mayor valoración estratégica.
-
-## Rutinas fundamentales: GNM, JANUS y STATE
-
-
-La rutina **GNM** (*Generate Moves*) era uno de los elementos centrales del programa.
-
-Su funcionamiento consistía en generar movimientos mediante tres niveles de iteración.
-
-**NEWP** seleccionaba sucesivamente las piezas, desde los peones hasta el rey.
-
-**NEX** recorría las direcciones potencialmente disponibles para cada pieza, utilizando tablas como `MOVEX` y el puntero de dirección `MOVEN`.
-
-El tercer nivel determinaba las distancias posibles en cada dirección, hasta encontrar un obstáculo, una captura o un límite del tablero.
-
-GNM no necesitaba conservar una lista completa de jugadas. Podía entregar cada movimiento al mecanismo de análisis y continuar posteriormente con el siguiente.
-
-La generación también se reutilizaba para reconocer ataques, calcular movilidad y estudiar intercambios.
-
-**JANUS** era la rutina encargada de interpretar el estado de la búsqueda y decidir qué operación ejecutar a continuación.
-
-Después de generar un movimiento, GNM transfería el control a JANUS.
-
-Según el estado vigente, JANUS podía:
-
-- Evaluar un movimiento candidato.
-- Examinar continuaciones.
-- Calcular respuestas del adversario.
-- Analizar capturas sucesivas.
-- Comprobar amenazas al rey.
-- Regresar a una etapa anterior.
-
-JANUS podía modificar el estado y volver a invocar GNM, proporcionando una forma compacta de exploración recursiva.
-
-La variable `STATE` determinaba qué información debía recopilarse y cómo debía interpretarse cada movimiento generado.
-
-Entre los estados documentados se encuentran:
-
-| Estado | Función |
-|---|---|
-| Inicial (`00`) | Recopilar estadísticas de referencia de la posición |
-| `04` | Examinar movimientos candidatos |
-| Continuación | Examinar oportunidades de movimientos propios posteriores |
-| Respuesta | Analizar las respuestas del adversario |
-| `FF`, `FE`, `FD`, `FC` | Etapas del análisis de intercambios |
-| `F9` | Comprobación de ilegalidad relacionada con amenazas al rey |
-
-Los valores simbólicos y numéricos reflejan la documentación histórica; la correspondencia completa de cada transición requiere el análisis del listado ensamblador original.
-
-La combinación GNM/JANUS/STATE permitía reutilizar una parte importante del código para operaciones distintas.
-
-## Función de evaluación estratégica
-
-Microchess no utilizaba redes neuronales ni una función convencional basada exclusivamente en la diferencia de material.
-
-Su evaluación combinaba movilidad, amenazas, capturas, intercambios y algunas consideraciones posicionales.
-
-El manual original presenta una función denominada `STRATGY`.
-
-Las variables se organizaban alrededor de tres perspectivas:
-
-| Prefijo | Significado |
-|---|---|
-| `P` | Mediciones de la posición anterior al movimiento |
-| `W` | Mediciones de las oportunidades propias |
-| `B` | Mediciones de las amenazas y respuestas adversarias |
-
-Las principales magnitudes eran:
-
-**MOB — movilidad**
-
-Representaba el número de movimientos disponibles.
-
-La documentación indicaba que los movimientos de dama se contaban dos veces.
-
-Conceptualmente:
-
-$$M(P,c)=\sum_{m\in M(P,c)}w(m)$$
-
-con:
-
-$$w(m)=\begin{cases}2 & \text{si mueve una dama}\\1 & \text{en otro caso}\end{cases}$$
-
-**MAXC — máxima captura**
-
-Representaba el valor de la pieza más importante que podía capturarse.
-
-$$MAXC(P,c)=\max_{m\in C(P,c)}v(m)$$
-
-donde $v(m)$ es el valor de la pieza capturable.
-
-**CC — cuenta de capturas o amenazas**
-
-Representaba la suma del valor de las piezas adversarias amenazadas.
-
-$$CC(P,c)=\sum_{p\in A(P,c)}v(p)$$
-
-Estas variables permitían diferenciar una amenaza individual importante del conjunto de oportunidades ofensivas.
-
-Microchess utilizaba valores relativos del material para reconocer la importancia de las capturas y los intercambios.
-
-El material histórico consultado no permite fijar con suficiente certeza una tabla completa y exacta de los valores internos utilizados por todas las versiones del programa.
-
-Para explicar el mecanismo puede utilizarse una escala convencional ilustrativa:
-
-| Pieza | Valor relativo ilustrativo |
-|---|---:|
-| Peón | 1 |
-| Caballo | 3 |
-| Alfil | 3 |
-| Torre | 5 |
-| Dama | 9 |
-
-**Estos valores son ilustrativos y no deben atribuirse como constantes exactas del Microchess original.**
-
-La característica central de su heurística era que el valor de las piezas intervenía en las oportunidades de captura y en los riesgos de intercambio, no solamente en el material presente en el tablero.
-
-Las variables `WCAP0`, `WCAP1`, `WCAP2` y `BCAP0`, `BCAP1`, `BCAP2` reflejaban información obtenida de distintas etapas del análisis de capturas.
-
-El programa examinaba intercambios sucesivos con límites definidos, que podían alcanzar hasta tres capturas por bando.
-
-El objetivo era distinguir una ganancia material aparente de una captura que podía provocar pérdidas posteriores.
-
-Por ejemplo, si una torre captura un alfil, pero después resulta capturada por un peón:
-
-$G=3-5=-2$
-
-La secuencia resulta desfavorable pese a la captura inicial.
-
-Esta expresión es un ejemplo de intercambio neto moderno; el Microchess histórico utilizaba sus mediciones de captura en la función estratégica publicada.
-
-La función documentada puede expresarse como:
+La función STRATGY documentada en el manual [2] puede expresarse, tras reagrupar términos y multiplicar por cuatro, como:
 
 $$
 \begin{aligned}
-V = {} & 4 WCAP0 + 1.25 WCAP1 \\
-& + 0.75(WMAXC + WCC) \\
-& + 0.25(WMOB + WCAP2) \\
-& - 2.50 BMAXC - 2 BCC \\
-& - 1.25 BCAP1 - 0.50 BMAXC \\
-& - 0.25(PMAXC + PCC + PMOB \\
-& \qquad + BCAP0 + BCAP2 + BMOB)
-\end{aligned}
-$$
-
-En la transcripción del manual utilizada como referencia, `BMAXC` figura dos veces, con coeficientes diferentes. Se conserva esa particularidad sin atribuirla automáticamente a un error tipográfico.
-
-Reuniendo ambos términos y multiplicando por cuatro se obtiene:
-
-
-$$\begin{aligned}
 4V={}&16WCAP0+5WCAP1\\
 &+3(WMAXC+WCC)\\
 &+WMOB+WCAP2\\
 &-12BMAXC-8BCC-5BCAP1\\
 &-(PMAXC+PCC+PMOB\\
-&\qquad+BCAP0+BCAP2+BMOB)
-\end{aligned}$$
+&\quad+BCAP0+BCAP2+BMOB)
+\end{aligned}
+$$
 
+Esta transformación es algebraicamente equivalente a la fórmula publicada, que contiene dos términos BMAXC; no presupone su implementación literal en ensamblador. La evaluación incorpora también bonificaciones por centralización y desarrollo, además de tratamientos especiales de ilegalidad y mate.
 
-Esta transformación permite expresar los coeficientes mediante operaciones enteras.
+La búsqueda es selectiva: profundiza en intercambios tácticos, hasta tres capturas por bando, para evitar valorar favorablemente ganancias materiales aparentes. Este procedimiento anticipa conceptualmente la búsqueda de *quiescence*, sin constituir una implementación de ésta ni de minimax de profundidad fija.
 
-Es consistente con las restricciones del microprocesador 6502, aunque no demuestra por sí sola que el programa ensamblador implementara literalmente esta transformación.
-
-Además de la ecuación, la documentación describe bonificaciones por:
-
-- Avance hacia casillas centrales.
-- Desarrollo de piezas desde sus posiciones iniciales.
-- Situaciones estratégicamente favorables.
-
-Una bonificación documentada era:
-
-$$V\leftarrow V+2$$
-
-También se utilizaban valores especiales para penalizar movimientos ilegales y premiar posiciones de jaque mate.
-
-Estos valores estaban vinculados con la codificación compacta del sistema original y no deben interpretarse directamente como centipeones modernos.
-
-## Política de selección de jugadas
-
-Microchess utilizaba una política de selección basada en la evaluación de candidatos.
-
-Para una posición $P$, la decisión puede representarse como:
-
-$m^*=\underset{m\in M(P)}{\text{argmax}}S(P,m)$
-
-donde:
-
-- $P$ : posición actual.
-- $M(P)$ : conjunto de movimientos considerados.
-- $S(P,m)$ : valoración estratégica de la jugada.
-- $m^*$ : movimiento seleccionado.
-
-El procesamiento conceptual era:
-
-1. Obtener estadísticas de referencia de la posición.
-2. Generar un movimiento candidato mediante GNM.
-3. Aplicarlo temporalmente.
-4. Calcular movilidad y oportunidades propias.
-5. Examinar amenazas y respuestas del adversario.
-6. Investigar intercambios sucesivos de piezas.
-7. Evaluar la jugada mediante STRATGY.
-8. Restaurar la posición anterior.
-9. Conservar el mejor movimiento encontrado.
-10. Continuar con el siguiente candidato.
-
-Este procedimiento permitía seleccionar jugadas sin mantener un árbol completo en memoria.
-
-A diferencia de un motor minimax convencional, Microchess utilizaba las continuaciones principalmente para reunir información estratégica y táctica con la que valorar los movimientos.
-
-No corresponde describirlo simplemente como un minimax moderno de profundidad fija.
-
-## Profundidad de análisis y búsqueda selectiva
-
-El programa original dedicaba esfuerzo especial al examen de capturas y amenazas.
-
-Su exploración no era uniforme: determinados intercambios podían examinarse con mayor profundidad que otros movimientos.
-
-Esta política anticipa conceptualmente la búsqueda de quiescence utilizada en motores posteriores, aunque no constituye una implementación histórica idéntica de dicho algoritmo.
-
-Una formulación moderna de *quiescence* es:
-
-$$Q(P,d)=\max\left(E(P),\max_{m\in C(P)}[-Q(T(P,m),d-1)]\right)$$
-
-donde:
-
-- $E(P)$ es una evaluación estática.
-- $C(P)$ reúne capturas tácticamente relevantes.
-- $T(P,m)$ es la posición resultante.
-- $d$ limita el análisis.
-
-La implementación original de Jennings recopilaba magnitudes de intercambio para incorporarlas a STRATGY; no se ha demostrado que utilizara esta recurrencia.
-
-## Reglas del ajedrez
-
-Para ahorrar memoria, la primera versión básica de Microchess omitía algunas reglas del ajedrez:
-
-- Enroque.
-- Captura al paso.
-- Promoción de peones.
-
-El manual también reconocía limitaciones en el tratamiento de determinadas situaciones de jaque y en la evaluación estratégica de estructuras posicionales.
-
-Por lo tanto, Microchess no constituía una implementación completa de las reglas modernas.
-
-Es importante distinguir esta limitación histórica de cualquier adaptación actual que utilice bibliotecas ajedrecísticas completas para validar los movimientos.
-
-## Características principales
-
-| Característica | Microchess original |
-|---|---|
-| Autor | Peter Jennings |
-| Año | 1976 |
-| Computador | MOS KIM-1 |
-| CPU | MOS 6502 |
-| Memoria | Aproximadamente 1 KB |
-| Representación | Compacta, centrada en piezas |
-| Generación | Secuencial mediante GNM |
-| Control | Máquina de estados JANUS/STATE |
-| Evaluación | Heurística lineal STRATGY |
-| Criterios | Movilidad, amenazas, capturas, desarrollo |
-| Análisis táctico | Intercambios selectivos |
-| Selección | Mejor puntuación entre candidatos |
-| Aprendizaje automático | No |
-| Red neuronal | No |
-| Limitaciones | Reglas incompletas y horizonte táctico reducido |
+El diseño privilegia la memoria sobre el tiempo de cálculo. Su horizonte táctico, evaluación posicional y reglas eran limitados: la primera versión omitía enroque, captura al paso y promoción. En Akkad, estas ideas permiten contrastar experimentalmente las heurísticas históricas con la búsqueda y evaluación contemporáneas.
 
 ## Ventajas
 
@@ -12786,35 +12439,18 @@ Es importante distinguir esta limitación histórica de cualquier adaptación ac
 
 **Arquitectura altamente especializada.** Su diseño estaba estrechamente condicionado por el hardware original, lo que dificulta trasladarlo literalmente a arquitecturas modernas sin modificar sus compromisos.
 
-## Conclusión
 
-Microchess representa un hito temprano de la ingeniería de software para sistemas con restricciones extremas.
+## Bibliografía
 
-Su innovación fundamental consistió en reemplazar estructuras de datos grandes y exploraciones exhaustivas por generación secuencial, reutilización de rutinas, máquinas de estados y evaluación heurística.
+1. Jennings, P. (1976). [*Microchess: A Chess Playing Program for the 6502 Microcomputer*](https://www.computerhistory.org/chess/doc-431614f6d8478/). Micro-Ware Ltd.
+2. Jennings, P. (1976). [*Microchess Programmer's Manual*](https://archive.computerhistory.org/resources/access/text/2018/02/102775100-05-01-acc.pdf).
+3. Jennings, P. [*History of Microchess*](https://www.benlo.com/microchess/).
+4. Computer History Museum. [*Microchess Source Code, Version 1.0 (1976)*](https://www.computerhistory.org/chess/sft-431e19dae0914/).
+5. Computer History Museum. [*Early Microcomputer Chess*](https://www.computerhistory.org/chess/early-microcomputer-chess/).
+6. Computer History Museum (2005). [*Oral History of Peter Jennings*](https://archive.computerhistory.org/projects/chess/related_materials/oral-history/jennings.oral_history.2005.102630656/jennings.oral_history_transcrit.2005.102630656.pdf).
 
-Su arquitectura demuestra que un sistema puede producir decisiones relativamente complejas utilizando representaciones compactas e información calculada bajo demanda.
 
-Desde el punto de vista del ajedrez computacional, su contribución principal no fue una fuerza de juego excepcional, sino una solución ingeniosa al problema de decidir bajo recursos extraordinariamente limitados.
 
-La incorporación de sus ideas a Akkad permite estudiar experimentalmente las diferencias entre heurísticas históricas, búsqueda tradicional y evaluación mediante redes neuronales.
-
-**[1] Jennings, Peter (1976).** *Microchess: A Chess Playing Program for the 6502 Microcomputer.* Micro-Ware Ltd., Toronto, Canadá. Manual del programa, documentación técnica, explicación de rutinas y listado de código fuente. Conservado por Computer History Museum.  
-[1](https://www.computerhistory.org/chess/doc-431614f6d8478/)
-
-**[2] Jennings, Peter (1976).** *Microchess Programmer's Manual.* Documentación original de GNM, JANUS, STATE y STRATGY. Reproducida en la colección de documentación histórica 1976–1978 del Computer History Museum.  
-[2](https://archive.computerhistory.org/resources/access/text/2018/02/102775100-05-01-acc.pdf)
-
-**[3] Jennings, Peter.** *History of Microchess.* Relato del autor acerca del desarrollo, representación del tablero, limitaciones de memoria y comercialización del programa.  
-[3](https://www.benlo.com/microchess/)
-
-**[4] Computer History Museum.** *Microchess Source Code, Version 1.0 (1976).* Registro del programa original para KIM-1 y su listado de 924 bytes.  
-[4](https://www.computerhistory.org/chess/sft-431e19dae0914/)
-
-**[5] Computer History Museum.** *Early Microcomputer Chess.* Panorama histórico de los primeros programas comerciales de ajedrez para microcomputadoras.  
-[5](https://www.computerhistory.org/chess/early-microcomputer-chess/)
-
-**[6] Computer History Museum (2005).** *Oral History of Peter Jennings.* Entrevista sobre el desarrollo de Microchess, las limitaciones del KIM-1 y las decisiones de diseño.  
-[6](https://archive.computerhistory.org/projects/chess/related_materials/oral-history/jennings.oral_history.2005.102630656/jennings.oral_history_transcrit.2005.102630656.pdf)
 
 <!-- ============================================================ -->
 <!-- CAP 15 - SARGON, THE OLD BUDDY                              -->
@@ -12855,799 +12491,76 @@ Dr. Pedro E. Colla
 <!-- ============================================================ -->
 <!-- FIN PORTADA CAP 15 - SARGON THE OLD BUDDY                 -->
 <!-- ============================================================ -->
-# CAP 15 Sargon, **the old buddy**
+# CAP 15 Sargon (1978), the old buddy
 
-**Autores:** Dan Spracklen y Kathe Spracklen  
-**Año de creación:** 1978  
-**Plataforma original:** Wave-Mate Jupiter III  
-**Procesador:** Zilog Z80, arquitectura de 8 bits  
-**Lenguaje:** Ensamblador Z80, utilizando TDL Macro Assembler  
-**Memoria requerida:** Aproximadamente 8 KB  
-**Publicación:** *Sargon: A Computer Chess Program*, Hayden Book Company, 1978  
-**Categoría:** Motor de ajedrez basado en búsqueda minimax, poda alfa-beta, evaluación heurística y análisis especializado de intercambios.
+SARGON I, desarrollado por Dan y Kathe Spracklen en 1978, ganó el torneo de ajedrez para microcomputadoras de la segunda West Coast Computer Faire con cinco victorias en cinco partidas. Escrito en ensamblador Z80 para el Wave-Mate Jupiter III, requería aproximadamente 8 KB de memoria. El libro publicado por sus autores ese mismo año documentó su arquitectura y código fuente completo [1]. Este capítulo se limita a la versión original de 1978.
 
-**SARGON** fue desarrollado por Dan y Kathe Spracklen en 1978 y se convirtió en uno de los programas fundamentales de la historia del ajedrez para microcomputadoras.
+## Arquitectura
 
-Su presentación pública más importante tuvo lugar durante la segunda West Coast Computer Faire, celebrada en marzo de 1978. Allí ganó el primer torneo de ajedrez destinado exclusivamente a microcomputadoras, obteniendo cinco victorias en cinco partidas.
+- **Tablero:** *mailbox* de 120 posiciones (10 × 12), con 64 casillas útiles y borde artificial `FF`. Una casilla válida se codifica como $s=21+10r+f$, con $0\leq r,f\leq7$.
+- **Generación y legalidad:** `GENMOV`, `MPIECE`, `PATH` e `INCHK`; contemplan enroque, captura al paso y promoción.
+- **Gestión de posiciones:** `MOVE` y `UNMOVE` permiten explorar variantes sobre un único tablero.
+- **Evaluación:** `POINTS`, `ATTACK`, `PINFND`, `XCHNG` y `LIMIT`.
+- **Búsqueda:** `FNDMOV`, `SORTM`, `EVAL` y `ASCEND`.
+- **Control y apertura:** `DRIVER` y `BOOK`.
 
-Este resultado fue especialmente significativo porque los microprocesadores de aquella época disponían de recursos computacionales muy inferiores a los grandes computadores utilizados en los programas de ajedrez más avanzados.
+## Estrategia de juego y algoritmos
 
-SARGON demostró que una combinación eficiente de búsqueda en árbol, evaluación posicional y conocimiento táctico podía producir un nivel de juego competitivo dentro de restricciones severas de memoria y capacidad de procesamiento.
+SARGON utiliza búsqueda minimax con poda alfa-beta y profundidad configurable de uno a seis *plies*. Su estrategia privilegia la conservación y ganancia de material, incorporando control del tablero, desarrollo y seguridad táctica. `SORTM` ordena los candidatos mediante `EVAL`, que aplica cada movimiento, comprueba su legalidad, actualiza las clavadas, evalúa la posición y la restaura. `FNDMOV` explora las variantes en ese orden y selecciona la mejor jugada según las respuestas adversarias. `BOOK` proporciona un repertorio mínimo para la primera jugada.
 
-En 1978, sus autores publicaron el libro *Sargon: A Computer Chess Program*, que incluía una descripción de la arquitectura, instrucciones de funcionamiento y el código fuente completo en ensamblador Z80.
+### Evaluación de material
 
-Esta publicación convirtió a SARGON en uno de los motores históricos mejor documentados, permitiendo estudiar directamente sus estructuras de datos y rutinas.
-
-SARGON dio origen a una familia de programas que continuó evolucionando durante las décadas siguientes, con versiones como SARGON II, SARGON III y SARGON V.
-
-Es importante distinguir estas versiones: sus algoritmos, evaluadores, capacidades tácticas y plataformas no eran necesariamente idénticos.
-
-Si bien existieron numerosas evoluciones del programa original dispersas en casi una década, el presente documento se concentra en **SARGON I, versión original de 1978**.
-
-## Arquitectura original
-
-La versión documentada fue desarrollada para el Wave-Mate Jupiter III, un computador basado en el microprocesador Zilog Z80.
-
-El Z80 era un microprocesador de 8 bits con registros de propósito general de 8 y 16 bits, instrucciones aritméticas, operaciones lógicas, acceso directo a memoria y soporte para operaciones de bloques.
-
-La memoria disponible era limitada, de manera que el programa debía utilizar estructuras relativamente compactas y controlar cuidadosamente el almacenamiento asociado a la búsqueda.
-
-Los autores describieron una distribución aproximada de 8 KB:
-
-| Componente | Memoria |
-|---|---:|
-| Estructuras y datos | 2 KB |
-| Interfaz y representación gráfica | 2 KB |
-| Lógica de movimientos y búsqueda | 4 KB |
-| **Total** | **8 KB** |
-
-Esta distribución no debe confundirse con el tamaño de todos los ejecutables comerciales posteriores.
-
-La versión original presentaba un tablero gráfico y una lista de movimientos, además de permitir elegir el color y la profundidad de análisis.
-
-La interfaz dependía parcialmente del sistema operativo JOVE del Jupiter III, pero los autores procuraron aislar las operaciones dependientes del hardware.
-
-Esta separación facilitó posteriormente la adaptación del programa a computadoras como TRS-80, Apple II y Commodore PET.
-
-## Representación interna del tablero
-
-Una de las decisiones fundamentales de SARGON fue utilizar una representación del tablero mediante una matriz de **120 posiciones**, organizada conceptualmente como 12 filas por 10 columnas.
-
-Solamente 64 posiciones correspondían a las casillas reales del ajedrez.
-
-Las restantes formaban un borde artificial que permitía detectar movimientos fuera del tablero.
-
-Esta representación se conoce actualmente como *mailbox 10×12*.
-
-Conceptualmente:
-
-$$B[0],B[1],\ldots,B[119]$$
-
-La codificación de una casilla válida puede expresarse mediante:
-
-$s=21+10r+f$
-
-donde:
-
-- $r\in\{0,\ldots,7\}$ representa una fila interna.
-- $f\in\{0,\ldots,7\}$ representa una columna.
-- $s$ es el índice correspondiente dentro de la matriz.
-
-El origen exacto de las coordenadas depende de la orientación interna del tablero.
-
-Los elementos exteriores se marcaban con el valor hexadecimal `FF`.
-
-La principal ventaja consistía en simplificar la generación de movimientos.
-
-Por ejemplo:
-
-| Desplazamiento | Incremento |
-|---|---:|
-| Horizontal | $\pm1$ |
-| Vertical | $\pm10$ |
-| Diagonal | $\pm9,\pm11$ |
-| Caballo | $\pm8,\pm12,\pm19,\pm21$ |
-
-Para examinar un desplazamiento:
-
-$$s'=s+\Delta$$
-
-bastaba consultar el contenido de la casilla de destino.
-
-Si:
-
-$$B[s']=FF_{16}$$
-
-el movimiento había alcanzado el borde artificial y debía descartarse.
-
-Esto eliminaba numerosas comprobaciones explícitas de filas y columnas.
-
-El costo era utilizar 120 bytes para representar un tablero de 64 casillas, pero esa decisión simplificaba considerablemente el código de generación.
-
-SARGON representaba las piezas mediante valores compactos de un byte.
-
-Los tres bits inferiores identificaban el tipo de pieza:
-
-| Pieza | Código |
-|---|---:|
-| Casilla vacía | 0 |
-| Peón | 1 |
-| Caballo | 2 |
-| Alfil | 3 |
-| Torre | 4 |
-| Dama | 5 |
-| Rey | 6 |
-
-El bit 7 representaba el color:
-
-$$c=\begin{cases}0 & \text{blancas}\\128 & \text{negras}\end{cases}$$
-
-Por tanto, una pieza podía codificarse como:
-
-$$p=c+t$$
-
-donde $t$ es el tipo de pieza.
-
-Los bits restantes podían representar información adicional, como si la pieza ya había sido movida o determinadas condiciones asociadas al enroque.
-
-Esta representación permitía realizar operaciones sobre tipo y color mediante máscaras y operaciones binarias.
-
-## Arquitectura general del programa
-
-El programa estaba organizado alrededor de rutinas especializadas y estructuras compartidas.
-
-La rutina de control general era `DRIVER`.
-
-La selección de movimientos estaba centralizada en `FNDMOV`, que coordinaba la búsqueda.
-
-Las restantes rutinas podían clasificarse en cuatro grupos funcionales:
-
-1. Representación y modificación del tablero.
-2. Generación y validación de movimientos.
-3. Evaluación de posiciones e intercambios.
-4. Búsqueda, ordenación y selección de jugadas.
-
-La separación era considerablemente más estructurada que en muchos programas contemporáneos de tamaño similar.
-
-## Rutinas principales
-
-`DRIVER` coordinaba el funcionamiento del programa.
-
-Sus responsabilidades incluían inicializar el tablero, solicitar el color y la profundidad de búsqueda, recibir movimientos del usuario, ejecutar movimientos propios y actualizar la pantalla.
-
-El control de entrada y salida estaba relativamente separado de la lógica ajedrecística.
-
-`GENMOV` generaba los movimientos correspondientes a un bando.
-
-Utilizaba rutinas subordinadas:
-
-- `MPIECE`: generación para una pieza determinada.
-- `PATH`: exploración de una dirección de movimiento.
-- `ADMOVE`: incorporación de un movimiento a la lista.
-- `CASTLE`: tratamiento del enroque.
-- `ENPSNT`: tratamiento de la captura al paso.
-- `INCHK`: comprobación de jaque.
-
-A diferencia del Microchess original, SARGON implementaba explícitamente reglas especiales del ajedrez, incluyendo enroque y captura al paso.
-
-El programa también incluía tratamiento de promoción de peones.
-
-`MOVE` aplicaba temporalmente una jugada sobre el tablero.
-
-`UNMOVE` restauraba el estado anterior.
-
-La combinación permitía explorar sucesivamente ramas del árbol sin almacenar una copia completa del tablero en cada nodo.
-
-Conceptualmente:
-
-$$P'=T(P,m)$$
-
-y, después de analizar la posición:
-
-$$P=T^{-1}(P',m,u)$$
-
-donde $u$ representa la información necesaria para deshacer exactamente la jugada.
-
-`PINFND` identificaba piezas clavadas contra el rey o la dama.
-
-Esta información era importante para evitar atribuir una capacidad de ataque efectiva a piezas que no podían desplazarse sin comprometer una pieza de mayor valor.
-
-Las clavadas también influían en el análisis de intercambios.
-
-`ATTACK` determinaba las piezas que atacaban o defendían una casilla.
-
-Construía información sobre atacantes y defensores que podía ser utilizada por las rutinas de evaluación.
-
-## 5.6. XCHNG: evaluación de intercambios
-
-`XCHNG` era una de las rutinas tácticas más importantes.
-
-Su objetivo era determinar el resultado potencial de intercambios de material en una casilla.
-
-El análisis consideraba las piezas atacantes y defensoras, sus valores relativos y el orden de posibles capturas.
-
-La rutina `NEXTAD` ayudaba a seleccionar sucesivos atacantes y defensores.
-
-Esta técnica permitía evaluar amenazas materiales sin tener que desarrollar sistemáticamente todos los movimientos posibles en un árbol completo.
-
-`POINTS` combinaba los criterios estratégicos empleados por SARGON.
-
-Sus elementos principales eran:
-
-- Diferencia de material.
-- Control del tablero.
-- Desarrollo de piezas.
-- Seguridad táctica del material.
-- Oportunidades y riesgos de intercambio.
-
-La evaluación de material era predominante.
-
-`LIMIT` impedía que las bonificaciones de desarrollo y control del tablero dominaran excesivamente las decisiones.
-
-Esto resultaba fundamental para evitar que una ventaja posicional modesta compensara arbitrariamente una pérdida material significativa.
-
-`SORTM` ordenaba las jugadas candidatas mediante puntuaciones obtenidas a través de `EVAL`.
-
-La ordenación era un componente esencial de la eficiencia de alfa-beta.
-
-`FNDMOV` era la rutina central del motor.
-
-Controlaba:
-
-- La profundidad de búsqueda.
-- La generación de candidatos.
-- La exploración de variantes.
-- La ordenación de movimientos.
-- Las evaluaciones.
-- Los límites alfa-beta.
-- La propagación de resultados.
-- La selección final.
-
-`ASCEND` administraba el retorno desde un nivel del árbol hacia el nivel anterior.
-
-Incluía las operaciones necesarias para restaurar el estado y actualizar la información de búsqueda.
-
-`BOOK` implementaba un repertorio de apertura extremadamente reducido.
-
-La primera jugada de blancas podía seleccionarse entre los avances centrales de peón de rey o dama, utilizando un elemento de aleatoriedad.
-
-Cuando jugaba con negras, elegía una respuesta central apropiada.
-
-No era una biblioteca moderna de aperturas, sino un mecanismo para evitar la búsqueda completa durante la primera jugada.
-
-## Valores heurísticos de las piezas
-
-El listado original incluye una tabla denominada `PVALUE`.
-
-Los valores publicados son:
-
-| Pieza | Valor |
-|---|---:|
-| Peón | 1 |
-| Caballo | 3 |
-| Alfil | 3 |
-| Torre | 5 |
-| Dama | 9 |
-| Rey | 10 |
-
-La tabla tiene la forma:
-
-```text
-PVALUE = {1, 3, 3, 5, 9, 10}
-```
-
-Estos valores son los del código original y no una reconstrucción aproximada.
-
-El valor asignado al rey debe interpretarse en el contexto de las rutinas internas de captura y evaluación, no como el valor real de sacrificar un rey. Su pérdida sigue estando sujeta a las reglas especiales del juego.
-
-Sea 
-
-$$n_{c,p}(P)$$
-
-el número de piezas de tipo $p$pertenecientes al color $c$
-
-La diferencia material puede expresarse como:
-
-$$M(P)=\sum_p v_p\left[n_{W,p}(P)-n_{B,p}(P)\right]$$
-
-donde $v_p$ corresponde a la tabla histórica.
-
-En unidades de peón, una posición en la que las blancas disponen de una torre adicional tendría una ventaja material nominal de cinco unidades.
-
-Sin embargo, SARGON no se limitaba a sumar material.
-
-El programa intentaba determinar si las piezas presentes podían conservarse después de resolver los intercambios pendientes.
-
-## Evaluación de intercambios
-
-Una captura puede representar una ganancia inmediata y, simultáneamente, conducir a una pérdida material posterior,
-esto puede verse con claridad en la jugada llamada *sacrificio* o *gambito*.
-
-Supongamos que una torre captura un alfil y después es capturada por un peón:
-
-$G_0=3$
-
-La recaptura representa una pérdida de cinco unidades:
-
-$G_1=3-5=-2$
-
-Por tanto, una valoración que considere solamente la primera captura resulta engañosa.
-
-SARGON buscaba estimar los resultados de los intercambios examinando atacantes y defensores.
-
-Una formulación moderna útil para expresar la idea es:
-
-$$SEE(P,s)=\max\left(0,\,v_0-SEE(P',s)\right)$$
-
-donde:
-
-- $s$ es la casilla objeto del intercambio.
-- $v_0$ es el valor de la pieza capturada.
-- $P'$ representa la posición después de la captura.
-- El siguiente término estima las recapturas posibles.
-
-Esta ecuación describe el concepto de evaluación estática de intercambios, no una transcripción literal del código de `XCHNG`.
-
-El algoritmo histórico utilizaba listas de atacantes y defensores, evaluaba secuencias de capturas y registraba ganancias o pérdidas potenciales.
-
-Una pieza clavada puede aparecer geométricamente como atacante, pero no necesariamente puede ejecutar su captura.
-
-Por ello, el análisis táctico necesitaba información adicional sobre clavadas.
-
-Esta integración entre `PINFND`, `ATTACK` y `XCHNG` constituía una fortaleza importante.
-
-El evaluador de intercambios no equivalía a una exploración táctica arbitrariamente profunda.
-
-Podía fallar cuando la secuencia incluía:
-
-- Jugadas intermedias.
-- Jaques inesperados.
-- Sacrificios posicionales.
-- Desviaciones de defensores.
-- Amenazas en otras casillas.
-- Capturas cuya conveniencia depende de una continuación no local.
-
-El sistema analizaba principalmente la dinámica material de los intercambios, no todas las consecuencias estratégicas de la posición.
-
-## Evaluación posicional
-
-El evaluador de SARGON puede describirse mediante el esquema:
-
-$$E(P)=M(P)+C(P)+D(P)+X(P)$$
-
-donde:
-
-- $M(P)$ : diferencia material.
-- $C(P)$ : control del tablero.
-- $D(P)$ : desarrollo.
-- $X(P)$ : ajustes asociados a intercambios.
-
-El código real combina mediciones, comparaciones, restricciones y condiciones específicas.
-
-Para cada casilla, SARGON calculaba información de atacantes blancos y negros.
-
-Una medida conceptual de control es:
-
-$$C(P)=\sum_{s\in B}\left[A_W(P,s)-A_B(P,s)\right]$$
-
-donde $A_W$ y $A_B$ representan los números de atacantes de cada bando.
-
-El listado muestra explícitamente que se acumulaba la diferencia entre cantidades de atacantes.
-
-Esta medida favorecía posiciones donde las piezas propias controlaban más casillas.
-
-SARGON contemplaba bonificaciones y penalizaciones asociadas a la actividad de las piezas.
-
-El código incluía, entre otras condiciones:
-
-- Penalizaciones asociadas al desarrollo de determinadas piezas mayores durante la apertura.
-- Premios relacionados con el enroque.
-- Consideraciones sobre si una pieza había sido movida.
-
-En el listado de `POINTS` aparece una bonificación de seis unidades por determinadas condiciones de enroque y penalizaciones de dos unidades relacionadas con el desarrollo.
-
-Estos coeficientes deben interpretarse dentro de las escalas internas del programa, no como centipeones modernos.
-
-SARGON aplicaba la rutina `LIMIT` para restringir la influencia de las ventajas de control y desarrollo.
-
-Conceptualmente:
-
-$$E(P)=M(P)+\text{clip}\big(C(P)+D(P),-L,L\big)+X(P)$$
-
-La expresión anterior ilustra el principio de limitar contribuciones posicionales; no reproduce exactamente el orden de operaciones del ensamblador.
-
-Su propósito era asegurar que la posición no recibiera una valoración excesiva por aspectos estratégicos menores mientras existieran diferencias materiales importantes.
-
-Esta decisión introducía una jerarquía heurística: el material y los intercambios debían tener un peso decisivo.
-
-## Algoritmo de búsqueda minimax
-
-A diferencia del diseño de Microchess, SARGON utilizaba explícitamente un árbol de búsqueda alternando las decisiones de ambos jugadores.
-
-Sea:
-
-- $P$ : posición.
-- $d$ : profundidad restante.
-- $E(P)$ : evaluación estática.
-- $T(P,m)$ : posición resultante de ejecutar $m$.
-- $M(P)$ : movimientos legales.
-
-Desde la perspectiva de blancas:
+La tabla histórica `PVALUE` asigna a peón, caballo, alfil, torre, dama y rey, respectivamente:
 
 $$
-V(P,d) = \begin{cases}
-E(P), & d = 0 \\
-\displaystyle \max_{m \in M(P)} V(T(P,m), d-1), & \text{juegan blancas} \\
-\displaystyle \min_{m \in M(P)} V(T(P,m), d-1), & \text{juegan negras}
-\end{cases}
+v=(1,3,3,5,9,10)
 $$
 
-Los estados terminales requieren valores especiales para mate y tablas.
+La diferencia material, desde la perspectiva de las blancas, es:
 
-Una formulación simétrica moderna es negamax:
+$$
+M(P)=\sum_p v_p[n_{W,p}(P)-n_{B,p}(P)]
+$$
 
-$$N(P,d)=\max_{m\in M(P)}\left[-N(T(P,m),d-1)\right]$$
+Aquí $n_{c,p}(P)$ es la cantidad de piezas de tipo $p$ del color $c$. El valor 10 del rey es una constante interna y no sustituye el tratamiento especial del mate.
 
-con la evaluación expresada desde el punto de vista del bando que mueve.
+### Evaluación posicional e intercambios
 
-Negamax es una reformulación matemática conveniente de minimax. No debe interpretarse como una identificación exacta de la estructura del código ensamblador.
+`ATTACK` determina los atacantes y defensores de cada casilla. El control del tablero se puede expresar mediante la diferencia acumulada de ataques:
 
-La interfaz documentada permitía seleccionar profundidades de uno a seis *plies*.
+$$
+C(P)=\sum_{s\in B}[A_W(P,s)-A_B(P,s)]
+$$
 
->Un ply corresponde a un movimiento individual de uno de los jugadores.
+`PINFND` identifica clavadas contra el rey o la dama. `XCHNG`, con ayuda de `NEXTAD`, examina capturas y recapturas sucesivas a partir de los atacantes, defensores y sus valores materiales, estimando pérdidas o ganancias potenciales en una casilla [3]. La técnica es un antecedente de la evaluación estática de intercambios (SEE).
 
-Por ejemplo, tres plies representan:
+La rutina `POINTS` combina estos términos con el desarrollo $D(P)$ y los ajustes tácticos $X(P)$. `LIMIT` restringe las contribuciones posicionales para evitar que predominen sobre el material:
 
-1. Una jugada del motor.
-2. Una respuesta del adversario.
-3. Una segunda jugada del motor.
+$$
+\begin{aligned}
+E(P)={}&M(P)+X(P)\\
+&+\operatorname{clip}(C(P)+D(P),-L,L)
+\end{aligned}
+$$
 
-La cantidad de nodos crece aproximadamente como:
+La fórmula es una síntesis conceptual, no una transcripción exacta del ensamblador. El listado contiene bonificaciones de seis unidades por determinadas condiciones de enroque y penalizaciones de dos unidades relacionadas con el desarrollo, en la escala interna del programa. No se atribuye un valor numérico a $L$ sin evidencia específica.
 
-$$N(d)\approx b^d$$
+## Ventajas y limitaciones
 
-donde $b$ representa el factor de ramificación medio.
+**Ventajas:** economía de memoria, arquitectura modular, generación de movimientos con reglas especiales, evaluación interpretable, reconocimiento de clavadas e intercambios y ordenación eficiente de candidatos.
 
-Si suponemos $b=30$:
+**Limitaciones:** profundidad reducida por los recursos disponibles, efecto horizonte, evaluación posicional relativamente elemental, coeficientes manuales, análisis de intercambios fundamentalmente local y repertorio de aperturas mínimo. No incorpora aprendizaje ni redes neuronales.
 
-$$N(3)\approx 27\,000$$
+## Bibliografía
 
-$$N(4)\approx 810\,000$$
+1. Spracklen, D. y Spracklen, K. (1978). [*Sargon: A Computer Chess Program*](https://openlibrary.org/books/OL4747033M/Sargon_a_computer_chess_program). Hayden Book Company. ISBN 0-8104-5155-4.
+2. Computer History Museum. [*Sargon: A Computer Chess Program*](https://www.computerhistory.org/chess/sft-431614f63c4c/).
+3. Spracklen, D. y Spracklen, K. (1978). [*An Exchange Evaluator for Computer Chess*](https://www.worldradiohistory.com/Archive-Byte/70s/Byte-1978-11.pdf). BYTE, noviembre.
+4. Computer History Museum (1978). [*First Steps in Computer Chess Programming*](https://www.computerhistory.org/chess/doc-431614f6da6d4/). BYTE Publications.
+5. Computer History Museum. [*Micros Become Masters*](https://www.computerhistory.org/chess/micros-become-masters/).
+6. Forster, B. [*Retro Sargon*](https://github.com/billforsternz/retro-sargon).
+7. ChessBase. [*Sargon — A Chess Program from the Past*](https://en.chessbase.com/post/sargon-a-che-program-from-the-past/820).
 
-$$N(5)\approx 24\,300\,000$$
-
-Estos valores son ilustrativos y corresponden a un árbol completo uniforme, no a mediciones del SARGON original.
-
-## Poda alfa-beta
-
-La poda alfa-beta evita explorar ramas que no pueden mejorar la decisión del jugador.
-
-Mantiene dos límites:
-
-$$\alpha=\text{mejor valor garantizado para MAX}$$
-
-$$\beta=\text{mejor valor garantizado para MIN}$$
-
-Cuando:
-
-$$\alpha\geq\beta$$
-
-la rama restante puede descartarse.
-
-Una formulación moderna del algoritmo es:
-
-```text
-ALPHABETA(P, d, alpha, beta):
-
-    si P es terminal:
-        devolver resultado terminal
-
-    si d == 0:
-        devolver E(P)
-
-    si juega MAX:
-
-        valor = -infinito
-
-        para cada movimiento legal m:
-
-            aplicar(m)
-
-            valor = max(
-                valor,
-                ALPHABETA(P', d-1, alpha, beta)
-            )
-
-            deshacer(m)
-
-            alpha = max(alpha, valor)
-
-            si alpha >= beta:
-                interrumpir
-
-        devolver valor
-
-    si juega MIN:
-
-        valor = +infinito
-
-        para cada movimiento legal m:
-
-            aplicar(m)
-
-            valor = min(
-                valor,
-                ALPHABETA(P', d-1, alpha, beta)
-            )
-
-            deshacer(m)
-
-            beta = min(beta, valor)
-
-            si alpha >= beta:
-                interrumpir
-
-        devolver valor
-```
-
-El listado original de SARGON implementaba la administración de límites y el recorrido en profundidad fundamentalmente dentro de `FNDMOV`.
-
-En términos de complejidad, sin poda:
-
-$O(b^d)$
-
-Con ordenación ideal de movimientos, alfa-beta puede reducir considerablemente el número de nodos examinados, aproximándose en el caso favorable a:
-
-$$O(b^{d/2})$$
-
-Esta es una propiedad teórica de alfa-beta y no una garantía del rendimiento obtenido por SARGON.
-
-En una máquina de 8 bits, reducir el número de nodos resultaba especialmente importante.
-
-## Ordenamiento de movimientos
-
-La eficiencia de alfa-beta depende fuertemente del orden en que se examinan los movimientos.
-
-Si las mejores jugadas se examinan primero, los límites alfa y beta se ajustan antes y se producen más cortes.
-
-SARGON utilizaba `SORTM` para ordenar candidatos.
-
-Para obtener una estimación preliminar, `SORTM` recurría a `EVAL`, que:
-
-1. Aplicaba temporalmente la jugada.
-2. Verificaba su legalidad.
-3. Actualizaba la información de clavadas.
-4. Evaluaba la posición resultante mediante `POINTS`.
-5. Restauraba la posición anterior.
-
-Conceptualmente, la ordenación puede representarse como:
-
-$$m_1,m_2,\ldots,m_n=\text{sort}_{\downarrow}\left(\widehat V(P,m)\right)$$
-
-donde $\widehat V$representa una valoración preliminar.
-
-La evaluación previa tenía un costo computacional propio, pero podía compensarlo reduciendo considerablemente la exploración posterior.
-
-En el contexto histórico, esta combinación de evaluación y ordenación fue una decisión particularmente importante.
-
-## Política de elección de jugada
-
-La política de SARGON no consistía simplemente en seleccionar el movimiento con mejor evaluación inmediata.
-
-Buscaba maximizar el resultado esperado bajo la hipótesis de que el adversario también elegiría respuestas favorables para sí mismo.
-
-Su criterio conceptual era:
-
-$$m^*=\underset{m\in M(P)}{\text{argmax}}\left[-N(T(P,m),d-1)\right]$$
-
-La selección comprendía:
-
-1. Generar candidatos.
-2. Ordenarlos mediante una evaluación preliminar.
-3. Explorar las respuestas del adversario.
-4. Aplicar poda alfa-beta.
-5. Evaluar las posiciones alcanzadas.
-6. Incorporar las consecuencias de los intercambios materiales.
-7. Propagar resultados hacia la raíz.
-8. Seleccionar la jugada de mayor valor minimax.
-
-Esta arquitectura tenía una ventaja significativa frente a una política basada únicamente en la valoración estratégica inmediata: permitía detectar secuencias tácticas que dependían de varias jugadas alternadas.
-
-Sin embargo, la fuerza final dependía de la profundidad alcanzada y de la calidad de la evaluación utilizada en las hojas.
-
-Supongamos que SARGON considera tres movimientos:
-
-| Movimiento | Evaluación inmediata | Mejor respuesta adversaria | Resultado a profundidad 2 |
-|---|---:|---:|---:|
-| A | +4 | −6 | −2 |
-| B | +2 | −1 | +1 |
-| C | +1 | 0 | +1 |
-
-Los valores son hipotéticos y se expresan desde la perspectiva del motor.
-
-Una política de evaluación inmediata elegiría A porque presenta la mayor ganancia aparente.
-
-Minimax considera la respuesta del adversario.
-
-Suponiendo que las cifras finales representan los valores minimax de cada rama:
-
-$$V(A)=-2,\quad V(B)=+1,\quad V(C)=+1$$
-
-SARGON preferiría B o C frente a A.
-
-La selección definitiva entre B y C dependería de la ordenación, los criterios de desempate y la información adicional disponible.
-
-Este ejemplo ilustra por qué el análisis de respuestas proporciona una capacidad táctica que no se obtiene con la evaluación inmediata de movimientos.
-
-## Diferencias entre SARGON y Microchess
-
-| Característica | Microchess (1976) | SARGON (1978) |
-|---|---|---|
-| Autores | Peter Jennings | Dan y Kathe Spracklen |
-| Procesador original | MOS 6502 | Zilog Z80 |
-| Memoria | Aproximadamente 1 KB | Aproximadamente 8 KB |
-| Representación | Compacta, centrada en piezas | Mailbox de 120 casillas |
-| Generación | Secuencial | Generación de listas |
-| Control | GNM/JANUS/STATE | FNDMOV y rutinas especializadas |
-| Búsqueda principal | Valoración selectiva de candidatos | Minimax con alfa-beta |
-| Profundidad | Selectiva y limitada | Configurable por plies |
-| Evaluación | STRATGY | POINTS |
-| Intercambios | WCAP/BCAP | XCHNG |
-| Clavadas | Tratamiento limitado | PINFND |
-| Ordenación | Selección de candidatos | SORTM |
-| Desarrollo | Heurístico | Heurístico |
-| Aperturas | Sin biblioteca extensa | BOOK de una jugada |
-| Reglas especiales | Incompletas en versión básica | Enroque, al paso y promoción |
-| Principal ventaja | Economía extrema de memoria | Mayor profundidad y capacidad táctica |
-
-La diferencia conceptual más importante es que SARGON asignaba mayor responsabilidad a la exploración del árbol de variantes.
-
-Microchess obtenía una parte considerable de su conocimiento de la posición mediante mediciones estratégicas y análisis selectivos relativamente compactos.
-
-SARGON combinaba evaluación heurística con una búsqueda adversarial explícita.
-
-## Fortalezas
-
-La separación entre generación, evaluación, búsqueda, análisis de intercambios e interfaz facilitaba comprender y modificar el programa.
-
-Minimax permitía considerar que el oponente seleccionaría respuestas desfavorables para el motor.
-
-Esta característica mejoraba la capacidad de reconocer amenazas tácticas.
-
-La poda permitía dedicar la capacidad limitada del Z80 a variantes relevantes, evitando examinar ramas que no podían alterar el resultado.
-
-El análisis mediante `XCHNG` permitía reconocer una parte de los intercambios desfavorables sin tener que explorar todas las continuaciones.
-
-La existencia de `PINFND` mejoraba la interpretación de ataques y defensas.
-
-La clasificación previa de movimientos aumentaba las posibilidades de poda y mejoraba el rendimiento de la búsqueda.
-
-Los componentes de evaluación eran explícitos y estaban documentados.
-
-El algoritmo no dependía de parámetros aprendidos difíciles de interpretar.
-
-La separación relativa entre lógica ajedrecística e interfaz permitió adaptar el programa a distintas computadoras.
-
-## Debilidades
-La cantidad de variantes aumentaba exponencialmente con la profundidad.
-
-El procesador Z80 de 16 bits restringía considerablemente la profundidad práctica de análisis al poder utilizar
-magnitudes de memoria RAM inferiores a 64K.
-
-SARGON podía valorar incorrectamente una posición cuando una consecuencia táctica importante ocurría más allá del límite de búsqueda.
-
-La evaluación estaba dominada por material, control y desarrollo.
-
-No disponía de modelos estratégicos comparables a los de los motores modernos.
-
-Los coeficientes heurísticos eran establecidos por los programadores.
-
-No existía un mecanismo de aprendizaje automático para optimizarlos sistemáticamente.
-
-`XCHNG` podía analizar pérdidas y ganancias materiales, pero no todas las combinaciones tácticas posibles.
-
-`SORTM` requería evaluar movimientos antes de explorarlos en profundidad.
-
-En ciertas posiciones, el costo de esta evaluación preliminar podía resultar importante.
-
-La versión original no disponía de una base extensa de aperturas.
-
-La arquitectura original no incorporaba elementos como:
-
-- Tablas de transposición de gran capacidad.
-- Redes neuronales.
-- Evaluación NNUE.
-- Búsqueda Monte Carlo.
-- Paralelismo moderno.
-- Aprendizaje a partir de partidas.
-- Mecanismos avanzados de reducción selectiva comparables a los actuales.
-
-No todas estas técnicas existían en 1978, de modo que su ausencia debe interpretarse históricamente.
-
-## Características principales
-
-| Característica | SARGON original |
-|---|---|
-| Autores | Dan y Kathe Spracklen |
-| Año | 1978 |
-| Computador original | Wave-Mate Jupiter III |
-| Procesador | Zilog Z80 |
-| Memoria | 8 KB |
-| Lenguaje | Ensamblador |
-| Tablero | Mailbox 10×12 |
-| Identificación de piezas | Un byte por casilla |
-| Generador | GENMOV/MPIECE/PATH |
-| Legalidad | INCHK y rutinas especiales |
-| Búsqueda | Minimax |
-| Optimización | Alfa-beta |
-| Ordenación | SORTM |
-| Evaluación | POINTS |
-| Intercambios | XCHNG/NEXTAD |
-| Clavadas | PINFND |
-| Desarrollo | Heurísticas explícitas |
-| Control de tablero | Diferencia de ataques |
-| Aperturas | BOOK |
-| Profundidad seleccionable | 1–6 plies |
-| Aprendizaje automático | No |
-| Redes neuronales | No |
-
-
-## Conclusión
-
-SARGON constituye uno de los ejemplos más importantes de la evolución del ajedrez informático desde programas extremadamente compactos hacia arquitecturas de búsqueda estructuradas.
-
-Su contribución fundamental fue demostrar que una microcomputadora podía combinar:
-
-1. Representación eficiente del tablero.
-2. Generación legal de movimientos.
-3. Evaluación material y posicional.
-4. Reconocimiento de clavadas e intercambios.
-5. Ordenación de movimientos.
-6. Búsqueda minimax con poda alfa-beta.
-
-La fortaleza del programa no residía exclusivamente en buscar más profundamente, sino en utilizar cuidadosamente la información disponible para mejorar tanto la evaluación como la eficiencia de la búsqueda.
-
-La combinación de `POINTS`, `XCHNG`, `PINFND`, `SORTM` y `FNDMOV` representaba una arquitectura notablemente avanzada para un microcomputador de 8 bits.
-
-Su principal limitación era la capacidad de procesamiento disponible, que restringía la profundidad de búsqueda y obligaba a emplear una evaluación relativamente económica.
-
-Desde una perspectiva actual, SARGON demuestra que la fuerza ajedrecística depende de la interacción entre tres elementos:
-
-$$\boxed{\text{Fuerza de juego}=f(\text{Búsqueda},\text{Evaluación},\text{Recursos})}$$
-
-No existe una relación lineal simple entre estos componentes.
-
-Un evaluador más sofisticado puede ser demasiado costoso; una búsqueda más profunda puede resultar inútil si evalúa incorrectamente las posiciones; y una arquitectura eficiente puede superar a otra teóricamente más ambiciosa bajo recursos limitados.
-
-La importancia de SARGON consiste precisamente en haber alcanzado un equilibrio práctico entre esos factores.
-
-**[1] Spracklen, Dan y Spracklen, Kathe (1978).** *Sargon: A Computer Chess Program.* Hayden Book Company, Rochelle Park, New Jersey. ISBN 0-8104-5155-4. Obra primaria que contiene la descripción del programa, sus estructuras de datos, rutinas principales y código fuente en ensamblador Z80.
-
-[1]https://openlibrary.org/books/OL4747033M/Sargon_a_computer_chess_program
-
-**[2] Computer History Museum.** *Sargon: A Computer Chess Program.* Registro histórico de la versión 1.0, publicada en 1978, y de su participación en el torneo de microcomputadoras de la West Coast Computer Faire.
-
-[2]https://www.computerhistory.org/chess/sft-431614f63c4c/
-
-**[3] Spracklen, Dan y Spracklen, Kathe (1978).** *An Exchange Evaluator for Computer Chess.* BYTE, noviembre de 1978. Artículo técnico sobre la evaluación de intercambios y su importancia en el ajedrez computacional para microprocesadores.
-
-[3]https://www.worldradiohistory.com/Archive-Byte/70s/Byte-1978-11.pdf
-
-**[4] Computer History Museum (1978).** *First Steps in Computer Chess Programming.* BYTE Publications. Material histórico relacionado con los conceptos de programación de ajedrez utilizados por los Spracklen.
-
-[4]https://www.computerhistory.org/chess/doc-431614f6da6d4/
-
-**[5] Computer History Museum.** *Micros Become Masters.* Historia de la evolución de los programas de ajedrez para microprocesadores y su crecimiento en fuerza de juego.
-
-[5]https://www.computerhistory.org/chess/micros-become-masters/
-
-**[6] Forster, Bill.** *Retro Sargon.* Proyecto de recuperación y adaptación del código fuente del SARGON de 1978, basado en el listado original publicado por Hayden.
-
-[6]https://github.com/billforsternz/retro-sargon
-
-**[7] ChessBase.** *Sargon — A Chess Program from the Past.* Artículo histórico sobre las versiones de SARGON y las características de la implementación original.
-
-[6]https://en.chessbase.com/post/sargon-a-che-program-from-the-past/820
 
 <!-- ============================================================ -->
 <!-- CAP 16 - BELLE                                 -->
@@ -13690,87 +12603,55 @@ Dr. Pedro E. Colla
 <!-- ============================================================ -->
 # CAP 16 Belle, el poder de la fuerza bruta
 
-El algoritmo de la computadora Belle se basó en un enfoque híbrido pionero de *"fuerza bruta"* que combinaba software y circuitos integrados diseñados a medida. Su núcleo lógico seguía la filosofía clásica del estilo de Chess 4.5 (el programa dominante de la época), pero trasladando las operaciones más lentas directamente a la arquitectura física (hardware) para ganar velocidad. 
-[1](https://www2.seas.gwu.edu/~simhaweb/champalg/chess/chess), [2](https://chessprogramming.org/Belle)
+Belle, desarrollada en los Bell Laboratories a partir de finales de la década de 1970, fue una de las primeras computadoras de ajedrez que combinaron la búsqueda convencional con circuitos especializados. Inspirada en la estrategia de fuerza bruta de Chess 4.5, trasladó al hardware las operaciones de mayor costo computacional. Su arquitectura constituyó un antecedente de ChipTest, Deep Thought y Deep Blue [1–4].
 
-Los detalles técnicos de su algoritmo y estructura se dividen en cuatro pilares fundamentales:
+## Arquitectura
 
-## El Motor de Búsqueda: Poda Alfa-Beta en Microcódigo
+- **Control:** procesador LSI-11 y unidad de microcódigo de 1K × 64 bits, destinada al control de la búsqueda.
+- **Generación:** 64 circuitos combinatorios asociados a las casillas del tablero.
+- **Evaluación:** cuatro placas especializadas en la valoración material y posicional.
+- **Memoria:** tabla de transposición asociada a una RAM de 1 MB.
 
-En el corazón del software de Belle operaba el algoritmo Minimax con poda Alfa-Beta. Su función era explorar el árbol de decisiones del juego (jugadas posibles y respuestas del oponente) descartando automáticamente las ramas que demostraran ser peores que las ya analizadas. 
-[1](https://en.wikipedia.org/wiki/Belle_(chess_machine)), [2](https://www.bcs.org/articles-opinion-and-research/chess-engines-and-the-evolution-of-ai-systems/), [3](https://www.scribd.com/document/444491656/ARTICULO-1-IBM-S-DEEP-BLUE-CHESS-GRANDMASTER-CHIPS)
+## Estrategia de juego y algoritmos
 
-* Implementación: A diferencia de las computadoras convencionales que ejecutaban este software en un sistema operativo normal, Ken Thompson programó la poda alfa-beta directamente en un procesador de microcódigo de 1Kx64 bits conectado al chip controlador (un LSI-11). Esto permitía que las decisiones de control de la búsqueda se tomaran casi a la velocidad de la electricidad en los circuitos. 
+Belle utilizaba minimax con poda alfa-beta y búsqueda de quietud. Su innovación no consistía en modificar sustancialmente estos algoritmos, sino en acelerar su ejecución mediante la especialización del hardware, alcanzando profundidades habituales del orden de ocho *plies*.
 
-[1](https://chessprogramming.org/Belle), [2](https://en.wikipedia.org/wiki/Belle_(chess_machine))
+### Generación y ordenación de movimientos
 
-## Generación Combinatoria de Movimientos (Hardware)
+Los circuitos generaban movimientos en paralelo y establecían una prioridad física para las capturas: primero la víctima de mayor valor y, entre ellas, el atacante de menor valor. Este criterio, conocido actualmente como MVV-LVA, corresponde al orden lexicográfico descendente de:
 
-El cuello de botella de cualquier algoritmo de ajedrez es calcular qué piezas se pueden mover y a dónde. Belle resolvió esto mediante 64 circuitos combinatorios paralelos (uno por cada casilla del tablero). 
-[1](https://chessprogramming.org/Belle)
+$$
+K(m)=(v(\mathrm{víctima}),-v(\mathrm{atacante}))
+$$
 
-* El Algoritmo de Selección: El generador de movimientos no arrojaba las jugadas al azar; incorporaba un algoritmo de ordenamiento físico prioritario. Identificaba instantáneamente la pieza bajo ataque de mayor valor y la pieza atacante de menor valor (técnica conocida hoy como MVV-LVA). Al ordenar los movimientos "más agresivos" primero, la poda alfa-beta se volvía drásticamente más eficiente, ignorando millones de jugadas inútiles. 
-  [1](https://www.scribd.com/document/444491656/ARTICULO-1-IBM-S-DEEP-BLUE-CHESS-GRANDMASTER-CHIPS), [2](https://spectrum.ieee.org/in-1983-this-bell-labs-computer-was-the-first-machine-to-become-a-chess-master)
+La expresión representa el criterio de prioridad, no una puntuación numérica específica documentada de Belle. La ordenación favorecía los cortes tempranos de alfa-beta.
 
-1. Función de Evaluación Incremental y "Lazy"
+### Evaluación
 
-Para ponerle una calificación numérica a una posición del tablero (determinar si el blanco o el negro están mejor), Belle utilizaba 4 placas de circuito dedicadas exclusivamente a la función de evaluación. Su algoritmo implementaba dos conceptos clave: 
-[1](https://en.wikipedia.org/wiki/Belle_(chess_machine))
+La valoración consideraba el material, la estructura de peones, la movilidad y la posición y seguridad del rey según la fase de la partida. La evaluación incremental actualizaba los términos afectados por cada movimiento sin recalcular íntegramente el tablero. La evaluación diferida (*lazy evaluation*) reducía el trabajo cuando una estimación parcial permitía decidir que no era necesario calcular los restantes términos.
 
-* Evaluación Incremental (Lazy Evaluation): Para ahorrar tiempo de cómputo, Belle no recalculaba toda la posición desde cero tras cada jugada. El hardware modificaba el puntaje sumando o restando únicamente los cambios causados por la última pieza que se movió (evaluación incremental). Si una posición arrojaba un puntaje tan malo que la poda alfa-beta la iba a descartar de inmediato, el sistema aplicaba una evaluación rápida (lazy) y pasaba a la siguiente jugada sin perder tiempo analizando detalles finos posicionales. 
-  [1](https://chessprogramming.org/Belle)
-* Criterios Evaluados: El hardware medía el valor material de las piezas, la estructura de peones, la movilidad y de forma muy avanzada para su tiempo: la posición del rey y su seguridad relativa dependiendo de la fase de la partida (apertura o final). 
-  [1](https://spectrum.ieee.org/in-1983-this-bell-labs-computer-was-the-first-machine-to-become-a-chess-master), [2](https://www.kylegiddon.com/computer-chess-endgames/)
+### Transposiciones y quietud
 
-## Tablas de Transposición (Memoria Caché)
+La tabla de transposición almacenaba resultados de posiciones previamente examinadas, permitiendo reutilizarlos cuando fueran aplicables a la búsqueda actual.
 
-El ajedrez es propenso a la "transposición", situaciones donde diferentes órdenes de jugadas llevan exactamente a la misma posición en el tablero.
+La búsqueda de quietud extendía selectivamente el análisis de capturas más allá de la profundidad prevista para reducir el efecto horizonte. Belle podía aprovechar su generador especializado y la evaluación incremental para acelerar esta fase. El texto de referencia no aporta documentación primaria suficiente para atribuirle una implementación concreta de *stand-pat* o poda por delta.
 
-* El Algoritmo de Almacenamiento: Belle incorporaba un algoritmo de indexación acoplado a 1 megabyte de memoria RAM (una cantidad masiva para finales de los 70). Cada vez que el motor terminaba de evaluar una posición a cierta profundidad, guardaba el resultado. Antes de calcular un nuevo movimiento, el algoritmo consultaba esta tabla de transposición; si la posición ya existía, reciclaba el resultado al instante, evitando calcular por duplicado millones de nodos en el árbol de búsqueda. 
-  [1](https://en.wikipedia.org/wiki/Belle_(chess_machine)), [2](https://chessprogramming.org/Belle), [3](https://spectrum.ieee.org/in-1983-this-bell-labs-computer-was-the-first-machine-to-become-a-chess-master)
+## Ventajas y limitaciones
 
-## El Legado del Algoritmo
+**Ventajas:** elevada velocidad de generación y evaluación, ordenación de capturas integrada en el hardware, mayor profundidad de búsqueda y reutilización de resultados.
 
-Gracias a este diseño donde el algoritmo y el hardware eran una misma cosa, Belle lograba calcular de manera óptima profundidades promedio de 8 plies (8 niveles de jugadas por adelantado), extendiéndose aún más en jugadas forzadas (búsqueda de quietud o quiescence search). 
+**Limitaciones:** costo y escasa flexibilidad del hardware especializado, dependencia de heurísticas predefinidas y persistencia del efecto horizonte. La búsqueda de quietud lo atenúa, pero no garantiza una evaluación exacta.
 
-[1](https://www.chess.com/article/view/computers-and-chess---a-history) 
-[2](https://www2.seas.gwu.edu/~simhaweb/champalg/chess/chess)
-[3](https://www.scribd.com/document/444491656/ARTICULO-1-IBM-S-DEEP-BLUE-CHESS-GRANDMASTER-CHIPS)
+## Bibliografía
 
-Esta arquitectura exacta sirvió de plano estructural directo para el proyecto ChipTest, el cual evolucionó posteriormente en Deep Thought y, finalmente, en IBM Deep Blue, la supercomputadora que derrotó a Garry Kasparov en 1997. 
-
-[1](https://en.wikipedia.org/wiki/Belle_(chess_machine)) 
-[2](https://chessprogramming.org/Belle)
-
-En el ajedrez por computadora, el algoritmo Minimax con poda alfa-beta tiene un límite de profundidad fijo (por ejemplo, buscar exactamente hasta 8 jugadas de adelante). El grave peligro de detener la búsqueda rígidamente en ese límite es el llamado "efecto horizonte": la computadora puede realizar una jugada evaluándola como "excelente" solo porque la pérdida masiva de material ocurre en la jugada 9, justo más allá de su horizonte de visión.
-Para solucionar esto, Belle utilizaba la búsqueda de quietud (quiescence search). Técnicamente, consiste en una extensión selectiva del árbol de búsqueda que se activa únicamente cuando se alcanza el límite de profundidad planificado, con el objetivo de no evaluar posiciones "tormentosas" o inestables.
-Aquí te detallo su funcionamiento técnico y cómo lo implementaba Belle:
-
-## El concepto de posición "Quieta" vs. "Ruidosa"
-
-Una posición es inestable (o ruidosa) si existen amenazas tácticas inmediatas que alterarán drásticamente el balance material en el siguiente turno. La búsqueda de quietud asume que evaluar estáticamente una posición así dará un resultado completamente falso.
-
-* Movimientos permitidos: Mientras que la búsqueda normal analiza todas las jugadas legales, la búsqueda de quietud reduce drásticamente el árbol y solo calcula movimientos violentos o tácticos:
-	• Capturas de piezas.
-	• Promociones de peones.
-	• Jaques (en algunas configuraciones, aunque a veces se omiten para evitar que el árbol explote).
-
-## El mecanismo del "Stand-Pat" (Margen de Seguridad)
-
-Para evitar que la búsqueda de quietud se vuelva infinita o evalúe jugadas suicidas, el algoritmo introduce una regla matemática llamada Stand-Pat (quedarse como está).
-• Antes de evaluar cualquier captura en la fase de quietud, el algoritmo calcula el valor de la posición actual mediante la función de evaluación estática básica.
-• Si el puntaje de la posición actual (sin hacer ninguna captura) ya es lo suficientemente alto como para causar una poda alfa-beta (supera el límite beta), el algoritmo se detiene inmediatamente y devuelve ese valor.
-• Esto actúa como una "red de seguridad": asume que el jugador tiene la opción de no capturar nada y simplemente mantener la posición si las capturas disponibles empeoran su situación.
-
-## Poda por Delta (Delta Pruning)
-
-En la búsqueda de quietud, Belle y los motores modernos emplean una optimización llamada Delta Pruning.
-* Si un bando está evaluando capturar un peón, pero se encuentra en una desventaja material equivalente a una torre, el algoritmo ni siquiera calcula la captura.
-* Sabe matemáticamente que ganar un peón (1 punto) no va a salvar la posición frente al umbral requerido, por lo que corta esa rama del árbol al instante sin gastar microsegundos de hardware.
-Belle tenía una ventaja masiva para realizar esto gracias a sus circuitos de generación de movimientos:
-* Filtro físico instantáneo: Su hardware podía generar exclusivamente capturas en un solo ciclo de reloj. No perdía tiempo separando jugadas posicionales de las capturas; los circuitos integrados de las casillas filtraban directamente qué piezas estaban atacadas por piezas de menor valor.
-* Evaluación incremental ultrarrápida: Dado que las capturas cambian drásticamente el valor material (por ejemplo, una torre desaparece del tablero), las placas de evaluación incremental de Belle restaban el valor de la pieza capturada instantáneamente en el circuito, acelerando las decisiones de la poda alfa-beta dentro de la fase de quietud.
-En resumen, la búsqueda de quietud convertía el horizonte rígido de Belle en un horizonte elástico. Si la posición en la capa 8 estaba en medio de un intercambio masivo de piezas, Belle seguía buscando en la capa 9, 10 o la que hiciera falta, deteniéndose únicamente cuando el tablero quedaba en paz ("quieto"), garantizando que la evaluación final fuera matemáticamente sólida.
+1. George Washington University. [*Chess: Computer Chess Algorithms*](https://www2.seas.gwu.edu/~simhaweb/champalg/chess/chess).
+2. Chess Programming Wiki. [*Belle*](https://chessprogramming.org/Belle).
+3. Wikipedia. [*Belle (chess machine)*](https://en.wikipedia.org/wiki/Belle_(chess_machine)).
+4. IEEE Spectrum. [*In 1983, This Bell Labs Computer Was the First Machine to Become a Chess Master*](https://spectrum.ieee.org/in-1983-this-bell-labs-computer-was-the-first-machine-to-become-a-chess-master).
+5. British Computer Society. [*Chess Engines and the Evolution of AI Systems*](https://www.bcs.org/articles-opinion-and-research/chess-engines-and-the-evolution-of-ai-systems/).
+6. [*IBM's Deep Blue Chess Grandmaster Chips*](https://www.scribd.com/document/444491656/ARTICULO-1-IBM-S-DEEP-BLUE-CHESS-GRANDMASTER-CHIPS). Copia en Scribd.
+7. Giddon, K. [*Computer Chess Endgames*](https://www.kylegiddon.com/computer-chess-endgames/).
+8. Chess.com. [*Computers and Chess — A History*](https://www.chess.com/article/view/computers-and-chess---a-history).
 
 <!-- ============================================================ -->
 <!-- CAP 17 - Monte Carlo Tree Search                             -->
@@ -15645,1422 +14526,152 @@ Dr. Pedro E. Colla
 <!-- ============================================================ -->
 # CAP 18 Stockfish, the beast
 
-**Autores originales:** Tord Romstad, Marco Costalba y Joona Kiiski  
-**Año de creación:** 2008  
-**Origen:** Motor Glaurung, desarrollado por Tord Romstad  
-**Versión de referencia:** Stockfish 19, septiembre de 2026  
-**Lenguaje:** C++  
-**Plataformas:** Windows, GNU/Linux, macOS y otras arquitecturas compatibles  
-**Arquitectura computacional:** Procesadores convencionales de múltiples núcleos, con optimizaciones SIMD y paralelismo  
-**Licencia:** GNU General Public License, versión 3  
-**Categoría:** Motor de ajedrez basado en búsqueda adversarial selectiva, negamax, poda alfa-beta, redes neuronales NNUE y aprendizaje estadístico de heurísticas.
+Stockfish surgió en 2008 como una derivación de Glaurung, creada por Marco Costalba a partir del motor de Tord Romstad, con la posterior incorporación de Joona Kiiski. El proyecto evolucionó hacia un motor comunitario de código abierto (GPLv3), escrito en C++ y optimizado para procesadores convencionales. En 2020 incorporó la evaluación neuronal NNUE. La versión de referencia de este capítulo es Stockfish 19, de septiembre de 2026, que utiliza la arquitectura SFNNv16 [1, 2, 12].
 
-Stockfish es uno de los motores de ajedrez más importantes de la historia del ajedrez computacional.
+## Arquitectura
 
-Su importancia procede de la combinación de una búsqueda extremadamente eficiente, evaluación neuronal incremental, representación optimizada del tablero y un proceso de desarrollo basado en experimentación estadística a gran escala.
+- **Representación:** bitboards de 64 bits, tablas de ataques indexadas por ocupación, generación legal por categorías y estado reversible con claves Zobrist.
+- **Búsqueda:** negamax, alfa-beta, PVS, profundización iterativa y ventanas de aspiración.
+- **Selectividad:** ordenación de movimientos, historiales, SEE, reducciones, extensiones y podas.
+- **Evaluación:** NNUE incremental, cuantización entera y correcciones contextuales.
+- **Recursos:** tabla de transposición, finales Syzygy, Lazy SMP, gestión NUMA y optimizaciones SIMD.
+- **Control:** presupuesto computacional, gestión de tiempo y comunicación UCI.
 
-A diferencia de programas históricos como Microchess (1976) y SARGON (1978), Stockfish no fue diseñado principalmente para minimizar el tamaño del programa o funcionar en unos pocos kilobytes de memoria. Su objetivo consiste en maximizar la calidad de las decisiones ajedrecísticas aprovechando eficazmente los recursos computacionales disponibles.
-
-Stockfish surgió en noviembre de 2008 cuando Marco Costalba desarrolló una derivación del motor Glaurung 2.1, originalmente escrito por Tord Romstad.
-
-Posteriormente se incorporaron Romstad y Joona Kiiski, conformando el equipo inicial de desarrollo.
-
-Con el tiempo, Stockfish evolucionó hacia un proyecto abierto y comunitario mantenido por numerosos desarrolladores.
-
-Su arquitectura conserva una característica fundamental de los motores tradicionales: la decisión se obtiene mediante una búsqueda explícita de variantes adversariales.
-
-Sin embargo, la evaluación de las posiciones evolucionó desde funciones heurísticas construidas manualmente hasta redes neuronales NNUE.
-
-Esta combinación de búsqueda clásica y evaluación neuronal representa una alternativa arquitectónica a los motores basados en Monte Carlo Tree Search y redes de política y valor, como AlphaZero o Leela Chess Zero.
-
-| Período | Evolución principal |
-|---|---|
-| 2004–2008 | Desarrollo de Glaurung |
-| 2008 | Aparición de Stockfish 1.0 |
-| 2009–2019 | Refinamiento de alfa-beta, ordenación, evaluación clásica y búsqueda selectiva |
-| 2020 | Incorporación de NNUE a la rama principal |
-| 2021–2023 | Optimización de evaluación incremental, entrenamiento y búsqueda |
-| 2024–2025 | Nuevas arquitecturas NNUE y refinamiento de heurísticas |
-| Enero de 2026 | Stockfish 18, con mejoras de búsqueda y características de amenazas |
-| Septiembre de 2026 | Stockfish 19, arquitectura SFNNv16 y mejoras de entrenamiento |
-
-En Stockfish 19 se abandonó la red secundaria pequeña introducida en versiones anteriores y se incorporaron nuevas características relacionadas con pares de peones.
-
-La arquitectura resultante mantiene una red neuronal optimizada para evaluarse muchas veces durante una búsqueda alfa-beta.
-
-El ajedrez puede modelarse como un juego determinista, secuencial, de información perfecta y suma cero.
-
-Sea:
-
-$s\in S$
-
-una posición legal y:
-
-$M(s)$
-
-el conjunto de movimientos legales disponibles.
-
-La transición determinada por una jugada es:
-
-$s'=T(s,m)$
-
-El objetivo ideal sería calcular el valor de juego perfecto:
-
-$V^*(s)$
-
-y seleccionar:
-
-$$m^*=\arg\max_{m\in M(s)}\left[-V^*(T(s,m))\right]$$
-
-cuando el valor se expresa desde la perspectiva del jugador que debe mover.
-
-Sin embargo, el número de posiciones posibles y la amplitud del árbol impiden resolver exhaustivamente una partida típica desde su posición inicial.
-
-Stockfish sustituye esa solución ideal por una aproximación de presupuesto finito:
-
-$$\widehat V(s;C)=\text{Search}\left(s,C,E_{\mathrm{NNUE}},H,TT\right)$$
-
-donde:
-
-- $C$ es el presupuesto computacional.
-- $E_{\mathrm{NNUE}}$ es la evaluación estática neuronal.
-- $H$ representa heurísticas de búsqueda.
-- $TT$ es la tabla de transposición.
-
-La fuerza de Stockfish procede de la interacción entre estos elementos.
-
-Una red neuronal excelente no sustituye la búsqueda, y una búsqueda profunda no garantiza buenas decisiones si las posiciones terminales se evalúan incorrectamente.
-
-## Arquitectura general
-
-El motor puede dividirse en seis subsistemas:
-
-1. Representación de posiciones y generación de movimientos.
-2. Búsqueda adversarial.
-3. Evaluación estática NNUE.
-4. Heurísticas de ordenación, reducción y poda.
-5. Gestión de memoria y paralelismo.
-6. Control de tiempo y comunicación UCI.
-
-Su flujo conceptual es:
+El flujo funcional se resume en el siguiente esquema:
 
 ```text
-                  COMANDOS UCI
-                       |
-                       v
-                GESTOR DE TIEMPO
-                       |
-                       v
-             PROFUNDIZACIÓN ITERATIVA
-                       |
-                       v
-              BÚSQUEDA NEGAMAX
-                 ALFA-BETA/PVS
-                       |
-        +--------------+--------------+
-        |              |              |
-        v              v              v
-   MOVIMIENTOS    TABLA DE       HEURÍSTICAS
-     LEGALES      TRANSPOSICIÓN  DE BÚSQUEDA
-        |              |              |
-        +--------------+--------------+
-                       |
-                       v
-                NODOS DEL ÁRBOL
-                       |
-             +---------+---------+
-             |                   |
-             v                   v
-        QUIESCENCE           EVALUACIÓN
-          SEARCH                NNUE
-             |                   |
-             +---------+---------+
-                       |
-                       v
-              PROPAGACIÓN DE VALORES
-                       |
-                       v
-                   BESTMOVE
+          UCI / Tiempo
+                |
+        Búsqueda iterativa
+                |
+    Movimientos / TT / Heurísticas
+                |
+       Quiescence / NNUE
+                |
+             Bestmove
 ```
 
-Stockfish no utiliza necesariamente todos estos componentes en cada nodo. El recorrido real depende del tipo de nodo, profundidad, situación táctica, información almacenada y reglas selectivas.
+## Estrategia de juego y búsqueda
 
-## Representación del tablero
+Stockfish combina búsqueda adversarial explícita con evaluación neuronal. No selecciona movimientos directamente mediante una red de política: la decisión surge de las variantes examinadas y de las respuestas estimadas del adversario.
 
-Stockfish utiliza principalmente una representación mediante *bitboards*.
+La característica distintiva es la distribución adaptativa del esfuerzo de cálculo. Las ramas prometedoras reciben mayor profundidad, mientras que las de menor prioridad pueden sufrir reducciones, podas o búsquedas de verificación. La decisión final corresponde a la mejor jugada encontrada dentro del presupuesto disponible, no a una solución exacta del juego.
 
-Un bitboard es una palabra de 64 bits en la que cada bit representa una casilla.
+La implementación [3–5] combina:
 
-Definimos:
+- **Ordenación de movimientos:** prioridad de la jugada almacenada en la tabla de transposición, SEE, historial de capturas, historial de movimientos y de continuaciones.
+- **Reducciones y podas:** LMR, Null Move Pruning, ProbCut y otras decisiones dependientes de profundidad, evaluación estática, tipo de nodo e historial.
+- **Verificación:** nuevas búsquedas cuando una variante reducida presenta un resultado inesperadamente favorable; restricciones contextuales ante riesgos tácticos y de *zugzwang*.
+- **Quiescence:** integrada con SEE y estadísticas para controlar el costo de profundizar en posiciones tácticamente inestables.
 
-$B\in\{0,1\}^{64}$
+Los márgenes, reducciones y coeficientes se ajustan empíricamente y varían entre versiones. La profundidad nominal no implica que todas las variantes hayan recibido el mismo análisis.
 
-Si el bit correspondiente a una casilla está activado, significa que dicha casilla pertenece al conjunto representado.
+## Evaluación neuronal SFNNv16
 
-Por ejemplo:
-
-$B_{\mathrm{WP}}$
-
-puede representar todas las casillas ocupadas por peones blancos.
-
-Se mantienen estructuras para tipos de piezas, colores y ocupación.
-
-Conceptualmente:
-
-$$B_{\mathrm{ocupadas}}=B_{\mathrm{blancas}}\lor B_{\mathrm{negras}}$$
-
-La intersección de conjuntos de casillas puede calcularse mediante AND:
-
-$$A\cap B=A\land B$$
-
-Su unión mediante OR:
-
-$$A\cup B=A\lor B$$
-
-Y la eliminación de determinadas casillas mediante:
-
-$$A\setminus B=A\land\neg B$$
-
-Esta arquitectura permite procesar múltiples casillas simultáneamente utilizando operaciones enteras de 64 bits.
-
-Las operaciones fundamentales incluyen:
-
-- AND, OR y XOR.
-- Desplazamientos de bits.
-- Conteo de bits activados (*population count*).
-- Identificación del primer bit activo.
-- Extracción y eliminación de bits individuales.
-- Máscaras de filas, columnas y diagonales.
-
-La complejidad de muchas consultas se reduce a unas pocas instrucciones del procesador.
-
-Por ejemplo, el número de piezas presentes en un bitboard puede calcularse como:
-
-$$n=\text{popcount}(B)$$
-
-Para torres y alfiles es necesario determinar cómo afectan las piezas ocupantes a las líneas de ataque.
-
-Stockfish utiliza tablas de ataques indexadas por configuraciones de ocupación relevantes, con técnicas de indexación eficientes adaptadas a la arquitectura de compilación.
-
-La idea general es:
-
-$$A(p,s,O)=\text{AttackTable}\left(p,s,I(O)\right)$$
-
-donde:
-
-- $p$ es el tipo de pieza.
-- $s$ es su casilla.
-- $O$ es la ocupación.
-- $I$ transforma la ocupación relevante en un índice.
-
-De esta manera se evita recorrer repetidamente cada casilla de una diagonal o columna.
-
-Los bitboards no representan por sí solos toda la información necesaria para jugar.
-
-Stockfish mantiene también:
-
-- Bando que mueve.
-- Derechos de enroque.
-- Casilla de captura al paso.
-- Contador de medias jugadas.
-- Número de jugada.
-- Información sobre jaques y clavadas.
-- Claves hash.
-- Estado reversible para deshacer movimientos.
-- Información incremental del evaluador.
-
-La posición completa puede representarse conceptualmente como:
-
-$$P=(B,C,R,EP,H,K,U)$$
-
-donde $B$ representa la ocupación, $C$ el bando al turno, $R$ los derechos de enroque, $EP$ la captura al paso, $H$ el contador de la regla de cincuenta movimientos, $K$ la clave de Zobrist y $U$ el estado reversible.
-
-## Generación y legalidad de movimientos
-
-El generador utiliza la representación bitboard y la información de ataques.
-
-Para una pieza $p$en la casilla $s$, el conjunto de destinos potenciales puede expresarse como:
-
-$$D(p,s,P)=A(p,s,P)\setminus O_{\mathrm{propio}}$$
-
-No todos los destinos potenciales son necesariamente legales.
-
-Una jugada es legal solamente si, después de ejecutarla, el propio rey no queda atacado.
-
-En términos formales:
-
-$$\text{Legal}(P,m)\iff\neg\text{Check}\left(T(P,m),c(P)\right)$$
-
-La generación puede utilizar información de clavadas y de jaques para evitar comprobar reiteradamente movimientos evidentemente inválidos.
-
-Una característica importante es que el motor no siempre genera y evalúa indiscriminadamente una lista completa de jugadas legales.
-
-Puede generar candidatos por categorías, priorizarlos y descartar movimientos que no resulten necesarios después de producirse una poda.
-
-## Aplicación y restauración de movimientos
-
-Stockfish aplica y deshace movimientos durante la exploración del árbol.
-
-Conceptualmente:
-
-$$P'=T(P,m)$$
-
-Después de explorar la rama:
-
-$$P=T^{-1}(P',m,U)$$
-
-La estructura $U$ registra la información necesaria para restaurar el estado.
-
-Esto incluye datos como la pieza capturada, derechos de enroque, captura al paso y contadores.
-
-La operación también actualiza las claves hash y la información utilizada por NNUE.
-
-La actualización incremental evita recalcular completamente determinadas estructuras en cada nodo.
-
-## Minimax y negamax
-
-En un juego de suma cero, el valor ideal de una posición puede escribirse:
+Stockfish 19 utiliza una única red NNUE, eliminando la red secundaria pequeña de versiones anteriores. La arquitectura SFNNv16 [2, 7] incorpora características especializadas relacionadas con piezas, casillas, reyes, amenazas y pares de peones. Los parámetros de dimensiones declarados en su pila neuronal son:
 
 $$
-V(s) = \begin{cases}
-\max_m V(T(s,m)), & \text{juegan blancas} \\
-\min_m V(T(s,m)), & \text{juegan negras}
-\end{cases}
+L_1=1024,\qquad L_2=32,\qquad L_3=32
 $$
 
-suponiendo que los valores positivos favorecen a blancas.
+Estas dimensiones no describen por sí solas toda la topología, que contiene combinaciones y concatenaciones de activaciones.
 
-Stockfish utiliza una formulación de búsqueda de tipo negamax, que aprovecha la simetría entre jugadores.
+### Actualización incremental
 
-Definiendo la evaluación desde la perspectiva del bando al turno:
-
-$$N(s,d)=\max_{m\in M(s)}\left[-N(T(s,m),d-1)\right]$$
-
-con:
-
-$$N(s,0)=E(s)$$
-
-La negación transforma automáticamente la perspectiva entre jugadores.
-
-Esto simplifica la implementación respecto de mantener ramas MAX y MIN explícitas.
-
-Los resultados de mate y tablas tienen prioridad sobre la evaluación neuronal.
-
-Si el jugador al turno está en jaque mate:
-
-$$N(s,d)=-M+\text{ply}$$
-
-donde $M$ es una constante de mate suficientemente grande.
-
-La dependencia respecto del ply permite preferir mates más rápidos y demorar derrotas inevitables.
-
-Las tablas reciben valores cercanos a cero, aunque el motor puede aplicar pequeños ajustes internos para evitar determinadas patologías de búsqueda.
-
-## Poda alfa-beta
-
-Alfa-beta mantiene dos límites:
-
-$$\alpha=\text{mejor valor inferior conocido}$$
-
-$$\beta=\text{límite superior relevante}$$
-
-La búsqueda puede detener una rama si:
-
-$$\alpha\geq\beta$$
-
-porque ya no puede modificar la decisión del antecesor.
-
-```text
-SEARCH(P, d, alpha, beta):
-
-    if terminal(P):
-        return terminal_score(P)
-
-    if d <= 0:
-        return QUIESCENCE(P, alpha, beta)
-
-    best = -infinity
-
-    for m in ordered_moves(P):
-
-        make(m)
-
-        score = -SEARCH(
-            P',
-            d-1,
-            -beta,
-            -alpha
-        )
-
-        unmake(m)
-
-        best = max(best, score)
-        alpha = max(alpha, score)
-
-        if alpha >= beta:
-            break
-
-    return best
-```
-
-Este pseudocódigo representa la estructura matemática fundamental.
-
-El Stockfish real utiliza una implementación mucho más compleja, con reducciones, extensiones, búsquedas de verificación, tipos de nodo y condiciones especiales.
-
-Para un factor de ramificación $b$ y profundidad $d$ , una búsqueda completa tiene complejidad aproximada:
-
-$$O(b^d)$$
-
-Con ordenación ideal, alfa-beta puede aproximarse a:
-
-$$O(b^{d/2})$$
-
-Esta reducción es teórica y depende fuertemente de la calidad del orden de exploración.
-
-La eficiencia real de Stockfish requiere mucho más que alfa-beta convencional.
-
-## Principal Variation Search
-
-Stockfish utiliza una búsqueda estructurada alrededor de una línea principal o *Principal Variation* (PV).
-La PV representa la mejor secuencia de jugadas encontrada hasta ese momento, bajo las hipótesis de la búsqueda.
-La técnica PVS utiliza ventanas estrechas para examinar candidatos que probablemente no mejoren la línea principal.
-En una búsqueda de valores enteros, una ventana nula puede representarse como:
-
-$$[\alpha,\alpha+1)$$
-
-Si el movimiento no mejora $\alpha$ , puede descartarse con una búsqueda relativamente económica.
-
-Si produce un resultado superior, puede ser necesario repetirlo con una ventana mayor.
-
-Conceptualmente:
-
-```text
-buscar primer candidato con ventana completa
-
-para cada candidato posterior:
-
-    buscar con ventana estrecha
-
-    si supera alpha:
-        repetir con ventana completa
-```
-
-El beneficio depende de que el ordenamiento de movimientos coloque las mejores jugadas entre los primeros candidatos.
-
-PVS y alfa-beta son técnicas complementarias, no algoritmos rivales.
-
-## Profundización iterativa
-
-Stockfish busca progresivamente a profundidades crecientes:
-
-$d=1,2,3,\ldots,D$
-
-Aunque parezca que repite trabajo, cada iteración proporciona información útil para las siguientes.
-
-La búsqueda anterior permite conocer:
-
-- Una mejor jugada probable.
-- Una línea principal.
-- Evaluaciones preliminares.
-- Información para la tabla de transposición.
-- Estadísticas de movimiento.
-- Estabilidad de la decisión.
-
-La última iteración suele concentrar una parte considerable del trabajo total.
-
-Las anteriores mejoran las condiciones en que se ejecuta.
-
-La profundización iterativa también permite detener el motor cuando se agota el tiempo y devolver una jugada obtenida en una iteración ya completada.
-
-## Ventanas de aspiración
-
-Cuando se inicia una nueva profundidad, Stockfish puede utilizar una ventana centrada alrededor de una evaluación anterior.
-
-Si:
-
-$v_{d-1}$
-
-es el resultado previo:
-
-$\alpha=v_{d-1}-\delta$
-
-$\beta=v_{d-1}+\delta$
-
-Si el nuevo valor está dentro de ese intervalo, la búsqueda puede resultar más eficiente que utilizando una ventana amplia.
-
-Si se produce:
-
-$v\leq\alpha$
-
-se considera un *fail-low*.
-
-Si:
-
-$v\geq\beta$
-
-se produce un *fail-high*.
-
-En ambos casos puede ser necesario ampliar la ventana y repetir la búsqueda.
-
-La selección concreta de los intervalos y su expansión varía entre revisiones de Stockfish.
-
-## Tabla de transposición
-
-Distintas secuencias de movimientos pueden conducir a la misma posición.
-
-Sin una tabla de transposición, esas posiciones podrían explorarse repetidamente.
-
-Stockfish utiliza claves hash de *Zobrist*.
-
-Se asignan valores pseudoaleatorios a características del estado, tales como pieza, color y casilla.
-
-La clave se obtiene combinándolos mediante XOR:
-
-$$K(P)=\bigoplus_{i\in F(P)}Z_i$$
-
-donde $F(P)$ reúne las características relevantes.
-
-Cuando se realiza una jugada, la clave puede actualizarse incrementalmente aplicando XOR sobre las características modificadas.
-
-Una entrada conceptual es:
-
-$$TT[K(P)]=(d,v,B,m,g)$$
-
-donde:
-
-- $d$ es la profundidad.
-- $v$ es el valor almacenado.
-- $B$ representa el tipo de cota.
-- $m$ es una jugada recomendada.
-- $g$ representa información para reemplazo o antigüedad.
-
-Los tipos principales son:
-
-$$EXACT:\quad V(P)=v$$
-
-$$LOWER:\quad V(P)\geq v$$
-
-$$UPPER:\quad V(P)\leq v$$
-
-No todos los resultados almacenados son valores exactos.
-
-Utilizar una cota inferior como si fuera una evaluación exacta introduciría errores en alfa-beta.
-
-La tabla permite:
-
-- Evitar búsquedas repetidas.
-- Producir cortes.
-- Mejorar la ordenación.
-- Reutilizar información entre iteraciones.
-- Facilitar el trabajo compartido entre hilos.
-
-Sin embargo, requiere memoria y una política de reemplazo.
-
-También debe manejar cuidadosamente la profundidad, los valores de mate y las colisiones de claves o índices.
-
-## Ordenación de movimientos
-
-La ordenación es uno de los componentes más importantes de Stockfish.
-
-Un movimiento que probablemente provoque una poda debe examinarse temprano.
-
-El motor utiliza información como:
-
-- Movimiento sugerido por la tabla de transposición.
-- Capturas prometedoras.
-- Static Exchange Evaluation.
-- Estadísticas históricas.
-- Historial de capturas.
-- Historial de continuaciones.
-- Resultados observados durante la búsqueda.
-
-Puede expresarse una prioridad conceptual:
-
-$$P(m,s)=w_1H(m,s)+w_2C(m,s)+w_3T(m,s)+\cdots$$
-
-Esta expresión representa una combinación abstracta de señales.
-
-No debe interpretarse como una fórmula literal de una versión específica.
-
-Es importante distinguir:
-
-$$P(m,s)\neq V(T(s,m))$$
-
-La prioridad del movimiento no es necesariamente su valoración ajedrecística.
-
-Su función principal es estimar qué candidatos conviene explorar primero.
-
-## Static Exchange Evaluation
-
-SEE estima el resultado potencial de una secuencia de capturas sobre una casilla.
-
-Sea $s$ la casilla donde se produce el intercambio.
-
-Una aproximación conceptual es:
-
-$$SEE(P,s)=\max\left(0,v_{\mathrm{captura}}-SEE(P',s)\right)$$
-
-La evaluación considera el orden de capturas y recapturas, los valores de las piezas y restricciones como clavadas.
-
-Una implementación eficiente evita construir un árbol de búsqueda completo.
-
-SEE se utiliza para clasificar capturas y ayudar a identificar movimientos tácticos que probablemente sean desfavorables.
-
-Su relación conceptual con SARGON es importante: ambos motores reconocen que las capturas no pueden evaluarse únicamente mediante el valor de la pieza inicialmente capturada.
-
-Sin embargo, Stockfish utiliza una implementación moderna y optimizada, integrada en un sistema de búsqueda mucho más amplio.
-
-## Late Move Reductions
-
-Las reducciones de movimientos tardíos o LMR constituyen una técnica central de búsqueda selectiva.
-
-Si una jugada aparece tarde después de ordenar los candidatos, es razonable investigar inicialmente esa jugada con menor profundidad.
-
-La profundidad reducida puede escribirse:
-
-$$d'=d-1-r(d,n,c)$$
-
-donde:
-
-- $d$ es la profundidad restante.
-- $n$ es el ordinal del movimiento.
-- $c$ representa el contexto.
-- $r$ es la reducción aplicada.
-
-Una forma ilustrativa es:
-
-$$r(d,n)\approx a+b\ln(d)\ln(n)$$
-
-Los coeficientes reales y las correcciones dependen de la revisión del motor.
-
-Si la búsqueda reducida produce un resultado inesperadamente favorable:
-
-$$v>\alpha$$
-
-Stockfish puede efectuar una búsqueda con menor reducción o profundidad completa.
-
-El algoritmo no supone que todos los movimientos tardíos son malos.
-
-Supone que resulta eficiente asignar inicialmente menos recursos a los movimientos menos prometedores y aumentar el esfuerzo cuando los resultados lo justifican.
-
-Una reducción excesiva puede pasar por alto:
-
-- Sacrificios profundos.
-- Jugadas tranquilas decisivas.
-- Maniobras posicionales.
-- Defensas únicas.
-- Recursos tácticos de baja prioridad inicial.
-
-Por esta razón, LMR requiere numerosos ajustes dependientes del contexto y experimentación sistemática.
-
-## Null Move Pruning
-
-La técnica *Null Move Pruning* explota una hipótesis ajedrecística:
-
-En muchas posiciones, si un jugador puede conservar una ventaja incluso cediendo artificialmente el turno, probablemente tenga una posición suficientemente favorable para producir un corte.
-
-Se examina una transición hipotética:
-
-$$P'=T_{\mathrm{null}}(P)$$
-
-que cambia el bando al turno sin desplazar ninguna pieza.
-
-Después se realiza una búsqueda reducida:
-
-$$v_{\mathrm{null}}=-\text{Search}\left(P',d-R,-\beta,-\beta+1\right)$$
-
-Si:
-
-$$v_{\mathrm{null}}\geq\beta$$
-
-la rama puede considerarse candidata a poda.
-
-La hipótesis no es universal.
-
-Falla especialmente en determinadas posiciones de *zugzwang*, donde la obligación de mover representa una desventaja.
-
-Por esa razón, el motor utiliza restricciones contextuales y mecanismos de verificación.
-
-La reducción $R$ y las condiciones de aplicación cambian entre versiones.
-
-La jugada nula no es un movimiento legal de ajedrez.
-
-Es un instrumento interno de búsqueda que permite estimar si una posición es suficientemente favorable como para justificar una poda.
-
-## Otras técnicas de poda
-
-Stockfish combina varias familias de podas selectivas.
-
-Se intenta reconocer movimientos que, aun mejorando razonablemente la evaluación estática, difícilmente puedan superar el límite alfa.
-
-Una condición conceptual es:
-
-$$E(P)+\Delta(d)<\alpha$$
-
-donde $\Delta(d)$ es un margen dependiente de la profundidad.
-
-Si la evaluación estática supera ampliamente el límite beta a profundidad reducida, puede considerarse innecesario explorar el nodo exhaustivamente.
-
-Conceptualmente:
-
-$$E(P)-\Delta(d)\geq\beta$$
-
-ProbCut intenta identificar ramas que, mediante una búsqueda reducida con una ventana apropiada, probablemente superarían beta.
-
-Su fundamento es estadístico y selectivo.
-
-No existe garantía general de que una búsqueda reducida represente exactamente el resultado a profundidad completa.
-
-Las estadísticas acumuladas durante la búsqueda permiten identificar movimientos que históricamente producen pocos resultados útiles.
-
-En determinados contextos, esos movimientos pueden reducirse o descartarse.
-
-Las podas selectivas pueden mejorar enormemente el rendimiento, pero introducen riesgo de errores respecto de una búsqueda exhaustiva a profundidad nominal equivalente.
-
-La fuerza de Stockfish depende de equilibrar esos riesgos mediante condiciones, búsquedas de verificación y experimentación.
-
-## Quiescence Search
-
-Cuando la búsqueda alcanza profundidad cero, la posición puede ser tácticamente inestable.
-
-Por ejemplo, una dama puede estar amenazada de captura inmediata.
-
-Si se evalúa antes de considerar esa captura, el resultado estático puede ser engañoso.
-
-La búsqueda de quiescence prolonga selectivamente el análisis.
-
-Una formulación simplificada es:
-
-$$Q(P,\alpha,\beta)=\max\left(E(P),\max_{m\in C(P)}[-Q(T(P,m),-\beta,-\alpha)]\right)$$
-
-donde $C(P)$ es un subconjunto táctico de movimientos.
-
-El valor estático utilizado como alternativa a continuar se denomina *stand pat*.
-
-Cuando el rey está en jaque, no es válido detenerse con una evaluación estática convencional ignorando la obligación de responder.
-
-El motor debe considerar movimientos que resuelvan el jaque, por tanto, el comportamiento de quiescence depende del estado táctico. No se exploran necesariamente todos los movimientos legales, la búsqueda puede concentrarse en capturas, promociones y otros movimientos tácticos relevantes según el contexto.
-
-SEE y las estadísticas de movimientos ayudan a controlar su costo, Quiescence reduce el efecto horizonte, pero no lo elimina completamente.
-
-Una combinación que comienza con una jugada poco relevante puede quedar fuera de su campo de exploración.
-
-## Evaluación neuronal NNUE
-
-Su principio central consiste en combinar una red neuronal con estructuras de actualización incremental que permitan ejecutar evaluaciones muy frecuentes en CPU.
-
-A diferencia de redes convolucionales grandes utilizadas por otros motores, NNUE se diseña específicamente para aprovechar la dispersión y la continuidad entre posiciones consecutivas.
-
-La posición se transforma en un conjunto de características:
-
-$$x(P)\in\{0,1\}^{N}$$
-
-El vector puede contener información relacionada con:
-
-- Piezas y casillas.
-- Posiciones de los reyes.
-- Relaciones entre piezas.
-- Amenazas.
-- Estructuras de peones.
-- Características especializadas de la arquitectura neuronal.
-
-Las características exactas dependen de la versión de Stockfish.
-
-La primera transformación es:
-
-$$a(P)=Wx(P)+b$$
-
-El vector $x(P)$ es disperso.
-
-Si una característica está desactivada, no contribuye a la suma.
-
-Por ello puede escribirse:
-
-$$a(P)=b+\sum_{i:x_i(P)=1}W_i$$
-
-donde $W_i$ es la columna correspondiente de la matriz de pesos.
-
-Esta estructura permite computar la transformación sumando solamente las contribuciones activas.
-
-La ventaja esencial aparece cuando se ejecuta una jugada.
-
-Si:
-
-$$x(P')=x(P)+\Delta x$$
-
-entonces:
-
-$$a(P')=Wx(P')+b$$
-
-Sustituyendo:
-
-$$a(P')=W(x(P)+\Delta x)+b$$
-
-y por linealidad:
-
-$$\boxed{a(P')=a(P)+W\Delta x}$$
-
-Como una jugada normalmente modifica pocas características, $\Delta x$ contiene relativamente pocos elementos distintos de cero.
-
-Por tanto:
-
-$$a(P')=a(P)+\sum_{i\in A}W_i-\sum_{j\in R}W_j$$
-
-donde:
-
-- $A$ representa características agregadas.
-- $R$ representa características eliminadas.
-
-No es necesario calcular nuevamente la transformación completa.
-
-Supongamos que una torre se mueve de `a1` a `a4`.
-
-En una representación simplificada:
-
-- Se elimina la característica «torre blanca en a1».
-- Se agrega «torre blanca en a4».
-
-Entonces:
-
-$$a(P')=a(P)-W_{\mathrm{Ra1}}+W_{\mathrm{Ra4}}$$
-
-La arquitectura real puede modificar más características, especialmente cuando intervienen perspectivas de rey, amenazas o relaciones entre piezas.
-
-Stockfish mantiene estructuras de acumulación que almacenan resultados parciales.
-
-Al avanzar o retroceder por el árbol, dichos acumuladores permiten reutilizar información.
-
-La validez de una actualización depende de las características modificadas y de si alguna requiere una reconstrucción más amplia.
-
-La arquitectura procura minimizar estas reconstrucciones.
-
-Para una transformación densa convencional:
-
-$O(NH)$
-
-donde $N$ es el número de entradas y $H$ el número de neuronas de salida.
-
-Con actualización dispersa:
-
-$O(kH)$
-
-donde $k$ es el número de características modificadas.
-
-Si:
-
-$k\ll N$
-
-el ahorro puede ser considerable.
-
-Este mecanismo explica por qué una red neuronal puede utilizarse en un motor que evalúa millones de posiciones.
-
-## Arquitectura neuronal de Stockfish 19
-
-La versión 19 utiliza la arquitectura SFNNv16.
-
-En el código oficial, los parámetros principales de la pila neuronal incluyen:
-
-$L_1=1024$
-
-$L_2=32$
-
-$L_3=32$
-
-La red combina una transformación amplia de características con capas densas pequeñas.
-
-Las características declaradas incluyen conjuntos de piezas y casillas, amenazas y pares de peones.
-
-Conceptualmente:
-
-$$h_{0}=\text{FeatureTransform}(P)$$
-
-$z_{1}=W_{1}h_{0}+b_{1}$
-
-$h_{1}=\phi(z_{1})$
-
-$z_{2}=W_{2}h_{1}+b_{2}$
-
-$h_{2}=\phi(z_{2})$
-
-$y=W_{3}h_{2}+b_{3}$
-
-Esta es una simplificación algebraica: la arquitectura real utiliza concatenaciones y combinaciones de activaciones que no quedan representadas completamente por una cadena densa convencional.
-
-Entre las activaciones utilizadas se encuentran variantes de ClippedReLU y SqrClippedReLU.
-
-Una representación normalizada de ClippedReLU es:
-
-$\phi(x)=\min(1,\max(0,x))$
-
-Una activación cuadrática saturada puede modelarse conceptualmente como:
-
-$\psi(x)=\phi(x)^2$
-
-La implementación real utiliza escalas enteras, desplazamientos y saturaciones.
-
-Para acelerar la inferencia, los parámetros y activaciones pueden representarse mediante números enteros cuantizados.
-
-Una cuantización conceptual es:
-
-$$q=\text{round}\left(\frac{x}{s}\right)$$
-
-donde $s$ es una escala.
-
-La aproximación reconstruida es:
-
-$$\widehat x=sq$$
-
-La cuantización reduce costos de memoria y permite aprovechar instrucciones vectoriales de CPU.
-
-Sin embargo, introduce error numérico:
-
-$$\varepsilon=x-\widehat x$$
-
-El diseño debe controlar la acumulación de estos errores y evitar desbordamientos.
-
-Stockfish 19 incorpora mejoras de entrenamiento mediante *Quantization-Aware Training*.
-
-La idea es tener en cuenta durante el entrenamiento los efectos de la cuantización que aparecerán durante la inferencia.
-
-Esto reduce la diferencia entre el comportamiento de una red entrenada en precisión alta y su ejecución cuantizada.
-
-El diseño de NNUE exige equilibrar:
-
-- Precisión de evaluación.
-- Cantidad de parámetros.
-- Costo de actualización.
-- Tiempo de inferencia.
-- Utilización de caché.
-- Ancho de banda de memoria.
-- Rendimiento SIMD.
-
-Una red mayor no necesariamente produce un motor más fuerte.
-
-La razón es que puede reducir la cantidad de nodos examinados por unidad de tiempo.
-
-## Entrenamiento de NNUE
-
-Stockfish no aprende durante cada búsqueda ordinaria como lo haría un agente de refuerzo en línea.
-
-Los pesos de NNUE se entrenan previamente mediante procesos externos.
-
-El entrenamiento utiliza conjuntos masivos de posiciones y objetivos de evaluación derivados de partidas y análisis.
-
-Una formulación genérica puede combinar resultados de partidas y evaluaciones objetivo:
-
-$$L(\theta)
-=
-\frac{1}{N}
-\sum_{i=1}^{N}
-\ell
-\left(
-f_\theta(P_i),
-y_i
-\right)
-$$
-
-donde:
-
-- $\theta$ son los parámetros de la red.
-- $P_i$ es una posición de entrenamiento.
-- $y_i$ es su objetivo.
-- $\ell$ es la función de pérdida.
-
-La selección de objetivos, transformaciones y criterios de entrenamiento depende de la metodología concreta de cada red.
-
-El flujo puede incluir:
-
-1. Recopilar posiciones.
-2. Obtener evaluaciones o resultados objetivo.
-3. Entrenar una red.
-4. Validar su comportamiento.
-5. Convertir los pesos al formato de inferencia.
-6. Integrar la red con el motor.
-7. Medir fuerza mediante enfrentamientos controlados.
-
-Reducir el error de predicción del evaluador no garantiza mejorar el rendimiento ajedrecístico.
-
-Una red puede presentar buenas métricas de entrenamiento y, sin embargo, producir decisiones peores cuando se combina con la búsqueda.
-
-El criterio final debe incluir pruebas de fuerza real.
-
-## Escalado de la evaluación NNUE
-
-Stockfish no utiliza siempre la salida neuronal bruta como valor final.
-
-La evaluación puede ajustarse mediante información adicional sobre:
-
-- Material.
-- Contador de la regla de cincuenta movimientos.
-- Contexto de búsqueda.
-- Estimaciones de optimismo.
-- Restricciones del rango de valores.
-
-Conceptualmente:
-
-$$E_{\mathrm{final}}(P)
-=
-S\left(
-E_{\mathrm{NNUE}}(P),
-M(P),
-R_{50}(P),
-O(P)
-\right)$$
-
-donde $S$ representa la función de escalado.
-
-Esto no equivale a volver al antiguo evaluador clásico.
-
-Se trata de correcciones aplicadas a la salida neuronal para mejorar su comportamiento dentro de la búsqueda.
-
-## Correction History
-
-Stockfish utiliza una familia de estadísticas denominada *Correction History*.
-
-Su propósito es aprender, durante la búsqueda, correcciones sistemáticas a las evaluaciones estáticas.
-
-Sea:
-
-$E_0(P)$
-
-la evaluación inicial.
-
-La evaluación corregida puede expresarse como:
-
-$E_c(P)=E_0(P)+C(P)$
-
-donde $C(P)$representa una corrección calculada a partir de información estadística acumulada.
-
-El motor puede mantener historiales asociados a características como:
-
-- Estructuras de peones.
-- Piezas menores.
-- Material no peón.
-- Continuaciones de movimientos.
-
-Si una evaluación resulta sistemáticamente optimista o pesimista en determinados contextos, estas estadísticas permiten ajustar futuras estimaciones.
-
-Correction History no modifica necesariamente los pesos de NNUE.
-
-Es una adaptación de la evaluación dentro del proceso de búsqueda.
-
-Por eso puede considerarse un mecanismo de aprendizaje estadístico en línea de corta duración, distinto del entrenamiento neuronal externo.
-
-Las correcciones pueden sobreajustarse a patrones locales de búsqueda.
-
-Por eso necesitan escalado, saturación y reglas de actualización controladas.
-
-## Control de valores y perspectiva
-
-Stockfish distingue entre evaluaciones internas y valores comunicados mediante UCI.
-
-La evaluación utilizada por negamax suele expresarse desde la perspectiva del jugador al turno.
-Para normalizar una evaluación desde la perspectiva de blancas:
+La transformación inicial opera sobre características dispersas $x(P)$. Para pesos $W$ y sesgo $b$, el acumulador es:
 
 $$
-E_W(P)=
-\begin{cases}
-E_{\mathrm{stm}}(P), & \text{mueven blancas}\\
--E_{\mathrm{stm}}(P), & \text{mueven negras}
-\end{cases}
+a(P)=b+\sum_{i:x_i(P)=1}W_i
 $$
 
-Sin embargo, debe comprobarse la convención efectiva de la interfaz antes de aplicar conversiones.
-
-En el protocolo UCI estándar, las puntuaciones comunicadas tradicionalmente se interpretan desde la perspectiva del bando al turno en la posición analizada.
-
-Por ello, una infraestructura como Akkad que requiera mostrar siempre la evaluación desde la perspectiva de blancas debe realizar una normalización explícita.
-
-Una salida:
-
-```text
-info depth 20 score cp 35
-```
-
-representa una puntuación de 35 unidades comunicadas como centipeones UCI.
-
-No debe interpretarse automáticamente como una ventaja material literal de 0,35 peones.
-
-Las escalas de evaluación modernas pueden incorporar normalizaciones diseñadas para producir interpretaciones ajedrecísticas estables entre posiciones.
-
-Tampoco corresponde interpretar el valor como una probabilidad directa de victoria.
-
-## Syzygy Tablebases
-
-Stockfish puede utilizar tablas de finales *Syzygy*.
-
->Las tablas de finales Syzygy son bases de datos informáticas de ajedrez que contienen la verdad absoluta y el cálculo perfecto para cualquier posición de final con 7 piezas o menos (incluyendo ambos reyes)
->Estas bases proporcionan información exacta sobre determinados finales cubiertos por su configuración.
-
-Entre las magnitudes utilizadas se encuentran:
-
-- WDL: victoria, tablas o derrota.
-- DTZ: distancia relacionada con la conversión o puesta a cero del contador de la regla de cincuenta movimientos.
-
-Cuando una posición está cubierta, el motor puede sustituir parte de su análisis aproximado por información exacta.
-
-Conceptualmente:
+Al ejecutar una jugada, el acumulador se actualiza incorporando las características agregadas $A$ y eliminando las retiradas $R$:
 
 $$
-V(P)=
-\begin{cases}
-V_{\mathrm{TB}}(P), & P\in D_{\mathrm{TB}}\\
-\widehat V(P), & \text{en otro caso}
-\end{cases}
+a(P')=a(P)+\sum_{i\in A}W_i-\sum_{j\in R}W_j
 $$
 
-Las consultas también pueden proporcionar información de cotas útil para podar.
+Si $N$ es la cantidad total de características, $H$ el ancho del acumulador y $k$ la cantidad modificada, el trabajo de actualizar características escala como $O(kH)$ frente a $O(NH)$ para una transformación densa completa. Cuando cambia una característica que invalida el acumulador, se requiere una reconstrucción más amplia.
 
-Debe distinguirse el resultado teórico del final de su interpretación bajo la regla de cincuenta movimientos.
+### Activaciones y cuantización
 
-## Paralelismo: Lazy SMP
-
-Stockfish utiliza múltiples hilos de búsqueda.
-
-Su estrategia se conoce como *Lazy SMP*.
-
-En lugar de dividir perfectamente el árbol en regiones independientes, varios hilos pueden explorar variantes parcialmente redundantes.
-
-Comparten información, especialmente mediante la tabla de transposición y otras estructuras diseñadas para trabajo concurrente.
-
-- Mayor aprovechamiento de procesadores multicore.
-- Diversidad de exploración.
-- Actualización compartida de información.
-- Mejoras en ordenación y podas entre hilos.
-
-El escalado, no obstante, no es ideal:
-
-$S(p)=\frac{T(1)}{T(p)}$
-
-En general:
-
-$S(p)<p$
-
-debido a:
-
-- Trabajo redundante.
-- Sincronización.
-- Contención de memoria.
-- Efectos de caché.
-- Ancho de banda disponible.
-- Distribución desigual de tareas.
-
-## Arquitecturas NUMA
-
-En sistemas multiprocesador, la distancia entre procesador y memoria puede influir significativamente en el rendimiento.
-
-Stockfish incorpora mecanismos para administrar recursos y acceso a memoria en arquitecturas NUMA.
-
-No basta con aumentar indefinidamente el número de hilos para mejorar proporcionalmente la fuerza del motor.
-
-## Gestión de tiempo
-
-En partidas reales, Stockfish debe decidir cuánto tiempo dedicar a cada movimiento.
-
-La profundidad no es necesariamente el criterio de terminación principal.
-
-La decisión depende de:
-
-- Tiempo restante.
-- Incremento.
-- Control de tiempo.
-- Estabilidad de la mejor jugada.
-- Cambios de evaluación.
-- Complejidad estimada de la posición.
-- Esfuerzo relativo de búsqueda.
-- Límites UCI.
-
-Puede expresarse conceptualmente:
-
-$$t_{\mathrm{jugada}}
-=
-t_{\mathrm{base}}
-\cdot
-f_{\mathrm{estabilidad}}
-\cdot
-f_{\mathrm{valor}}
-\cdot
-f_{\mathrm{esfuerzo}}$$
-
-Esta expresión describe las familias de factores utilizadas, no una fórmula literal de la implementación.
-
-Si la misma jugada permanece como mejor candidata durante varias iteraciones, puede existir evidencia suficiente para detener el análisis antes.
-
-Si aparecen cambios frecuentes de mejor jugada o evaluaciones inesperadas, puede resultar conveniente invertir más tiempo.
-
-El motor debe respetar restricciones del protocolo, como tiempo máximo y número máximo de nodos.
-
-La decisión puede interrumpirse aunque la búsqueda no haya completado la profundidad deseada.
-
-## Métricas de rendimiento
-
-Las métricas principales son:
-
-**Nodos examinados:**
-
-$N$
-
-**Tiempo de ejecución:**
-
-$t$
-
-**Nodos por segundo:**
-
-$NPS=\frac{N}{t}$
-
-**Tiempo por nodo:**
-
-$$t_n=\frac{t}{N}$$
-
-Si el tiempo se expresa en milisegundos:
-
-$$t_n[\mathrm{ms}]=\frac{1000t[\mathrm{s}]}{N}$$
-
-Un NPS elevado indica que el motor procesa muchos nodos por unidad de tiempo.
-
-No demuestra por sí mismo mayor fuerza.
-
-Dos motores pueden utilizar:
-
-- Evaluadores de costos distintos.
-- Definiciones diferentes de nodo.
-- Algoritmos de búsqueda distintos.
-- Profundidades selectivas diferentes.
-- Estrategias de poda diferentes.
-
-Una medida experimental más informativa es la calidad de decisión obtenida bajo un presupuesto común.
-
-Por ejemplo:
-
-$$Q(C)=\text{Performance}\left(\text{Engine},C\right)$$
-
-donde $C$puede representar tiempo por jugada, nodos o presupuesto computacional.
-
-Para comparar motores debe procurarse controlar las condiciones de prueba.
-
-## Desarrollo mediante Fishtest
-
-Una característica distintiva de Stockfish es su proceso de desarrollo experimental.
-
-Las modificaciones se someten a enfrentamientos distribuidos con grandes cantidades de partidas.
-
-El objetivo es determinar si el cambio mejora la fuerza real del motor.
-
-Sea:
-
-$$H_0:\Delta Elo\leq0$$
-
-la hipótesis de que la modificación no mejora el rendimiento.
-
-Y:
-
-$$H_1:\Delta Elo>0$$
-
-la hipótesis alternativa.
-
-Los resultados se analizan mediante procedimientos estadísticos de comparación secuencial.
-
-El Sequential Probability Ratio Test permite evaluar evidencia acumulada y detener un experimento cuando alcanza determinados criterios.
-
-Una formulación abstracta utiliza:
-
-$$\Lambda_n=\log\frac{L(\text{datos}_n\mid H_1)}{L(\text{datos}_n\mid H_0)}$$
-
-y compara este valor con umbrales de aceptación o rechazo.
-
-Los detalles de los tests concretos dependen de la configuración experimental.
-
-Stockfish no evoluciona únicamente mediante argumentos teóricos.
-
-Una modificación que parece prometedora puede rechazarse si no mejora el rendimiento estadístico.
-
-De igual forma, una heurística aparentemente extraña puede mantenerse si demuestra una ganancia reproducible.
-
-Esto explica por qué muchos coeficientes de búsqueda no tienen una derivación analítica simple.
-
-Son parámetros obtenidos mediante optimización experimental.
-
-## Política de selección de jugadas
-
-La política de Stockfish puede describirse mediante:
+SFNNv16 combina variantes de ClippedReLU y SqrClippedReLU. En escala normalizada pueden representarse por:
 
 $$
-m^*=
-\arg\max_{m\in M(P)}
-\widehat Q(P,m)
+\phi(x)=\min(1,\max(0,x))
 $$
 
-donde:
-
 $$
-\widehat Q(P,m)
-=
--\text{Search}
-\left(
-T(P,m),C_m
-\right)
+\psi(x)=\phi(x)^2
 $$
 
-y $C_m$ representa el esfuerzo computacional asignado a la variante.
+La implementación utiliza aritmética entera, escalas, desplazamientos y saturación, aprovechando instrucciones SIMD. Stockfish 19 incorpora *Quantization-Aware Training* para considerar durante el entrenamiento los efectos de la cuantización de inferencia.
 
-A diferencia de una evaluación exhaustiva, los presupuestos $C_m$ no son necesariamente iguales.
+Los pesos se entrenan externamente sobre grandes conjuntos de posiciones, evaluaciones y resultados. Una reducción de la pérdida de entrenamiento no garantiza una mayor fuerza de juego: el resultado debe verificarse con la búsqueda y bajo un presupuesto común.
 
-Algunas ramas reciben:
+### Escalado y Correction History
 
-- Búsqueda completa.
-- Reducciones.
-- Extensiones.
-- Búsquedas de verificación.
-- Cortes inmediatos.
-- Reutilización de transposiciones.
-
-Por tanto, la política es **adversarial, selectiva y adaptativa**.
-
-El movimiento finalmente seleccionado es el mejor encontrado por el proceso de búsqueda disponible, no necesariamente el óptimo teórico del juego.
-
-## Comparación con Microchess y SARGON
-
-| Característica | Microchess 1976 | SARGON 1978 | Stockfish 19 |
-|---|---|---|---|
-| Arquitectura original | MOS 6502 | Zilog Z80 | CPU moderna multicore |
-| Representación | Piezas compactas | Mailbox 120 | Bitboards |
-| Búsqueda | Selectiva, centrada en valoración de candidatos | Minimax alfa-beta | Negamax, PVS, alfa-beta selectivo |
-| Evaluación | STRATGY | POINTS | NNUE |
-| Intercambios | WCAP/BCAP | XCHNG | SEE y búsqueda táctica |
-| Ordenación | Generación secuencial | SORTM | TT, historia, SEE y heurísticas |
-| Podas | Muy limitadas | Alfa-beta | Múltiples técnicas selectivas |
-| Profundidad | Limitada | Configurable | Profundización iterativa |
-| Aprendizaje | No | No | NNUE entrenada y estadísticas adaptativas |
-| Paralelismo | No | No | Lazy SMP |
-| Transposiciones | Sin TT moderna | Sin TT moderna | Tabla hash |
-| Finales exactos | No | No | Syzygy opcional |
-| Política | Mejor valor estratégico | Mejor resultado minimax | Mejor resultado selectivo de búsqueda |
-| Objetivo principal | Economía de memoria | Fuerza con recursos reducidos | Máxima fuerza práctica |
-
-## Fortalezas
-
-Stockfish combina numerosas técnicas que reducen drásticamente la cantidad de ramas examinadas respecto de una búsqueda exhaustiva.
-
-El uso de una NNUE proporciona una representación aprendida de las características ajedrecísticas sin exigir una extensiva exploración de ramas para cada evaluación.
-
-La combinación de bitboards, SIMD, acumuladores y estructuras compactas permite procesar grandes cantidades de nodos.
-
-La búsqueda alfa-beta profunda, las extensiones y quiescence permiten reconocer numerosas combinaciones tácticas.
-
-Puede aprovechar múltiples núcleos y diferentes capacidades de memoria.
-
-El código abierto y la disponibilidad de pruebas facilitan auditar implementaciones y repetir experimentos.
-
-La comunidad utiliza evidencia estadística para aceptar cambios que mejoran la fuerza.
-
-Aunque la implementación es compleja, se distinguen claramente representación, búsqueda, evaluación, ordenación, memoria y gestión de tiempo.
-
-## Debilidades
-
-* Complejidad de implementación
-
-La interacción entre numerosas heurísticas hace difícil comprender completamente el efecto de cada modificación.
-
-* Dependencia del ajuste empírico
-
-Muchos parámetros carecen de una justificación matemática independiente suficientemente precisa.
-
-Su calidad depende de experimentación y condiciones de prueba.
-
-* Riesgo de errores por poda
-
-Las técnicas selectivas pueden descartar líneas que una búsqueda exhaustiva habría identificado como importantes.
-
-* Sensibilidad al hardware
-
-El rendimiento depende de caché, memoria, instrucciones SIMD, compilador y configuración de hilos.
-
-* Costo del entrenamiento
-
-Aunque la inferencia NNUE es eficiente, obtener redes de máxima calidad requiere grandes conjuntos de datos y recursos de entrenamiento.
-
-* Interpretabilidad limitada
-
-Los pesos neuronales no tienen una interpretación estratégica tan directa como los coeficientes de un evaluador manual.
-
-* Efecto horizonte residual
-
-Quiescence y extensiones no eliminan completamente los problemas causados por horizontes de búsqueda finitos.
-
-* Variabilidad de profundidad selectiva
-
-La profundidad reportada no significa que todas las variantes hayan sido exploradas hasta ese nivel.
-
-* Acoplamiento entre búsqueda y evaluación
-
-Una red optimizada para una configuración de búsqueda puede no comportarse de manera óptima cuando se utiliza con un buscador sustancialmente diferente.
-
-* Ausencia de garantía global de optimalidad
-
-Stockfish es extraordinariamente fuerte, pero no resuelve matemáticamente el ajedrez desde la posición inicial.
-
-La selección de jugada sigue siendo aproximada.
-
-## Interpretación matemática de su eficiencia
-
-La característica más importante de Stockfish es que distribuye el presupuesto computacional de manera desigual.
-
-Si:
-
-$$C=\sum_i C_i$$
-
-representa el presupuesto total, el motor asigna más recursos a ramas consideradas prometedoras.
-
-Idealmente, la asignación debería depender de la probabilidad de que una rama cambie la decisión:
+La evaluación neuronal no constituye directamente el valor definitivo utilizado por la búsqueda. Su escalado considera material, regla de cincuenta movimientos, contexto y optimismo:
 
 $$
-C_i\propto
-\Pr\left(
-\text{rama }i\text{ altera la decisión}
-\mid I
-\right)
+\begin{aligned}
+E_0(P)=S(&E_{\mathrm{NNUE}}(P),M(P),\\
+         &R_{50}(P),O(P))
+\end{aligned}
 $$
 
-Las heurísticas de historia, las reducciones, la ordenación y las búsquedas de verificación funcionan como aproximaciones operativas a ese principio.
+La rutina *Correction History* incorpora correcciones estadísticas de la evaluación obtenidas durante el análisis:
 
-Stockfish no intenta conocer perfectamente todas las ramas, Intenta invertir el esfuerzo necesario para identificar la mejor jugada con el menor costo posible.
+$$
+E_c(P)=E_0(P)+C(P)
+$$
 
+La corrección $C(P)$ utiliza historiales asociados a estructuras de peones, piezas menores, material no peón y continuaciones. Su adaptación local compensa sesgos sistemáticos de la evaluación sin modificar los pesos de NNUE. Requiere escalado y saturación para limitar ajustes excesivos.
 
-**[1] Stockfish Developers.** *Stockfish: Official Source Code.* Repositorio oficial de desarrollo. Incluye el motor, algoritmos de búsqueda, representación, evaluación y comunicación UCI.  
-[1](https://github.com/official-stockfish/Stockfish)
+Estas dos expresiones sintetizan las relaciones descritas en el evaluador [6] y no reproducen sus coeficientes ni operaciones enteras exactos.
 
-**[2] Stockfish Developers (2026).** *Stockfish 19.* Publicación oficial del 5 de septiembre de 2026. Describe SFNNv16, nuevas características neuronales y mejoras de entrenamiento.  
-[2](https://stockfishchess.org/blog/2026/stockfish-19/)
+Stockfish distingue la evaluación interna de la puntuación UCI. Los centipeones comunicados no representan necesariamente una diferencia literal de material ni una probabilidad directa de victoria. En Akkad debe normalizarse explícitamente la perspectiva cuando se requiera una puntuación referida siempre a blancas.
 
-**[3] Stockfish Developers (2026).** *Stockfish 19 — search.cpp.* Implementación de la búsqueda, profundización, podas, LMR, quiescence y heurísticas.  
-[3](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp)
+## Recursos y presupuesto computacional
 
-**[4] Stockfish Developers (2026).** *Stockfish 19 — position.cpp.* Representación de posiciones, aplicación y restauración de movimientos, reglas y estado.  
-[4](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/position.cpp)
+La tabla de transposición conserva valores exactos o cotas, profundidad, jugadas recomendadas y datos para el reemplazo de entradas. Los resultados se reutilizan entre iteraciones e hilos. Las tablas Syzygy proporcionan WDL y DTZ para finales cubiertos de hasta siete piezas cuando las bases correspondientes están disponibles.
 
-**[5] Stockfish Developers (2026).** *Stockfish 19 — movepick.cpp.* Ordenación y selección de movimientos mediante estadísticas, SEE y otras heurísticas.  
-[5](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/movepick.cpp)
+**Lazy SMP:** varios hilos exploran variantes parcialmente redundantes y comparten principalmente la tabla de transposición. Su escalabilidad está condicionada por memoria, caché, trabajo repetido y arquitectura NUMA.
 
-**[6] Stockfish Developers (2026).** *Stockfish 19 — evaluate.cpp.* Evaluación neuronal, escalado y representación de puntuaciones.  
-[6](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/evaluate.cpp)
+**Gestión de tiempo:** el presupuesto por jugada depende del tiempo restante, incremento, estabilidad de la mejor variante, cambios de valoración y esfuerzo de búsqueda. Conceptualmente:
 
-**[7] Stockfish Developers (2026).** *Stockfish 19 — nnue_architecture.h.* Arquitectura de capas neuronales, dimensiones y activaciones.  
-[7](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/nnue/nnue_architecture.h)
+$$
+t_m=t_{\mathrm{base}}\,
+f_{\mathrm{est}}\,
+f_{\mathrm{val}}\,
+f_{\mathrm{esf}}
+$$
 
-**[8] Stockfish Developers.** *NNUE PyTorch.* Herramientas y documentación del entrenamiento de redes NNUE.  
-[8](https://github.com/official-stockfish/nnue-pytorch)
+Los factores representan estabilidad, valoración y esfuerzo; no son la fórmula literal de una implementación. El motor respeta los límites UCI, devolviendo la mejor decisión obtenida hasta la interrupción.
 
-**[9] Stockfish Developers.** *Stockfish Documentation.* Documentación oficial, terminología, configuración y funcionamiento.  
-[9](https://official-stockfish.github.io/docs/stockfish-wiki/)
+## Validación experimental: Fishtest
 
-**[10] Stockfish Developers.** *Fishtest.* Infraestructura distribuida de pruebas estadísticas para el desarrollo del motor.  
-[10](https://github.com/official-stockfish/fishtest)
+La evolución de Stockfish se apoya en Fishtest [10], infraestructura distribuida de enfrentamientos que utiliza pruebas estadísticas secuenciales (SPRT) para decidir si las modificaciones aportan fuerza ajedrecística reproducible. Se validan cambios de búsqueda, heurísticas y redes mediante resultados de partidas, no exclusivamente por profundidad nominal, NPS o error neuronal.
 
-**[11] Chess Programming Wiki.** *Alpha-Beta*, *Principal Variation Search*, *Late Move Reductions*, *Quiescence Search* y *Static Exchange Evaluation*. Referencias conceptuales para los algoritmos utilizados en motores de ajedrez.  
-[11](https://www.chessprogramming.org/)
+## Ventajas y limitaciones
 
-**[12] Romstad, Tord; Costalba, Marco; Kiiski, Joona, y colaboradores.** *Stockfish Project History.* Historia del proyecto y evolución desde Glaurung.  
-[12](https://stockfishchess.org/about/)
+**Ventajas:** elevada fuerza práctica, búsqueda adaptativa eficiente, evaluación neuronal incremental de bajo costo, aprovechamiento de CPU multinúcleo, finales exactos dentro del dominio de Syzygy, código abierto y validación experimental sistemática.
+
+**Limitaciones:** complejidad y acoplamiento entre evaluación y búsqueda; dependencia de parámetros ajustados empíricamente; riesgo de omitir variantes por selectividad; efecto horizonte residual; limitada interpretabilidad neuronal; sensibilidad a recursos de cómputo y costo de entrenamiento. No existe garantía de optimalidad global ni proporcionalidad entre capacidad de hardware y fuerza.
+
+## Bibliografía
+
+1. Stockfish Developers. [*Stockfish: Official Source Code*](https://github.com/official-stockfish/Stockfish).
+2. Stockfish Developers (2026). [*Stockfish 19*](https://stockfishchess.org/blog/2026/stockfish-19/).
+3. Stockfish Developers (2026). [*Stockfish 19 — search.cpp*](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/search.cpp).
+4. Stockfish Developers (2026). [*Stockfish 19 — position.cpp*](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/position.cpp).
+5. Stockfish Developers (2026). [*Stockfish 19 — movepick.cpp*](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/movepick.cpp).
+6. Stockfish Developers (2026). [*Stockfish 19 — evaluate.cpp*](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/evaluate.cpp).
+7. Stockfish Developers (2026). [*Stockfish 19 — nnue_architecture.h*](https://github.com/official-stockfish/Stockfish/blob/sf_19/src/nnue/nnue_architecture.h).
+8. Stockfish Developers. [*NNUE PyTorch*](https://github.com/official-stockfish/nnue-pytorch).
+9. Stockfish Developers. [*Stockfish Documentation*](https://official-stockfish.github.io/docs/stockfish-wiki/).
+10. Stockfish Developers. [*Fishtest*](https://github.com/official-stockfish/fishtest).
+11. Chess Programming Wiki. [*Alpha-Beta, Principal Variation Search, Late Move Reductions, Quiescence Search, Static Exchange Evaluation*](https://www.chessprogramming.org/).
+12. Romstad, T.; Costalba, M.; Kiiski, J. y colaboradores. [*Stockfish Project History*](https://stockfishchess.org/about/).
 
 <!-- ============================================================ -->
 <!-- CAP 19 - LC0                                 -->
@@ -17103,489 +14714,170 @@ Dr. Pedro E. Colla
 <!-- ============================================================ -->
 # CAP 19 Leela Chess Zero (LC0)
 
-**Alcance:** historia del proyecto, modelo computacional y formulación matemática, familias de redes, catálogo público verificable, entrenamiento y experimentos externos, evolución de `lc0.exe` e integración de evaluación en otros programas.  
-**Criterio de evidencia:** se distinguen datos publicados, aproximaciones matemáticas generales e inferencias de ingeniería. El catálogo es un **inventario curado de familias y modelos nombrados**, no un volcado exhaustivo de todos los checkpoints: el proyecto declara cientos de miles de redes históricas.
 
-Leela Chess Zero es un proyecto de ajedrez computacional libre iniciado a comienzos de 2018, impulsado por **Gary Linscott** y una comunidad distribuida, después de los resultados publicados por DeepMind sobre AlphaZero. Sus antecedentes técnicos incluyen **Leela Zero para Go**, proyecto de Gian-Carlo Pascutto, y un prototipo de adaptación al ajedrez iniciado por un colaborador identificado como *benediamond*. No es correcto atribuir toda la creación de Lc0 a una única persona, ni confundir Leela Zero (Go), Leela Chess Zero (ajedrez) y AlphaZero (DeepMind). [1][2]
+Leela Chess Zero (Lc0) nació en 2018, impulsado por Gary Linscott y una comunidad internacional, a partir de AlphaZero de DeepMind y de la experiencia de Leela Zero para Go. Constituye una reimplementación abierta y distribuida de los principios de AlphaZero, no una publicación de su código ni de sus pesos originales. El proyecto desarrolló infraestructura pública de autojuego, entrenamiento y evaluación, y evolucionó más allá del modelo inicial mediante mejoras propias en redes, búsqueda e inferencia [1, 2, 8].
 
-La innovación central es sustituir una evaluación ajedrecística escrita manualmente por una red neuronal que entrega una distribución de preferencias por jugada (**policy**) y una estimación de resultado (**value**), normalmente con una tercera salida opcional de jugadas restantes (**moves left**). Un algoritmo de búsqueda —históricamente MCTS/PUCT— combina estas predicciones con exploración en un árbol. El motor `lc0.exe`, la arquitectura/los pesos de la red y el cliente distribuido de autojuego son piezas distintas. [3][4]
+## Arquitectura
 
-El proyecto pasó de torres convolucionales residuales a variantes con *Squeeze-and-Excitation* (SE), cabezas de atención y, finalmente, Transformers adaptados a la geometría del tablero. Desde la reorganización de `lc0` v0.32, el sistema admite distintas búsquedas (`classic`, `dag-preview`, `policyhead`, `valuehead`) y backends neuronales; al 4 de noviembre de 2026 está publicada **v0.32.1** como versión estable y **v0.33.0-rc0** como candidata preliminar, no como estable. [5][6][7]
+Lc0 separa tres componentes fundamentales:
 
-**Conclusión técnica:** para utilizar las evaluaciones neuronales en un motor anfitrión, el mecanismo más limpio es el *backend* C++ o los bindings `lczero.backends` (cuando estén disponibles en la plataforma), con ONNX Runtime como alternativa de desacoplamiento tecnológico. UCI sirve para integrar el motor completo, pero un `score cp` informado durante búsqueda **no equivale** a la salida pura de una red.
+- **Motor:** `lc0.exe`, en C++, compatible con UCI y responsable de la búsqueda.
+- **Red neuronal:** pesos intercambiables, habitualmente en formato Protocol Buffers comprimido (`.pb.gz`).
+- **Infraestructura de entrenamiento:** clientes distribuidos de autojuego, servidor, datos públicos y herramientas de aprendizaje.
 
-## Antecedentes (2016–2017)
+El motor admite distintos backends para CPU y GPU, entre ellos BLAS, DNNL, CUDA, ONNX Runtime, DirectML y Metal, según plataforma y compilación. Desde v0.32 dispone de interfaces desacopladas de búsqueda y evaluación, con modalidades como `classic`, `dag-preview`, `policyhead` y `valuehead` [3–7]. Al 4 de noviembre de 2026, v0.32.1 era estable y v0.33.0-rc0, una versión preliminar.
 
-Los trabajos sobre AlphaGo y AlphaGo Zero mostraron que un sistema neuronal con búsqueda podía aprender decisiones complejas. En diciembre de 2017 DeepMind difundió AlphaZero aplicado a ajedrez, shogi y Go. Su fórmula —red de valor/política más búsqueda y autojuego— fue el estímulo directo para una reproducción abierta y distribuida. A diferencia de DeepMind, el proyecto comunitario necesitaba reunir computación donada y organizar un ciclo público de partidas, aprendizaje y evaluación. [1][2][8]
+## Estrategia de juego
 
-## Fundación y primeros meses (2018)
+A diferencia de Stockfish, Lc0 no depende de una búsqueda alfa-beta con evaluación estática NNUE. Su red proporciona simultáneamente una estimación de valor y una distribución de preferencias entre jugadas. La búsqueda MCTS/PUCT, descrita en los capítulos de algoritmos, combina ambas salidas con estadísticas de visitas. La política neuronal orienta el árbol hacia variantes prometedoras, mientras que el valor estima sus resultados.
 
-En una entrevista publicada el **26 de abril de 2018**, Gary Linscott explicó que había empezado un experimento de aprendizaje por refuerzo en Python, pero no lograba generar suficientes partidas; el éxito de Leela Zero para Go favoreció la reutilización de ideas e infraestructura. La entrevista atribuye a *benediamond* un primer prototipo —todavía no operativo— de soporte para ajedrez. Linscott fue el principal impulsor visible del nuevo proyecto, con contribuciones esenciales de muchas otras personas. [1]
-
-Los primeros componentes separaban el **motor**, los **pesos de red** y el **cliente de entrenamiento distribuido**. Esta separación sigue siendo fundamental: actualizar `lc0.exe` no implica actualizar sus conocimientos, y reemplazar un `.pb.gz` no cambia necesariamente el algoritmo de búsqueda. [4]
-
-## Consolidación (2018–2022)
-
-La historia publicada registra pruebas de representación de entradas, normalización de la regla de 50 jugadas, cambios de pesos de pérdidas, entrenamiento a partir de datos anteriores y redes de tamaños cada vez mayores. Aparecieron series de entrenamientos identificadas como **T40, T60, T7x y T80**, y redes comunitarias que reutilizaban datos oficiales. La historia T80 documenta arranque el **3 de abril de 2022**, con 15 bloques residuales y 512 filtros y cabeza de política de atención. [9]
-
-Las redes conocidas como **T60** incluyen una familia de gran tamaño, 30 bloques × 384 canales; otras familias históricas incluyeron 24×320, 20×256, 15/16×192 y 10×128. La distinción *oficial*/*contribuida* se refiere al proceso de aprendizaje, no a un formato binario exclusivo. [10]
-
-## Transformación de la búsqueda y de las redes (2023–2026)
-
-Con los Transformers, el ancho `d_model`, la cantidad de capas y de cabezas reemplazaron parcialmente la taxonomía tradicional de bloques y filtros, aunque el portal de redes conserva encabezados de columnas históricos. La familia BT4 y las redes T1 destiladas son ejemplos actuales. El artículo **Chessformer** (ICLR 2026) formaliza el uso de casillas como tokens, sesgos de atención geométricos y una cabeza de política origen–destino. [11][12]
-
-En el motor, v0.32 introdujo una interfaz de búsqueda y otra de backend más desacopladas. El changelog de **v0.33.0-rc0 (5 de septiembre de 2026)** menciona mejoras de búsqueda DAG, CUDA graphs, atención fusionada, ONNX, métricas de evaluaciones por segundo y nuevas opciones de proveedores ONNX. Como se trata de una *release candidate*, esas funciones deben verificarse sobre la compilación elegida antes de tratarlas como requisitos de producción. [5][6]
-
-## Estrategia algorítmica
-
-Sea `s` una posición con historial suficiente para evaluar reglas y repeticiones y `A(s)` sus jugadas legales. La red parametrizada por pesos `θ` aproxima
-
-Texto anterior.
+Para una posición $s$ con historial suficiente y pesos $\theta$, la interfaz neuronal puede caracterizarse por:
 
 $$
-f_\theta(s) = \left(p_\theta(\cdot \mid s), \; v_\theta(s), \; m_\theta(s)\right).
+f_\theta(s)=(p_\theta,v_\theta,m_\theta)
 $$
 
-Texto siguiente.
+Los términos representan la política de jugadas legales, el valor y, cuando la red dispone de esa cabeza, las jugadas restantes. El formato histórico de entrada utiliza 112 planos de 8 × 8. Su codificación exacta depende de `InputFormat` y del historial, por lo que una posición FEN aislada puede ser insuficiente.
 
-
-- `pθ(a|s)` es una política para elegir jugadas; la distribución se normaliza sobre las jugadas legales.
-- `vθ(s)` estima la perspectiva de resultado del jugador al turno. Si hay cabeza WDL, `W + D + L = 1` y un escalar frecuente es `Q = W − L` (equivalente a `2W + D − 1`).
-- `mθ(s)` estima jugadas restantes; depende de la arquitectura y no está disponible en todos los pesos.
-
-Tener en cuenta que WDL, `Q` y puntuación UCI en centipeones no son la misma medida. El número `cp` puede aplicar una transformación de presentación y además reflejar la búsqueda.
-
-La interfaz histórica de Lc0 declara **112 planos** de 8×8. Un plano se representa internamente como una máscara de 64 bits y un valor flotante; por tanto, no se transmite necesariamente una matriz densa en memoria al backend. Los planos codifican piezas, historia y datos de estado según el `InputFormat` del peso cargado. No debe suponerse que cualquier tensor arbitrario de 8×8×112 se corresponde con la codificación correcta de todos los formatos. [13]
-
-Formalmente:
-
-
-Texto anterior del párrafo.
+Muchas redes ofrecen una distribución WDL (victoria, tablas, derrota), no sólo un escalar. Desde la perspectiva del jugador al turno:
 
 $$
-X \in \mathbb{R}^{C \times 8 \times 8}, \quad C = 112 \quad \text{(formato histórico usual)},
+W+D+L=1,\qquad Q=W-L
 $$
 
+$$
+W=\frac{1-D+Q}{2},\qquad
+L=\frac{1-D-Q}{2}
+$$
 
-pero las reglas exactas de orientación, historial y transformaciones deben tomarse del `InputFormat` y del codificador de la versión concreta.
+La reconstrucción sólo es válida cuando $Q$ y $D$ tienen efectivamente esa semántica. El valor neuronal, WDL y los centipeones UCI no son magnitudes equivalentes.
 
-## MCTS con PUCT
+## Evolución de las redes
 
-En cada nodo de búsqueda, para una acción `a` se mantienen visitas `N(s,a)`, valor acumulado/promedio `Q(s,a)` y prior neuronal `P(s,a)`. Una forma representativa de la regla PUCT es
+Lc0 pasó de redes convolucionales residuales a variantes *Squeeze-and-Excitation* (SE), cabezas de política de atención y Transformers especializados en ajedrez. Las redes CNN se distinguen por bloques y filtros; los Transformers, por capas, ancho y cabezas.
 
+Una característica distintiva de los Transformers Chessformer es su atención geométrica: las 64 casillas son tokens, y el sesgo $B_{\mathrm{geom}}$ representa relaciones espaciales ajedrecísticas [11, 12]:
 
-$$a^*=\arg\max_{a\in A(s)}\left[Q(s,a)+c_{\rm puct}P(s,a)\frac{\sqrt{\sum_b N(s,b)}}{1+N(s,a)}\right]$$
+$$
+A=\operatorname{softmax}\left(
+\frac{QK^\top}{\sqrt{d_k}}+B_{\mathrm{geom}}
+\right)V
+$$
 
+| Familia | Características |
+|---|---|
+| T40, T60, T7x | CNN residuales; T60 alcanza 30 bloques × 384 filtros. |
+| T80 | CNN de 15 × 512 con política de atención. |
+| BT3, BT4, T82 | Transformers de gran capacidad; BT4 posee aproximadamente 190 millones de parámetros. |
+| T1 | Transformers destilados, incluyendo 10 capas × 256 de ancho. |
 
-El algoritmo desciende por las acciones de máxima puntuación, evalúa con la red al alcanzar una hoja, expande acciones legales y propaga el resultado con inversión de perspectiva entre bandos. En búsqueda paralela aparecen técnicas como *virtual loss* y mecanismos de concurrencia. La fórmula anterior explica el principio, **no** sustituye la especificación exacta de las variantes y ajustes implementados en cada versión. [3][14]
+La arquitectura, formato de pesos y backend deben ser compatibles. La posibilidad de escoger distintas redes permite adaptar el compromiso entre fuerza, latencia, memoria y capacidad computacional, sin reemplazar necesariamente el buscador [9, 10, 16–18, 21].
 
-Tras las simulaciones se puede definir una política mejorada por visitas:
+## Entrenamiento distribuido y creación de pesos
 
-$$\pi(a\mid s)=\frac{N(s,a)^{1/\tau}}{\sum_{b\in A(s)}N(s,b)^{1/\tau}},$$
+La infraestructura comunitaria es uno de los elementos más distintivos de Lc0. Los participantes aportan capacidad de cómputo para generar partidas de autojuego. Los datos se recopilan y utilizan para entrenar redes candidatas, que se prueban, publican y redistribuyen para nuevos ciclos de autojuego.
 
-con temperatura `τ` ajustable. Un `τ` pequeño favorece la acción más visitada, mientras que uno mayor incrementa diversidad.
+Los registros de entrenamiento incluyen posición, distribución de visitas y resultado. Las redes aprenden política y valor; en las que tienen cabezas WDL y jugadas restantes, una formulación conceptual de la pérdida conjunta es:
 
-Un esquema canónico inspirado en AlphaZero minimiza
+$$
+\begin{aligned}
+\mathcal L={}&L_{\mathrm{policy}}+
+\lambda_v L_{\mathrm{WDL}}\\
+&+\lambda_m L_{\mathrm{moves}}+
+\lambda_r\|\theta\|_2^2
+\end{aligned}
+$$
 
-$$L(\theta)=
- -\sum_a\pi(a\mid s)\log p_\theta(a\mid s)
- +(z-v_\theta(s))^2+\lambda\lVert\theta\rVert_2^2.$$
+Los objetivos, ponderaciones y procedimientos varían entre entrenamientos; la expresión no es una función única e inmutable de Lc0. Además del aprendizaje por refuerzo mediante autojuego, las familias recientes emplean aprendizaje supervisado sobre datos previos y destilación. El repositorio de entrenamiento contiene procedimientos históricos de TensorFlow y herramientas más recientes basadas en JAX [15, 25, 26].
 
-Para una cabeza WDL se reemplaza el término escalar por entropía cruzada:
+El ecosistema público de datos, redes y checkpoints facilita reproducir experimentos o entrenar arquitecturas independientes. Las redes se comparan mediante fuerza a tiempo constante, calibración, latencia y rendimiento de inferencia, no únicamente por pérdida de entrenamiento.
 
-$$L_{\rm WDL}=-\sum_{k\in\{W,D,L\}} y_k\log \hat y_k.$$
+## API de evaluación e integración
 
-Y si se entrena una cabeza de duración se agrega, por ejemplo, `λ_m L_moves`. Los coeficientes y objetivos reales cambian entre *runs*: no hay una única función de costo inmutable del proyecto. El ciclo operativo consiste en autojuego → registros `(estado, π, resultado)` → entrenamiento de nueva red → pruebas → despliegue → nuevo autojuego. [9][15]
+La red de Lc0 puede reutilizarse independientemente de su búsqueda, lo que constituye una ventaja particular para Akkad.
 
-Mejorar la predicción de resultados en un conjunto de validación no garantiza mejorar la fuerza cuando la red interactúa con una búsqueda MCTS. La latencia, calibración de política y selección del conjunto de posiciones importan tanto como la pérdida de entrenamiento.
+| Interfaz | Función |
+|---|---|
+| UCI (`lc0.exe`) | Integra el motor completo como subproceso. |
+| C++ `NetworkComputation` | Inferencia neuronal directa mediante la interfaz histórica. |
+| C++ `Backend::EvaluateBatch` | Evalúa lotes de posiciones y devuelve resultados de la red. |
+| Python `lczero.backends` | Acceso programático a la inferencia, según compilación. |
+| ONNX Runtime | Ejecuta modelos exportados con codificación y decodificación compatibles. |
 
-## Familias de redes y evolución arquitectónica
+El backend recibe posiciones, historial y jugadas legales; sus resultados pueden incluir `q`, `d`, `m` y `p`, sujetos a las capacidades de la red. La evaluación por lotes permite amortizar la ejecución en GPU. UCI, en cambio, entrega resultados de búsqueda: un `score cp` no equivale a la evaluación neuronal pura.
 
-En las redes convolucionales residuales el núcleo clásico consiste en una transformación inicial a `F` canales y `B` bloques residuales. Para un bloque simple,
-
-
-$$H_{k+1}=\sigma\!\big(H_k+\mathcal F_k(H_k;\theta_k)\big),$$
-
-con convoluciones 3×3 y normalización/activaciones según la generación. La suma residual facilita el flujo del gradiente en redes profundas. La carga computacional dominante crece aproximadamente como
-
-$\text{FLOPs}\propto B\,64\,9\,F^2.$
-
-A igualdad de condiciones, pasar de 10×128 a 24×320 multiplica el factor `B·F²` por `(24·320²)/(10·128²)=15`. Es una comparación de orden de magnitud, no una predicción exacta de velocidad. [16]
-
-En el mecanismo denominado *squeeze and excitation* la activación de cada canal se repondera según un resumen global del tablero:
-
-
-$$z_c=\frac1{64}\sum_{i,j}H_{cij},\quad
- g=\sigma(W_2\delta(W_1z)),\quad
- \tilde H_{cij}=g_cH_{cij}.$$
-
-Esto permite condicionar la importancia de patrones espaciales a la configuración global de la posición, con un costo paramétrico relativamente pequeño. Las descripciones clásicas del backend de Lc0 identifican explícitamente torres residuales SE y tamaños como 10×128, 20×256 o 24×320. [17]
-
-La **policy head** transforma la representación compartida en puntuaciones sobre jugadas posibles, posteriormente enmascaradas por legalidad:
-
-$$P(a\mid s)=\frac{\exp(\ell_a/T)}{\sum_{b\in A(s)}\exp(\ell_b/T)}.$$
-
-Históricamente hubo cabezas de política convolucionales y, después, basadas en atención. La cabeza de valor se amplió de un resultado esperado único a WDL. La cabeza de jugadas restantes sirve a decisiones de búsqueda/tiempo y no modifica por sí misma la política. Las opciones concretas están declaradas en la metadata `network_format` del archivo de pesos. [3][17]
-
-## Transformers y Chessformer
-
-Una arquitectura Transformer representa casillas como tokens `H∈R^{64×d}` y calcula atención
-
-$$\text{Attention}(Q,K,V)=
- \text{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}+B_{\rm geom}\right)V.$$
-
-`B_geom` es un sesgo dependiente de la geometría del ajedrez; **no** es simplemente la codificación posicional secuencial de un modelo de lenguaje. Una cabeza de política puede estimar interacciones entre casillas de origen y destino, teniendo en cuenta promociones y movimientos especiales en su codificación. Para `L` capas y ancho `d`, el costo de proyecciones y MLP es aproximadamente `O(L·64·d²)` y la atención entre tokens añade `O(L·64²·d)`; las constantes, batch y backend dominan el rendimiento práctico. [11][12]
-
-El proyecto publicó en Hugging Face modelos Transformer con Geometric Attention Bias: **BT4** (aproximadamente 190 millones de parámetros, según su descripción), BT3, `t1-512dx15l` y `T1-10Lx256D`. La descripción también señala que BT3/BT4 emplearon entrenamiento supervisado sobre datos anteriores de RL y que T1 incluye modelos destilados. [18]
-
-## Comparación de familias
-
-| Familia | Representación dominante | Ventajas | Costos / limitaciones |
-|---|---|---|---|
-| Residual CNN | mapas espaciales 8×8 y canales | buena inductiva espacial; implementación histórica madura | contexto lejano a través de capas; costo ~F² |
-| Residual + SE | CNN + estadísticas globales | adapta canales a la posición | añade operaciones y dependencias de backend |
-| CNN + policy de atención | tronco CNN, salida de jugadas más expresiva | representación de preferencias entre casillas | soporte dependiente de generación de red |
-| Transformer/Chessformer | tokens por casilla, atención geométrica | modela relaciones globales, interpretabilidad por casilla | memoria, operaciones de atención, soporte acelerado |
-| Distilled T1 | Transformer más pequeño | menor latencia y tamaño de pesos | límite de capacidad y posible degradación relativa |
-| Maia clásica | red reentrenada con partidas humanas | predice estilo humano por nivel | no persigue máxima fuerza de juego |
-
-## Cómo Lc0 admite redes distintas
-
-Debe distinguirse **compatibilidad de archivo**, **compatibilidad de topología** y **compatibilidad de hardware**:
-
-1. **Formato de pesos:** frecuentemente `.pb.gz`, Protocol Buffers comprimido. `network_format` describe entrada, salida y arquitectura. Un `.pb.gz` no significa que todas las versiones del motor soporten cualquier topología. [17]
-2. **Backend de ejecución:** CUDA/cuDNN, BLAS/DNNL, variantes ONNX Runtime (DirectML, CUDA, ROCm, TensorRT y CPU según compilación), Metal y opciones experimentales. Cada backend implementa un conjunto de operadores, precisión y batch distintos. [3][19]
-3. **Conversión:** `leela2onnx` exporta redes compatibles desde el formato interno al ecosistema ONNX; la conversión no garantiza equivalencia bit a bit ni que cualquier aplicación ONNX conozca el preprocesamiento y la semántica de sus salidas. [18]
-4. **API de búsqueda:** la búsqueda consulta un backend de evaluación; desde v0.32 pueden elegirse búsquedas diferentes sin reemplazar la red. [3]
-5. **Adaptación de topologías nuevas:** se deben definir pesos y metadatos, transformaciones de entrada/salida, operadores y backend ejecutor, y validar con posiciones de referencia; agregar un modelo nuevo a una carpeta no implementa automáticamente nuevos operadores.
-
-## Interfaces C++
-
-La interfaz histórica publica `Network`, `NetworkComputation` y `InputPlanes`, con operaciones como `AddInput`, `ComputeBlocking`, `GetQVal`, `GetDVal`, `GetPVal` y `GetMVal`, además de capacidades de red. Es una interfaz C++ interna, **no un ABI C estable distribuido como DLL de terceros**. [13]
-
-La arquitectura más reciente introduce el concepto `Backend::EvaluateBatch(span<EvalPosition>)`, que retorna objetos con `q`, `d`, `m` y probabilidades `p` para jugadas legales. Ofrece un punto de integración conceptualmente más limpio y orientado al ajedrez. Sin embargo, debe compilarse contra la misma revisión del código y no inferir estabilidad binaria entre versiones. [20]
-
-Por ejemplo, con propósitos didácticos
-
-```cpp
-// Requiere adaptar los tipos al commit concreto de lc0.
-Backend& backend = obtain_configured_lc0_backend();
-std::vector<EvalPosition> batch = encode_positions_with_legal_moves(positions);
-std::vector<EvalResult> results = backend.EvaluateBatch(batch);
-for (const auto& r : results) {
-    consume(r.q, r.d, r.m, r.p);
-}
-```
-
-## Inventario público de redes
-
-Este inventario integra el catálogo oficial de *best nets*, el listado humano, familias históricas, repositorios públicos de Transformers y líneas comunitarias representativas. Claramente no se incluyen todos los posibles identificadores de entrenamiento el sitio afirma que se generaron cientos de miles de redes, y sus URLs de descarga pueden cambiar. Las cifras de memoria corresponden a la página oficial y dependen de backend/batch. [16][21][22][18]
-
-| Red / checkpoint público | Arquitectura nominal | VRAM orientativa | Peso comprimido aproximado | Finalidad |
-|---|---:|---:|---:|---|
-| **BT4-it332** | Transformer, 15 capas, ancho 1024 | 4 GB | 365 MB | referencia grande, competencia |
-| **BT4-1024x15x32h-swa-6147500** | Transformer 15×1024, 32 cabezas | 4 GB | 330 MB | alternativa BT4 |
-| **BT3-768x15x24h-swa-2790000** | Transformer 15×768, 24 cabezas | 2,6 GB | 190 MB | red grande |
-| **T82-768x15x24h-swa-7464000** | Transformer 15×768, 24 cabezas | 2,4 GB | 160–170 MB | entrenamiento T82 |
-| **t3-512x15x16h-distill2-swa-03477500** | Transformer 15×512 | 1,8 GB | 150–155 MB | red intermedia destilada |
-| **T1-512x15x8h-distilled-swa-3395000** | Transformer 15×512 | 1,8 GB | 140–150 MB | destilación, GPU/CPU |
-| **T1-256x10-distilled-swa-2432500** | Transformer 10×256 | 1,6 GB | 30–40 MB | red pequeña, CPU/GPU |
-
-**Nota:** en estas denominaciones, `15x1024` significa capas/ancho de Transformer; el encabezado de la tabla web aún dice `Filters/Blocks`, herencia histórica de las CNN. No deben confundirse los dos sistemas de nomenclatura. Fuente del cuadro: catálogo actualizado **9 de octubre de 2026**. [21]
-
-Otros checkpoints asociados: `BT4-spsa-1740` (contribución entrenada con datos T80), `BT4` y `BT3` en Hugging Face, `t1-512dx15l` y `T1-10Lx256D`. **BT5** aparece discutida oficialmente como experimento con mejoras teóricas pero menor fuerza o velocidad que BT4 en determinadas pruebas; no se debe inferir que un número de serie mayor sea automáticamente mejor. [16][18][23]
-
-## Familias históricas y comunitarias
-
-| Familia / nombre | Dimensión o tipo | Procedencia / observación |
-|---|---|---|
-| T60 reciente | 30×384, y redes previas 24×320 | serie oficial histórica |
-| `hanse-69722-vf2` | 30×384 | contribución basada en datos T60 |
-| `J94-100` | 30×384 | contribución histórica, hoy desactualizada |
-| `SV-3972+jio-20k` | 30×384 | contribución histórica |
-| `384x30-t60-3010` | 30×384 | red histórica de competición |
-| `J13B.2-136` | 24×320 | entrenamiento de tercero |
-| `Leelenstein 15.0` | 20×256 | línea comunitaria independiente |
-| `SV-20b-t40-1541` | 20×256 | listado histórico; descarga retirada |
-| `42850` (T40) | 20×256 | último peso T40 citado |
-| T79/T75/T76/T77 | 15–16×192 | series experimentales |
-| `J64-210`, `J20-460` | 15–16×192 | redes comunitarias |
-| T74, `Tinker TK-6430`, J104 | 10×128 | redes pequeñas / históricas |
-
-Los enlaces a algunos modelos históricos ya no están disponibles; el sitio oficial lo advierte y marca determinados registros como retirados. [22]
-
-### Modelos humanos: Maia
-
-| Modelos en catálogo | Nivel humano aproximado de referencia | Recomendación de uso |
-|---|---:|---|
-| Maia 1100, 1200, 1300, 1400, 1500 | 1100–1500 | inferencia de jugada humana por policy |
-| Maia 1600, 1700, 1800, 1900 | 1600–1900 | idem |
-| Maia 2200 | 2200 | idem; aportación adicional listada |
-
-La documentación recomienda **1 nodo**, coherente con el propósito de imitar decisiones humanas y no incrementar fuerza por búsqueda. El valor Elo identifica el grupo de entrenamiento o el nivel modelado y no garantiza una calificación competitiva exacta del motor en cualquier entorno. [24][25]
-
-## Repositorios donde continuar el inventario
-
-- [Networks and Runs — guía principal](https://lczero.org/play/networks/).
-- [Best Networks — tabla actualizada](https://lczero.org/play/networks/bestnets/).
-- [Legacy Networks — familias históricas](https://lczero.org/play/networks/legacy/).
-- [Human Sparring Networks](https://lczero.org/play/networks/sparring-nets/).
-- [Training server — checkpoints de entrenamientos](https://training.lczero.org/).
-- [Leela Chess Zero en Hugging Face](https://huggingface.co/LeelaChessZero).
-- [Almacenamiento público del proyecto](https://storage.lczero.org/).
-
-Para construir un **inventario exhaustivo y reproducible**, haría falta consultar programáticamente el índice completo del servidor de entrenamiento en una fecha fija, guardar identificador, *hash*, arquitectura, formato, licencia y disponibilidad de descarga, y deduplicar snapshots; ni la página de mejores redes ni esta revisión equivalen a ese censo.
-
-## ¿Cómo crear una red nueva?
-
-Para crear una red nueva son necesarios decisiones de diseño
-
-1. **Objetivo:** fuerza máxima, estilo humano, inferencia rápida, entrenabilidad en hardware modesto o investigación de interpretabilidad.
-2. **Arquitectura:** bloques residuales y canales, o capas Transformer, ancho y cabezas; entrada y `network_format` compatibles.
-3. **Salidas:** policy, valor escalar o WDL, cabeza opcional de jugadas restantes.
-4. **Datos:** millones de posiciones de autojuego, datos T60/T80 o partidas humanas; licencia, calidad y sesgo deben verificarse.
-5. **Algoritmo:** RL con autojuego, entrenamiento supervisado, destilación de una red maestra o mezcla documentada.
-6. **Backend:** prueba de operadores reales y límites de memoria de la máquina destino.
-
-## Ciclo recomendado
-
-**A. Preparar datos.** Generar partidas de autojuego con una política de exploración; conservar estado, distribución de visitas, resultado final y metadatos. Controlar duplicados, resultados inválidos y particiones de validación por partidas, no sólo posiciones individuales.
-
-**B. Entrenar.** Inicializar `θ`, calcular pérdidas separadas y optimizar con Adam/AdamW o la configuración elegida. Una actualización AdamW, esquemáticamente, es:
-
-
-$m_t=\beta_1m_{t-1}+(1-\beta_1)g_t,\qquad u_t=\beta_2u_{t-1}+(1-\beta_2)g_t^2,$
-
-$\theta_{t+1}=(1-\eta_t\lambda)\theta_t- \eta_t\frac{\hat m_t}{\sqrt{\hat u_t}+\epsilon}.$
-
-
-No es una afirmación de que todos los *runs* oficiales usen AdamW: se muestra como una alternativa moderna de entrenamiento.
-
-**C. Validar.** Comparar entropía cruzada de policy, WDL, calibración, evaluación por lotes, latencia y fuerza en match con intervalos de confianza. Un SPRT o un estimador Elo debe controlar condiciones, aperturas y color. La red más pequeña puede ser mejor en un dispositivo real a igualdad de tiempo por movimiento.
-
-**D. Exportar.** Guardar checkpoint nativo y convertir al formato Lc0/ONNX cuando la topología lo permita. Verificar en posiciones conocidas que la suma de probabilidades de jugadas legales sea aproximadamente 1, WDL esté normalizada, y que el valor cambie adecuadamente con el turno. Comparar FP32/FP16/INT8 bajo tolerancias explícitas.
-
-**E. Desplegar.** Medir tamaño, carga en GPU/CPU, throughput por lote, tiempo de primera inferencia y rendimiento final del motor.
-
-## Herramientas de entrenamiento
-
-El repositorio [LeelaChessZero/lczero-training](https://github.com/LeelaChessZero/lczero-training) contiene tanto información histórica de TensorFlow como una nueva infraestructura descrita en 2025–2026. La documentación reciente habla de **JAX**, checkpoints, herramientas `lc0-init`, `lc0-eval`, `lc0-leela2jax`, `lc0-tui`, y de un pipeline que consume archivos de datos y ejecuta aprendizaje continuado. Parte del README de raíz aún conserva instrucciones anteriores de TensorFlow; por ello no se debe mezclar sin revisión una guía histórica `tf/train.py` con los procedimientos JAX recientes. [15][26][27]
-
-## Rediseñar el aprendizaje para distintos tamaños
-
-Para un experimento controlado, comparar por ejemplo una red CNN `10×128`, una `20×256` y un Transformer `10×256` bajo: mismo conjunto de posiciones, mismas reglas de validación, presupuestos de entrenamiento expresados en FLOPs, `nodes/s`, evaluaciones/s y Elo a tiempo constante. Comparar exclusivamente las pérdidas de entrenamiento o exclusivamente los nodos/s induce conclusiones equivocadas.
-
-## Proyectos externos
-
-**No todos constituyen una red compatible con `.pb.gz` o con la API de Lc0**; a veces son motores, datasets o herramientas de estudio de redes.
-
-| Proyecto / línea | Naturaleza | Relación con Lc0 | Estado de compatibilidad |
-|---|---|---|---|
-| **Maia 1** (Toronto CSSLab) | redes entrenadas con decisiones humanas por Elo | reutiliza ideas/arquitectura Lc0; pesos Maia clásicos disponibles | ejecutables con Lc0 según catálogo; típicamente policy a 1 nodo |
-| **Maia-2** | modelo unificado condicionado por nivel humano, NeurIPS 2024 | predicción humana más que fuerza máxima | no asumir que sus pesos se cargan directamente en `lc0.exe` |
-| **Maia-3 / Chessformer** | familia de investigación en arquitectura geométrica, ICLR 2026 | comparte conceptos Transformer por casilla y paper con integración en Lc0 | comprobar formato específico de cada checkpoint |
-| **Ceres** (David Elliott / `dje`) | motor independiente en C# | ejecuta redes Lc0 con estrategia MCTS alternativa | no es una red nueva ni el API de `lc0.exe` |
-| **Leelenstein y redes J/SV** | entrenamientos comunitarios con datos públicos | otros objetivos de optimización, pesos históricos | algunas descargas retiradas |
-| **Investigación de interpretabilidad de Leela** | análisis de cabezas, activaciones y representaciones | usa Transformers Lc0 para explicar mecanismos | no implica reemplazar el motor |
-
-Ceres se anunció públicamente a comienzos de 2021 como motor C# que **reutiliza redes LCZero**, una prueba empírica de que red y búsqueda pueden separarse. Maia-2 y Maia-3 son particularmente relevantes para distinguir predicción humana de optimización competitiva. Estudios de interpretabilidad de 2024 y 2026 analizan mecanismos de *look-ahead* interno y circuitos de atención; son hipótesis/resultados de investigación, no una demostración de que la red ejecute MCTS internamente. [28][29][30][31][32]
-
-## Programa `lc0.exe`
-
-`lc0.exe` es la distribución Windows del motor C++ UCI de Leela Chess Zero. En su funcionamiento clásico carga pesos, construye el estado de juego, invoca el backend neuronal y decide jugadas mediante búsqueda. El ejecutable puede correr bajo GUI UCI o ser administrado por otro proceso; **no es por sí solo una biblioteca compartida de evaluación**. [4][5]
-
-Hitos funcionales:
-
-- **2018:** motor y red separables, UCI, infraestructura distribuida de autojuego.
-- **2019–2022:** mejoras de inferencia, dispositivos acelerados, SE, WDL, head de movimientos y políticas de atención, con diferentes requisitos de backend.
-- **2023–2025:** familias Transformer, exportación ONNX y optimización de backends.
-- **v0.32.0/v0.32.1 (2025):** reorganización de búsqueda/neuronal, motores `classic`, `dag-preview`, `policyhead` y `valuehead`, más interfaces de backend orientadas a posiciones.
-- **v0.33.0-rc0 (septiembre 2026):** mejoras de DAG, CUDA/ONNX, más providers y telemetría `EPS`; **pre-release** a la fecha de referencia. [3][5][6]
-
-### UCI: integración de motor completo
-
-Ejemplo conceptual de diálogo UCI (los nombres exactos de algunas opciones dependen de la versión):
-
-```text
-uci
-setoption name WeightsFile value C:\\models\\T1.pb.gz
-setoption name Backend value onnx-dml
-isready
-position fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
-go nodes 800
-```
-
-El motor emite información `info` y `bestmove`. Esto es apropiado para jugar y analizar con MCTS. Si el objetivo es solamente `fθ(s)`, se debe evitar asumir que la evaluación UCI al terminar la búsqueda coincide con `Q` neuronal de una sola inferencia.
-
-Los tipos de búsqueda `policyhead` y `valuehead` constituyen pruebas interesantes para desacoplar los efectos de la red y del árbol; aun así las semánticas exactas son las del modo elegido, **no** de una función pública genérica `evaluate(FEN)`. [3]
-
-### Backends y sistemas operativos
-
-| Ruta de inferencia | Aceleración | Observación |
-|---|---|---|
-| BLAS / OpenBLAS | CPU | sencilla conceptualmente, normalmente inferior en grandes Transformers |
-| DNNL / OneDNN | CPU | orientada a operaciones aceleradas CPU |
-| CUDA/cuDNN | NVIDIA GPU | buen rendimiento; versiones y bibliotecas deben coincidir |
-| ONNX CUDA / TensorRT | NVIDIA GPU | formato intermedio y optimización, más dependencias |
-| ONNX DirectML | Windows GPU | útil cuando no se desea depender de CUDA; soporte de operadores según ONNX |
-| ROCm / HIP / MIGraphX | AMD GPU, según compilación | compatibilidad dependiente de versiones |
-| Metal / MPS | Apple | camino macOS |
-| SYCL / XLA y otros | experimental/especializado | deben validarse en backend y release concretos |
-
-La compilación fuente utiliza Meson y Ninja, requiere C++20 en ramas actuales y depende de un proveedor de inferencia. `lc0.exe` no incluye implícitamente todos los runtimes de todos los backends. [19]
-
-
-## API de evaluación (embedding)
-
-Existen diferentes rutas de integración
-
-| Ruta | Obtiene policy y value directos | Requiere programar C++ | Aislamiento de fallas | Evaluación |
-|---|---|---|---|---|
-| Subproceso UCI `lc0.exe` | indirectamente; salida orientada a búsqueda | no | alto, proceso separado | ideal para motor completo; menos apropiado como evaluador puro |
-| C++ histórico `NetworkComputation` | sí | sí | bajo, mismo proceso | máxima integración, API interna |
-| C++ nuevo `Backend::EvaluateBatch` | sí | sí | bajo | mejor modelo conceptual en v0.32+; API interna, no ABI estable |
-| Python `lczero.backends` | sí, según bindings y backend | no | medio | útil para prototipos, ensayo e investigación |
-| ONNX Runtime directo | sí, tras codificación y decodificación correctas | no necesariamente | configurable | independiente del algoritmo de búsqueda |
-
-La documentación actual del repositorio Lc0 afirma expresamente que pueden construirse **bindings Python** con:
-
-```sh
-pip install --user git+https://github.com/LeelaChessZero/lc0.git
-```
-
-y que ofrecen capacidad de evaluación en el módulo **`lczero.backends`**. Es evidencia de acceso programático a la inferencia, pero no prueba que exista un SDK oficial de C con ABI estable que pueda cargarse como `lc0.dll` en cualquier versión. El propio build puede requerir compiladores y librerías nativas; comprobar primero Python y plataforma compatibles. [19]
-
-### Qué entrega realmente una evaluación
-
-Una respuesta de backend puede representarse así:
-
-```text
-EvalPosition:
-  tablero + estado/historial + movimientos legales
-EvalResult:
-  q  = valor esperado (perspectiva del jugador al turno)
-  d  = componente de tablas / probabilidad de tablas, según backend
-  m  = jugadas restantes, si existe
-  p  = probabilidad de cada movimiento legal suministrado
-```
-
-La API actual declara `EvaluateBatch()` y un cálculo bloqueante sobre un lote, lo que permite aprovechar GPU con múltiples posiciones. Los campos `q`, `d` y `m` **no deben interpretarse fuera de `NetworkCapabilities`/backend**. Por ejemplo, a partir de `Q=W−L` y `D` puede reconstruirse `W=(1−D+Q)/2`, `L=(1−D−Q)/2`, si la definición de los campos y la calibración son efectivamente ésas. [20]
-
-### Riesgos específicos de embedding
-
-- **Representación de posición:** FEN aislado no necesariamente transmite el historial exigido por el formato de entrada. Se requiere un codificador fiel y manejo explícito de repeticiones/regla de 50 jugadas.
-- **Valor de perspectiva:** invertir correctamente color de turno; no confundir ventaja de blancas con ventaja del jugador que mueve.
-- **Rangos:** normalizar policy sólo sobre jugadas legales; `Q` normalmente pertenece a `[-1,1]`, pero las transformaciones de salida pueden variar.
-- **Heterogeneidad de redes:** no asumir WDL o cabeza `moves left` en todas las familias.
-- **Versionado:** API C++ interna y módulos Python pueden cambiar, particularmente entre ramas 0.31, 0.32 y 0.33-rc.
-- **Rendimiento:** para GPU, amortizar carga de pesos y evaluar lotes; una petición de una sola posición por proceso desperdicia rendimiento.
-- **Dependencias/licencia:** GPLv3 y excepciones de enlace deben revisarse antes de distribuir un binario combinado; la separación por procesos no resuelve automáticamente todos los escenarios de obligaciones de licencia.
-
-### Diseño recomendado de adaptador de evaluación
+El adaptador de evaluación puede esquematizarse así:
 
 ```text
 Motor anfitrión
-   |
-   | request(position, history, legal_moves, network_id)
-   v
-Capa de adaptación (normalización y validación)
-   |
-   +--> backend Lc0 C++ o bindings Python
-   |          |
-   |          +--> red .pb.gz y backend CUDA/ONNX/CPU
-   |
-   +--> alternativa ONNX Runtime + codificador fiel
-   |
-   v
-EvalReply {Q, D, M, policy[move], runtime_ms, network_hash}
+       ↓
+Adaptador: estado e historial
+       ↓
+Backend Lc0 / ONNX
+       ↓
+Q, D, M, policy, network_id
 ```
 
-Una interfaz separada por TCP o proceso conserva aislamiento, permite reiniciar runtimes de GPU y evita acoplar el motor anfitrión al ABI C++ de Lc0. Su costo es serialización y manejo del ciclo de vida. Para alto throughput, un plugin C++ en proceso puede ser más rápido, pero incorpora acoplamiento y riesgo de caída común. Para un evaluador de ajedrez de propósito general importa más contar con un contrato estable y verificable que simplemente exponer toda la clase `Backend` de Lc0.
+La API C++ es interna y no garantiza un ABI estable ni una DLL universal. Una integración robusta debe fijar versión, formato, perspectiva, identidad de los pesos y semántica de salida. Los bindings Python y ONNX ofrecen alternativas para independizar parcialmente el evaluador del motor anfitrión [13, 17, 19, 20].
 
-## Balance crítico y perspectivas
+## Derivados y ecosistema
 
-**Fortalezas comprobables:** separación red/búsqueda, ecosistema público de modelos y partidas, soporte heterogéneo de GPU, comparabilidad de *runs*, interés académico y accesibilidad de evaluación a través de fuentes, bindings y ONNX. **Debilidades prácticas:** enorme diferencia de rendimiento entre backends; compatibilidad de arquitecturas no universal; requisitos de memoria; fragilidad de rutas históricas de descarga; complejidad de compilar/servir modelos; heterogeneidad de calibración de salida. [3][16][19]
+La disponibilidad pública de pesos y datos permite proyectos con objetivos diferentes:
 
-**Objeción escéptica principal:** el éxito de una red grande sobre GPUs de gama alta no garantiza transferibilidad a una CPU pequeña ni que una cabeza de valor integrada en búsqueda alfa-beta mejore rendimiento. El gasto neuronal debe justificarse frente al número de nodos perdido por latencia. Tampoco es adecuado comparar `nodes/s` entre MCTS y alfa-beta sin controlar el trabajo de evaluación.
+- **Leelenstein y redes J/SV:** entrenamientos comunitarios independientes.
+- **Maia 1:** redes orientadas a reproducir decisiones humanas por nivel Elo, normalmente mediante la política sin búsqueda extensa.
+- **Maia-2 y Maia-3/Chessformer:** modelos humanos y arquitecturas especializadas; sus pesos no son necesariamente compatibles con Lc0.
+- **Ceres:** motor independiente en C# que reutiliza redes Lc0 con una búsqueda MCTS alternativa.
+- **Investigación de interpretabilidad:** análisis de atención y mecanismos internos de anticipación en redes de ajedrez.
 
-**Recomendación técnica:** mantener separadas tres líneas de investigación: (a) reproducción de una red Lc0 existente en un backend demostrado; (b) uso de evaluación pura policy/WDL mediante la interfaz de backend; (c) experimentos de arquitecturas o destilación. Primero fijar una batería de posiciones, redes y métricas reproducibles; sólo después modificar búsqueda y topología a la vez.
+Estos desarrollos evidencian la separación entre conocimiento neuronal, arquitectura de inferencia y algoritmo de decisión [23, 24, 27–31].
 
-## Propuesta de experimento
+## Ventajas y limitaciones
 
-1. Seleccionar una CNN histórica (por ejemplo 10×128) y una T1 destilada 10×256, comprobando formato/compatibilidad.
-2. Medir diez o más lotes de 1, 16 y 128 posiciones, con calentamiento explícito; registrar evaluaciones/s y latencia p50/p95.
-3. Validar probabilidades, resultados WDL, orientación y transposiciones sobre posiciones equivalentes.
-4. Integrar la misma evaluación en un modo de jugada de una capa y uno con búsqueda, sin confundir sus métricas.
-5. Comparar Elo por tiempo real, memoria, reproducibilidad de `bestmove` y robustez ante errores del backend.
+**Ventajas:** evaluación abierta y evolutiva inspirada en AlphaZero; aprendizaje distribuido; redes intercambiables; salidas de política y WDL; especialización para GPU; acceso a inferencia independiente del buscador y amplia comunidad de investigación.
 
-[1] Albert Silver, **entrevista a Gary Linscott**, *ChessBase*, 26 abril 2018: https://en.chessbase.com/post/leela-chess-zero-alphazero-for-the-pc/1
+**Limitaciones:** costo del entrenamiento y la inferencia; sensibilidad al backend, memoria y hardware; compatibilidad no universal; necesidad de historial fiel; calibración heterogénea; interfaces internas sujetas a cambios y ausencia de garantía de optimalidad. Una red superior aisladamente no implica necesariamente mayor fuerza dentro de otro algoritmo de búsqueda.
 
-[2] Proyecto **Leela Zero** (Go), repositorio histórico: https://github.com/leela-zero/leela-zero
+## Bibliografía
 
-[3] Lc0, **Developer Overview** (búsqueda, backends y aprendizaje): https://lczero.org/dev/overview/
-
-[4] Lc0, **Getting Started** (motor, red, cliente): https://lczero.org/dev/wiki/getting-started/
-
-[5] Lc0, **Releases**: https://github.com/LeelaChessZero/lc0/releases
-
-[6] Lc0, **Changelog**, entrada v0.33.0-rc0: https://github.com/LeelaChessZero/lc0/blob/master/changelog.txt
-
-[7] Lc0, **The lc0 engine**: https://lczero.org/dev/lc0/
-
-[8] Silver et al., **Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm**, arXiv, 2017: https://arxiv.org/abs/1712.01815
-
-[9] Lc0, **Project History**: https://lczero.org/dev/wiki/project-history/
-
-[10] Lc0, **Legacy Networks**: https://lczero.org/play/networks/legacy/
-
-[11] Monroe et al., **Chessformer: A Unified Architecture for Chess Modeling**, ICLR 2026: https://arxiv.org/abs/2605.19091
-
-[12] Chessformer, **ICLR 2026 proceedings**: https://proceedings.iclr.cc/paper_files/paper/2026/hash/3d167db04a90885ad5208fe8b273668b-Abstract-Conference.html
-
-[13] Lc0, **src/neural/network.h** (interfaces históricas): https://github.com/LeelaChessZero/lc0/blob/master/src/neural/network.h
-
-[14] Lc0, **Technical Explanation of Lc0**: https://github-wiki-see.page/m/LeelaChessZero/lc0/wiki/Technical-Explanation-of-Leela-Chess-Zero
-
-[15] Lc0, **Training repository**: https://github.com/LeelaChessZero/lczero-training
-
-[16] Lc0, **Networks and Runs**: https://lczero.org/play/networks/
-
-[17] Lc0, **Backend and weights format**: https://lczero.org/dev/backend/
-
-[18] LeelaChessZero, **modelos públicos en Hugging Face**: https://huggingface.co/LeelaChessZero
-
-[19] Lc0, **README actual (build y Python bindings)**: https://github.com/LeelaChessZero/lc0/blob/master/README.md
-
-[20] Lc0, **backend.cc**, método `EvaluateBatch`: https://github.com/LeelaChessZero/lc0/blob/master/src/neural/backend.cc
-
-[21] Lc0, **Best Networks** (última actualización indicada, 2026-10-09): https://lczero.org/play/networks/bestnets/
-
-[22] Lc0, **Legacy Networks**: https://lczero.org/play/networks/legacy/
-
-[23] Lc0, **FAQ**, comparación BT5/BT4: https://lczero.org/es/play/faq/
-
-[24] Lc0, **Human Sparring Networks**: https://lczero.org/play/networks/sparring-nets/
-
-[25] Microsoft Research, **Project Maia**: https://www.microsoft.com/en-us/research/project/project-maia/
-
-[26] Lc0, **training architecture JAX**: https://github.com/LeelaChessZero/lczero-training/blob/master/docs/architecture.md
-
-[27] Lc0, **training tools / procedure**: https://github.com/LeelaChessZero/lczero-training/blob/master/docs/README.md
-
-[28] Lc0, **Announcing Ceres** (2021): https://lczero.org/blog/2021/01/announcing-ceres/
-
-[29] CSSLab, **Maia-2 (NeurIPS 2024)**: https://github.com/CSSLab/maia2
-
-[30] Microsoft Research, **Maia technical deep dive**: https://www.microsoft.com/en-us/research/project/project-maia/technical-deep-dive/
-
-[31] Jenner et al., **Evidence of Learned Look-Ahead in a Chess-Playing Neural Network** (2024): https://arxiv.org/abs/2406.00877
-
-[32] Lin et al., **Tracing the Thought of a Grandmaster-level Chess-Playing Transformer** (2026): https://arxiv.org/abs/2604.10158
+1. Silver, A. (2018). [*Entrevista a Gary Linscott*](https://en.chessbase.com/post/leela-chess-zero-alphazero-for-the-pc/1). ChessBase.
+2. Leela Zero. [*Repositorio histórico del proyecto Go*](https://github.com/leela-zero/leela-zero).
+3. Lc0. [*Developer Overview*](https://lczero.org/dev/overview/).
+4. Lc0. [*Getting Started*](https://lczero.org/dev/wiki/getting-started/).
+5. Lc0. [*Releases*](https://github.com/LeelaChessZero/lc0/releases).
+6. Lc0. [*Changelog*](https://github.com/LeelaChessZero/lc0/blob/master/changelog.txt).
+7. Lc0. [*The lc0 engine*](https://lczero.org/dev/lc0/).
+8. Silver et al. (2017). [*Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm*](https://arxiv.org/abs/1712.01815).
+9. Lc0. [*Project History*](https://lczero.org/dev/wiki/project-history/).
+10. Lc0. [*Legacy Networks*](https://lczero.org/play/networks/legacy/).
+11. Monroe et al. (2026). [*Chessformer: A Unified Architecture for Chess Modeling*](https://arxiv.org/abs/2605.19091).
+12. Chessformer. [*ICLR 2026 proceedings*](https://proceedings.iclr.cc/paper_files/paper/2026/hash/3d167db04a90885ad5208fe8b273668b-Abstract-Conference.html).
+13. Lc0. [*`src/neural/network.h`*](https://github.com/LeelaChessZero/lc0/blob/master/src/neural/network.h).
+14. Lc0. [*Technical Explanation of Lc0*](https://github-wiki-see.page/m/LeelaChessZero/lc0/wiki/Technical-Explanation-of-Leela-Chess-Zero).
+15. Lc0. [*Training repository*](https://github.com/LeelaChessZero/lczero-training).
+16. Lc0. [*Networks and Runs*](https://lczero.org/play/networks/).
+17. Lc0. [*Backend and weights format*](https://lczero.org/dev/backend/).
+18. LeelaChessZero. [*Modelos públicos en Hugging Face*](https://huggingface.co/LeelaChessZero).
+19. Lc0. [*README: build and Python bindings*](https://github.com/LeelaChessZero/lc0/blob/master/README.md).
+20. Lc0. [*`backend.cc`: EvaluateBatch*](https://github.com/LeelaChessZero/lc0/blob/master/src/neural/backend.cc).
+21. Lc0. [*Best Networks*](https://lczero.org/play/networks/bestnets/).
+22. Lc0. [*FAQ: BT5/BT4*](https://lczero.org/es/play/faq/).
+23. Lc0. [*Human Sparring Networks*](https://lczero.org/play/networks/sparring-nets/).
+24. Microsoft Research. [*Project Maia*](https://www.microsoft.com/en-us/research/project/project-maia/).
+25. Lc0. [*Training architecture JAX*](https://github.com/LeelaChessZero/lczero-training/blob/master/docs/architecture.md).
+26. Lc0. [*Training tools and procedure*](https://github.com/LeelaChessZero/lczero-training/blob/master/docs/README.md).
+27. Lc0 (2021). [*Announcing Ceres*](https://lczero.org/blog/2021/01/announcing-ceres/).
+28. CSSLab (2024). [*Maia-2*](https://github.com/CSSLab/maia2).
+29. Microsoft Research. [*Maia technical deep dive*](https://www.microsoft.com/en-us/research/project/project-maia/technical-deep-dive/).
+30. Jenner et al. (2024). [*Evidence of Learned Look-Ahead in a Chess-Playing Neural Network*](https://arxiv.org/abs/2406.00877).
+31. Lin et al. (2026). [*Tracing the Thought of a Grandmaster-level Chess-Playing Transformer*](https://arxiv.org/abs/2604.10158).
+32. Lc0. [*Training server*](https://training.lczero.org/).
+33. Lc0. [*Almacenamiento público del proyecto*](https://storage.lczero.org/).
 
 <!-- ============================================================ -->
 <!-- ============================================================ -->
 <!--                                                              -->
-<!-- SECCION I - EL PROBLEMA                         -->
+<!-- SECCION IV - La plataforma experimental Akkad                -->
 <!--                                                              -->
 <!-- ============================================================ -->
 <!-- ============================================================ -->
