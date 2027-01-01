@@ -475,7 +475,9 @@ Pero todos los métodos explorados, y algunos mas no mencionados, se caracteriza
 
 Por cierto que tambien hay exponentes en ésta familia, algunos muy famosos.
 
-![Portada NFA](images/Kasparov-DeepBlue.jpg)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/Kasparov-DeepBlue.jpg" alt="Kasparov vs. DeepBlue" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 AlphaZero es un programa de Inteligencia Artificial desarrollado por Google DeepMind que revolucionó los juegos de mesa de estrategia (ajedrez, shogi y go) al aprender a dominarlos de forma completamente autónoma.
 A diferencia de los motores tradicionales que dependen del conocimiento acumulado por humanos durante siglos, AlphaZero aprendió a jugar partiendo de cero, jugando millones de partidas contra sí mismo utilizando únicamente
@@ -530,10 +532,7 @@ microcontroladores, problema de optimización de performance. O quizás solo hab
 
 # Planteo conceptual
 
-El planteo conceptual del esfuerzo es determinar que componentes, sub-sistemas o módulos, tendrá la implementación para permitir ayudar en los objetivos y luego definir como se
-conectarán entre si aplicando que convenciones.
-
-![sargon-NNUE](images/sargon-nnue.png)
+El planteo conceptual del esfuerzo es determinar que componentes, sub-sistemas o módulos, tendrá la implementación para permitir ayudar en los objetivos y luego definir como se conectarán entre si aplicando que convenciones.
 
 Los objetivos van mutando con el aprendizaje, por lo tanto es mas facil contarlos 
 cuando el proyecto esté terminado que al comenzar. 
@@ -627,7 +626,9 @@ Utilizaba una estrategia Tipo B (selectiva), analizando las 7 mejores jugadas po
 
 #### El programa Kotok-McCarthy (1962):
 
-![Kotok-McCarthy](images/McCarthy.jpg)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/McCarthy.jpg" alt="Kotoc vs. McCarthy" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 Desarrollado en el MIT bajo la tutela de John McCarthy. En 1966 protagonizó el primer match de ajedrez entre computadoras de la historia, enfrentándose vía telégrafo
 al programa del Instituto de Física Teórica y Experimental (ITEP) de la Unión Soviética. El programa soviético ganó el encuentro 3-1.
@@ -657,7 +658,9 @@ Fuentes
 
 ### Mas cercano en el tiempo
 
-![microChess-KIM-1](images/microChess-KIM1.jpg)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/microChess-KIM1.jpg" alt="microChess en KIM-1" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 En el año 1976, las computadoras domésticas daban sus primeros pasos. El KIM-1 de MOS Technology no era una computadora convencional, 
 se trataba de una placa de circuito impreso sin caja, provista de un microprocesador MOS 6502 a 1 MHz, un teclado hexadecimal de 24 teclas, un display de 7 segmentos
@@ -792,7 +795,9 @@ Pero dejamos las cuestiones técnicas para mas adelante, cuando las analizaremos
 
 ## Sargon: the old buddy (1978/1979)
 
-![sargon](images/sargon.jpg)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/sargon.jpg" alt="sargon.jpg" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 Sargón fue el primer motor de juego para ajedrez automático relativamente completo comercialmente accesible, si bien existieron esfuerzos anteriores estaban normalmente
 implementados en grandes plataformas de cómputos (mainframe, VAX y otras) que tenían escasas opciones de accederlas. 
@@ -992,7 +997,9 @@ Desde el punto de vista táctico, cada pieza tiene una "personalidad" única def
 
 ## Notaciones
 
-![TABLERO CON REFERENCIA](images/chessboard.jpg)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/chessboard.jpg" alt="Tablero con Referencia" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 Las notaciones en el ajedrez son los sistemas de escritura utilizados para registrar los movimientos de una partida. Esto permite recrear juegos históricos, estudiar teoría, publicar libros y permitir que las computadoras procesen el juego.
 A lo largo de la historia han existido varios sistemas, pero hoy en día la Notación Algebraica es el estándar internacional oficial de la FIDE.
@@ -8390,7 +8397,9 @@ ReLU (*Rectified Linear Unit*, unidad lineal rectificada) es una función de act
 
 $\text{ReLU}(z)=\max(0,z)=\begin{cases}0,&z\leq0\\z,&z>0.\end{cases}$
 
-![Gráfica de la función ReLU](images/01_relu.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/01_relu.png" alt="Gráfica de la función ReLU" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 **Figura 1.** El semieje negativo se anula; el positivo se transmite con pendiente 1.
 
@@ -8428,7 +8437,9 @@ $\mathbf y=W_2\text{ReLU}(W_1\mathbf x+\mathbf b_1)+\mathbf b_2.$
 
 La nueva función es **lineal por tramos**: en regiones de entrada donde se mantiene el mismo patrón de neuronas encendidas/apagadas, se comporta como una transformación afín diferente. Las fronteras aparecen donde $w_i^T\mathbf x+b_i=0$.
 
-![Dos neuronas ReLU inducen regiones lineales por tramos](images/07_regiones.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/07_regiones.png" alt="Dos neuronas ReLU inducen regiones lineales por tramos" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 **Figura 2.** Combinación de dos activaciones $\max(0,x_1+x_2-1)+\max(0,x_1-x_2-0,5)$; las fronteras visibles delimitan regiones con diferentes pendientes.
 
@@ -8438,7 +8449,9 @@ Para $z\neq 0 : \text{ReLU}'(z)=\begin{cases}0,&z<0\\1,&z>0.\end{cases}$
 
 En $z=0$ la derivada clásica **no existe** porque las pendientes laterales difieren. En aprendizaje automático suele asignarse la subderivada 0, una convención de implementación; cualquier valor entre 0 y 1 es una subderivada admisible de la función convexa en el origen.
 
-![Derivada de ReLU](images/02_gradiente.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/02_gradiente.png" alt="Derivada de ReLU" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 **Figura 3.** Gradiente nulo para entradas negativas y unitario para entradas positivas. 
 El valor puntual en cero responde a una convención.
@@ -8493,7 +8506,9 @@ $f(x)=\max(0,x)+a\min(0,x).$
 
 Se parece a Leaky ReLU, pero la pendiente $a$ del segmento negativo es un **parámetro entrenable**, que puede compartirse por capa o aprenderse por canal. El gradiente respecto de ese parámetro es $\partial f/\partial a=\min(0,x)$. La propuesta de He y colaboradores (2015) busca adaptar la activación a los datos.
 
-![ReLU, Leaky ReLU y PReLU](images/03_rectificadores.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/03_rectificadores.png" alt="ReLU, Leaky ReLU y PReLU" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 **Figura 4.** Leaky ReLU y PReLU mantienen pendiente distinta de cero en la mitad negativa. Se muestran pendientes ilustrativas $0,1$ y $0,3$.
 
@@ -8511,7 +8526,9 @@ Es lineal entre 0 y 6 y saturada fuera de ese intervalo. Se utiliza en algunas r
 
 Una versión con umbral $\theta$ puede definirse como $f(x)=x$ si $x>\theta$ y $0$ en otro caso. No debe confundirse con la **ReLU desplazada** $\max(0,x-\theta)$: en general son funciones diferentes, y la primera puede ser discontinua si $\theta\ne0$.
 
-![Variaciones de umbral y límite superior](images/04_umbral_recorte.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/04_umbral_recorte.png" alt="Variaciones de umbral y límite superior" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 **Figura 5.** Para visualizar la diferencia se muestra un recorte superior en 3 (variante ilustrativa de ReLU acotada) y una ReLU desplazada. La ReLU6 estándar tiene tope **6**, no 3.
 
@@ -8532,8 +8549,9 @@ $$
 
 con constantes convencionales aproximadas $\alpha=1,673263$ y $\lambda=1,050701$. Forma parte de las **redes auto-normalizantes**, bajo supuestos de arquitectura e inicialización específicos. No se obtienen automáticamente esas propiedades sustituyendo ReLU por SELU en cualquier red.
 
-![ELU y SELU](images/06_elu_selu.png)
-
+<div align="center" style="break-inside: avoid;">
+  <img src="images/06_elu_selu.png" alt="ELU y SELU" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 **Figura 6.** ELU y SELU permiten activaciones negativas y muestran saturación para valores suficientemente negativos.
 
 #### Softplus
@@ -8560,7 +8578,9 @@ $\text{Mish}(x)=x\tanh(\text{Softplus}(x)).$
 
 Es suave, permite valores ligeramente negativos y añade costo computacional. Puede ser competitiva en algunas arquitecturas, pero no es una sustitución universalmente superior.
 
-![Comparación de funciones suaves](images/05_suaves.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/05_suaves.png" alt="Comparación de funciones suaves" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 **Figura 7.** ReLU es lineal por tramos; SiLU, GELU y Softplus cambian la activación de manera gradual. Softplus permanece positiva.
 
@@ -8716,7 +8736,10 @@ También se puede visualizar el fenómeno de Grokking como que es una forma de *
 
 La firma visual clásica es la siguiente.
 
-![Firma canónica del grokking](images/grokking_signature.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/grokking_signature.png" alt="Firma canónica del grokking" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
+
 
 **Figura 1.** Firma canónica del grokking. El train aprende primero; la validación mejora mucho después. La brusquedad visual de la transición de validación puede ocultar un cambio interno gradual que venía desarrollándose desde antes.
 
@@ -8869,7 +8892,9 @@ $$
 
 Eso da lugar a una transición tardía en la generalización.
 
-![Competencia entre mecanismos](images/grokking_mechanism.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/grokking_mechanism.png" alt="Competencia entre mecanismos" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 **Figura 2.** Diagrama conceptual de competencia entre una solución memorística y una solución algorítmica/generalizante. La norma efectiva de los pesos tiende a disminuir bajo el efecto de la regularización, favoreciendo soluciones más simples.
 
@@ -8922,7 +8947,9 @@ Esta propiedad expresa por qué una base tipo Fourier es tan natural para la tar
 
 Si la red logra representar los enteros modulares sobre un círculo o sobre una base Fourier, la tarea deja de ser “memorizar pares” y pasa a ser “componer una estructura”.
 
-![Idea geométrica de suma modular](images/grokking_modular_circle.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/grokking_modular_circle.png" alt="Idea geométrica de suma modular" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 **Figura 3.** Idea geométrica de la suma modular como rotación en el círculo. Esta representación es sólo esquemática, pero captura por qué el problema admite una solución algorítmica con fuerte estructura.
 
@@ -8938,7 +8965,9 @@ Esa reorganización es una explicación plausible del salto tardío en generaliz
 
 No existe una receta única, pero sí un conjunto de condiciones que **aumentan su plausibilidad**.
 
-![Mapa conceptual de plausibilidad](images/grokking_phase_diagram.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/grokking_phase_diagram.png" alt="Mapa conceptual de plausibilidad" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 **Figura 4.** Mapa conceptual —no experimental— de regiones donde el grokking resulta más plausible. La región exacta depende mucho del problema, la arquitectura, el optimizador y las escalas.
 
@@ -9119,7 +9148,9 @@ $$
 La suma $r_{\mathrm{contr}}+r_{\mathrm{inc}}$ cuantifica afirmaciones no sustentadas bajo esta política, no necesariamente falsedades. El tratamiento de las afirmaciones subjetivas, las respuestas sin afirmaciones verificables y las abstenciones debe especificarse por separado.
 
 ¿Porque la arquitectura permite alucinar?
-![Generación y verificación factual](images/alucinaciones_generacion.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/alucinaciones_generacion.png" alt="Generación y verificación factual" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 **Figura 1.** Separación entre el mecanismo de generación y el mecanismo de verificación. Los logits expresan preferencias del modelo entre continuaciones, no una certificación de verdad.
 
@@ -9244,7 +9275,9 @@ $$
 
 Para $p=0.99$ y $n=100$, el riesgo es aproximadamente $63.4\%$. No es una tasa empírica: los errores reales son dependientes y su corrección condicional varía. La expresión muestra por qué evaluar una afirmación aislada no basta para certificar una respuesta extensa.
 
-![Acumulación de riesgo](images/alucinaciones_acumulacion.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/alucinaciones_acumulacion.png" alt="Acumulación de riesgo" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 **Figura 2.** Probabilidad de al menos un error en una secuencia, bajo tres valores hipotéticos de acierto condicional constante.
 
@@ -9264,7 +9297,9 @@ $$
 
 Cuando $\tau\to0^+$, la masa se concentra en los logits máximos; con un único máximo coincide en el límite con greedy. Cuando $\tau\to\infty$, la distribución tiende a ser uniforme para logits finitos. Reducir la temperatura no cambia el orden de los candidatos: si el modelo prefiere una respuesta falsa, una temperatura menor puede reforzar el error.
 
-![Temperatura y selección incorrecta](images/alucinaciones_temperatura.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/alucinaciones_temperatura.png" alt="Temperatura y selección incorrecta" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 **Figura 3.** Ejemplo con cuatro alternativas y logits fijos $[2.5,1.7,0.3,-0.1]$. La respuesta correcta no es la de mayor logit; la reducción de temperatura aumenta la probabilidad de la alternativa incorrecta dominante.
 
@@ -9339,7 +9374,9 @@ $$
 \mathrm{BS}=\frac{1}{n}\sum_{i=1}^n(c_i-v_i)^2
 $$
 
-![Diagrama de confiabilidad](images/alucinaciones_calibracion.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/alucinaciones_calibracion.png" alt="Diagrama de confiabilidad" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 **Figura 4.** Curva de confiabilidad sintética. Los puntos bajo la diagonal representan sobreconfianza. No debe confundirse la probabilidad de un token con la estimación calibrada del acierto de una respuesta completa.
 
@@ -9424,7 +9461,9 @@ El riesgo no está definido si la cobertura es cero. Un sistema que nunca respon
 
 ### Defensa en profundidad
 
-![Arquitectura de mitigación](images/alucinaciones_mitigacion.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/alucinaciones_mitigacion.png" alt="Arquitectura de mitigación" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 **Figura 5.** Una posible arquitectura combina recuperación, generación, contraste y decisión. Los reintentos son acotados para evitar bucles de autocorrección sin evidencia nueva.
 
@@ -9504,7 +9543,9 @@ $$
 
 $M_{\mathrm{fuera}}$ contiene la masa de secuencias que no corresponden a las codificaciones legales admitidas. Puede incluir movimientos ilegales, errores sintácticos, terminaciones inesperadas u otras continuaciones del texto. Por tanto, no debe denominarse exclusivamente masa de jugadas ilegales sin especificar el espacio de salidas. Si sólo se puntúa una lista parcial de candidatos o se utilizan logits renormalizados localmente, tampoco se puede inferir la masa global mediante esa fórmula.
 
-![Enmascaramiento de movimientos ilegales](images/alucinaciones_ajedrez.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/alucinaciones_ajedrez.png" alt="Comparación de" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 **Figura 6.** Ejemplo simplificado sobre cinco candidatos en la posición inicial. La política original asigna 40 % de masa a movimientos ilegales. Tras condicionar a la legalidad, la masa ilegal se hace cero y las tres jugadas legales se renormalizan dividiendo por 0.60. La figura no representa mediciones reales de Kraken.
 
@@ -10600,7 +10641,7 @@ Enfoque jerarquico cooperativo de colmena, la solución de batallas.
 </div>
 
 <div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
+<img src="images/CAP09.jpg" alt="Inteligencia en Colmena">
 </div>
 
 <div class="chapter-quote">
@@ -10658,7 +10699,9 @@ Cada motor conserva sus propios algoritmos, su representación del tablero, sus 
 
 Un motor no necesita saber qué están haciendo los demás ni cómo están implementados, ese rol lo tiene solo el nodo organizador.
 
-![Organización de la colmena](images/01-colmena.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/01-colmena.png" alt="Organización de la colmena" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 *Figura 1. Un único jugador hacia el exterior; una organización de motores y computadoras hacia el interior.*
 
@@ -10694,7 +10737,10 @@ Mientras un motor estudia ciertas alternativas, otro estudia las restantes.
 
 Todos trabajan simultáneamente y cada uno puede profundizar en sus ramas con sus propios procedimientos.
 
-![División de los movimientos iniciales](images/02-reparto.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/02-reparto.png" alt="División de los movimientos iniciales" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
+
 
 *Figura 2. Ejemplo de una posición con doce alternativas iniciales distribuidas entre tres recursos de cálculo. Cada recurso explora los árboles que nacen de sus movimientos.*
 
@@ -10738,7 +10784,9 @@ Pero velocidad y calidad de juicio no son lo mismo. Puede interesar garantizar u
 
 El algoritmo comienza reservando las participaciones mínimas. El esfuerzo restante se distribuye en proporción a la inversa de los tiempos de calibración. Si algún integrante alcanza su máximo, deja de recibir nuevas cuotas y el excedente se reparte entre los demás. Los límites deben ser coherentes: los mínimos no pueden sumar más del cien por ciento y los máximos deben permitir cubrirlo.
 
-![Ponderación del esfuerzo computacional](images/03-capacidad.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/03-capacidad.png" alt="Ponderación del esfuerzo computacional" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 *Figura 3. En una posición con 28 movimientos, la distribución según velocidad puede modificarse para reservar un 25 % del esfuerzo al tercer motor y limitar al primero al 50 %.*
 
@@ -10771,7 +10819,9 @@ $$\sum_{i=1}^{n} \omega_i = 1$$
 
 El resultado conserva la escala de evaluación y permite dar mayor influencia al motor cuyo criterio se considera más adecuado. La confianza es configurable: no tiene que coincidir con el peso computacional obtenido en la calibración. Un motor relativamente lento puede aportar una opinión muy valiosa.
 
-![Combinación de perspectivas](images/04-perspectivas.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/04-perspectivas.png" alt="Combinación de perspectivas" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 *Figura 4. Tres motores analizan la misma jugada. Sus evaluaciones se combinan utilizando coeficientes de confianza, para producir una única valoración colectiva.*
 
@@ -10922,7 +10972,9 @@ de tramos de conversación.
 
 La idea es suministrar directamente el estado del tablero, de manera que el problema es *aprendizaje de una política posicional*. No se cambia el principio autorregresivo del Transformer; se modifica la codificación de los datos, la arquitectura dimensional y el objetivo de optimización.
 
-![Cadena de MiniMind](images/01-arquitectura.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/01-arquitectura.png" alt="Cadena de nanoGPT" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 *Figura 1. Flujo completo: preparación de datos, entrenamiento, checkpoint, inferencia y evaluación. El motor de referencia no interviene en el gradiente SFT actual.*
 
@@ -10950,7 +11002,9 @@ MiniMind utiliza un modelo llamado *denso* a partir de un Transformer **decoder-
 
 La dimensión intermedia se obtiene mediante $f=64\lceil d\pi/64\rceil$. Esta elección proviene del código local, no de una ley general de los Transformers.
 
-![Arquitectura tensorial](images/02-transformer.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/02-transformer.png" alt="Arquitectura tensorial" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 *Figura 2. Los identificadores discretos se convierten en vectores y se transforman en logits sobre los 100 tokens.*
 
@@ -10961,8 +11015,9 @@ Un token es inicialmente un entero, no un número con significado ordinal. Para 
 Dos símbolos como `e2` y `e4` no tienen por qué tener embeddings cercanos inicialmente. Su semejanza, si emerge, es consecuencia del gradiente y de sus funciones en los ejemplos. Las coordenadas del vocabulario tampoco contienen por sí mismas reglas geométricas: su interpretación se aprende.
 
 Se utiliza un bloque transformer
-![Bloque pre-norm](images/03-bloque.png)
-
+<div align="center" style="break-inside: avoid;">
+  <img src="images/03-bloque.png" alt="Bloque pre-norm" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 *Figura 3. Cada bloque contiene dos subcapas, ambas precedidas por RMSNorm y acompañadas por conexiones residuales.*
 
 Donde para una entrada $H$ se calcula:
@@ -10999,7 +11054,9 @@ La división por $\sqrt{d_h}$ evita que la escala de los productos internos crez
 
 $$M_{ij}=\begin{cases}0&j\leq i,\\-\infty&j>i.\end{cases}$$
 
-![Máscara triangular](images/15-mascara-causal.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/15-mascara-causal.png" alt="Máscara triangular" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 *Figura 4. El token de la fila i puede consultar las columnas anteriores y la propia. No puede consultar símbolos futuros.*
 
@@ -11007,7 +11064,9 @@ En el problema de ajedrez, un token de respuesta puede atender a las 64 casillas
 
 Para completar los elementos de evaluación se incorpor el *Grouped Query Attention (GQA)*
 
-![GQA](images/04-gqa.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/04-gqa.png" alt="GQA" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 *Figura 5. Ocho cabezas Q comparten cuatro pares K/V; cada par K/V sirve a dos cabezas de consulta.*
 
@@ -11037,7 +11096,9 @@ La posición de secuencia no equivale a una coordenada geométrica bidimensional
 
 ## Red feed-forward: SwiGLU
 
-![SwiGLU](images/05-swiglu.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/05-swiglu.png" alt="SwiGLU" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 *Figura 6. Dos proyecciones expanden la dimensión oculta; una actúa como puerta no lineal sobre la otra.*
 
@@ -11045,8 +11106,6 @@ Cada bloque posee una red densa aplicada independientemente a cada token:
 
 
 $$\text{SiLU}(z)=z\sigma(z),\qquad \sigma(z)=\frac{1}{1+e^{-z}},$$
-
-
 $$\text{MLP}(x)=W_{down}\left[\operatorname{SiLU}(W_{gate}x)\odot(W_{up}x)\right].$$
 
 
@@ -11068,9 +11127,7 @@ No basta multiplicar 768 por 12. Las matrices de proyección son cuadráticas en
 
 $$N_{attn}=2d^2+2d(h_{kv}d_h)=1.769.472,$$
 
-
 $$N_{MLP}=3df=5.603.328,$$
-
 
 $$N_{norm}=2d+2d_h=1.728.$$
 
@@ -11088,7 +11145,9 @@ $$N=Vd+L(N_{attn}+N_{MLP}+N_{norm})+d=88.571.904.$$
 | Normalización final | 768 |
 | Total | 88.571.904 |
 
-![Distribución de parámetros](images/19-parametros.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/19-parametros.png" alt="Distribución de parámetros" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 *Figura 7. Reducir el vocabulario no elimina el coste dominante: más de tres cuartas partes de los parámetros pertenecen a los MLP.*
 
@@ -11098,7 +11157,9 @@ A FP32, los pesos ocupan aproximadamente 338 MiB. Pesos, gradientes y dos moment
 
 Existe abundante información en formato PGN (*Portable Game Notation*) la que almacena partidas, cabeceras, movimientos y resultados. No es el formato directo de entrenamiento del modelo. `prepare.py` procesa PGN individuales, directorios, expresiones glob y archivos comprimidos Zstandard (`.zst`), utilizando `python-chess` para reconstruir tableros y validar movimientos.
 
-![Extracción de ejemplos](images/06-datos.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/06-datos.png" alt="Extracción de ejemplos" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 *Figura 8. Cada ejemplo contiene la posición inmediatamente anterior a un movimiento seleccionado, no la posición resultante.*
 
@@ -11184,7 +11245,9 @@ El uso de Hugging Face no significa utilizar pesos de otro LLM, un servicio remo
 
 El tokenizador se guarda en `assets/chess_tokenizer`. La verificación comprueba vocabulario exacto, IDs especiales, separación de 64 casillas, coordenadas, promociones, plantilla y round-trip de decodificación. Se incorpora una huella SHA-256 del backend, configuración especial y plantilla a los checkpoints. Un cambio de asignación de IDs puede inutilizar el significado de los pesos aunque no cambie el tamaño de las matrices. El entrenador rechaza checkpoints que no satisfacen la firma esperada.
 
-![Proceso de tokenización](images/07-tokenizador.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/07-tokenizador.png" alt="Proceso de tokenización" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 *Figura 10. La plantilla transforma el par FEN/UCI en una única secuencia causal, conservando el límite entre consulta y respuesta.*
 
@@ -11212,7 +11275,9 @@ Si se decide investigar pretraining, se puede reutilizar el JSONL mediante una m
 
 SFT utiliza pares de entrada y respuesta supervisada. En el uso convencional parte de un modelo preentrenado para adaptar su comportamiento, pero la misma pérdida puede utilizarse desde pesos aleatorios. El proyecto oficial MiniMind permite ese inicio con `--from_weight none` en su entrenador full SFT. En Akkad el término SFT designa específicamente la pérdida enmascarada sobre la respuesta, aun cuando el modelo se inicialice desde cero.
 
-![Pretrain y SFT](images/09-pretrain-sft.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/09-pretrain-sft.png" alt="Pretrain y SFT" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 *Figura 11. El pretraining es una etapa opcional en este proyecto. La ruta implementada es SFT directo desde pesos aleatorios o pesos SFT compatibles.*
 
@@ -11223,7 +11288,9 @@ $$\mathcal L_{SFT}(\theta)=-\frac{1}{\sum_n k_n}\sum_n\sum_{j=1}^{k_n}\log P_\th
 
 con $s_n$ el prefijo de posición y $y_n$ la respuesta incluyendo EOS. La máscara suprime la pérdida directa sobre el tablero, pero no su participación en el cálculo del gradiente. Los parámetros que procesan el tablero reciben señal por su influencia en la respuesta.
 
-![Máscara SFT](images/17-mascara-sft.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/17-mascara-sft.png" alt="Máscara SFT" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 *Figura 12. Solo los tokens de la jugada y EOS son objetivos. BOS, tablero, `<move>` y padding se ignoran en la pérdida.*
 
@@ -11266,7 +11333,9 @@ Por defecto $r=0,20$ . Los FEN idénticos siempre caen en el mismo conjunto, aun
 
 Este mecanismo evita fuga directa de posiciones exactamente iguales, pero no evita que posiciones contiguas de una misma partida, posiciones simétricas o patrones casi idénticos estén a ambos lados. Como el JSONL no tiene identificador de partida, no se puede efectuar una separación estricta por partida a partir de este archivo. Para una evaluación más rigurosa se necesita un corpus externo reservado desde la preparación, idealmente con separación temporal y exclusión de posiciones de benchmark.
 
-![Ciclo de entrenamiento](images/08-entrenamiento.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/08-entrenamiento.png" alt="Ciclo de entrenamiento" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 *Figura 13. TRAIN modifica los pesos; VERIF y VALID evalúan los pesos resultantes sin actualizarlos.*
 
@@ -11317,7 +11386,9 @@ $$\eta(u)=\eta_{min}+\frac{\eta_{max}-\eta_{min}}2\left[1+\cos\left(\frac{\pi u}
 
 Para $S=1$ el código utiliza directamente $\eta_{max}$. No hay warmup. Si hay $N$ ejemplos TRAIN, batch físico $B$ y acumulación $A$, el número de pasos por epoch es $\lceil\lceil N/B\rceil/A\rceil$. El límite de epochs es de 1 a 10. No existe early stopping automático: el mejor checkpoint se conserva aunque el ciclo continúe.
 
-![Learning rate cosenoidal](images/16-learning-rate.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/16-learning-rate.png" alt="Learning rate cosenoida" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 *Figura 14. Curva teórica para diez epochs de igual longitud, sin warmup. El código actualiza por paso del optimizador.*
 
@@ -11445,7 +11516,9 @@ Una generación greedy local no maximiza necesariamente $S(m)$. Ejemplo ilustrat
 
 Se construye un trie con las secuencias tokenizadas de todas las jugadas legales, o del subconjunto autorizado por `searchmoves`. El árbol comparte prefijos iguales. Desde la posición inicial, `e2e3` y `e2e4` comparten `e2`; `g1f3` y `g1h3` comparten `g1`. No es necesario calcular dos veces la probabilidad condicional del mismo origen.
 
-![Árbol de prefijos](images/10-trie.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/10-trie.png" alt="Árbol de prefijos" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 *Figura 15. Ejemplo parcial del trie. Las ramas terminan al emitir EOS; cada hoja representa una sola jugada, no una variante de varias medias jugadas.*
 
@@ -11461,7 +11534,9 @@ $$M_{KV}=2LTh_{kv}d_hb.$$
 
 Con $T=75$, FP32 ($b=4$), doce capas, cuatro cabezas K/V y dimensión 96, son 2.764.800 bytes (≈2,64 MiB) por rama. El algoritmo actual replica/selecciona cachés al expandir un batch de ramas mediante `index_select`; no comparte físicamente toda la memoria del prefijo entre ellas. El pico real depende de la anchura del árbol, copias y buffers temporales.
 
-![KV-cache por niveles](images/11-kv-cache.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/11-kv-cache.png" alt="KV-cache por niveles" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 *Figura 16. Un prefill de FEN y sucesivos forwards de tokens nuevos, agrupados por nivel de prefijo.*
 
@@ -11492,7 +11567,9 @@ En UCI, `Temperature` se expresa en centésimas (por ejemplo, 10 equivale a 0,1)
 
 Una alucinación, en este dominio, puede adoptar tres formas distintas: una secuencia no interpretable como UCI, una jugada sintácticamente correcta pero ilegal en el tablero, o una jugada legal que carece de justificación ajedrecística. Solo las dos primeras se pueden excluir mediante reglas formales. La tercera es un problema de calidad de la política aprendida.
 
-![Control de legalidad](images/12-legalidad.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/12-legalidad.png" alt="Control de legalidad" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 *Figura 17. La red propone probabilidades; la capa simbólica delimita el espacio de decisiones. El diagnóstico greedy mantiene visible la capacidad de la red sin protección.*
 
@@ -11516,7 +11593,9 @@ Existen heurísticas, resultados teóricos y leyes empíricas que permiten estim
 
 En Transformers conviene distinguir $P$, cantidad de parámetros entrenables; $d$, dimensionalidad interna; $L$, número de bloques; y $N$, cantidad de ejemplos suficientemente diversos. Dos redes con la misma cantidad de parámetros pueden tener capacidades muy distintas: el ancho permite almacenar representaciones simultáneas, mientras que la profundidad permite componer sucesivas transformaciones. No es equivalente tener 12 capas de 768 dimensiones que 48 capas de 384 dimensiones, aunque el coste paramétrico sea aproximadamente similar.
 
-![Ancho frente a profundidad](images/01-ancho-profundidad.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/01-ancho-profundidad.png" alt="Ancho frente a profundidad" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 *Figura 1. Esquema conceptual de redes densas. Un Transformer real tiene atención, conexiones residuales y bloques no representados aquí.*
 
@@ -11530,7 +11609,9 @@ $$P=O(\varepsilon^{-d_x/s}),$$
 
 donde $d_x$ representa la dimensionalidad de entrada, $s$ un grado de suavidad y $\varepsilon$ el error tolerado. La constante, el exponente y la arquitectura dependen de las hipótesis del teorema. Esta relación no debe aplicarse literalmente a cualquier red. Una estructura composicional puede reducir drásticamente la complejidad necesaria respecto de una aproximación genérica.
 
-![Sensibilidad al cambio de una pieza](images/02-sensibilidad-fen.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/02-sensibilidad-fen.png" alt="Sensibilidad al cambio de una pieza" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 *Figura 2. Con blancas al turno, una sola modificación de la representación (R por r) cambia material, jaque y movimientos legales. Las letras representan piezas según FEN.*
 
@@ -11597,11 +11678,15 @@ Despreciando redondeo y normalizaciones:
 
 $$P\approx Vd+3(1+\pi)Ld^2\approx Vd+12.425Ld^2.$$
 
-![Arquitecturas alternativas](images/03-parametros.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/03-parametros.png" alt="Arquitecturas alternativas" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 *Figura 3. Cantidades calculadas con V=100 y GQA 8/4, no mediciones de fuerza.*
 
-![Escalamiento por ancho y profundidad](images/07-escalamiento.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/07-escalamiento.png" alt="Escalamiento por ancho y profundidad" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 *Figura 4. Coste aproximadamente cuadrático con el ancho y lineal con el número de bloques.*
 
@@ -11617,7 +11702,9 @@ El término cuadrático de atención aproxima el triángulo causal ideal; un ker
 
 Ruoss y colaboradores publicaron *Amortized Planning with Large-Scale Transformers: A Case Study on Chess* [3], con arquitecturas de aproximadamente 9, 136 y 270 millones de parámetros y supervisión basada en Stockfish. El mayor modelo reportó un Elo blitz de 2895 en Lichess contra humanos sin búsqueda explícita de árbol. Los objetivos incluyen valores y clonación de comportamiento. Esto demuestra que la capacidad de aprender planificación amortizada depende también de la calidad y tipo de las etiquetas, no únicamente de la cantidad de parámetros.
 
-![Comparación de tamaños](images/04-referencias.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/04-referencias.png" alt="Comparación de tamaños" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 *Figura 5. Comparación de escala paramétrica. Los objetivos, arquitecturas, corpus y condiciones de evaluación no son equivalentes.*
 
@@ -11643,7 +11730,9 @@ $$r_{\rm eff}=\exp\left(-\sum_i p_i\ln p_i\right).$$
 
 Para una matriz centrada el rango no excede $\min(n-1,d)$. Cuando todos los valores singulares son cero se informa rango efectivo cero. El cociente respecto de ese techo ayuda a interpretar tamaños de muestra distintos, sin convertirlo en medida absoluta de suficiencia.
 
-![Espectros hipotéticos](images/05-rango-efectivo.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/05-rango-efectivo.png" alt="Espectros hipotéticos" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 *Figura 6. Dos espectros ilustrativos; no corresponden a mediciones del entrenamiento.*
 
@@ -11667,7 +11756,9 @@ Como diagnóstico de datos sin entrenamiento, `capacity.py` calcula el número d
 
 ### Heurística estructural
 
-![Descomposición funcional](images/06-complejidad-estructural.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/06-complejidad-estructural.png" alt="Descomposición funcional" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 *Figura 7. Descomposición conceptual de las operaciones que una política necesita representar; no equivale a asignar una función fija a cada capa.*
 
@@ -12791,7 +12882,9 @@ Los resultados dependen de redes, presupuesto, hardware y metodología experimen
 
 ## El hito 
 
-![alphago-sedol](images/alphago-sedol.jpg)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/alphago-sedol.jpg" alt="alphago vs. Sedol" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 El hito de AlphaGo ocurrió 2016, contra Lee Sedol y no fue en Ajedrez sino en Go,
 un juego considerado por muchos aún mas dificil que el Ajedrez. AlphaZero apareció posteriormente, en 2017.
@@ -14885,7 +14978,7 @@ Estos desarrollos evidencian la separación entre conocimiento neuronal, arquite
 <div class="section-cover" id="section01">
 
 <div class="section-label">
-SECCIÓN
+SECCIÓN IV
 </div>
 
 <div class="section-number">
@@ -14899,26 +14992,19 @@ La plataforma experimental -Akkad-
 </h1>
 
 <div class="section-description">
-Fundamentos, arquitecturas y mecanismos de aprendizaje
-aplicados a la resolución de problemas complejos.
+Plataforma de evaluación de arquitecturas y desarrollo de paradigmas.
 </div>
 
 <div class="section-image">
-<img src="images/seccion_02.png"
-     alt="Inteligencia artificial">
+<img src="images/akkad.png"  alt="Plataforma de evaluación y desarrollo Akkad">
 </div>
 
 <div class="section-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
-</div>
-
-<div class="section-author">
-— Lorem Ipsum
-</div>
+"En Akkad convergieron las lenguas y los saberes de todos los confines, haciendo de su barro el crisol donde la humanidad forjó su primer gran imperio del conocimiento."
 
 <hr class="section-footer">
 
+</div>
 </div>
 
 <!-- ============================================================ -->
@@ -14939,23 +15025,19 @@ CAP 20
 <hr class="chapter-rule">
 
 <h1 class="chapter-title" id="cap20">
-Arquitectura Akkad, plataforma de experimentación
+Arquitectura Akkad, principales componentes
 </h1>
 
 <div class="chapter-description">
-Descripción del problema, la solución de batallas.
+Como generar un ecosistema de evaluación de algoritmos y motores.
 </div>
 
 <div class="chapter-image">
-<img src="images/sargon-nnue.png" alt="Akkad">
+<img src="images/crisol.png" alt="Cruce de tendenciasAkkad">
 </div>
 
 <div class="chapter-quote">
-«Lo que llamamos azar es nuestra ignorancia de la compleja maquinaria de la causalidad» Jorge Luis Bordge
-</div>
-
-<div class="chapter-author">
-Dr. Pedro E. Colla
+«Lo que llamamos azar es nuestra ignorancia de la compleja maquinaria de la causalidad» Jorge Luis Borges
 </div>
 
 <hr class="chapter-footer">
@@ -14967,199 +15049,83 @@ Dr. Pedro E. Colla
 <!-- ============================================================ -->
 # CAP 20 Arquitectura Akkad
 
-[Arquitectura Akkad](images/sargon-nnue.png)
 
-Al completar la retrospectiva de los capítulos anteriores es legítimo, e inevitable,
-preguntarse que es posible agregarles que además tenga algún grado de novedad.
 
->El Imperio acadio (o simplemente Akkad) fue el primer imperio de la historia de la humanidad, fundado en la antigua Mesopotamia hacia el siglo XXIV a. C. (en torno al año 2334 a. C.) por Sargón de Acad (Sargón el Grande)
+Al completar la retrospectiva de los capítulos anteriores es legítimo, e inevitable, preguntarse que es posible agregarles que además tenga algún grado de novedad. ¿Cual es la contribución que una plataforma de experimentación puede aportar?
 
-El proyecto Akkad es, fundamentalmente, una experiencia de aprendizaje sobre un tema
-vasto y complejo como son las estructuras de decisión y la apliación de redes neurales al problema. 
+Los motores podernos tienen amplias posibilidades de integración, pueden conectarse en forma flexible con clientes de distinto tipo mediante protocolos como **UCI** e integrarse en plataformas donde pueden ser evaluados jugando con muchos otros motores
+de distinto tipo para evaluar su potencia ajedrecistica.
 
-Pero es también el desarrollo de una intuición sobre que quizás existan aspectos no
-totalmente explorados en la intersección entre sistemas muy pequeños, en la tradición
-de *microChess* o *Sargón*, que puedan tener una performance ajedrecistica aún así 
-digna en un ambiente moderno.
+Estas plataformas, mas notablemente **stockfish** y **leela chess zero (lc0)** son además abiertas, soportadas por una amplia comunidad de usuarios, constructores y desarrolladores.
 
-Es imposible batir a *AlphaZero* o *Stockfish* sin, en cierta medida, replicarlos.
+>El Imperio acadio (o simplemente Akkad) fue el primer imperio de la historia de la humanidad, fundado en la antigua Mesopotamia hacia el siglo XXIV a. C. (en torno al año 2334 a. C.) por Sargón de Acad (Sargón el Grande). Surgido entre los ríos Tigris y Éufrates —la verdadera cuna de la civilización y el saber antiguo—, este imperio unificó el mundo sumerio y potenció avances clave como la escritura cuneiforme, la astronomía, las matemáticas y el derecho, consolidando el legado intelectual que sentó las bases de las sociedades posteriores
 
-Pero queda pendiente explorar dos cuestiones que la revisión de la bibliografía
-muestra que no están completamente abordadas:
+El proyecto Akkad es, fundamentalmente, una experiencia de aprendizaje sobre un tema vasto y complejo como son las estructuras de decisión para resolver problemas, y en particular el uso de técnicas de inteligencia artificial para hacerlo.
 
-1. ¿Pueden los algoritmos base de programas como *microChess* y *Sargon* ser adaptados a la tecnología moderna basada en redes neurales?
+Al mismo tiempo es la exploración de una intuición sobre que quizás existan oportunidades no totalmente exploradas en la intersección entre sistemas muy pequeños, en la tradición de *microChess* o *Sargón*, que puedan tener una performance ajedrecistica aún así digna en un ambiente moderno. Está claro que es imposible batir a *AlphaZero* o *Stockfish* sin, en cierta medida, replicarlos. Y la escala del esfuerzo necesaria para replicarlos es enorme, y además inútil.
+
+Aún asi queda pendiente explorar dos cuestiones que la revisión de la bibliografía muestra que no están completamente abordadas:
+
+1. ¿Pueden los algoritmos base de programas como *microChess* y *Sargon* ser adaptados a la tecnología moderna basada en redes neurales u otras técnicas de inteligencia artificial modrena?
 2. ¿Pueden los algoritmos base de programas como *AlphaZero* o mecanismos de motor de jugadas *SearchLess* ser adaptados para correr en ambientes muy restringidos de recursos de CPU y memoria?
 
-¿Pueden, en resumen, desarrollarse motores que implementados en ambientes muy pequeños
-tengan una performance ajustada a los recursos disponibles (memoria y CPU) que sea
-razonble?
+¿Pueden, en resumen, desarrollarse motores que implementados en ambientes muy pequeños tengan una performance ajustada a los recursos disponibles (memoria y CPU) que sea razonble?
 
-Para contestar esas preguntas comencé un proyecto que me permitiera, dentro de cierto
-rigor experimental, contestarlas.
+Para contestar esas preguntas la implementación del proyecto **Akkad** debería brindar los recursos para, dentro de cierto
+rigor experimental, contestarlas. Es importante seleccionar la arquitectura que se utilizará para desplegarla, el esquema para la misma puede verse en la siguiente figura.
 
-A ese proyecto lo he denominado **proyecto Akkad* y todo empieza por comprender que
-arquitectura es necesaria.
+<div  style="break-inside: avoid;">
+  <img src="images/sargon-nnue.png" alt="Arquitectura Akkad" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
-En la arquitectura se resume todo lo que tiene que tener una plataforma, y también lo que no va a tener nunca. Es en cierta medida el contrato intelectual o técnico de lo que se quiere conseguir con un desarrollo.
+Los distintos jugadores y evaluadores configurados pueden, en su gran mayoría, interactuar entre si. La interfaz común permite que los evaluadores entreguen su resultado en la forma de **bestmove** y **evaluación en centipeones** además de información de telemetría tal como la profunidad alcanzada, el tiempo insumido y la cantidad de nodos procesados.
 
-Varios intentos fallidos rápidamente mostraron la real complejidad que tiene el abordar
-objetivos que son bastante disimiles.
+Para comunicar un dado par jugador-evaluador se implementan también distintos canales, en general implementaciones del protocolo UCI, tanto en su versión local (entrada/salida estándar) como TCP/IP. Estos y otros componentes de infraestructura serán descriptos en una sección posterior.
 
-1. Probar algoritmos tal como fueron utilizados por sus respectivos programas.
-2. Evaluar la mejora de esos algoritmos con ideas cruzadas desde otros.
+En la arquitectura se resume todo lo que tiene que tener una plataforma, y también lo que no va a tener nunca. Es en cierta medida el contrato intelectual y técnico de lo que se quiere conseguir con un desarrollo. Y ciertamente no siempre es sencillo encontrarla en el primer intento.
+
+Varios intentos fallidos rápidamente fueron definiendo los requerimientos, algunos contrapuestos, que deberían satisfacerse, a saber.
+
+1. Disponer de los algoritmos tal como fueron utilizados por sus respectivas implementaciones.
+2. Evaluar iniciativas para la mejora de esos algoritmos con ideas cruzadas desde otros.
 3. Generar híbridos donde el algoritmo de juego y la determinación de valor provengan desde distintos enfoques.
-4. Tratar de integrar viejos enfoques con técnicas modernas de redes neuronales.
+4. Tratar de integrar viejos enfoques con técnicas modernas de inteligencia artificial.
 5. Probar algoritmos híbridos con viejas heurísticas de determinación de valor.
 6. Comparar la performance de los resultantes entre si y con motores externos (como Stockfish o Leela Chess Zero).
 7. Poder evaluar la performance y la capacidad ajedrecistica de los bloques resultantes.
 8. Inspeccionar la capacidad de portar una dada combinación de estrategia de juego y de evaluación a ambientes mas pequeños.
+9. Eventualmente permitir integrar los programas resultantes en plataformas abiertas de competición como **lichess** o **freechess**.
 
-A sus ojos ésta plataforma puede lucir muy poco atractiva, de bajo poder o incluso no totalmente necesaria.
-
-Sin embargo hay algunos desafíos técnicos, que de alcanzarse, permitirán considerar el resultado un aporte original.
-
-La plataforma combina motores de ajedrez, con sistemas embebidos, con técnicas avanzadas de optimización. En muchos casos será *un perro que canta tangos* , no es maravilloso como lo hace, sino el mero hecho que lo haga.
-
-## Hoja de ruta
-
-Al momento de escribir éste documento el proyecto está todavía evolucionando, y es 
-posible que lo siga haciendo en la medida que nuevas ideas vayan emergiendo o aparezca 
-el interés de explorar nuevos enfoques.
-
-Pero siendo una hoja de ruta de aprendizaje es importante comprender algunos 
-intentos fallidos y rutas sin salida que fue tomando el proyecto, para comprender 
-algunas de las decisiónes que condujeron a la arquitectura actual.
-
-El proyecto [Akkad](https://www.github.com/lu7did/akkad) puede bajarse en su último
-estado desde Github (*trabajo en progreso* y uso **sin soporte**).
-
-### Proyecto AlphaZero from Scratch
-
-La idea original fue experimentar con el proyecto AlphaZero, tal como fue desarrollado por [Google Deepmind](https://deepmind.google/research/alphazero-and-muzero/) , pero hay un inconveniente, no es público.
-
-Hay varias iniciativas que han tratado de implementar algoritmos similares, y uno de ellos [AlphaZero from scratch](https://github.com/geochri/AlphaZero_Chess) fue el punto
-de partida.
-
-En las palabras del autor *George Christopoulos*
-
->This repo demonstrates an implementation of AlphaZero framework for Chess, using python and PyTorch.
->We all know that AlphaGo, created by DeepMind, created a big stir when it defeated reigning world champion Lee Sedol 4-1 in the game of Go in 2016, hence becoming the first computer program to achieve superhuman performance in an ultra-complicated game.
->However, AlphaGoZero, [published](https://www.nature.com/articles/nature24270) a year later in 2017, push boundaries one big step further by achieving a similar feat without any human data inputs. A [subsequent paper](https://arxiv.org/abs/1712.01815) released by the same group DeepMind successfully applied the same reinforcement learning + supervised learning framework to chess, outperforming the previous best chess program Stockfish after just 4 hours of training.
->Inspired by the power of such supervised reinforcement learning models, I created a repository to build my own chess AI program from scratch, closely following the methods as described in the papers above.
-
-Reproducir el repo es relativamente facil, así como seguir las instrucciones para
-configurarlo y tratar de entrenar los motores resultantes.
-
-El motor es un ecosistema que permite tanto el entrenamiento de la red MCST resultante
-como su ejecución. Pero eventualmente necesita una red apropiada para un algoritmo
-MCTS y medios para poder conectarlo con otros motores como para evaluar su fortaleza
-ajedrecistica.
-
-Este primer esfuerzo me permitió comprender la magnitud, masiva, de recursos de 
-computación que son necesarios para entrenar una red de éste tipo por un lado, literalmente millones de partidas, y que clase de infraestructura adicional es 
-necesaria por encima del motor de ajedrez propiamente dicho para conectarlo con 
-otros motores y poder hacer evaluaciones.
-
-Si bien es un buen punto de partida y me permitió calibrar la magnitud del problema
-que tenía adelante me dió al mismo tiempo el aprendizaje que se necesitarían algunos
-cambios para aparear las ideas y objetivos generales con el motor que me permitiera explorarlas.
-
-### La estrategia propia, Bobby
-
-Como resultado de la primer experiencia el aprendizaje fue que la plataforma de exploración tiene que tener entonces:
-
-1. Un motor de ajedrez capaz de evaluar movidas en una partida, que implemente las reglas de ajedrez.
-2. Un medio para conectar ese motor con otros motores (o personas) para poder jugar, y eventualmente alguna forma de medir la performance y la potencia ajedrecistica de hacerlo.
-3. Una plataforma para, asumiendo procesos de aprendizaje, poder realizar el entrenamiento de ellos.
-
-El primer intento fue realizar un programa monolítico, que tuviera todas esas funciones y que las mismas fueran activadas de acuerdo a los argumentos de llamada. El razonamiento inicial fue que dado que podrían ocurrir simultaneamente juegos, evaluaciones y aprendizaje y ellos en cierta medida requieren acceso a los mismos recursos entonces era mejor tener una arquitectura monolítica para poder establecer los accesos en forma
-de *marshalling* y encolado que preservara su integridad.
-
-El método de representación y aprendizaje fue *Q-learning* utilizando la ecuación de 
-Bellman.
-
-La estrategia mostró a poco de funcionar severas limitaciones que hicieron 
-recomendable tomar otra dirección.
-
-Los principales aprendizajes fueron:
-
-* La implementación monolítica es excesivamente rígida, se paga un precio muy alto de complejidad para en definitiva no poder aprovecharla. Pequeños cambios muestran que al ser grande de *acoplamiento* y baja la *cohesión* la calidad era realmente mala.
-* Otro aspecto muy negativo del enfoque monolítico es que es extremadamente dificil agregar variantes o combinaciones entre diferentes estilos de evaluación de posición y estrategia de jugada, básicamente cada combinación es un motor completamente nuevo y por lo tanto el número de "*motores*" a soportar crece exponencialmente.
-* El entrenar mientras se está jugando no es una idea tan buena, sobre todo en un motor multihilo, literalmente los pesos que contribuyen a las decisiones cambian en el medio de una partida y eso quita toda chance de tener trazabilidad de lo que está ocurriendo.
-* La ecuación de Bellman muestra, sin medidas de optimización adicionales, que no es apta para manejar un problema de la dimensionalidad que tiene el ajedrez. Basicamente se requieren millones de partidas para obtener un espacio de aprendizaje donde el 99% de las posiciones que se aprenden ocurrieron solo una vez.
-* Por sobre todas las cosas, los recursos necesarios para entrenar una plataforma de éste tipo exceden vástamente los disponibles, y las perspectivas que el resultante pudiera correr en una plataforma mas pequeña no lucía probable.
-
-El resultado fue malo, pero los aprendizajes fabulosos.
-
-## La arquitectura modular, Nyx
-
-Fruto de los aprendizajes previos se confirma que componentes tiene que tener la 
-arquitectura y que aproximaciones conviene evitar.
-
-Para ésta plataforma el despliegue fue con una federación ligeramente acoplada de módulos 
-independientes, cada uno con alta cohesión en su propósito.
-
-De esa manera se implementan módulos para atender jugadas, para entrenar, para evaluar y
-para realizar interfaces con otros motores.
-
-La identificación de partes comunes, por ejemplo el motor de un determinado tipo puede
-ser utilizado por varios módulos. Por ejemplo, se puede utilizar para jugar en
-distintos canales o para evaluar la performance o incluso para jugar entre si 
-(consigo mismo).
-
-Esta plataforma implementó una variante del algoritmo MCTS tal como *AlphaZero from Scratch* que demostraron nuevamente la dificultad de entrenar redes grandes con los
-recursos disponibles.
-
-La arquitectura monolítica sigue representando un problema, sobre todo al no contar con una red previamente entrenada, la potencia ajedrecistica no se puede evaluar. No se puede determinar si una performance pobre es porque el algoritmo está mal implementado o porque la red no está suficientemente bien dimensionada o entrenada. Hay dos variables mutando continuamente y no es posible determinar el "*gradiente de mejora*" que tiene la arquitectura en su conjunto. 
-
-Al mismo tiempo se encontró algunas iniciativas muy valiosas:
-
-1. La adopción del protocolo *Universal Chess Inteface (UCI)* como mecanismo de comunicación del motor con otros motores o plataformas.
-2. Mostrar la necesidad de una plataforma de juego independiente y estable para probar un motor sujeto a continuos cambios, se introduce el programa *Challenger* como un motor que puede usar el algoritmo *Sargón* clásico o al programa *StockFish* para determinar sus jugadas, pudiendo conectarse en protocolo UCI mediante TCP/IP. El programa es flexible en su configuración y conexión, guarda estadísticas como una forma de análisis de fortaleza ajedrecistica comparativa. Con el tiempo se mostró, además, invaluable para analizar la estabilidad en el largo plazo de determinadas implementaciones.
-3. Las redes externalizadas de los motores en archivos claramente trazables a una determinada estrategia de formato y entrenamiento permite establecer *lineas de base* y poder evaluar si una determinada iniciativa evoluciona o no.
-4. El lenguaje Python es claramente superior como plataforma para trabajar con algoritmos a partir de la enorme disponibilidad de librerías para comunicaciones TCP/IP, manipulación matemática (*pandas* o *numpy*), gestión de ajedrez (*python-chess*) o de aprendizaje de redes (*pytorch*). Es claro que al ser un lenguaje interpretado su performance tendrá problemas de escalamiento, pero eso requiere otra estrategia.
-Esta arquitectura se conecta con el evaluador [*lichess.org*](http://lichess.org) para obtener una prueba independiente de su evolución mas allá de partidas consigo mismo o
-con distintas linea de base de entrenamiento. 
-Eso permitió además depurar la arquitectura de conexión y los componentes adicionales necesarios para realizar la interface. Se utilizó el paquete (*lichess-bot*)[https://github.com/lichess-bot-devs/lichess-bot] el que requiere un motor que responda al protocolo UCI que pueda ser accedido mediante entradas y salidas estándar *(stdin/stdout)* lo que introduce la necesidad de un *adaptador-bridge* que transforme comandos del protocolo UCI recibidos por stdin en un stream TCP/IP con el servidor (*listener*) y sus respuestas por stdout. 
-Ese motor se acopla a la cuenta bot *bobby_pcolla* y alcanza a batir consistentemente 
-a un bot jugando con el motor *Sargon-1ply*, es remarcablemente parejo con su
-equivalente de mas potencia *Sargon-2ply* y es batido consistentemente por casi cualquier otro bot del ambiente. 
-La plataforma lichess no le llega a asignar un número ELO, pero un calculo propio basado en los resultados con bots con ELO establecido permite llegar a la conclusión que ésta arquitectura puede jugar a un nivel ELO entre 800 y 1000.
+Lograr éstos objetivos permitirán considerar el resultado un aporte original. La plataforma combina motores de ajedrez, con sistemas embebidos, con técnicas avanzadas de optimización. En muchos casos será *un perro que canta tangos* , no es maravilloso lo bien que lo hace, sino el mero hecho que lo haga.
 
 ## La arquitectura flexible: Akkad
 
-Se llega finalmente a la arquitectura que está implementada en el proyecto, como 
-sintesis de los aprendizajes sus caracteristicas son:
+Distintos intentos, fallidos, mostraron cuales eran los factores críticos de éxito para el tipo de arquitectura exploratoria que se intentaba conseguir, éstos son:
 
-1. Se mantiene el enfoque modular, cada función un componente, alta cohesión y bajo acomplamiento.
+1. Debe abordarse con un enfoque modular, cada función un componente, alta cohesión y bajo acomplamiento.
 2. Los motores están compuestos por jugadores (*players*) y evaluadores (*evaluators*) independientes entre si. La comunicación ocurren a traves de un API estandarizado. De esa manera es posible implementar un jugador con un algoritmo (ej. Sargon) que utilice la evaluación de posición dado por otro (ej. Stockfish).
-3. En todos los casos que los evaluadores usen redes concretas, éstas se almacenan en forma externa, para poder operar un evaluador determinado con redes provenientes de distintos orígenes o lineas de base propias.
-4. Tanto los players como los evaluadores pueden interactuar con programas externos que cumplan el rol, por ejemplo, un player puede ser Stockfish al cual se le entrega la posición del tablero y devuelve la jugada, en ese caso la evaluación es interna y no está expuesta por lo que se introduce el evaluador *"null"* (no hace nada). Cuando la función esté disponible se puede usar un módulo externo como evaluador, por ejemplo *stockfish* permite proporcionar una posición y retorna la evaluación de la misma, ese resultado es normalizado al API interno entre player y evaluador para ser usado como resultado de la evaluación. El evaluador podrá usar una heurística arbitraria, resolver alguna forma de red neural en forma nativa, ejecutar otro programa o no hacer nada.
-5. El proceso de entrenamiento se externaliza y se introduce el concepto de destilado, es decir utilizar otro medio para determinar el valor de entrenamiento, se implementa una estrategia de entrenamiento y validación conjunta. El resultado es una red de linea de base que podrá utilizarse con distintos evaluadores. Por su parte, el tipo de red entrenada puede requerir estrategias distintas. Se desarrolla un formato de red NNUE propia (NPZ) pero se utilizan también redes transformadoras, MCTS y otras que se entrenan con medios propios o externos.
+3. En todos los casos que los evaluadores usen redes concretas, éstas se almacenan en forma externa, para poder operar un evaluador determinado con redes provenientes de distintos orígenes o distintas lineas de base propias.
+4. Si bien la arquitectura tiene por objetivo desarrollar tanto jugadores como evaluadores experimentales también es importante que puedan interactuar con programas externos que puedan se utilizados como jugadores, evaluadores o ambos en forma integrada.
+5. El proceso de entrenamiento puede requerir recursos computacionales no disponibles, por lo tanto no será el objetivo desarrollar motores con grandes redes creadas desde cero. Se usará en cambio estrategias alternativas tales como:
+   
+   * *Aumento* : Partir de una red entrenada y continuar su entrenamiento.
+   * *Destilación* : Utilizar el resultado de evaluación de un mecanismo de evaluación para derivar otra.
+   * *Cuantización* : Tomar una red y **cuantizar** sus pesos en forma controlada para obtener una red mas pequeña.
 
-El ambiente donde se implementan en forma consolidada todas las funciones se denomina
-*Nurse * y termina siendo un módulo del proyecto *Akkad*
+El ambiente donde se implementan en forma consolidada todas las funciones se denomina *Nurse * y termina siendo un módulo del proyecto *Akkad*
 
-### Plataformas de hardware
 
-Es evidente que el trabajo de investigación profunda en entrenamiento de redes no
-triviales requiere potencia de hardware, potencia que dispongo solo en forma muy
-limitada.
+Las plataformas para el desarrollo son modestas, y el objetivo es desarrollar motores razonablemente competitivos en hardware muy reducido puesto que el objetivo general es tratar de, como resultado final, obtener versiones que puedan correr en plataformas muy pequeñas para proporcionar una métrica de *bit por punto ELO* significativa las distintas estrategias utilizadas serán suficientes.
 
-Pero como el objetivo general es tratar de, como resultado final, destilar versiones
-que puedan correr en plataformas muy pequeñas para proporcionar una métrica de 
-*bit por punto ELO* significativa las distintas estrategias utilizadas serán suficientes.
+Las principales plataformas consideradas serán:
 
-El hardware utilizado en las evaluaciones ha sido:
+1. Raspberry Pi 4 ARM Cortex-A72 quad-core 64 bits (ARM v8) Clock 1.5 GHz.
+2. Varias placas Raspberry Pico (1W/2W) ARM Cortex-M0+ de doble núcleo (32 bits RISC) clockhasta 133 MHz (rutinariamente llevado a 220 MHz con overclock), RAM/SRAM 264 KB, ROM 16 KB de ROM memoria Flash 2 MB. 
 
-* Dell Intel Core Ultra 9 288V 32 GBytes RAM 1 TByte SSD (GPU Intel Arc 140V 16 GBytes )
-* Mac M4 16 GBytes RAM 512 GBytes SSD
-* Raspberry Pi 4 ARM Cortex-A72 quad-core 64 bits (ARM v8) Clock 1.5 GHz.
-* Varias placas Raspberry Pico (1W/2W) ARM Cortex-M0+ de doble núcleo (32 bits RISC) clockhasta 133 MHz (rutinariamente llevado a 220 MHz con overclock), RAM/SRAM 264 KB, ROM 16 KB de ROM memoria Flash 2 MB. 
- 
-### Redes externas
+No obstante, durante el desarrollo, y sobre todo durante el entrenamiento, puede ser necesario contar con plataformas mas potentes 
+puesto que la investigación profunda en entrenamiento de redes no triviales requiere potencia de hardware, potencia que dispongo solo en forma muy limitada. Siendo principalmente:
 
-Para poder concentrar los esfuerzos en un aspecto de la implementación, por ejemplo la red o el algoritmo de aplicación, la arquitectura permite
+Para poder concentrar los esfuerzos en un aspecto de la implementación, por ejemplo la red o el algoritmo de aplicación, la arquitectura permite también apalancar el esfuerzo de otras plataformas para:
 
 * importar redes de otros motores
 * implementar redes propias
@@ -15168,31 +15134,35 @@ Para poder concentrar los esfuerzos en un aspecto de la implementación, por eje
   * Mecanismos de evaluación propios.
   * Mecanismos externos de evaluación.
 
-Esta flexibilidad permite evaluar la potencia relativa de una determinada linea de 
-base de red o una red externa independientemente del motor que la use.
+Esta flexibilidad permite evaluar la potencia relativa de una determinada linea de base de red o una red externa independientemente del motor que la use.
 
-En la arquitectura se usa extensivamente ésta facilidad para evaluar, en distintos
-momentos:
+En la arquitectura se usa extensivamente ésta facilidad para evaluar, en distintos momentos, algoritmos que utilicen redes
+tales como 
 
-* Red propia NNUE (npz), distintos formatos y tamaños.
 * Red Leela Zero, distintos formatos y tamanos.
 * Red Transformacional Keras, tamaños pequeño y medio.
+* Red miniMind, tamaño grande.
+
+Pero también se desarrollan redes de diseño propio, mas pequeñas, tales como:
+
+* Red NNUE media (npz).
+* Red NNUE pequeña (bashful).
+* Red NNUE derivadas de algoritmos genéticos.
 
 A su vez se generan representaciones de las redes con pesos expresados como números de punto flotante (fp32) y enteros (int64,int32,int16,int8 e int4).
 
 ### Brains (Cerebros)
 
-La capacidad de combinar, casi indiscriminadamente, algoritmos con evaluadores, y a su vez cada uno de ellos con sus propios parámetros de funcionamiento y archivos externos, lleva rápidamente a una explosión de posibles configuraciones.
+La capacidad de combinar, casi indiscriminadamente, algoritmos con evaluadores, y a su vez cada uno de ellos con sus propios parámetros de funcionamiento y archivos externos, lleva rápidamente a una explosión de posibles configuraciones que debe ser
+gestionada.
 
-Siendo que uno de los objetivos es poder medir, en forma lo mas rigurosa posible, como
-es la performance relativa de cada *"experimento"* (combinación de player+evaluador+parámetros) se introduce en la arquitectura el concepto de *brain*.
+Siendo que uno de los objetivos es poder medir, en forma lo mas rigurosa posible, como es la performance relativa de cada *"experimento"* (combinación de player+evaluador+parámetros) se introduce en la arquitectura el concepto de *brain*.
 
-A cada combinación *"player+evaluador+parámetros"* se lo denomina un *"brain"* y
-se le asigna un nombre, figurando de tal manera en los distintos elementos de configuración y registros de distinto tipo. De esa manera se establece una trazabilidad
-clara, y sencilla, sobre la configuración con la que se hizo una determinada corrida.
+Como pudo verse en la descripción de los capítulos correspondientes a los algoritmos y los motores, una determinada configuración no necesariamente es mas poderosa, en términos de capacidad ajedrecistica, por el mero hecho de tener redes neurales mas grandes o analizar las partidas en un horizonte de mas profundidad. Es por eso necesario realizar pruebas de distinto tipo de la performance de juego (capacidad de análisis), caracteristicas de juego (benchmark) y potencia relativa respecto a otros motores.
 
-Se crea un repositorio único llamado *"brains.json"* donde se almacenan todas las
-configuraciones.
+A cada combinación *"player+evaluador+parámetros"* se lo denomina un *"brain"* y se le asigna un nombre, figurando de tal manera en los distintos elementos de configuración y registros de distinto tipo. De esa manera se establece una trazabilidad clara, y sencilla, sobre la configuración con la que se hizo una determinada corrida.
+
+Se crea un repositorio único llamado *"brains.json"* donde se almacenan todas las configuraciones, una configuración típica será:
 
 
 ```text
@@ -15240,9 +15210,14 @@ configuraciones.
 
 ## API y arquitectura
 
-**Player:** recibe una posición legal, decide la jugada, informa `MoveChoice` (movimiento, score, profundidad/nodos/tiempo y origen) y controla la búsqueda o delegación. **Evaluator:** proporciona un valor de posición, normalmente un entero en centipeones desde el punto de vista blanco, o una interfaz especial `evaluate_pv` con política y valor. La **factory** compone ambos y valida restricciones. El «brain» JSON es una instancia parametrizada de esa composición, no una clase adicional.
+Para poder interactuar entre si el "mundo exterior" comunica al motor la necesidad que evalúe una movida, normalmente eso lo 
+hará mediante alguna variante del protocolo **UCI**.
 
-Para evaluación escalar, el contrato típico es
+El **Player** recibe una posición legal, decide la jugada, informa `MoveChoice` (movimiento, score, profundidad/nodos/tiempo y origen) y controla la búsqueda o delegación. El **Evaluator** actúa como un servicio externo al player y proporciona un valor de posición, normalmente un entero en centipeones desde el punto de vista blanco, o una interfaz especial `evaluate_pv` con política y valor. 
+
+Al momento de solicitar una determinada mezcla en una configuración de **brain** se invoca a una **factory** que valida que la combinación de player y evaluador esté soportada, compone ambos y valida restricciones. El «brain» JSON es la instancia parametrizada de esa composición.
+
+Para una evaluación escalar, el contrato típico es
 
 $e(s)>0\iff\text{ventaja blanca},\qquad e(s)<0\iff\text{ventaja negra}.$
 
@@ -15260,7 +15235,7 @@ brains.json -> inyector de opciones CLI -> factory.build_engine
 
 La factory construye primero un `NullEvaluator` para los jugadores delegados, pero eso  es una convención que indica que otro proceso posee la política de juego.
 
-### Players desarrollados
+Los jugadores (players) disponibles son:
 
 | ID en `player` | Implementación efectiva | Algoritmo / control | Evaluador | Parámetros principales | Evidencia de brain |
 |---|---|---|---|---|---|
@@ -15282,34 +15257,26 @@ La factory construye primero un `NullEvaluator` para los jugadores delegados, pe
 | `picokeras` | `PicoKerasUCIPlayer` | ejecutable picoKeras local UCI | **sólo** `null` | `engine-path`, `network`, `tmax`, `timeout` | `penelope` |
 | `alphazero-x86` | `AlphaZeroX86UCIPlayer` | motor AlphaZero C++ externo vía UCI, no MCTS Python | **sólo** `null` | ejecutable, pesos, backend, simulaciones/PUCT | `emma`, `amelie`, `daphne` |
 
-Alias registrados de player: `sargon+` y `plus` equivalen a `sargon-plus`. Capitalización de las claves es normalizada a minúsculas; `AlphaZero-X86` en el JSON resuelve `alphazero-x86`.
-
-
-### Sargon histórico
-
-La selección `sargon` ya **no instancia directamente `SargonCore`**, aunque hereda utilidades de éste. `SargonHistoricalPlayer` efectúa MAX/MIN con podas $\alpha\geq\beta$ y orden natural de las jugadas del generador. Usa exactamente la profundidad solicitada, no implementa quiescence ni TT, y desactiva profundización iterativa aun cuando la factory le pase el parámetro de compatibilidad. Es una **aproximación histórica**, explícitamente no una emulación ciclo a ciclo del código Z80 original. Es importante para comparar la eficacia del buscador: `sargon` vs. `sargon-plus` no mide exclusivamente el efecto de un evaluador.
+### Sargon y Sargon Avanzado (Sargon-Plus)
+Dado que se utiliza como referencia para la evaluación la performance un motor respecto al algoritmo Sargón original éste es implementado con el algoritmo MiniMax con podas $\alpha\geq\beta$ y orden natural de las jugadas del generador. Usa exactamente la profundidad solicitada, no implementa ninguna de las optimizaciones posibles. Es en realidad una **aproximación histórica**, explícitamente no una emulación ciclo a ciclo del código Z80 original. 
 
 $$V(s,d)=\begin{cases}e(s),&d=0\text{ o terminal}\\\max_{a\in A(s)} V(T(s,a),d-1),&\text{juegan blancas}\\\min_{a\in A(s)} V(T(s,a),d-1),&\text{juegan negras}.\end{cases}$$
 
-### Sargon-Plus
+Al mismo tiempo uno de los experimentos es introducir en el algoritmo original de Sargón técnicas adicionales de búsqueda y optimización  tales como  profundización, qsearch, ordenación, memoria de transposiciones y mecanismos selectivos configurados por máscaras. Para poder evaluar individualmente el impacto de cada una se introducen dos máscaras (**BOOST**) afecta decisiones internas de búsqueda mientras que  **TURBO** administra heurísticas basadas en la exploración de niveles siguientes basados en presupuestos de tiempo.
 
-`SargonPlusPlayer` controla la búsqueda moderna sobre valores escalares: profundización, qsearch, ordenación, memoria de transposiciones y mecanismos selectivos configurados por máscaras. **BOOST** afecta decisiones internas de búsqueda; **TURBO** administra presupuesto/adaptación del siguiente nivel. No deben atribuirse mejoras Elo sin pruebas enfrentadas ni confundir `boost=0` con «sin búsqueda». En la factory se reservan `boost` y `turbo` exclusivamente a este player; con cualquier otro player no se admiten valores no nulos. El manual contiene el catálogo histórico de bits; para la semántica exacta vigente se debe leer `players/sargon_plus.py`, no asumir que todos los bits activados efectivamente intervienen en cada posición.
+Uno de los principales esfuerzos realizados fue la, exitosa, integración de una red de tipo NNUE pequeña al proceso de evaluación de Sargón en lugar de la heurística de evaluación posicional histórica fija, ese tipo de redes recibio el nombre de red tipo **Grumpy** inicialmente y **Bashful** en una versión posterior.
 
-### CerebrumPlayer
+### Cerebrum
 
-Evalúa cada hijo legal y selecciona el de mayor valor para blancas o menor para negras. Su profundidad principal **está fijada en 1 ply** aunque reciba `depth>=1`; `qdepth` permite una búsqueda táctica adicional. Cuando el evaluador expone detalle incremental, aprovecha acumuladores padre–hijo. Con un evaluador ordinario hace `evaluate(board)`. Esta posibilidad genérica es relevante: el nombre del player no obliga formalmente a usar pesos Cerebrum.
+Uno de los primeros intentos de integrar un evaluador externo consistió en integrar un proceso evaluador que utilice la red de la plataforma Cerebrum, en la misma se evalúa cada hijo legal y selecciona el de mayor valor para blancas o menor para negras. Su profundidad principal **está fijada en 1 ply** aunque reciba `depth>=1`; `qdepth` permite una búsqueda táctica adicional. Cuando el evaluador expone detalle incremental, aprovecha acumuladores padre–hijo. Con un evaluador ordinario hace `evaluate(board)`. Esta posibilidad genérica es relevante: el nombre del player no obliga formalmente a usar pesos Cerebrum.
 
 ### MicrochessPlayer
 
 Reproduce elementos conceptuales del Microchess histórico mediante estructura GNM para generación/selección de candidatas y mecanismos asociados a JANUS y a la estimación de intercambios del módulo evaluador; conserva legalidad con `python-chess`. Soporta búsqueda limitada por profundidad, qsearch y tiempo. No es una implementación binaria del Microchess 6502 de 2 KB, sino una reconstrucción extensible con interfaz `Player` moderna. La evaluación final es inyectable, por lo que `microchess/grumpy` está implementado y configurado.
 
-### DocPlayer
-
-Implementa búsqueda alpha–beta con TT de tamaño acotado, historia/killer, ordenación de capturas, una forma de reducción selectiva y quiescence. Usa evaluación escalar intercambiable. Por defecto en su constructor `depth=6` y `qdepth=8`, pero esos defaults **no son los aplicados por la factory**, que le pasa explícitamente los valores resueltos por `build_engine` (generalmente 2/2). No está declarado en los 29 brains.
-
 ### BellmanPlayer y BellmanR
 
-No es simplemente «otro alpha–beta». Antes de recurrir al árbol, consulta estadísticas históricas para movimientos legales del estado actual. `BellmanR` valida contadores $N,W,D,L,R$ y descarta acciones con $N<n_{min}$; si no hay evidencia utilizable o el mejor valor medio regularizado es negativo, devuelve un estado de ausencia de decisión. `BellmanPlayer` utiliza entonces su buscador alpha–beta y evaluación alternativa **Grumpy**. Por ello la configuración operacional exige `network` estadística y `alternate-network` neuronal. La selección combina explotación y confianza estadística sin convertir automáticamente cada estado en un escalar neuronal.
+Un experimento interesante fue entrenar un espacio de política de selección de jugada y evaluación de posición mediante una arquitectura basada en la ecuación de Bellman pura. Antes de recurrir al árbol, consulta estadísticas históricas para movimientos legales del estado actual. `BellmanR` valida contadores $N,W,D,L,R$ y descarta acciones con $N<n_{min}$; si no hay evidencia utilizable o el mejor valor medio regularizado es negativo, devuelve un estado de ausencia de decisión. `BellmanPlayer` utiliza entonces su buscador alpha–beta y evaluación alternativa **Grumpy**. Por ello la configuración operacional exige `network` estadística y `alternate-network` neuronal. La selección combina explotación y confianza estadística sin convertir automáticamente cada estado en un escalar neuronal.
 
 ### KerasPlayer
 
@@ -15325,16 +15292,15 @@ Expande con `evaluate_pv(board)`, que devuelve prioridades legales y WDL/valor, 
 
 ### RandomPlayer
 
-Obtiene una jugada legal sin evaluación posicional; sirve como baseline. `depth`, `qdepth`, redes y ELO no alteran su política. Permite semilla para repetir experimentos según el estado del generador.
+Obtiene una jugada legal sin evaluación posicional; sirve como baseline. `depth`, `qdepth`, redes y ELO no alteran su política. Permite semilla para repetir experimentos según el estado del generador. Este jugador, que no realiza evaluación alguna, no tiene ninguna chance de conducir una partida exitosa, pero es una referencia buena, incluso necesaria, para hacer evaluaciones de la respuesta comparada con una respuesta al azar.
 
-## Motores delegados
+### Motores delegados
 
 Son motores externos incorporados a la arquitectura pero que poseen su propia evaluación
 
 - **Stockfish UCI:** el Stockfish externo busca y evalúa. Acepta límites UCI de nodos/profundidad, Elo operativo y recursos; la red NNUE de Stockfish no está disponible como un evaluator de Python por declarar `player=stockfish`.
 - **Lc0 UCI:** proceso independiente con sus pesos/backend, cache y parámetros UCI. La evaluación escalar `LC0Evaluator` de Python es otro camino y no se utiliza al seleccionar `player=lc0`.
-- **external:** conecta por TCP a un listener UCI remoto. La identidad del proceso que escucha se determina por el servicio remoto, no por `player=external`.
-- **sunfish:** wrapper genérico UCI identificado como Sunfish. `create_player` lo reconoce, pero `factory.build_engine` no lo incluye en el grupo de delegados `null`: la fábrica exige por defecto un evaluador no nulo **que luego el wrapper no usa**. Es una anomalía de contrato; no debe clasificarse como configuración limpia hasta corregir el control de compatibilidad.
+- **external:** conecta por TCP a un listener UCI remoto, es un mecanismo utilizado para soportar la conexión de un motor, independientemente de su algoritmo, autónomo.
 
 
 ## Inventario de evaluators
@@ -15356,55 +15322,67 @@ Son motores externos incorporados a la arquitectura pero que poseen su propia ev
 | `bellmanR` | política estadística + fallback | JSON Bellman y red Grumpy | `lookup[_with_stats]`; `evaluate` de respaldo | requiere `alternate-network`; no política LC0 P/V |
 | `null` | ausencia de evaluador Python | ninguno | no evaluación neuronal utilizada | marcador para players monolíticos/externos |
 
-Alias: `dummy`, `sargon`→`classic`; `sargon-nnue`, `sargon-npz`→`npz`; `cerebrum`, `cerebrum2`, `cerebrum-2.0`→`cerebrum-2`; `cerebrum1`, `cerebrum11`, `cerebrum-v1.1`→`cerebrum-1.1`; `stockfish-nnue`, `sf-nnue`→`stockfish`; `none`→`null` (**pero** la factory valida literalmente `null` en algunos casos, por lo que el alias `none` no es uniformemente aceptado). Los nombres aceptados no constituyen equivalencia de formatos de redes.
 
 ## Evaluadores basados en funciones de valor
 
-**CLASSIC.** Evalúa material, actividad, estructura de peones y seguridad del rey. No aprende ni almacena pesos. Un modelo descriptivo es $e_{classic}=e_{material}+e_{activity}+e_{pawns}+e_{king}$, que coincide con la descomposición observada en `classic.py`. Es ideal como control determinista, sin afirmar superioridad táctica.
+Los distintos evaluadores implementados configuran una determinada estrategia de obtener el valor de una posición para una configuración dada del tablero.
 
-**NPZ.** Codificación dispersa de 781 características: 768 pares pieza–casilla–color, 4 derechos de enroque, 8 archivos de captura en passant y 1 indicador de turno. La red aplica
+### Classic
+Evalúa material, actividad, estructura de peones y seguridad del rey. No aprende ni almacena pesos. Un modelo descriptivo es $e_{classic}=e_{material}+e_{activity}+e_{pawns}+e_{king}$, que coincide con la descomposición observada en `classic.py`. Es ideal como control determinista, sin afirmar superioridad táctica.
+
+### NPZ 
+Codificación dispersa de 781 características: 768 pares pieza–casilla–color, 4 derechos de enroque, 8 archivos de captura en passant y 1 indicador de turno. La red aplica
 
 $$h=\mathrm{ReLU}\Big(b_h+\sum_{i\in\mathcal A(s)}W_{ih}[i,:]\Big),\qquad
 r=hW_{ho}+b_o+\frac{hmc(s)}{50}w_{hm},\qquad e_{cp}=\mathrm{int}(400r).$$
 
 `w_ih` tiene dimensiones 781×64 y `w_ho` 64×1. Un checkpoint antiguo 781×32×1 es rechazado. `allow_new_npz` permite iniciar pesos si no existe el archivo: para experimentos competitivos conviene mantenerlo desactivado, porque una red aleatoria produciría comparaciones sin significado.
 
-**Cerebrum-1.1.** Mantiene acumuladores que pueden actualizarse al pasar de estado padre a hijo, reduciendo trabajo en búsquedas con muchos descendientes compartiendo material posicional. La compatibilidad incremental la determina la API del evaluador; `boost` no transforma automáticamente NPZ o CLASSIC en incrementales. Sus pesos no son intercambiables con Cerebrum-2.
+### Cerebrum-1.1
+Mantiene acumuladores que pueden actualizarse al pasar de estado padre a hijo, reduciendo trabajo en búsquedas con muchos descendientes compartiendo material posicional. La compatibilidad incremental la determina la API del evaluador; `boost` no transforma automáticamente NPZ o CLASSIC en incrementales. Sus pesos no son intercambiables con Cerebrum-2.
 
-**Cerebrum-2.** Clase `CerebrumEvaluator`, arquitectura cuantizada fija `2×(768→256)→32→1`. Acepta exportación textual o imagen binaria `.nn`. Valida encabezados, tamaños y parámetros antes de cargar; su salida es convertida a centipeones blancos.
+### Cerebrum-2
+Clase `CerebrumEvaluator`, arquitectura cuantizada fija `2×(768→256)→32→1`. Acepta exportación textual o imagen binaria `.nn`. Valida encabezados, tamaños y parámetros antes de cargar; su salida es convertida a centipeones blancos.
 
-**Grumpy.** Modelo muy compacto con aritmética entera y acumuladores de 8 componentes por perspectiva; toma exactamente el formato de red `GRMP0001` con 105 palabras de 12 bytes más 44 bytes de cabecera. Verifica hash del payload, descomprime pesos y agrega características de piezas por color/posición. Si bien es una red NNUE en arquitectura tiene diferencias con un checkpoint `.npz` por lo que se lo denomina formato 
-*grumpy* (si, por el enano gruñon de la película Blancanieves).
+### Grumpy/Bashful 
+Modelo muy compacto con aritmética entera y acumuladores de 8 componentes por perspectiva; toma exactamente el formato de red `GRMP0001` con 105 palabras de 12 bytes más 44 bytes de cabecera. Verifica hash del payload, descomprime pesos y agrega características de piezas por color/posición. Si bien es una red NNUE en arquitectura tiene diferencias con un checkpoint `.npz` por lo que se lo denomina formato *grumpy*, o su versión con mayor entrenamiento *bashful* (si, por los enanos gruñones de la película Blancanieves).
 
-**Microchess.** El módulo contiene `PieceTable`, funciones de medidas `mob`, `mx`, capturas amenazadas, `Janus` y `ExchangeResult`, y una interfaz de evaluación de candidatos. Su `evaluate(board)` devuelve valor estático basado en material/actividad, mientras `evaluate_candidate` permite aplicar heurísticas de movimiento. Esto reproduce ideas históricas sin restringirse a la memoria del 6502 original.
+### Microchess
+El módulo contiene `PieceTable`, funciones de medidas `mob`, `mx`, capturas amenazadas, `Janus` y `ExchangeResult`, y una interfaz de evaluación de candidatos. Su `evaluate(board)` devuelve valor estático basado en material/actividad, mientras `evaluate_candidate` permite aplicar heurísticas de movimiento. Esto reproduce ideas históricas sin restringirse a la memoria del 6502 original.
 
-**StockfishEvaluator.** Inicia/controla Stockfish para extraer una evaluación de posición, con opciones `stockfish-path`, red opcional, timeout, profundidad de chequeo y cache. No confundir `stockfish` evaluador con `stockfish` player: el segundo escoge jugada; el primero proporciona un escalar a la búsqueda interna de otro player. El parsing de mate, el signo y estados terminales requieren tratamiento especial.
+### StockfishEvaluator
+Inicia una instancia de Stockfish para extraer una evaluación de posición, con opciones `stockfish-path`, red opcional, timeout, profundidad de chequeo y cache. No confundir `stockfish` evaluador con `stockfish` player: el segundo escoge jugada; el primero proporciona un escalar a la búsqueda interna de otro player. El parsing de mate, el signo y estados terminales requieren tratamiento especial.
 
-**KerasEvaluator.** Carga el modelo TensorFlow solicitado por `network` y permite evaluar lotes de posiciones. El código transforma una salida normalizada $v\in(-1,1)$ mediante una función log-odds aproximadamente $\mathrm{cp}=\ln((1+v)/(1-v))/0.00368208$; cerca de extremos hay saturación. El costo real depende del modelo y de la disponibilidad de TensorFlow en la plataforma.
+### KerasEvaluator
+Carga el modelo TensorFlow solicitado por `network` y permite evaluar lotes de posiciones. El código transforma una salida normalizada $v\in(-1,1)$ mediante una función log-odds aproximadamente $\mathrm{cp}=\ln((1+v)/(1-v))/0.00368208$; cerca de extremos hay saturación. El costo real depende del modelo y de la disponibilidad de TensorFlow en la plataforma.
 
-## Evaluadores Policy/value y adaptadores para MCTS
-
-**LC0Evaluator.** Carga un checkpoint Lc0 mediante bindings Python y backend (`eigen`, `onnx-dml`, etc., si instalados). `evaluate_pv` construye $P(s,a)$ sobre jugadas legales y $(W,D,L)$ desde el bando que mueve; $Q=W-L$. Para reutilizar una red LC0 en alpha–beta se convierte a CP mediante la transformación **heurística**
+### LC0Evaluator
+Carga un checkpoint Lc0 mediante bindings Python y backend (`eigen`, `onnx-dml`, etc., si instalados). `evaluate_pv` construye $P(s,a)$ sobre jugadas legales y $(W,D,L)$ desde el bando que mueve; $Q=W-L$. Para reutilizar una red LC0 en alpha–beta se convierte a CP mediante la transformación **heurística**
 
 $$e_{cp}(s)=\sigma(s)\,2c\text{atanh}(\text{clip}(W-L,-0.999,0.999)),\quad c=400\text{ por defecto}.$$
 
 La equivalencia con CP calibrados no está garantizada; no usa el árbol MCTS de `lc0.exe`. Se controla historial para los planos de entrada y cache LRU neuronal independiente del árbol.
 
-**TinyGyalEvaluator.** Utiliza inferencia específica de red pequeña, decodificación de planos/slots de política, WDL y CP compatibles con MCTS. La clase es distinta del player `picoalpha` que controla un ejecutable; por ello `alphazero/tinygyal` es una combinación Python válida, mientras `picoalpha/tinygyal` es rechazada como combinación de fábrica (debe usar `null`).
+### TinyGyalEvaluator
+Utiliza inferencia específica de red pequeña, decodificación de planos/slots de política, WDL y CP compatibles con MCTS. La clase es distinta del player `picoalpha` que controla un ejecutable; por ello `alphazero/tinygyal` es una combinación Python válida, mientras `picoalpha/tinygyal` es rechazada como combinación de fábrica (debe usar `null`).
 
-**ZClassicEvaluator / ZNpzEvaluator.** Son envoltorios `ValuePolicyEvaluator` que convierten un evaluador de valor scalar a interfaz P/V. La normalización de valor puede describirse por $v(s)=\tanh(e_{turn}(s)/\text{z-value-scale})$. Con `z-policy=uniform`, $P(s,a)=1/|A(s)|$; con `softmax`, la política se obtiene evaluando sucesores:
+### ZClassicEvaluator / ZNpzEvaluator
+Son envoltorios `ValuePolicyEvaluator` que convierten un evaluador de valor scalar a interfaz P/V. La normalización de valor puede describirse por $v(s)=\tanh(e_{turn}(s)/\text{z-value-scale})$. Con `z-policy=uniform`, $P(s,a)=1/|A(s)|$; con `softmax`, la política se obtiene evaluando sucesores:
 
 $$P(s,a)=(1-\epsilon)\frac{\exp(q_a/\tau)}{\sum_b\exp(q_b/\tau)}+\frac{\epsilon}{|A(s)|}.$$
 
 Los parámetros son `z-temperature`, `z-value-scale`, `z-uniform-mix`, `z-policy`. Este experimento **no demuestra** que la política aprendida de LC0 esté disponible: es una prior derivada de valores, y puede ser más costosa por expansión.
 
-**BellmanR.** Tabla de acciones y resultados. Para cada jugada admisible verifica $N=W+D+L$ y $R=W-L$, impone $N\geq n_{min}$ y calcula una estimación regularizada $\mu=(W-L)/(N+3\alpha)$; una función `score(...)` adicional incorpora los parámetros de decisión ($\alpha,\lambda$). No se debe equiparar el número histórico de visitas $N$ con nodos evaluados en esta búsqueda. `evaluate(board)` utiliza el evaluador Grumpy alternativo, no el $Q$ de la acción seleccionada.
+### BellmanR
 
-**NULL.** No se usa para jugar deliberadamente con un «valor igual a cero». Señala que Stockfish, Lc0 o el motor delegado asumen la responsabilidad de evaluar. Para `random` expresa que no se consultan hojas.
+Tabla de acciones y resultados. Para cada jugada admisible verifica $N=W+D+L$ y $R=W-L$, impone $N\geq n_{min}$ y calcula una estimación regularizada $\mu=(W-L)/(N+3\alpha)$; una función `score(...)` adicional incorpora los parámetros de decisión ($\alpha,\lambda$). No se debe equiparar el número histórico de visitas $N$ con nodos evaluados en esta búsqueda. `evaluate(board)` utiliza el evaluador Grumpy alternativo, no el $Q$ de la acción seleccionada.
+
+### NULL
+No se usa para jugar deliberadamente con un «valor igual a cero». Señala solamente que la evaluación será realizada por el programa externo llamado como motor (típicamente Stockfish, Lc0 u otro motor delegado) los que asumen la responsabilidad de evaluar. En el caso del jugador  `random` expresa que no se realizan consultas de valor, simplemente el motor elige al azar una jugada legal para la configuración del tablero.
 
 ## Matriz de admisibilidad
 
-Leyenda: **S** = aceptado estructuralmente por factory con evaluador escalar; **P** = exige interfaz `evaluate_pv`; **B** = pareja BellmanR específica; **N** = único `null`; **!** = aceptado por factory pero con condición o anomalía de contrato. La tabla describe la validación y el contrato programático, **no** una prueba de ejecución de todas las celdas.
+En general se trata que se puedan cruzar casi con arbitrariedad motores y evaluadores, pero algunas condiciones de borde pueden restringir las opciones o el tipo de interfaz que deben ser utilizadas en la comunicación.
 
 | Player | `classic` | `npz` | `cerebrum-1.1` | `cerebrum-2` | `grumpy` | `microchess` | `stockfish` | `keras` | `lc0` | `tinygyal` | `zclassic` | `znpz` | `bellmanR` | `null` |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -15426,12 +15404,9 @@ Leyenda: **S** = aceptado estructuralmente por factory con evaluador escalar; **
 | `picokeras` | — | — | — | — | — | — | — | — | — | — | — | — | — | N |
 | `alphazero-x86` | — | — | — | — | — | — | — | — | — | — | — | — | — | N |
 
-- **S no significa igual rendimiento ni plena semántica.** `cerebrum`, `keras`, `microchess` y `doc` usan el contrato escalar, pero cada uno tiene política y costos diferentes. `keras` usa `evaluate_batch` si existe y puede degradar a llamadas individuales; `cerebrum` aprovecha detalle incremental solamente donde está disponible.
-- **`bellmanR` con otros players**: la factory sólo prohíbe expresamente que `bellman` use otro evaluador; el evaluador BellmanR dispone de `evaluate(board)` basado en Grumpy, por lo que los otros buscadores podrían usar ese escalar **si se configura `alternate-network`**, pero esta variante es semánticamente otra cosa y no está probada en los perfiles presentes. Por conservadurismo se marca `!` (aceptada por validación, no recomendada sin pruebas ni garantía de semántica estadística). La validación actual **no bloquea** esa variante.
-- **`alphazero` y `null`** se rechazan; `zclassic` y `znpz` se admiten porque implementan `evaluate_pv` además de un escalar.
-- **`sunfish`** requiere `engine-path`; por una asimetría en `factory.py` **no** recibe el `null` natural a un player UCI delegado. No usar la marca `!` como recomendación operativa: señala una deuda técnica de validación.
-- **`none`** como nombre de evaluator crea `NullEvaluator`, pero el chequeo anterior en `build_engine` exige la cadena literal `null` para algunos players. No usar ese alias en `brains.json`.
-- Un combo sólo se puede iniciar si todas sus rutas/archivos, modelos y backends están presentes. `npz`, `grumpy`, `keras`, `cerebrum-*`, `znpz` requieren `network`; `stockfish` evaluador requiere `stockfish-path`; `lc0` y `tinygyal` requieren pesos y dependencias pertinentes; BellmanR requiere sus dos archivos de entrada.
+En la tabla **S** indica aceptado  por factory con evaluador escalar; **P** que exige interfaz `evaluate_pv` es decir que se utiliza una evaluación de doble cabeza (valor y política), para el caso de doble cabeza específico de la ecuación de Bellman se utiliza **B**, finalmente  **N** indica  `null`
+
+Si bien los motores y evaluadores pueden ser intercambiables sus propias lógicas le asignan un significado semántico no necesariamente uniforme a los conceptos de profundidad, nodos, tiempo de proceso y rendimiento.
 
 ## Reglas de `factory.build_engine`
 
@@ -15446,1581 +15421,34 @@ Leyenda: **S** = aceptado estructuralmente por factory con evaluador escalar; **
 9. `player=sunfish` queda fuera del conjunto monolítico del punto 3: fábrica deja crear un evaluador aunque `ExternalUCIPlayer` no lo necesite.
 10. Los alias de evaluator se aplican en `create_evaluator`, después de ciertas restricciones que operan por cadena literal en factory. Esto impide afirmar que todos los alias son válidos en todas las posiciones.
 
-## Combinaciones evaluadas
+## Implementaciones de alta performance
 
-La siguiente tabla se genera **sin deducción** a partir de los 29 perfiles presentes en el archivo de la línea de base. No implica que todas sus rutas existan en cada OS.
+La implementación experimental está basada en el uso de una plataforma desplegada en Python, esto hace que sea sencillo de integrar, probar, modificar y evaluar. También es mucho mas facil para capturar condiciones especiales y errores de lógica.
 
-| Brain ID | Player declarado | Evaluator declarado | Parámetros de interés |
-|---|---|---|---|
-| `buddy` | `sargon` | `classic` | `depth=2`, `qdepth=0`, `tmax=15000`, `boost=0`, `turbo=0` |
-| `sophie` | `alphazero` | `lc0` | `tmax=10000`, `az-simulations=1200`, `lc0-backend=onnx-dml` |
-| `emma` | `AlphaZero-X86` | `null` | `tmax=10000`, `az-simulations=1200`, `lc0-backend=onnx-dml` |
-| `amelie` | `AlphaZero-X86` | `null` | `tmax=8000`, `az-simulations=400`, `lc0-backend=eigen` |
-| `daphne` | `AlphaZero-X86` | `null` | `tmax=15000`, `az-simulations=1200`, `lc0-backend=onnx-dml` |
-| `proteo` | `microchess` | `microchess` | `depth=2`, `qdepth=0` |
-| `arneo` | `microchess` | `grumpy` | `depth=2`, `qdepth=0` |
-| `belly` | `bellman` | `bellmanR` | `depth=2`, `qdepth=2`, `tmax=15000` |
-| `aegir` | `sargon-plus` | `npz` | `depth=4`, `qdepth=2`, `tmax=15000`, `boost=0x0000`, `turbo=0x01` |
-| `stockfish` | `stockfish` | `null` | `depth=20`, `nodes=0` |
-| `messy` | `random` | `null` | `qdepth=2`, `tmax=15000`, `boost=0`, `turbo=0` |
-| `smallAlpha` | `alphazero` | `tinygyal` | `tmax=10000`, `az-simulations=1000`, `lc0-backend=eigen` |
-| `badGyal` | `picoalpha` | `null` | `tmax=15000`, `az-simulations=1000` |
-| `keras` | `keras` | `keras` | `nodes=1` |
-| `penelope` | `picokeras` | `null` | `nodes=1` |
-| `argos` | `keras` | `keras` | `nodes=1` |
-| `odiseo` | `keras` | `keras` | `nodes=1` |
-| `tinyAlpha` | `picoalpha` | `null` | `tmax=15000`, `az-simulations=1000` |
-| `picoAlpha` | `external` | `null` | `url=picoalpha.local:6110` |
-| `circe` | `external` | `null` | `url=amelia.local:6200` |
-| `tinySargon` | `picosargon` | `null` | `depth=6`, `qdepth=2`, `tmax=15000` |
-| `fastSargon` | `picosargon` | `null` | `depth=2`, `qdepth=1`, `tmax=5000` |
-| `picoSargon` | `external` | `null` | `url=picosargon.local:6110` |
-| `manon` | `external` | `null` | `url=192.168.68.109:6110` |
-| `alphie` | `alphazero` | `lc0` | `tmax=15000`, `az-simulations=2000`, `lc0-backend=eigen` |
-| `locus` | `lc0` | `null` | `lc0-backend=onnx-cpu` |
-| `classic` | `sargon-plus` | `classic` | `depth=2`, `qdepth=2`, `tmax=15000`, `boost=0`, `turbo=0` |
-| `alien` | `sargon-plus` | `cerebrum-1.1` | `depth=4`, `qdepth=2`, `tmax=15000`, `boost=0x2000`, `turbo=0x01` |
-| `cerebrum` | `cerebrum` | `cerebrum-1.1` | `qdepth=3`, `tmax=15000`, `boost=0`, `turbo=0` |
+En ocasiones, la performance estará dada por la implementación del motor externo real, tales son los casos de stockfish y leela chess zero, que son motores nativos compilados para una determinada plataforma (por ejemplo Windows o Mac).
 
+Pero para los motores experimentales el uso real implica utilizar presupuestos de tiempo, usualmente definidos con el 
+parámetro **tmax**, y siendo Python un lenguaje interpretado es posible que la potencia real ajedrecistica se vea restringida
+si se acota el tiempo máximo disponible.
 
-## Combinaciones no probadas aún
+Por eso cuando se obtiene un algoritmo de buena fuerza ajedrecistica, medido mediante el test de Bratko-Posek o mediante cálculo de ELO al jugar con otros motores, pero sin restricción de tiempo es necesario mantener su competitividad generando una implementación de alta performance, y eso se logra mediante la creación de versiones en formato ejecutable.
 
-| Ensayo | Qué permite comprobar | Condición |
-|---|---|---|
-| `sargon-plus/grumpy` vs. `sargon-plus/npz` | mismo buscador, distintos evaluadores compactos | archivo Grumpy y NPZ presentes; misma profundidad y tiempo |
-| `microchess/microchess` vs. `microchess/grumpy` | aislar efecto de sustituir evaluación histórica por neuronal | ya existen `proteo` y `arneo` |
-| `sargon/classic` vs. `sargon-plus/classic` | diferencia de algoritmos de búsqueda manteniendo evaluador | no atribuir a BOOST una diferencia que nace de la implementación histórica |
-| `alphazero/zclassic` vs. `alphazero/znpz` | calidad/coste de políticas derivadas de evaluadores escalares | verificar pesos NPZ y seleccionar `z-policy` |
-| `alphazero/tinygyal` vs. `alphazero/lc0` | redes de distinto tamaño en PUCT Python | igualdad de simulaciones, backend y reloj, cuando sea viable |
-| `keras/keras` con `nodes=1,2` | escalamiento de minimax full-width y batching | no tratar `nodes` como presupuesto fijo de visitas |
-| `sargon-plus/stockfish` vs. `stockfish/null` | separar Stockfish como hoja de Stockfish como buscador | rutas de binario/NNUE, timeouts y CP normalizados |
+Eso se nota particularmente en las plataformas mas pequeñas, como por ejemplo las placa Raspberry Pico, donde si bien existe una implementación del interprete Python (TinyPython), la misma es dos órdenes de magnitud mas lenta que una versión del mismo algoritmo implementado en forma de binario nativo.
 
-## Modelos, rutas y parámetros
+La estrategia de implementación consiste en implementar versiones especiales de alta performance de los distintos algoritmos siguiendo un esquema repetitivo:
 
-- **Redes no interoperables:** NPZ 781×64×1, Grumpy `GRMP0001`, Cerebrum 1.1/2, Keras `.tf`, pesos `.pb.gz` Lc0/TinyGyal y pesos Stockfish NNUE poseen formatos y codificaciones distintas. No basta con apuntar `network` al mismo archivo.
-- **GPU vs CPU:** el backend `onnx-dml` de LC0 depende de instalación y GPU/driver; `eigen` consume CPU. Comparar NPS de backends distintos requiere controlar tiempo de calentamiento y costes de inferencia.
-- **Entrenamiento vs evaluación:** `NPZ.trainable=True` no significa que una partida entrenará automáticamente el checkpoint; el ciclo de `sargon_train`, exportación y carga es separado. Las redes externas se cargan para inferencia.
-- **Historial legal:** WDL/planos de LC0 pueden requerir estados previos. Una FEN sola no garantiza la misma entrada que una partida completa; revisar `lc0-history`.
-- **Tiempos y nodos:** `tmax`, `timeout`, `movetime`, `nodes`, `az-simulations`, `lc0-uci-nodes` no son intercambiables. La telemetría de MCTS cuenta simulaciones; la de alpha–beta cuenta nodos recorridos y la de UCI puede reflejar contadores del motor externo.
-- **Material de 29 brains:** nombres como `emma`, `belly`, `penelope` son IDs de perfil y no tipos nuevos. Las rutas específicas Windows/Debian se eligen por el inyector de perfiles y son condiciones de ejecución, no validaciones realizadas aquí.
-- **Benchmark/control experimental:** para evaluar pares cambiar una sola variable (buscador, evaluador, peso o backend), fijar seeds en lo posible, controlar TC, posiciones, calentamiento e inversión de colores. No confundir Elo anotado `rating_elo` con una medición reproducida en este informe.
-
-## Ejemplos mínimos de configuración conceptual
-
-Los fragmentos siguientes son **ilustrativos de campos**, no reemplazan rutas reales ni certifican que los artefactos estén instalados:
-
-```json
-{
-  "schema_version": 1,
-  "brains": {
-    "historico": {"player":"sargon", "evaluator":"classic", "depth":3, "qdepth":0},
-    "moderno":   {"player":"sargon-plus", "evaluator":"grumpy", "network":"/ruta/grumpy.bin", "depth":4, "qdepth":2, "tmax":15000},
-    "mcts_npz":  {"player":"alphazero", "evaluator":"znpz", "network":"/ruta/modelo.npz", "az-simulations":128, "z-policy":"uniform"},
-    "remoto":    {"player":"external", "evaluator":"null", "url":"equipo.local:6110"}
-  }
-}
-```
-
-Los valores por defecto válidos son los de la **factory y el inyector CLI de la versión instalada**, no los constructores tomados aisladamente. El código no sustituye automáticamente los archivos ausentes por archivos conocidos.
-
-
-## Evaluación cooperativa (*picoPixie*)
-
-`picoPixie/ARM` es un firmware para **Raspberry Pi Pico 2 W** que expone un motor UCI sobre TCP y usa la conexión Wi-Fi para consultar una API HTTPS. La decisión central es **reutilizar el núcleo existente de picoSargon** y agregar un adaptador remoto específico.
-
-```text
-Cliente UCI (red TCP, puerto 6210)
-            |
-            v
-picoSargon/ARM/src/pico_main.cpp
-  - UCI, estado de sesión, tablero, Wi-Fi, mDNS
-  - hook PICOSARGON_CLOUD_HOOK
-            |
-            v
-picoPixie/ARM/src/picolichess_adapter.cpp
-  - FEN, movimiento legal, selección, fallback
-  - CloudPolicy: control global de cadencia
-            |
-            v
-picoPixie/ARM/src/cloud_https.cpp
-  - DNS / TLS / HTTPS / HTTP / JSON
-       |                       |
-       +--> Lichess GET         +--> Chess-API POST (predeterminado)
-
-Si hay fallback permitido:
-picoSargon/ARM/src/{board,engine,grumpy}.cpp
-  - NNUE local, búsqueda y TWINS en dos núcleos
-```
-
-La Pico funciona como **servidor TCP/UCI** y como **cliente HTTPS saliente**. Los dos enlaces son independientes. No hay conexión entrante desde Chess-API o Lichess al motor.
-
-
-| Archivo de la reconstrucción v0.1.12 | Responsabilidad |
-|---|---|
-| `ARM/include/config.hpp` | Configuración compilada: modo, cadencia, VERBOSE, API y búsqueda local |
-| `ARM/include/picolichess_config.hpp` | Compatibilidad con el include usado en el núcleo compartido |
-| `ARM/include/cloud_fen.hpp` | Serialización del tablero a FEN y variante para Chess-API |
-| `ARM/include/cloud_policy.hpp` | Una solicitud a la vez, cadencia global, suspensión y reintento tras rate limit |
-| `ARM/include/cloud_pv.hpp` | Interpretación de PV, validación sintáctica de UCI, comparación de puntuaciones y desempate |
-| `ARM/include/cloud_https.hpp`, `ARM/src/cloud_https.cpp` | HTTPS, transporte y transformación de HTTP/JSON a `CloudResult` |
-| `ARM/include/picolichess_adapter.hpp`, `ARM/src/picolichess_adapter.cpp` | Integración con el tablero, validación legal y elección entre remota y fallback |
-| `picoSargon/ARM/src/pico_main.cpp` | UCI/TCP, control de búsqueda, arranque y llamada al adaptador mediante hook de compilación |
-| `ARM/CMakeLists.txt`, `ARM/build.ps1` | Construcción de firmware UF2, reutilización de fuentes y dependencias |
-| `ARM/certs/trust_roots.pem`, `ARM/include/cloud_roots.hpp` | Material y cabecera vinculados a raíces de confianza TLS |
-
-La ruta `ARM/src/pico_main.cpp` incluida en `picoPixie` es un archivo legado en la reconstrucción; el `CMakeLists.txt` inspeccionado compila **`picoSargon/ARM/src/pico_main.cpp`**, no ese archivo local. Este detalle importa al auditar cambios o telemetría.
-
-- Placa objetivo: `pico2_w`.
-- Wi-Fi: pila CYW43 con lwIP; bucle de servicio cooperativo mediante `cyw43_arch_poll()` y atención del watchdog.
-- TLS: mbedTLS a través de `altcp_tls`, validación de hostname con SNI y raíces de confianza incluidas en firmware.
-- Puerto de escucha UCI: **6210**; nombre mDNS **`picolichess.local`**, cuando está habilitado en la configuración compartida.
-- Compilación: C++17, CMake y Pico SDK; salida esperada `picoPixie/ARM/build/picoPixie.uf2`.
-- Respaldo NNUE: compilación con **STEROIDS=ON** y **TWINS=ON** obligatorios en esta configuración; motor de dos núcleos para la búsqueda local.
-- El archivo compartido `picoSargon/ARM/include/config.h` aporta Wi-Fi y parámetros del hardware; el `config.hpp` de picoPixie define sus opciones propias.
-
-No hay indicios, en este módulo, de autenticación OAuth de Lichess ni de clave API para Chess-API: la aplicación usa los endpoints públicos documentados.
-
-```cpp
-enum class Mode { CHESS_API, LICHESS };
-inline constexpr Mode MODE = Mode::CHESS_API;
-inline constexpr unsigned THROTTLE = 2000; // ms
-inline constexpr bool VERBOSE = true;
-inline constexpr int CHESS_VARIANTS = 5;
-inline constexpr int CHESS_DEPTH = 18;
-inline constexpr int CHESS_MAX_THINKING_TIME = 100;
-inline constexpr const char* CHESS_SEARCHMOVES = "";
-inline constexpr unsigned TIMEOUT_MS = 15000; // fallback NNUE
-inline constexpr int DEPTH = 32;
-inline constexpr int QDEPTH = 2;
-```
-
-`MODE` se decide en compilación (`if constexpr`): **no** es un comando UCI que el rival cambie durante la partida. `THROTTLE` es compartido entre modos; `VERBOSE` determina si se vuelca el cuerpo completo de Chess-API. Los parámetros `TIMEOUT_MS`, `DEPTH` y `QDEPTH` son del buscador **local**, no del cálculo Stockfish remoto.
-
-
-### Flujo de consulta remota
-
-1. El cliente envía `position` y `go`; el núcleo UCI reconstruye el tablero (incluidas jugadas posteriores a `startpos`).
-2. El hook llama a `cloud_evaluate`, con acceso a la posición, una marca de tiempo, intervalo de cadencia y callbacks de servicio/cancelación.
-3. Una instancia **estática** de `CloudPolicy` y otra de `CloudHttps` sobreviven a reconexiones TCP/UCI. Su persistencia está destinada a la **tasa de consultas**; no es una caché de evaluaciones.
-4. La función espera si la política de cadencia no habilita consultar; durante la espera sigue atendiendo Wi-Fi y cancelaciones.
-5. Se construye una copia de tablero para obtener movimientos legales. Se genera el FEN; en Chess-API se normaliza la casilla al paso cuando el motor la considera no capturable.
-6. `CloudHttps::start` comprueba elegibilidad, libera la conexión anterior, **limpia `received_`**, reinicializa `result_`, arma GET o POST, crea el contexto TLS, resuelve DNS y conecta al puerto 443.
-7. Los datos recibidos se acumulan mediante callback lwIP. El cliente especifica `Connection: close` y termina la recepción cuando el extremo remoto cierra. Acepta hasta **12.288 bytes** de respuesta completa (encabezados incluidos).
-8. Se interpreta el código HTTP, se separan encabezados y cuerpo, y se descodifica `Transfer-Encoding: chunked` cuando existe.
-9. En Lichess se analizan PV; en Chess-API se acepta exclusivamente un JSON cuyo `type` sea `bestmove` y cuyo `move` tenga sintaxis UCI.
-10. El adaptador filtra la respuesta contra las jugadas legales y elige candidata; si se cumplen las condiciones de fallback, activa la búsqueda local.
-11. La respuesta final al rival llega por TCP/UCI como `info ...` y `bestmove ...`.
-
-**Detalle de robustez:** el parser JSON se implementa mediante búsquedas de campos en cadenas, no mediante un analizador JSON completo con validación de estructura y anidamientos. En consecuencia, el código **no acredita una validación integral** del documento JSON; un cuerpo malformado o varios objetos concatenados merecen diagnóstico específico. Tampoco se observa una comparación estricta del `fen` de respuesta con el FEN de solicitud cuando el proveedor lo incluye.
-
-Los motores de evaluación disponibles, con API pública, son particularmente vulnerables a los ataques informáticos del tipo [*Denial of Service (DoD)*](https://es.wikipedia.org/wiki/Ataque_de_denegaci%C3%B3n_de_servicio). Es natural que observen con atención frecuencias altas de uso provenientes de una misma locación. Se establece entonces un auto-control denominado *THROTTLE* que regula cual es el tiempo mínimo que debe transcurrir entre dos consultas sucesivas al motor.
-
-La regla funcional es que el temporizador que controla los límites de *THROTTLE* comienza **cuando termina la respuesta HTTP** tras lo cual continúa la partida envíando `bestmove`, esperando a continuación la acción del adversario y solo al disponer de otra posición considera emitir una nueva solicitud.
-
-Sean:
-
-- $$r_i$$: instante de finalización de la respuesta HTTP de la consulta $i$.
-- $$g_{i+1}$$: instante en que el siguiente `go` deja preparada la nueva posición.
-- $$T$$: `THROTTLE`, en milisegundos.
-- $$s_{i+1}$$: instante de inicio de la consulta siguiente.
-
-Entonces, si no hay un bloqueo de tasa adicional:
-
-$$s_{i+1}=\max\big(g_{i+1},\ r_i+T\big)$$
-
-
-El requisito regulatorio es $$s_{i+1}-r_i\ge T$$, es decir garantizar que no se realizará un nuevo pedido al motor externo hasta que hubiera transcurrido el tiempo estipulado, si la cadencia de la interacción con el oponente (humano o bot) es tal que se consume ese tiempo ser hará la jugada inmediatamente, pero si la cadencia es tal que al finalizar el ciclo de interacción con el oponente no hubiera transcurrido el tiempo mínimo indicado por *THROTTLE* entonces se esperará hasta que transcurra.
-
-**Ejemplo T = 2000 ms:** una consulta inicia en 0 ms, finaliza a los 900 ms, el adversario responde a los 2400 ms y la posición queda lista entonces; la próxima consulta empieza a los **2900 ms**. Si el adversario respondiera a los 4100 ms, la consulta podría arrancar a los **4100 ms**.
-
-`CloudPolicy` reconstruido contiene `last_response_`, `has_response_`, `in_flight_` y `blocked_until_`. Su método `finish(status, now)` registra el instante de respuesta cuando `status > 0`; un fallo de DNS/TLS sin estado HTTP (`status=0`) **no reinicia** el temporizador. La política evita consultas simultáneas.
-
-En el caso del motor *lichess* existe una política expresa que si el motor contesta con response 429 o 426 debe evitarse realizar una nueva consulta hasta transcurrido al menos un minuto (60000 msecs) y aún así no se garantiza que entonces el motor responda, para honrar ésta política la implementación calcula un bloqueo adicional de entre 60 y 180 segundos (pseudoaleatorio), respetando un `Retry-After` numérico mayor cuando está disponible. Por tanto:
-
-
-$$s_{i+1}\ge \max\big(g_{i+1},\ r_i+T,\ \texttt{blocked_until}\big).$$
-
-La cadencia es global para la placa incluso si se desconecta y vuelve a conectar un cliente UCI; no es un temporizador independiente por partida.
-
-### Selección de mejor jugada y evaluación
-
-**Lichess:** el cliente conserva varias PV legales, las compara por puntuación desde el punto de vista del jugador que debe mover y sortea empates de puntuación. Para mate, el comparador `score()` prioriza victoria forzada sobre evaluación centipeón, mate más corto sobre mate más largo ganado y retraso del mate perdido sobre una derrota más rápida.
-
-**Chess-API:** el cliente solo genera **una `CloudPV`** a partir del campo `move` de la respuesta final. Aunque pide `variants=5`, **no consume cinco alternativas para escoger entre ellas**: `variants` modifica el análisis remoto, pero la jugada usada es el `bestmove` que el servicio informa. El motor local comprueba legalidad y no recalcula el árbol remoto. `san` y `lan` son datos de contexto, no las fuentes de movimiento.
-
-La función `CloudOutcome` devuelve `move`, `cp` y `depth`. La ruta UCI vigente envía `score cp`, pero **no** `score mate`, aunque el parser puede detectar mate; tampoco propaga al rival todas las estadísticas del servidor. En el núcleo compartido inspeccionado la cadena `source=lichess-cloud` aparece **fija** incluso al utilizar Chess-API: esa etiqueta no refleja correctamente el proveedor predeterminado, y no debe usarse como evidencia independiente del modo ejecutado.
-
-### Configuración y selección de motores
-
-
-| Parámetro | Valor |
-|---|---|
-| Motor | `stockfish` |
-| URL | `https://stockfish.online/api/s/v2.php` |
-| Profundidad | 15 |
-| `throttle` | 3.000 ms |
-| `timeguard` | 60.000 ms |
-| `thinking_time` | 1.000 (valor del catálogo, no enviado a esta API) |
-| Variantes | 1 |
-| Telemetría detallada | Activada |
-
-El servicio participa en una cadena de selección priorizada:
-
-```text
-chess-api
-    |
-    v
-stockfish
-    |
-    v
-lichess
-    |
-    v
-native (NNUE local)
-```
-
-Cada motor constituye un *slot* independiente.
-
-Si un servicio devuelve una respuesta inválida, falla la comunicación o no proporciona una jugada legal, picoPixie continúa con el siguiente motor.
-
-El `throttle` establece el intervalo mínimo entre solicitudes a un mismo motor.
-
-El `timeguard` inhibe temporalmente un motor después de un intento fallido.
-
-Estos controles son independientes para cada slot, evitando que un fallo de Stockfish bloquee permanentemente el funcionamiento de los demás motores.
-
-### Tratamiento de errores y telemetría
-
-PicoPixie registra las solicitudes, respuestas y decisiones de selección de motores.
-
-Ejemplo representativo:
-
-```text
-REMOTE request slot=1 processor=stockfish method=GET ...
-REMOTE response slot=1 processor=stockfish http=200 depth=15 pvs=1 ...
-```
-
-Si la respuesta es satisfactoria, el adaptador convierte la información recibida a la representación interna del motor y emite la jugada mediante el protocolo UCI.
-
-El tiempo de búsqueda registrado corresponde al tiempo transcurrido en la transacción remota.
-
-En esta integración, Stockfish Online no suministra estadísticas de nodos explorados ni NPS mediante el formato de respuesta interpretado, por lo que picoPixie no debe inventar esos valores.
-
-Los errores de red, las respuestas JSON incorrectas y las jugadas ilegales se consideran fallos de evaluación y provocan el paso al siguiente motor configurado.
-
-### Ventajas y limitaciones
-
-- Permite utilizar evaluaciones de Stockfish sin ejecutar el motor en el microcontrolador.
-- Reduce la carga de cálculo y los requisitos locales de memoria.
-- Mantiene compatibilidad con la interfaz UCI de picoPixie.
-- Proporciona redundancia frente a fallos de otros servicios de evaluación.
-- Conserva la comprobación local de legalidad de las jugadas.
-
-Las limitaciones son:
-
-- Requiere conectividad a Internet.
-- Su latencia depende de la red y del servidor remoto.
-- La disponibilidad y las restricciones del servicio dependen del proveedor.
-- La profundidad de análisis está limitada por la configuración y las capacidades de la API.
-- La respuesta no contiene la telemetría detallada de búsqueda que proporcionaría un Stockfish ejecutado localmente.
-- La API no devuelve el FEN original, por lo que la asociación con la posición se realiza mediante el control de la transacción.
-
-### Conclusión
-
-La incorporación de Stockfish Online extiende la arquitectura híbrida de picoPixie, combinando servicios remotos de evaluación con un motor NNUE local de respaldo.
-
-La implementación utiliza HTTPS y JSON, administra las solicitudes de forma asíncrona, controla los tiempos de acceso por motor y valida localmente cada movimiento recibido.
-
-Desde el punto de vista arquitectónico, Stockfish Online funciona como un **evaluador remoto intercambiable**, integrado en una cadena de selección tolerante a fallos.
-
-Esta separación permite modificar la prioridad, configuración o disponibilidad de los servicios externos sin alterar el núcleo de búsqueda y evaluación compartido con picoSargon.
-
----
-
-*Referencia técnica: código fuente de Akkad, línea de base del 12 de noviembre de 2026, con parches incrementales picoPixie v0.1.26 a v0.1.28. La descripción refleja la implementación local examinada; no constituye una verificación independiente de la documentación pública del proveedor.*
-
-### Cuándo se usa el fallback NNUE
-
-La finalidad del fallback no es acelerar el motor de nube ante cualquier latencia, sino obtener una jugada cuando la evaluación remota es inadecuada en una condición reconocida o no hay respuesta (por ejemplo por pérdida de conectividad).
-
-| Situación observada por el adaptador | Acción actual del código reconstruido |
-|---|---|
-| HTTP 200 + `bestmove`/PV legal | Emite jugada remota; no activa NNUE |
-| HTTP 200 + `type=error` o sin jugada final | `fallback` a NNUE para **esa posición** |
-| HTTP 200 + jugada sintácticamente válida pero ilegal | Registra rechazo y activa NNUE |
-| HTTP 404 | Fallback NNUE para esa búsqueda |
-| HTTP 429 o 426 | Bloquea temporalmente la API y activa NNUE |
-| HTTP 5xx u otro estado no tratado | Registra y **reintenta**, no siempre hace fallback inmediato |
-| Error DNS/TLS, sin respuesta HTTP | Reintento; no representa respuesta del servidor |
-| `stop`, `quit`, desconexión o pérdida de Wi-Fi | Cancelación de la consulta según callback; no se interpreta como evaluación remota |
-| Espera normal de `THROTTLE` | **Espera**, no autoriza fallback por sí misma |
-
-Una vez establecido `outcome.fallback=true`, `pico_main.cpp` entra en el motor local. El presupuesto configurado es `TIMEOUT_MS=15000` ms, profundidad máxima configurada 32 y `QDEPTH=2`, con TWINS en dos núcleos y su NNUE de picoSargon. Al cumplirse el plazo, puede devolver la mejor jugada procedente del último nivel terminado, tal como muestran las trazas de búsqueda.
-
-Este fallback **no deshabilita para siempre** las consultas de una partida: en un `go` posterior el adaptador puede consultar de nuevo, sujeto a THROTTLE y a la política global de suspensión. Esto es distinto del comportamiento observado de 404 consecutivos en Lichess, que puede reflejar ausencia de entradas en su base.
-
-Ejemplos de líneas generadas por el código, sin implicar que esta secuencia completa se haya observado en hardware:
-
-```text
-CHESS_API request method=POST url=https://chess-api.com/v1 fen=... variants=5 depth=18 maxThinkingTime=100 searchmoves=empty throttle_ms=2000
-CLOUD response http=200 depth=18 pvs=1 elapsed_ms=...
-CHESS_API response http=200 type=bestmove depth=18 bestmoves=1
-CHESS_API json begin bytes=...
-{ ... }
-CHESS_API json end
-UCI >> info ply ... depth 18 score cp ... string source=lichess-cloud
-UCI >> bestmove ...
-```
-
-- `VERBOSE=true` imprime el **cuerpo JSON completo** de Chess-API, no una línea individual estructurada para cada campo; `false` suprime ese volcado completo, pero mantiene los resúmenes.
-- Ante HTTP distinto de 200 se escribe `CLOUD raw-response begin ... / end`, con los bytes HTTP capturados, incluidos encabezados y cuerpo.
-- Cuando `type=error` se registra `CHESS_API server-error` con código, mensaje y FEN.
-- Se diagnostican esperas por intervalo, limitaciones de tasa, ausencia de jugada o jugada ilegal, y la actividad del NNUE local.
-- El tiempo `elapsed_ms` informa duración de la transacción según el punto de medición del adaptador; no debe confundirse con `maxThinkingTime` ni con `THROTTLE`.
-
-La telemetría física por USB y la información UCI enviada por TCP tienen canales y destinatarios distintos; la presencia del texto `UCI >>` en consola USB indica el rastro de un mensaje transmitido por TCP.
-
-
-## Comparación resumida de los modos
-
-| Criterio | `Mode::LICHESS` | `Mode::CHESS_API` |
-|---|---|---|
-| Fuente de la evaluación | Base histórica de evaluaciones | Cálculo Stockfish solicitado al proveedor |
-| Endpoint | `https://lichess.org/api/cloud-eval` | `https://chess-api.com/v1` | `https://https://stockfish.online/` |
-| Verbo HTTP | GET | POST | GET |
-| Entrada | FEN URL-encoded, `multiPv=5` | JSON FEN, variantes | FEN URL-encoded |
-| Candidatas | Hasta varias PV almacenadas | Un `bestmove` final  | Un `bestmove` final  |
-| Criterio local | Filtrar por legalidad y comparar puntuaciones | Filtrar por legalidad la jugada propuesta |
-| Falta de cobertura | 404 frecuente en posiciones no almacenadas | No depende de cobertura de base, pero puede haber errores FEN, servicio o análisis | No depende|
-| THROTTLE | Política global desde fin de respuesta | Misma política global |Misma política global |
-| Fallback | NNUE en casos definidos | Mismo NNUE en casos definidos |Mismo NNUE en casos definidos |
-
-
-El programa proveerá un array de *slot* con los procesadores correspondientes a *chess-api*, *lichess*, *stockfish*, *native* y *null*.
-
-En tiempo de compilación se indicarán las prioridades de ejecución siendo el [0] el de mas prioridad y [3] el de
-menos, si un slot no puede dar respuesta o no existe se pasa al siguiente y así hasta completar, si ninguno puede
-dar respuesta entonces la posición no puede ser evaluada.
-
-## Implementación de algoritmo genético
-
-En esta cadena, `.pb` **no es un archivo de tensores protobuf**: es una base **SQLite** a la que se asignó esa extensión. Proviene de la secuencia de importación y etiquetado de picoAlpha.
-
-Las tablas principales son:
-
-- `games`: identificación de partida, archivo original, ordinal, cabeceras JSON, resultado, FEN inicial y momento de importación.
-- `positions`: identificación, partida de origen, ply, FEN, jugada de la partida `played_uci`, jugada del maestro `teacher_uci`, puntuación `teacher_cp`, indicador de mate `teacher_mate`, valor transformado `teacher_value`, profundidad y marca temporal de evaluación.
-
-La cadena de picoGenus **no consulta Stockfish durante la evolución**; lee los valores que ya fueron calculados. Esto separa el costo del etiquetado del costo de búsqueda de parámetros.
-
-### Conversión de valores al objetivo de entrenamiento
-
-El módulo `gen_common.py` construye un objetivo desde la perspectiva de las blancas. Para una fila con `(teacher_cp, teacher_mate, teacher_value)`:
-
-1. Si existe `teacher_mate`, sustituye el valor por **+2000 cp** para mate favorable a quien mueve o **−2000 cp** para mate desfavorable.
-2. Si no hay mate y existe `teacher_cp`, utiliza esa puntuación.
-3. Si no hay ninguno de los anteriores, pero existe `teacher_value`, aplica la inversa de una transformación hiperbólica:
-
-   $$cp=400\,\operatorname{atanh}(\operatorname{clip}(v,-0.99999,0.99999)).$$
-
-4. Si el turno es negro, invierte el signo para obtener la perspectiva blanca.
-5. Limita el resultado final al intervalo **[−2000, +2000] cp**.
-
-Formalmente, si $q_i$ es la referencia construida en perspectiva del jugador al turno y $\sigma_i=+1$ si juegan blancas y $-1$ si juegan negras:
-
-$$y_i=\operatorname{clip}(\sigma_i q_i,-2000,2000).$$
-
-**Supuesto de interfaz que debe validarse:** esta conversión presupone que las etiquetas originales `teacher_cp` y `teacher_mate` están expresadas desde la perspectiva del jugador que mueve. Si el productor de datos las guardara desde la perspectiva absoluta de blancas, la inversión para las negras sería incorrecta. El entrenamiento no detecta por sí solo este desajuste; conviene verificar varias posiciones con puntuaciones Stockfish conocidas.
-
-### Filtrado de posiciones defectuosas
-
-Los entrenadores verifican que un FEN pueda interpretarse y que el tablero sea válido. PST requiere adicionalmente `teacher_uci` presente, sintácticamente correcta y perteneciente a las jugadas legales de la posición. NNUE requiere una etiqueta numérica válida, pero no una jugada de maestro.
-
-Por lo tanto **los dos entrenadores pueden usar cantidades distintas de registros**, incluso cuando leen el mismo archivo. Las posiciones inválidas se **ignoran en la carga del entrenamiento**; este paso no debe confundirse con la eliminación persistente de filas que realice `teacher.py` en la cadena original de picoAlpha.
-
-### Fase A: `genSample.py`
-
-Recibe `--in` (SQLite `.pb`) y `--out` (nueva SQLite `.pb`). Selecciona **posiciones individuales etiquetadas**, al azar, no partidas completas. La cantidad se determina por:
-
-$$K=\begin{cases}\min(N,n),&\text{si se especifica `--sample n`},\\\operatorname{round}(N p/100),&\text{si se especifica `--pct p`}.\end{cases}$$
-
-Si ambos argumentos están presentes, gana `--sample`. El programa usa `ORDER BY RANDOM() LIMIT K` sobre posiciones etiquetadas y conserva los datos de sus partidas padre para mantener la integridad referencial del esquema.
-
-**Copia, no movimiento destructivo:** aunque la especificación original usó la palabra «mover», la implementación **no elimina** filas de la base de entrada. Crea una base de salida con esas posiciones. Esta semántica es la adecuada para preservar la base maestra de Stockfish.
-
-La barra de progreso informa porcentaje, filas copiadas y objetivo en **un solo renglón**, con espacios reservados para que los contadores no se desplacen al aumentar de dígitos. La entrada se abre en modo lectura y la salida se crea temporalmente y luego reemplaza el destino.
-
-### Fase B: `genPST.py`
-
-1. Abre la base en lectura y consulta posiciones con etiqueta Stockfish y `teacher_uci`.
-2. Opcionalmente realiza un muestreo de reservorio reproducible mediante `--max-positions`; el valor 0 significa **usar todas** las filas elegibles.
-3. Valida FEN, jugada objetivo y referencia numérica.
-4. Para cada tablero calcula el vector fijo y las 34 características $\phi(s)$.
-5. Para cada jugada legal prepara asimismo las características de la posición sucesora. Esta preparación permite reutilizar los mismos datos entre cromosomas.
-6. Genera la población aleatoria de 224 bits.
-7. Evalúa en cada generación el valor y el acierto de jugada de cada individuo; calcula fitness, selecciona, cruza y muta.
-8. Conserva el mejor cromosoma global y escribe el JSON especificado en `--out`.
-
-**Aspecto de rendimiento:** en PST, antes de comenzar la evolución se materializa una matriz de características para **todas las jugadas legales de todas las posiciones seleccionadas**. Con millones de posiciones puede consumir cantidades impracticables de memoria. Además, el costo de comparar elecciones por posición y cromosoma crece con el número total de sucesores. Una fase exploratoria con `--max-positions` es indispensable.
-
-### Fase C: `genNNUE.py`
-
-1. Lee posiciones que tengan valoración Stockfish.
-2. Valida FEN y convierte la referencia a centipeones desde blancas.
-3. Construye la matriz de índices activos `N×32` y sus máscaras.
-4. Inicializa $P$ genomas INT8 de 12.321 coordenadas.
-5. Para cada generación calcula la inferencia de cada genoma sobre todos los tableros y su MSE.
-6. Ordena por MSE, guarda la élite, elige padres del subconjunto superior, cruza cada gen al 50 % y muta al 2 % con desplazamientos enteros pequeños.
-7. Conserva el mejor genoma global, escribe el `.npy` e informa RMSE final.
-
-A diferencia de PST, la NNUE no utiliza las jugadas `teacher_uci` para su fitness: **sólo aproxima valores**. Tampoco existe optimización de probabilidad de jugadas ni aprendizaje por refuerzo en esta versión.
-
-### Fase D: `genAudit.py`
-
-Recibe los dos evaluadores:
-
-- `--pst ...json`: coeficientes PST.
-- `--nnue ...npy`: pesos NNUE.
-- `--bk ...epd`: conjunto Bratko–Kopec en formato EPD, con operaciones `bm` que indican la mejor jugada aceptada.
-- `--out ...json` (opcional): guarda informe y casos.
-
-Para cada problema se calcula **una predicción estática** $V(s)$ y **una selección de jugada a un ply**. Se mide el tiempo de evaluación y el tiempo de selección separadamente. Los indicadores son:
-
-$$\text{Accuracy}_{bm}=\frac{\#\{i:\widehat a_i\in BM_i\}}{N},$$
-
-$$\text{MAE}=\frac1M\sum_{i\in R}|\widehat y_i-y_i|,\qquad
-\text{RMSE}=\sqrt{\frac1M\sum_{i\in R}(\widehat y_i-y_i)^2},$$
-
-siendo $BM_i$ el conjunto de mejores jugadas aceptadas en el EPD y $R$ el subconjunto con referencias numéricas `ce`; $M=|R|$. Si el EPD no tiene `ce`, **no** se pueden obtener MAE ni RMSE respecto de una referencia conocida: el programa informa la precisión de jugadas y los tiempos.
-
-El paquete de v0.1.1 **no incluye el conjunto Bratko–Kopec**: hay que aportar un EPD válido. Tampoco basta una auditoría con un ply para extrapolar la fuerza de juego a búsqueda profunda.
-
-### Fase E: integración Nurse
-
-El parche Nurse v0.1.2 incorpora un evaluador `GENUS` configurable desde `brains.json`:
-
-```json
-{
-  "player": "sargon-plus",
-  "evaluator": {
-    "evaluator": "GENUS",
-    "tipo": "pst",
-    "coefficient": "../../../picoGenus/assets/genus_pst.json"
-  }
-}
-```
-
-O bien:
-
-```json
-{
-  "player": "sargon-plus",
-  "evaluator": {
-    "evaluator": "GENUS",
-    "tipo": "nnue",
-    "network": "../../../picoGenus/assets/genus_nnue.npy"
-  }
-}
-```
-
-El evaluador devuelve **centipeones con signo desde blancas** y se integra con la misma construcción de `Worker` que atiende `listen`, `match`, `rally` y `benchmark`. Esa integración permite comparar los dos predictores bajo el **mismo algoritmo de búsqueda** y separar mejor la contribución de los pesos de la contribución de la búsqueda. La compatibilidad funcional entre programas todavía requiere pruebas integrales con pesos reales y partidas completas.
-
-Desde `akkad/picoGenus/tools/train`:
-
-```powershell
-# 1. Extraer 2000 posiciones con etiqueta Stockfish.
-python genSample.py --in "C:\Data\sample_history.pb" --out "C:\Data\genus.pb" --sample 2000 --seed 42
-
-# 2. Evolucionar la heurística.
-python genPST.py --in "C:\Data\genus.pb" --out "..\..\assets\genus_pst.json" --poblacion 100 --generaciones 500 --seed 42
-
-# 3. Evolucionar la red pequeña.
-python genNNUE.py --in "C:\Data\genus.pb" --out "..\..\assets\genus_nnue.npy" --poblacion 100 --generaciones 500 --seed 42
-
-# 4. Auditoría independiente (archivo EPD aportado por el usuario).
-python genAudit.py --pst "..\..\assets\genus_pst.json" --nnue "..\..\assets\genus_nnue.npy" --bk "C:\Data\bratko_kopec.epd" --out "..\..\assets\audit.json"
-```
-
-Para experimentos rápidos, los dos entrenadores aceptan `--max-positions 100` o `--max-positions 500`, sin modificar la base original. Sus valores de `--poblacion` y `--generaciones` por defecto son 100 y 500, respectivamente.
-
-
-## Inventario de redes neuronales del proyecto Akkad
-
-Las principales topologías utilizadas se resumen en el siguiente cuadro
-
-| Programa | Red | Tipo | Arquitectura | Parámetros | Volumen | Origen |
-|---|---|---|---|---:|---|---|
-| picoSargon | Bashful | NNUE compacta | Dos perspectivas, 8 unidades por perspectiva, 8 buckets de salida | 1.680 | 1.304 B, 6 bits | GRMP0001; pesos incluidos |
-| picoSargon / Nurse | Grumpy | NNUE compacta | Igual a Bashful | 1.680 | 1.304 B, 6 bits | GRMP0001; pesos incluidos |
-| picoGen / Nurse | Grumpy FP32 | NNUE compacta | Equivalente a GRMP0001 | 1.680 | 6.720 B FP32 | Entrenamiento propio PGPE |
-| picoGen / Nurse | Genus-NNUE | NNUE simple | 768 → 16 → 1 | 12.321 | 49.284 B FP32 | Entrenamiento genético propio |
-| picoAlpha / Nurse MCTSE | Dalia / Dalma | NNUE de valor y política | 780 → 16 → (1 + 64 + 64) | 14.544 | 14.580 B binario INT8 | Desarrollo propio |
-| Nurse | Luminex | NNUE simple | 768 → 32 → 1 | 24.641 | 49.307 B binario INT16 | Hugging Face, changcheng967 |
-| Nurse | Nurse  NPZ | MLP de evaluación | 781 → 64 → 1, más coeficiente halfmove | 50.114 | 403.020 B FP64; 53.228 B INT8 | Entrenamiento propio, Stockfish como teacher |
-| picoBit | NNUE-FP32 | MLP con Batch Normalization | 781 → 64 → 64 → 1 | 54.401 | 217.604 B FP32 | Entrenamiento propio |
-| picoBit / Nurse | Bullet | NNUE de doble perspectiva | 2 × (768 → 128) → 256 → 1 | 98.689 | 394.756 B FP32 | Bullet; entrenamiento propio |
-| picoBit / Nurse | picoBit-BNN | CNN binarizada residual | 8×8×13 → Conv64 → Conv64 → Dense256 → 1 | ≈ 1,09 millones | Según representación y exportación | Desarrollo propio |
-| picoKeras / Nurse | Chess-ViT-Optimized | Vision Transformer | 64 tokens, dimensión 256, 4 cabezas, FFN 512, 5 bloques | 2.655.745 | 2.871.888 B TFLite cuantizado | Keras/TFLite; autor no confirmado |
-| AlphaZero / Hive / Nurse | T1-256x10-distilled | Transformer de política y valor | 256×10 según identificador | No verificado | .pb.gz externo | Leela Chess Zero |
-
-
-Lagunas redes adicionales también utilizadas en distintos experimentos
-
-| Programa | Red | Tipo | Arquitectura | Parámetros | Volumen | Origen |
-|---|---|---|---|---:|---|---|
-| Nurse | Cerebrum 1.1 | NNUE doble perspectiva | 2 × (768 → 128) → 32 → 2 | 106.722 | Variable; texto cuantizado | Cerebrum |
-| Nurse | Cerebrum 2.0 | NNUE doble perspectiva | 2 × (768 → 256) → 32 → 1 | 213.313 | 410.689 B INT16/INT8, sin padding | Cerebrum |
-| Nurse | TinyGyal-8 | CNN residual con Squeeze-and-Excitation | 112×8×8, 16 filtros, 2 bloques residuales, política y valor | No verificado | .pb.gz LINEAR16 | LCZero |
-| Nurse | Sargon-AZ histórico | MLP política y valor | 782 → 128 → 64 → (4.672 + 1) | 412.225 | 1.648.900 B teóricos FP32 | Nurse  propio |
-| Nurse | Keras genérico | Configurable | 8×8×12 → escalar | Variable | Variable | TensorFlow externo |
-| Nurse / motores UCI | Stockfish NNUE | NNUE configurable | Según versión | Variable | Externo o embebido | Stockfish |
-| Nurse / motores UCI | LCZero genérico | CNN residual o Transformer | Según modelo | Variable | .pb.gz externo | Leela Chess Zero |
-
-Los checkpoints con idéntica topología son instancias de una misma arquitectura. La presencia de un evaluador histórico no implica su utilización en los perfiles actuales.
-
-### Archivos neuronales presentes según el inventario
-
-| Archivo | Localización | Volumen |
-|---|---|---:|
-| bashful.bin | `picoSargon/ARM/assets/` | 1.304 B |
-| grumpy.bin | `picoSargon/ARM/assets/` | 1.304 B |
-| model.tflite | `picoKeras/ARM/assets/` | 2.871.888 B |
-| best.npz | `nurse/assets/` | 403.020 B |
-| best_int8.npz | `nurse/assets/` | 53.228 B |
-| luminex-nnue-32.bin | `nurse/assets/luminex/` | 49.307 B |
-| luminex-nnue-32.pt | `nurse/assets/luminex/` | 101.357 B |
-| epoch_0001.npz a epoch_0010.npz | `nurse/assets/` | 403.012–403.080 B por checkpoint |
-
-![Volumen de archivos neuronales](images/volumen_archivos.png)
-
-Los pesos de Dalia, Bullet, picoBit-BNN y AlphaZero aparecen referenciados pero no incluidos, según el inventario anterior.
-
-### Correspondencia entre programas y arquitecturas
-
-| Programa | Redes | Función |
-|---|---|---|
-| picoSargon | Grumpy, Bashful | Evaluación en alfa-beta |
-| picoGen | Genus-NNUE, Grumpy FP32 e INT8 | Optimización genética, PGPE, exportación |
-| picoBit | BNN, NNUE-FP32, Bullet | Experimentación neuronal |
-| picoAlpha | Dalia / Dalma | Valor y política para MCTS |
-| picoKeras | Chess-ViT y TensorFlow compatibles | Evaluación de posiciones |
-| picoPixie | Grumpy/Bashful | Evaluación local, alternativa a motores remotos |
-| AlphaZero | Redes compatibles con LCZero | Política y valor para MCTS |
-| Nurse | Redes anteriores, Luminex y Cerebrum | Experimentación y evaluadores intercambiables |
-| Hive | Redes de motores subordinados | Distribución cooperativa, sin red propia |
-| Challenger | Redes de jugadores participantes | Comparación de motores |
-| FICS-UCI | Red del motor UCI conectado | Interfaz de juego, sin inferencia propia |
-
-### Aspectos técnicos relevantes
-
-La red tipo Grumpy tiene tres representaciones posibles dependiendo del nivel de cuantización
-
-| Representación | Pesos | Formato completo |
-|---|---:|---:|
-| 6 bits empaquetados | 1.260 B | 1.304 B |
-| INT8 | 1.680 B | 1.840 B |
-| FP32 | 6.720 B | Según contenedor |
-
-El formato INT8 exportado por picoGen v0.1.59 tiene un contrato binario diferente del cargador GRMP0001 de picoSargon y escalas de cuantización por grupos. Reemplazar directamente `bashful.bin` por `best.int8.bin` no basta: se requiere adaptar el evaluador.
-
-### picoKeras: Transformer
-
-El inventario identifica `Chess-ViT-Optimized`, con entrada 8×8×12, 64 tokens, embedding 256, cuatro cabezas de atención de dimensión 64, cinco bloques, feed-forward 256 → 512 → 256, normalización por capas, Global Average Pooling y salida escalar. Pesos predominantemente INT8 y determinados biases INT32.
-
-### BNN y NNUE
-
-La BNN emplea convoluciones y pesos binarizados. NNUE-FP32 utiliza capas densas y ClippedReLU; Bullet usa acumuladores de doble perspectiva y SCReLU. `ResidualNNUE` aprende el residuo respecto de Sargon clásico, sin que ello implique conexiones residuales entre capas.
-
-### Dalia: política factorizada
-
-La política utiliza 64 valores de casilla de origen y 64 de destino, además de la estimación de valor. Reduce la cantidad de parámetros respecto de una política que representa directamente miles de acciones, a costa de limitar su expresividad.
-
-### Referencias internas
-
-| Red | Archivo de referencia indicado en el inventario |
-|---|---|
-| Grumpy / Bashful | `picoSargon/tools/train/network.py` |
-| Grumpy FP32 | `picoGen/tools/train/gen_grumpy_pgpe_core.py` |
-| Grumpy INT8 | `picoGen/tools/train/exportGrumpyInt8.py` |
-| Genus-NNUE | `nurse/src/nurse/_genus_core/nnue.py` |
-| Dalia | `picoAlpha/src/nnue.hpp` |
-| Dalia / MCTSE | `nurse/src/nurse/mcts_nnue.py` |
-| Luminex | `nurse/src/nurse/luminex_eval.py` |
-| Bullet | `nurse/src/nurse/bullet_eval.py` |
-| Sargon-NPZ | `nurse/train/train.py` |
-| picoBit NNUE | `picoBit/tools/train/train.py` |
-| picoBit BNN | `picoBit/tools/train/bnn_core.py` |
-| Chess-ViT | `picoKeras/ARM/assets/model.tflite` |
-| Cerebrum 1.1 | `nurse/src/nurse/_legacy/evaluators/cerebrum_v11.py` |
-| Cerebrum 2.0 | `nurse/src/nurse/_legacy/evaluators/cerebrum.py` |
-| TinyGyal | `nurse/src/nurse/_legacy/evaluators/tinygyal_core.py` |
-| Sargon-AZ histórico | `nurse/src/nurse/_legacy/az_model.py` |
-
-### Conclusión arquitectónica
-
-![Comparación de parámetros en escala logarítmica](images/parametros_redes.png)
-
-Akkad reúne arquitecturas heterogéneas, desde NNUE muy compactas hasta Transformers. Según los recuentos del inventario, Chess-ViT tiene aproximadamente 1.581 veces más parámetros que Grumpy, sin considerar las redes externas de LCZero.
-
-Se propone un catálogo centralizado `akkad/etc/networks.json` que registre arquitectura, origen, formato, precisión, número de parámetros, SHA-256, compatibilidad y métricas de validación. Esto separaría la identidad de la red de la identidad del motor, especialmente en Nurse y Hive. No constituye una modificación autorizada del código.
-
-## Arquitectura de colmena (hive)
-
-La idea de reunir varios motores de ajedrez adquiere un significado concreto cuando es necesario decidir cómo ponerlos en funcionamiento, cuánto trabajo confiar a cada uno y cómo transformar sus resultados en una sola jugada. Hive resuelve estas cuestiones mediante una arquitectura de coordinación escrita en Python. No incorpora una función propia de evaluación ajedrecística: su especialidad consiste en administrar recursos, distribuir problemas y reunir respuestas. Cada motor conserva la libertad de utilizar sus propios algoritmos, redes neuronales y estructuras de datos.
-
-La implementación que se describe aquí corresponde a Hive 0.2.23, desarrollado dentro del proyecto Akkad. Su organización se expresa mediante un archivo YAML, de modo que cambiar la composición de la colmena no requiere modificar el programa. Una misma instalación puede funcionar como motor individual compuesto por procesos locales o convertirse en parte de una organización distribuida que abarca varias computadoras.
-
-### La configuración de los motores
-
-Hive distingue tres clases de recursos: procesos locales (`uci`), motores accesibles por red (`tcp`) y equipos de evaluación conjunta (`team`). Los tres ocupan el mismo lugar en el mecanismo de asignación de trabajo, aunque internamente se comportan de manera diferente.
-
-Un proceso local se inicia a partir de un ejecutable. Hive establece canales de entrada y salida estándar, inicia el diálogo UCI y espera que el motor indique que está preparado. Un recurso TCP funciona de manera semejante, salvo que el proceso ya está ejecutándose en otro lugar y Hive establece una conexión con él. El equipo, en cambio, reúne dos o más motores para estudiar conjuntamente cada movimiento que recibe.
-
-<div align="center" style="break-inside: avoid;">
-  <img src="images/05-recursos.png" alt="Recursos de una colmena" style="width: 400px; height: 300px; object-fit: contain;">
-</div>
-
-
-*Figura 5. Los procesos locales, los motores TCP y los equipos constituyen unidades de asignación de trabajo. Los miembros de un equipo no participan por separado en el reparto global.*
-
-El siguiente ejemplo combina una instancia de Stockfish y un picoSargon remoto. Las rutas y direcciones son ilustrativas y deben corresponder a la instalación donde se ejecute Hive.
-
-```yaml
-name: Hive-local
-master: false
-broadcast: 5
-tcp_port: 6250
-udp_port: 6251
-engines:
-  - name: SF_001
-    type: uci
-    path: C:/Chess/stockfish.exe
-    args: ''
-    core: 4
-    kmin: 0.20
-    kmax: 0.85
-    options:
-      Threads: 4
-      Hash: 128
-  - name: picoSargon-remoto
-    type: tcp
-    host: 192.168.1.50
-    port: 6210
-    kmin: 0.10
-    kmax: 0.60
-```
-
-El nombre identifica al recurso dentro de la colmena. Nada impide iniciar varias instancias del mismo ejecutable con nombres diferentes: SF_001 y SF_002 pueden ser dos procesos independientes de Stockfish, cada uno con su memoria y sus opciones. Esto permite comparar distintas configuraciones del mismo motor o repartir el trabajo entre varias instancias.
-
-La diferencia entre `args` y `options` es importante. Los argumentos se entregan al ejecutable en el momento de iniciarlo; las opciones se transmiten después mediante comandos UCI `setoption`. Por ejemplo, un AlphaZero local puede recibir en su línea de comandos la selección de backend, la red neuronal y el número de simulaciones. Stockfish, en cambio, suele recibir parámetros como Threads y Hash por UCI. Hive no impone un vocabulario común para los argumentos específicos de cada programa.
-
-```yaml
-  - name: AZ_001
-    type: uci
-    path: C:/Akkad/AlphaZero/X86/build/AlphaZero.exe
-    args: >-
-      --cores 4 --backend onnx-dml
-      --simulations 1200 --cpuct 1.5
-      --tmax 15000 --timeout 60000
-      --weights C:/Akkad/AlphaZero/assets/t1-256x10-distilled-swa-2432500.pb.gz
-    kmin: 0.30
-    kmax: 1.0
-```
-
-Este fragmento puede incorporarse a la lista `engines` del ejemplo anterior. En una máquina con GPU, AlphaZero puede efectuar la inferencia neuronal mediante su backend mientras otros procesos exploran posiciones utilizando CPU. Hive no necesita conocer el funcionamiento de la GPU ni de las redes involucradas.
-
-| Parámetro | Función |
-|---|---|
-| `name` | Identificación única dentro de la lista de recursos. |
-| `type` | `uci`, `tcp` o `team`. |
-| `path` | Ruta al ejecutable de un motor local. |
-| `args` | Cadena de argumentos de arranque; aplicable a procesos locales. |
-| `options` | Mapa de opciones UCI enviadas después de `uciok`; admite motores locales y TCP. |
-| `host`, `port` | Dirección y puerto de un motor TCP; `ip` es alias de `host`. |
-| `core` | Cantidad solicitada de procesadores lógicos para afinidad de un proceso local; por defecto 0, sin reserva. |
-| `kmin` | Fracción mínima del trabajo continuo; por defecto 0. |
-| `kmax` | Fracción máxima del trabajo continuo; por defecto 1. |
-| `members` | Lista de integrantes de un equipo. |
-| `fusion` | Método de integración de evaluaciones; actualmente `mean`. |
-| `reliability` | Peso de confianza de un integrante dentro de su equipo. |
-
-La afinidad de procesadores agrega otra dimensión al reparto. Con `core: 4`, Hive solicita cuatro procesadores lógicos para el proceso local y procura evitar superponer esa asignación con las reservas de otros procesos administrados por él. Esto no modifica automáticamente Threads ni `--cores`: conviene configurar ambos parámetros de manera coherente. Tampoco constituye aislamiento frente a otros programas del sistema operativo. En Windows y Linux se intenta aplicar afinidad; cuando no se dispone del mecanismo —como en macOS— o no existen recursos suficientes, Hive puede funcionar con asignación parcial o sin restricciones.
-
-### Los equipos: reunir perspectivas sobre una misma jugada
-
-La distribución de movimientos aprovecha la capacidad de cálculo de diferentes motores, pero no necesariamente su diversidad de juicio. Si Stockfish estudia una jugada y Leela estudia otra, cada movimiento tendrá una sola perspectiva. Para obtener una opinión conjunta es necesario que ambos examinen la misma alternativa. Esa es la función del equipo.
-
-La siguiente configuración representa un equipo que reúne Stockfish local y Leela mediante TCP. El conjunto recibe una participación mínima del 30 % en el reparto general. Dentro del conjunto, Stockfish aporta el 60 % de la evaluación y Leela el 40 %.
-
-```yaml
-  - name: SF-LC0
-    type: team
-    kmin: 0.30
-    kmax: 1.0
-    fusion: mean
-    members:
-      - name: stockfish
-        type: uci
-        path: C:/Chess/stockfish.exe
-        core: 4
-        reliability: 0.60
-        options:
-          Threads: 4
-      - name: leela
-        type: tcp
-        host: 192.168.1.60
-        port: 6200
-        reliability: 0.40
-```
-
-Los pesos `reliability` pertenecen exclusivamente a la combinación de evaluaciones. No representan tiempo, cantidad de procesadores ni porcentaje de movimientos. Deben ser números entre cero y uno cuya suma sea uno. El equipo necesita al menos dos miembros, todos de tipo UCI o TCP; no se admiten equipos anidados. Los límites Kmin y Kmax que determinan el reparto global son los del equipo, no los de sus integrantes.
-
-Cuando recibe una lista de movimientos, el equipo los estudia sucesivamente. Para cada uno, inicia en paralelo a todos sus miembros con la misma posición y una única jugada permitida mediante `searchmoves`. El tiempo restante se divide por el número de alternativas aún pendientes. De este modo se busca obtener una evaluación de cada perspectiva antes de pasar al movimiento siguiente.
-
-La fusión es una media ponderada. Si los motores proporcionan las evaluaciones $s_i$ y sus pesos son $r_i$, el resultado es:
-
-$$S(m)=\operatorname{round}\left(\sum_i r_i s_i(m)\right),\qquad \sum_i r_i=1.$$
-
-Supongamos que dos jugadas reciben las siguientes evaluaciones, expresadas en centipeones:
-
-| Jugada | Stockfish (0,60) | Leela (0,40) | Evaluación conjunta |
-|---|---:|---:|---:|
-| A | +80 | +20 | +56 |
-| B | +30 | +110 | +62 |
-
-Stockfish prefiere A, Leela prefiere B y el equipo, con los pesos establecidos, prefiere B. No se trata de una votación por mayoría: importa la magnitud de cada evaluación. Cambiar los pesos puede modificar la elección. La posibilidad de realizar estas experiencias convierte al equipo en una herramienta para investigar el valor relativo de diferentes formas de evaluar una posición.
-
-La combinación exige una puntuación exacta de todos los integrantes para una determinada jugada. Una cota de búsqueda no equivale a una evaluación puntual y, si falta una respuesta, no se calcula una media parcial. Si un integrante pierde su conexión, el equipo se retira como unidad y se restablece conjuntamente. Esto mantiene el significado de los pesos, a costa de reducir la disponibilidad del conjunto ante fallos individuales.
-
-También hay una diferencia entre combinar evaluaciones y combinar probabilidades de victoria. Hive opera sobre puntuaciones UCI: una indicación de mate se convierte internamente en un valor numérico próximo a ±100.000, mientras que la media resultante se expresa como centipeones, nunca como una afirmación de mate forzado. No hay todavía una normalización WDL ni un ajuste estadístico entre escalas de evaluación. Una red neuronal y un motor clásico pueden atribuir significados diferentes al mismo +100. Por ello, la elección de los pesos puede ser tan importante como la elección de los motores.
-
-### Medir la capacidad antes de repartir el trabajo
-
-El proceso de calibración transforma una colección heterogénea de motores en un conjunto de recursos comparables desde la perspectiva operativa de Hive. Cuando se establece una conexión, el coordinador envía una posición testigo y solicita el análisis de una sola jugada. Por defecto se utiliza la posición inicial, el movimiento e2e4, profundidad 3, profundidad de quiescencia 2 y un presupuesto máximo de 3.000 milisegundos. Estos valores pueden reemplazarse en el YAML.
-
-```yaml
-test:
-  fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
-  move: e2e4
-  depth: 3
-  qdepth: 2
-  movetime_ms: 3000
-recalibration_min: 30
-recalibration_max: 60
-```
-
-La medida decisiva es el tiempo transcurrido desde Hive, `wall_test_ms`, obtenido con un reloj monotónico de alta resolución. Incluye el coste de comunicación y del tratamiento de la petición. El programa registra también el tiempo declarado por el motor, los nodos, NPS, evaluación y, cuando están disponibles, las simulaciones MCTS. Sin embargo, no utiliza NPS para ponderar capacidades: un nodo de Monte Carlo no equivale necesariamente a un nodo de una búsqueda alfa-beta.
-
-Un equipo realiza la misma prueba como unidad. Sus miembros estudian e2e4 concurrentemente y la medición comprende el tiempo de la operación conjunta. Así, el coste de exigir varias opiniones queda reflejado en el reparto de trabajo.
-
-Si $T_i$ representa el tiempo de la prueba del recurso i, su capacidad nominal es proporcional a $1/T_i$. Hive comienza asignando los mínimos configurados y distribuye el remanente entre todos los recursos que aún tienen margen hasta su máximo, proporcionalmente a esas capacidades. Cuando alguno alcanza su máximo, el excedente se distribuye de nuevo. El proceso termina cuando la suma de participaciones es uno.
-
-$$K_i\leftarrow K_{min,i},\qquad R=1-\sum_i K_i.$$
-
-$$K_i\leftarrow\min\left(K_{max,i}, K_i+R\frac{1/T_i}{\sum_{j\in A}1/T_j}\right)$$
-
-Aquí A es el conjunto de recursos que todavía pueden recibir trabajo. El remanente se recalcula en cada iteración. Para que exista solución deben cumplirse las siguientes condiciones:
-
-$$0\le K_{min,i}<K_{max,i}\le 1,\qquad \sum_i K_{min,i}\le 1\le\sum_i K_{max,i}.$$
-
-Consideremos tres recursos: A tarda 10 ms, B 20 ms y C 40 ms. A tiene un mínimo de 20 % y un máximo de 45 %; B tiene un mínimo de 10 % y C un mínimo de 10 %. El remanente inicial es 60 %. En una primera distribución se intenta repartir en proporción 4:2:1, pero A alcanza su límite de 45 %. El excedente pasa a B y C en proporción 2:1. El resultado final es A=45 %, B=33,33 % y C=21,67 %.
-
-Para treinta movimientos, las cuotas teóricas son 13,5, 10 y 6,5. Hive toma primero las partes enteras y entrega las jugadas restantes a los mayores residuos fraccionarios, utilizando el nombre del recurso como desempate determinista. Con los nombres A, B y C, el reparto queda en 14, 10 y 6. Esto explica por qué un límite porcentual continuo no siempre puede cumplirse exactamente cuando hay pocas alternativas legales. Incluso un recurso con participación positiva puede quedar sin una jugada.
-
-La prueba testigo es una aproximación a la capacidad, no una medida de fuerza ajedrecística. Un motor puede resolver rápidamente la posición inicial y ser menos eficaz ante una posición táctica compleja. Tampoco existe garantía de que los tiempos medidos por separado se mantengan al ejecutar todos los motores concurrentemente, especialmente si comparten memoria, CPU o GPU. Los límites configurables permiten compensar parcialmente estos efectos y reservar una participación a motores cuya perspectiva se considera valiosa.
-
-### Mantener vigente la calibración
-
-Una colmena puede cambiar mientras está funcionando. Un proceso puede terminar, un equipo remoto puede desconectarse y una computadora puede comenzar a ejecutar otras aplicaciones. Por eso Hive no considera que la medición de arranque sea permanente.
-
-Cuando cambia la composición de recursos, se conserva la medición de quienes permanecen conectados y se mide al que se incorpora o restablece su conexión. El reparto se calcula nuevamente. Una calibración periódica completa, en cambio, vuelve a medir los recursos locales y motores TCP ordinarios secuencialmente, sin interferir con búsquedas activas. Las colmenas remotas descubiertas aportan sus propias mediciones mediante sus anuncios.
-
-El intervalo `recalibration_min` determina cuándo puede comenzar una calibración voluntaria si no existe trabajo pendiente. Si llega una orden de búsqueda durante esa calibración, se cancela la prueba y se recuperan las mediciones anteriores de los recursos aún disponibles. El intervalo `recalibration_max` determina cuándo se debe impedir temporalmente el ingreso de nuevas búsquedas, esperar que concluyan las activas y efectuar una recalibración obligatoria. Con `recalibration_max: -1` solo se calibra durante períodos de inactividad. Los dos intervalos se expresan en minutos.
-
-Este mecanismo permite elegir entre mantener una capacidad estimada más reciente o evitar que las tareas de mantenimiento se interpongan en la utilización de la colmena. El instante de la última calibración completa se actualiza únicamente cuando esta ha finalizado satisfactoriamente.
-
-### Colmenas en cascada: una red de recursos de cálculo
-
-El protocolo UCI tiene una propiedad particularmente útil: una colmena completa puede presentarse ante otra como si fuera un motor convencional. Así, una instalación distribuida puede reunir recursos de distintas máquinas sin exigir que el coordinador principal conozca los ejecutables, pesos neuronales y opciones de todos ellos.
-
-En la versión descrita, la cascada se organiza en dos niveles de Hive: un maestro y uno o varios subordinados. Cada subordinado administra sus motores y equipos, pero no incorpora otras colmenas descubiertas ni reanuncia capacidades ajenas. No es una malla entre iguales ni una jerarquía arbitrariamente profunda. Esta restricción evita ciclos de delegación y el doble cómputo de recursos anunciados.
-
-![Cascada de colmenas](images/06-cascada.png)
-
-*Figura 6. El maestro recibe la posición y distribuye trabajo entre sus recursos propios y los Hive subordinados. Cada subordinado subdivide independientemente los movimientos recibidos.*
-
-La configuración del maestro puede ser tan sencilla como la siguiente:
-
-```yaml
-name: Hive-principal
-node_id: '11111111111111111111111111111111'
-master: true
-listen_ip: '0.0.0.0'
-advertise_ip: '192.168.1.10'
-tcp_port: 6250
-udp_port: 6251
-broadcast: 5
-engines:
-  - name: SF-local
-    type: uci
-    path: C:/Chess/stockfish.exe
-    options:
-      Threads: 4
-    kmin: 0.30
-    kmax: 1.0
-```
-
-En otra computadora se configura un Hive subordinado:
-
-```yaml
-name: Hive-trabajador
-node_id: '22222222222222222222222222222222'
-master: false
-listen_ip: '0.0.0.0'
-advertise_ip: '192.168.1.20'
-tcp_port: 6250
-udp_port: 6251
-broadcast: 5
-engines:
-  - name: SF-remoto
-    type: uci
-    path: /usr/local/bin/stockfish
-    options:
-      Threads: 2
-    kmin: 0.10
-  - name: Sargon-remoto
-    type: tcp
-    host: 192.168.1.30
-    port: 6210
-```
-
-Son configuraciones independientes, no fragmentos que deban concatenarse. Los ejemplos utilizan identificadores ficticios; en una instalación real cada nodo debe tener un UUID hexadecimal único de 32 caracteres. Si se omite `node_id`, Hive genera uno al arrancar; conservarlo en el archivo permite identificar la misma instalación tras un reinicio. El puerto UDP debe coincidir en todos los participantes. El TCP puede coincidir en máquinas diferentes, pero debe ser distinto cuando dos procesos escuchan en la misma dirección de una misma computadora.
-
-El parámetro `advertise_ip` permite seleccionar explícitamente la dirección que los otros nodos deben utilizar para conectarse. Es especialmente útil en computadoras con varias interfaces de red. `listen_ip: 0.0.0.0` significa que Hive escucha en todas las interfaces locales. Debe existir exactamente un maestro por grupo de descubrimiento. Cada Hive debe poder formar una asignación válida con sus recursos configurados al arrancar: el maestro no puede iniciarse vacío confiando exclusivamente en el descubrimiento posterior.
-
-### El protocolo de descubrimiento
-
-La incorporación de una computadora comienza antes de que se le encomiende una jugada. Hive transmite datagramas UDP IPv4 a la dirección de difusión `255.255.255.255`, normalmente en el puerto 6251. Cada anuncio contiene un objeto JSON que identifica al nodo y describe sus recursos. Los anuncios se realizan al iniciar, cuando cambia la capacidad publicada y periódicamente, con un intervalo configurable mediante `broadcast` en minutos.
-
-Un anuncio simplificado de un trabajador tiene esta forma:
-
-```json
-{
-  "protocol": "HIVE",
-  "version": 1,
-  "event": "STARTUP",
-  "node_id": "22222222222222222222222222222222",
-  "boot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  "sequence": 1,
-  "name": "Hive-trabajador",
-  "ip": "192.168.1.20",
-  "tcp_port": 6250,
-  "master": false,
-  "engines": [
-    {"name": "SF-remoto", "effective_ms": 12.5},
-    {"name": "Sargon-remoto", "effective_ms": 50.0}
-  ]
-}
-```
-
-Además del identificador persistente del nodo, el anuncio contiene un identificador de arranque (`boot_id`) y un número de secuencia creciente. La pareja de identificadores permite reconocer una nueva ejecución y descartar anuncios duplicados o recibidos fuera de orden. Un nodo ignora sus propios anuncios.
-
-| Evento | Significado |
-|---|---|
-| `STARTUP` | El nodo ha iniciado su servicio y dispone de capacidad calibrada. |
-| `RESPONSE` | Respuesta de los otros nodos a un anuncio de inicio. |
-| `UPDATE` | Cambio en la capacidad publicada o liberación de una conexión de maestro. |
-| `HEARTBEAT` | Renovación periódica del anuncio. |
-| `SHUTDOWN` | Aviso de cierre, cuando puede transmitirse, con lista de capacidades vacía. |
-
-El anuncio UDP sirve para encontrar un recurso, no para enviarle búsquedas. Solamente el maestro inicia una conexión TCP con un subordinado descubierto. En lugar del saludo UCI ordinario, envía `uci (master)` como primer comando no vacío. El trabajador reserva esa sesión como su enlace de coordinación y devuelve las identificaciones UCI, entre ellas `HiveNodeID`, que el maestro compara con el identificador anunciado. Finalmente se intercambian `isready` y `readyok`.
-
-![Secuencia de incorporación](images/07-descubrimiento.png)
-
-*Figura 7. El descubrimiento usa UDP; la conexión, la identificación y las búsquedas utilizan TCP y comandos UCI.*
-
-Un subordinado rechaza un segundo enlace de maestro mientras mantiene uno activo. Los maestros no se incorporan entre sí, y los subordinados no toman la iniciativa de conectar con otros subordinados. Un conflicto de dos maestros se informa, pero el protocolo no elige automáticamente un líder. La exclusividad se refiere al enlace maestro: un cliente UCI ordinario puede seguir utilizando el servicio según la disponibilidad de sus recursos. Los enlaces entre Hive deben surgir del descubrimiento; la detección de `HiveNodeID` impide incorporarlos como motores TCP estáticos ordinarios.
-
-Los anuncios actualizan la capacidad de un nodo conocido sin obligar a abrir una nueva conexión. Si se pierde el TCP, su capacidad se retira del conjunto utilizable; un nuevo anuncio puede facilitar la reincorporación. El nombre anunciado se emplea en la telemetría, mientras que el identificador interno mantiene la identidad del recurso aunque cambie su nombre visible. El protocolo está pensado para redes locales de confianza: no incluye autenticación criptográfica y la difusión IPv4 normalmente no atraviesa routers. Los puertos correspondientes deben estar habilitados en los cortafuegos de la red local.
-
-### Cómo se anuncia la capacidad de una colmena
-
-La integración de recursos remotos no necesita repetir las pruebas de sus motores. Cada trabajador conoce los tiempos testigo y las participaciones que determinó su propio optimizador. A partir de ellos construye una representación compacta de su capacidad nominal.
-
-Sea $T_i$ el tiempo de calibración de un recurso del trabajador y $K_i$ su participación local, calculada con sus propios mínimos y máximos. Hive define:
-
-$$C=\sum_i\frac{1}{T_i},\qquad T_{ef,i}=\frac{1}{K_i C}.$$
-
-Los tiempos efectivos no son nuevos tiempos medidos. Son una transformación algebraica que incorpora la política de reparto local y conserva la suma de capacidades. Cuando $K_i=0$, se anuncia `null` y esa contribución se interpreta como capacidad nula. El maestro obtiene una sola capacidad para el trabajador:
-
-$$C_{remoto}=\sum_{i:K_i>0}\frac{1}{T_{ef,i}},\qquad T_{remoto}=\frac{1}{C_{remoto}}.$$
-
-Por ejemplo, si dos motores tardan 10 y 40 ms, su capacidad total nominal es 0,125 ms⁻¹. Si los límites locales establecen participaciones de 0,64 y 0,36, los tiempos efectivos serán 12,5 y aproximadamente 22,22 ms. El tiempo equivalente de la colmena será 8 ms. La suma de capacidades se conserva, aunque cambia la manera en que el trabajador reparte internamente los movimientos.
-
-El maestro incorpora ese nodo como un recurso único con Kmin=0 y Kmax=1. Sus límites locales continúan siendo respetados por el optimizador global. Si el maestro dispone de un motor propio cuyo tiempo testigo es 20 ms, sin otros límites el reparto sería aproximadamente 28,57 % para el motor local y 71,43 % para el trabajador. Si se exige al local un mínimo del 30 %, el algoritmo parte de ese 30 % y distribuye el 70 % restante proporcionalmente: el resultado pasa a 50 % y 50 %. El trabajador subdividirá las jugadas que reciba según sus propias participaciones.
-
-Esta representación no implica que el rendimiento físico sea exactamente aditivo. Es una medida nominal que permite integrar capacidades sin transmitir detalles de cada búsqueda ni realizar una segunda calibración sobre los recursos del subordinado. El tráfico de coordinación permanece pequeño frente al cálculo realizado en cada máquina.
-
-### El recorrido de una búsqueda completa
-
-Cuando el cliente envía `position`, Hive conserva la posición y verifica las alternativas legales mediante su representación del tablero. Una orden `go` inicia una sesión de búsqueda. El cliente también puede restringir explícitamente la lista mediante `searchmoves`, lo que permite que una colmena subordinada trabaje solamente sobre las alternativas asignadas por su maestro.
-
-La sesión reserva los recursos disponibles y obtiene sus participaciones. Si otra sesión tiene recursos ocupados, Hive puede calcular un reparto temporal sobre el subconjunto libre, siempre que los límites lo permitan. También puede crear instancias locales adicionales independientes cuando existe contención; esas instancias utilizan los límites por defecto y pasan por su propia calibración. No se mezclan comandos de búsquedas diferentes sobre una misma conexión UCI.
-
-El reparto entero se realiza por mayores residuos y las jugadas se intercalan entre los recursos según sus cuotas, en lugar de asignar bloques contiguos. Cada motor recibe su posición y un comando como:
-
-```text
-position startpos
-go depth 8 movetime 1500 searchmoves e2e4 g1f3
-```
-
-Si el destinatario es otro Hive, este repite el mismo procedimiento sobre las dos jugadas recibidas. Si el destinatario es un equipo, se efectúan dos evaluaciones conjuntas sucesivas. En todos los casos, las búsquedas de recursos independientes se ejecutan concurrentemente.
-
-Hive recoge las líneas `info` que contienen una evaluación, profundidad y variante principal. Conserva las evaluaciones utilizables de las jugadas asignadas y prefiere las puntuaciones exactas frente a las cotas de búsqueda. Cuando solo existen cotas, la selección es provisional. Elige el máximo de la puntuación numérica, considerando el punto de vista del bando al turno, y devuelve una línea `info` consolidada y `bestmove`. Los mates de un motor individual se ordenan mediante valores extremos, favoreciendo el mate favorable más corto y retrasando el desfavorable. La ponderación de `reliability` ocurre dentro de equipos; Hive no multiplica la puntuación de una jugada por la cuota computacional K del motor que la analizó.
-
-Hay un detalle importante: la lista de jugadas asignadas no garantiza que un motor convencional devuelva una evaluación separada para cada una. Depende de las líneas `info` que produzca, por ejemplo con MultiPV si se configura y el motor lo soporta. Hive compara las evaluaciones que efectivamente recibe. El equipo evita esta ambigüedad solicitando una única alternativa por operación.
-
-### El control del tiempo y la operación
-
-Una organización distribuida tiene que respetar el mismo reloj que un motor individual. Hive admite `go depth`, `go movetime`, `go searchmoves`, los campos `wtime`, `btime`, `winc`, `binc`, `movestogo` y la extensión `qdepth`. Esta última también puede configurarse mediante la opción UCI `QDepth` por sesión; solo se transmite a motores que anuncian esa capacidad. Los parámetros de profundidad y tiempo de una orden pueden reducir los límites establecidos en el archivo de configuración.
-
-Cuando recibe el tiempo restante del reloj, estima un presupuesto utilizando el horizonte de movimientos pendientes (30 si no se especifica) y tres cuartos del incremento. Si hay `movetime` explícito, utiliza ese presupuesto en vez de la estimación, siempre sujeto a los límites. Mantiene además una reserva de seguridad para transporte y entrega de la respuesta: entre 10 y 250 ms según el tiempo restante. La fecha límite asociada al reloj incluye la espera por recursos. Sin información de reloj, la espera por un motor TCP ocupado puede extenderse más allá del tiempo de búsqueda solicitado; el presupuesto comienza al adquirir el recurso.
-
-Ante `stop` o vencimiento de una búsqueda, se interrumpen los trabajadores pendientes y se intenta recuperar la respuesta mediante el diálogo `stop`, `bestmove`, `isready`, `readyok`. Si una transacción no puede resincronizarse, se descarta el transporte para impedir que una respuesta tardía se confunda con la jugada siguiente. Las evaluaciones ya recibidas pueden utilizarse; cuando ninguna es válida, Hive devuelve `bestmove 0000` en lugar de inventar una jugada analizada. La pérdida de un trabajador no provoca en esta versión una redistribución automática de todas sus ramas durante la misma búsqueda. La composición se actualiza para las siguientes asignaciones.
-
-Los principales controles generales del archivo YAML son:
-
-| Parámetro | Valor por defecto del código | Función |
-|---|---:|---|
-| `name` | Hive | Nombre anunciado por el nodo. |
-| `node_id` | UUID generado | Identidad persistente si se especifica. |
-| `master` | false | Habilita la incorporación de subordinados descubiertos. |
-| `listen_ip` | 0.0.0.0 | Interfaces donde escucha TCP. |
-| `tcp_port` | 6250 | Puerto UCI por TCP. |
-| `udp_port` | 6251 | Puerto común de descubrimiento; alias `broadcast_port`. |
-| `advertise_ip` | Automática | Dirección IPv4 publicada. |
-| `broadcast` | 5 | Intervalo de anuncios periódicos, en minutos; número positivo. |
-| `depth` | 8 | Profundidad máxima general. |
-| `qdepth` | 2 | Profundidad de quiescencia solicitada. |
-| `timeout_ms` | 15000 | Presupuesto máximo de búsqueda, en ms. |
-| `search_grace_s` | 1,5 | Margen de espera de respuestas, sujeto al reloj. |
-| `retry_seconds` | 5 | Intervalo de reintento de conexiones y mantenimiento. |
-| `connect_timeout_s` | 3 | Límite de establecimiento TCP, en segundos. |
-| `handshake_timeout_s` | 5 | Límite del diálogo inicial UCI, en segundos. |
-| `recalibration_min` | 30 | Intervalo mínimo de recalibración voluntaria, en minutos. |
-| `recalibration_max` | 60 | Umbral obligatorio, en minutos; -1 lo desactiva. |
-| `verbose` | 1 | Nivel de telemetría. |
-| `test` | Posición inicial, e2e4 | Parámetros de la prueba testigo. |
-| `engines` | Lista vacía | Recursos; debe configurarse un conjunto viable para arrancar. |
-
-Los valores presentes en un YAML particular pueden diferir de estos valores por defecto. Algunos campos de configuraciones antiguas, como `hive_network`, `broadcast_seconds` y `max_hive_probe_jobs`, permanecen reconocidos pero ya no gobiernan el descubrimiento ni la calibración de colmenas remotas. En particular, `broadcast` ya no es un booleano.
-
-Desde la raíz de Akkad, una instalación Python con las dependencias del proyecto permite iniciar el coordinador con:
-
-```bash
-python -m pip install -r hive/requirements.txt
-python hive/src/hive.py --hive hive/etc/hive_mombee.yml --verbose 1
-```
-
-Se deben adaptar los ejecutables, argumentos y direcciones del archivo a cada máquina. El programa ofrece simultáneamente UCI por entrada/salida estándar y un servicio TCP. Con `--verbose 0` se preserva la conversación UCI sin telemetría rutinaria; el nivel 1 proporciona resúmenes de conexiones, asignaciones y calibraciones, y el nivel 2 permite observar el detalle del protocolo, incluidos los anuncios JSON. Los símbolos 📡, ⚖️ y 🕛 permiten reconocer respectivamente anuncios, participaciones calculadas y recalibraciones. La telemetría ayuda a distinguir una colmena que dispone de pocos recursos de otra que los posee pero no consigue emplearlos eficazmente.
-
-### Una arquitectura para experimentar con la cooperación
-
-La implementación permite modificar por separado tres aspectos del sistema: qué recursos participan, qué fracción del problema se confía a cada uno y qué influencia tienen las opiniones cuando se decide estudiar una alternativa conjuntamente. El descubrimiento añade una cuarta dimensión: la composición de la organización puede cambiar sin reconstruir el motor.
-
-Esta separación convierte a Hive en un instrumento experimental. Se puede comparar una colmena homogénea de varios Stockfish con otra que incorpore redes neuronales y búsqueda de Monte Carlo; estudiar el efecto de reservar movimientos a un motor pequeño; variar la confianza de un equipo sin cambiar su participación global; o incorporar una computadora y medir cuánto contribuye realmente al rendimiento. El objetivo no es maximizar indiscriminadamente el número de motores, sino descubrir qué organización produce mejores decisiones bajo un presupuesto dado de tiempo y recursos.
-
-La contrapartida es que la arquitectura introduce costes nuevos: comunicación, esperas, competencia por hardware, sensibilidad a los parámetros de calibración y discrepancias en las escalas de evaluación. Estos costes no desaparecen al aumentar el número de participantes. Precisamente por ello los mecanismos de control son parte esencial del diseño. La inteligencia distribuida no consiste solamente en disponer de más capacidad, sino en decidir cuándo conviene repartirla, cuándo conviene reunirla y cómo interpretar sus resultados.
-
-## Large Language Models (minimind)
-
-MiniMind es una implementación compacta de un modelo de lenguaje autorregresivo basado en Transformers. En vez de construir una función de evaluación ajedrecística mediante reglas explícitas o entrenar una red para aproximar una puntuación de Stockfish, Akkad utiliza esta arquitectura para aprender una distribución de probabilidad de movimientos condicionada por la posición. El problema se convierte en una tarea de aprendizaje supervisado: dado un tablero, producir una jugada en notación UCI. La representación de entrada es una variante expandida de FEN y la salida consiste en dos coordenadas y, cuando corresponde, una pieza de promoción.
-
-Esta versión utiliza un Transformer denso de 12 capas, dimensión interna 768, ocho cabezas de atención, cuatro cabezas de claves y valores y un vocabulario fijo de 100 símbolos. Tiene 88.571.904 parámetros entrenables. Una capa simbólica externa enumera los movimientos legales; la red puntúa sus secuencias completas y el motor elige una de ellas. No realiza búsqueda minimax, MCTS ni evaluación neuronal del valor de la posición. La calidad de su juego se mide mediante validación independiente, el test Bratko-Kopec y comparaciones contra Stockfish.
-
-### Implementación y uso de GPU
-
-El entrenador utiliza PyTorch, con selección de CUDA, XPU, MPS o CPU. En el entorno de trabajo se confirmó PyTorch `2.14.0+xpu` e Intel Arc 140V con memoria informada de 16 GB. Para garantizar que no haya fallback a CPU se puede configurar `$Device = 'xpu'` en el lanzador. La memoria de esta GPU integrada es compartida con el sistema; no debe interpretarse como VRAM dedicada.
-
-La implementación documentada utiliza FP32. Una posible mejora es AMP BF16, previa verificación del soporte efectivo y comparación de precisión y velocidad; no está incorporada en v0.1.9. BF16 no equivale a cuantizar permanentemente los pesos. No se dispone todavía de una medición validada de throughput de la ejecución de producción.
-
-
-## Interfaz UCI
-
-`miniMind/src/minimind.py` implementa un motor basado en entrada y salida estándar. Los frames UCI (`id`, `option`, `uciok`, `readyok`, `info`, `bestmove`) se emiten por stdout con flush; los diagnósticos y probabilidades se envían por stderr. Un hilo de trabajo calcula la inferencia mientras el bucle principal atiende comandos.
-
-![Interfaz UCI](images/13-uci.png)
-
-*Figura 18. Separación del protocolo UCI y los diagnósticos; el worker utiliza una copia de la posición.*
-
-Ejemplo de uso desde `akkad/miniMind`:
-
-```powershell
-python src/minimind.py --weights assets/checkpoints_sft/best.pt --tokenizer assets/chess_tokenizer --device xpu
-```
-
-Una sesión puede comenzar con `uci`, `isready`, `setoption name Temperature value 0`, `position startpos moves e2e4 e7e5`, `go movetime 5000`. Se puede utilizar `position fen` directamente. El motor conserva un tablero real, pero el modelo recibe exclusivamente el FEN de cuatro campos. `go searchmoves` restringe los candidatos; `stop` y `ponderhit` participan en el control del worker. El presupuesto temporal y la profundidad no disparan búsqueda iterativa: se reconocen, pero una inferencia PyTorch en curso no se interrumpe instantáneamente. Por tanto, no se garantiza un límite duro de tiempo.
-
-## Interpretación de la telemetría
-
-Ejemplo **ilustrativo**, no captura real:
-
-```text
-info depth 1 multipv 1 time 40 nodes 39 nps 975 score cp 0 pv g1f3
-info depth 1 multipv 2 time 40 nodes 39 nps 975 score cp 0 pv d2d4
-bestmove g1f3
-```
-
-| Campo | Significado en MiniMind actual |
-|---|---|
-| `depth 1` | Selección de política de una jugada, sin árbol ajedrecístico de profundidad uno evaluado mediante minimax. |
-| `nodes` | Prefijos de política evaluados; no nodos de alfa-beta ni simulaciones MCTS. |
-| `nps` | Prefijos por segundo, derivado de nodes/time. |
-| `time` | Tiempo de cálculo informado en milisegundos. |
-| `multipv` | Posición en la lista de alternativas emitidas. |
-| `pv` | Una jugada raíz, no una variante profunda. |
-| `score cp` | Evaluación material después de la jugada, desde la perspectiva del jugador original. |
-| `bestmove` | Movimiento elegido finalmente. |
-
-Los centipeones materiales se calculan como $M(s,c)=\sum_p v_p[N_p(s,c)-N_p(s,\bar c)]$, con valores 100, 320, 330, 500 y 900 para peón, caballo, alfil, torre y dama. En mate inmediato y posiciones terminales el código utiliza respuestas especiales. El comando `eval` (extensión) calcula la evaluación estática del tablero actual. En cambio, `go` informa material después de cada candidato. Esta puntuación no interviene en el ranking neuronal. Dos jugadas pueden tener CP idéntico y probabilidades muy diferentes, o CP mejor y menor probabilidad. Para un coordinador como Hive es importante no tratar ese CP como equivalente a la evaluación profunda de Stockfish.
-
-## Verificación ajedrecística
-
-La evaluación interna separa métricas de token y de movimiento. Sea $N$ la cantidad de posiciones de una muestra y $m_i$ la jugada objetivo:
-
-$$
-\text{TopK}=\frac1N\sum_{i=1}^{N}\mathbf 1[m_i\in R_i^{(K)}],
-$$
-
-siendo $R_i^{(K)}$ los K primeros movimientos legales ordenados por probabilidad. La tasa de movimientos legales de la red sin filtro se define:
-
-$$
-\text{LegalAcc}=\frac1N\sum_i\mathbf 1[\widehat m_i\in\mathcal A(s_i)].
-$$
-
-| Métrica | Qué comprueba |
-|---|---|
-| Loss VALID y PPL | Probabilidad de los tokens objetivo reservados. |
-| Token accuracy | Acierto de cada token supervisado, incluido EOS. |
-| TF-exact | Acierto de todos los tokens bajo teacher forcing. |
-| Move accuracy | Coincidencia exacta de la generación greedy libre con el movimiento registrado. |
-| Legal accuracy | Legalidad de la salida greedy libre antes del filtro. |
-| Top1/3/5 | Coincidencia del movimiento registrado con candidatos legales del ranking completo. |
-
-TF-exact no equivale a generar correctamente de forma autónoma, porque los contextos intermedios son reales. Las métricas autoregresivas se calculan sobre una muestra fija de VALID (128 registros por defecto), no sobre el corpus entero. La muestra puede contener posiciones repetidas. Tampoco una coincidencia exacta con una jugada humana es una evaluación objetiva de fuerza: varias jugadas pueden ser igualmente buenas y la etiqueta puede ser subóptima.
-
-![Tres ejes de auditoría](images/14-auditoria.png)
-
-*Figura 19. Evaluaciones complementarias: resolución de posiciones, calidad según un motor de referencia y resultados de partidas completas.*
-
-## Bratko-Kopec
-
-El test Bratko-Kopec, presentado en 1982 por Ivan Bratko y Danny Kopec, consta de 24 posiciones con soluciones de referencia. Doce se orientan a táctica y doce a jugadas posicionales asociadas a rupturas de peones (*pawn levers*). Fue concebido para comparar distintos aspectos del conocimiento humano y computacional, no como una escala Elo universal.
-
-El programa `src/uci-test.py` contiene las 24 posiciones en EPD (Extended Position Description), una extensión de la representación de posición que permite especificar operaciones como `bm` (*best move*). Algunas posiciones aceptan más de una solución. Para cada caso se configura el motor UCI, se envía el tablero y se recupera su jugada o sus alternativas. La nueva arquitectura sí recibe el FEN real de cada posición, a diferencia de la red anterior que solo veía BOS ante un FEN sin historial.
-
-El puntaje de primera elección es:
-
-$$
-BK_1=\sum_{i=1}^{24}\mathbf 1[\widehat m_i\in B_i],
-$$
-
-con $B_i$ conjunto de soluciones aceptadas. Se informa el total sobre 24 y los subtotales de táctica y levers sobre 12. Por ejemplo, 8 aciertos tácticos y 4 posicionales implicarían 12/24, no un Elo determinado.
-
-El programa también permite MultiPV de 1 a 4. Si una solución aparece en rango $r_i$, asigna un punto suplementario $1/r_i$; si no aparece, cero. Esta medida de rango recíproco es una extensión local, **no el resultado estándar de primera elección**. Una solución en segundo lugar vale 0,5 en la extensión, pero es un fallo de primera elección. Los JSON de salida preservan posiciones, respuestas, rango y tiempo para auditoría posterior.
-
-```powershell
-python src/uci-test.py --weights assets/checkpoints_sft/best.pt --tokenizer assets/chess_tokenizer --movetime 5000 --temperature 0 --multipv 1 --json data/bratko_kopec_sft.json
-```
-
-El tiempo concedido no necesariamente aumenta la calidad de MiniMind: actualmente no hay profundización iterativa. Para interpretar diferencias deben conservarse la misma versión del modelo, temperatura, conjunto de referencia y configuración. Como el test es pequeño y conocido, memorizar sus soluciones o ajustar continuamente contra él distorsiona su utilidad como benchmark.
-
-## Stockfish como evaluador de calidad
-
-Stockfish es un motor de ajedrez de código abierto con búsqueda y evaluación neuronal NNUE. En esta cadena no es un componente interno de la política MiniMind. Es una referencia externa utilizada después del entrenamiento. `audit.py` realiza primero una comparación de posiciones si dispone del JSONL y de una muestra configurada.
-
-Para una posición $s$ y un movimiento elegido $m$, el programa pide a Stockfish una evaluación sin restringir la jugada raíz y otra obligando a evaluar $m$ con `root_moves=[move]`, ambas a profundidad fija (12 por defecto). Se expresan desde la perspectiva del color que juega. La pérdida es:
-
-$$
-\Delta_{cp}(s,m)=\max(0,C_{SF}(s)-C_{SF}(s;m)).
-$$
-
-Por ejemplo, si la mejor evaluación es +90 cp y la jugada elegida recibe +20 cp, la pérdida es 70 cp. Si las búsquedas limitadas producen una diferencia negativa por efectos de profundidad o orden de búsqueda, el código la recorta a cero. El promedio utiliza solo resultados en CP y excluye los casos donde una de las dos evaluaciones es mate, informando su número.
-
-$$
-\operatorname{ACPL}=\frac{1}{N_{cp}}\sum_{i\in I_{cp}}\Delta_{cp}(s_i,m_i).
-$$
-
-La evaluación de Stockfish no es una verdad matemática. Depende de versión, profundidad, red NNUE y recursos. La escala CP de Stockfish moderno es normalizada y no debe identificarse sin más con el material exacto. Excluir mates evita asignarles centipeones arbitrarios, pero puede ocultar errores tácticos graves: conviene informar también cuántos mates se pierden o permiten. La ACPL se debe interpretar junto con la distribución de errores, no solo con el promedio.
-
-## Stockfish como adversario
-
-En la segunda fase, `audit.py` configura `UCI_LimitStrength=True` y `UCI_Elo`, si la versión del motor soporta el valor solicitado. El launcher utiliza 1350 por defecto, 20 partidas, 50 ms por jugada de Stockfish y temperatura MiniMind 0,2. MiniMind juega alternando colores y se guardan las partidas PGN. El tiempo de Stockfish y el coste de inferencia de MiniMind no constituyen necesariamente un control de reloj simétrico.
-
-Con $W$ victorias, $D$ tablas y $L$ derrotas, se calcula:
-
-$$
-r=\frac{W+0,5D}{W+D+L}.
-$$
-
-Bajo el modelo logístico habitual de Elo, $r\approx[1+10^{-(R_M-R_{SF})/400}]^{-1}$, por lo que:
-
-$$
-R_M\approx R_{SF}+400\log_{10}\frac{r}{1-r}.
-$$
-
-Ejemplo hipotético: 8 victorias, 4 tablas y 8 derrotas en 20 partidas producen $r=0,5$ y estimación relativa de 1350 si ese fue el Elo configurado de Stockfish. Si $r=0$ o $r=1$ no existe estimación finita mediante esta fórmula; el programa lo informa. El parámetro UCI_Elo es una fuerza calibrada por Stockfish bajo condiciones particulares, no un rating humano certificado. Veinte partidas tienen incertidumbre estadística alta, y repetir aperturas introduce correlación. Para estudios de fuerza se recomienda un número mayor, aperturas variadas y comparaciones emparejadas con colores invertidos.
-
-## Criterio de éxito
-
-Una red útil debe reducir la pérdida VALID sin degradar evaluaciones independientes, aumentar el porcentaje de movimientos legales sin filtro, mejorar el ranking de soluciones de referencia y disminuir los errores contra Stockfish. Ninguna métrica aislada demuestra conocimiento completo. El objetivo final no es reproducir el máximo número de movimientos humanos, sino seleccionar decisiones de calidad en posiciones nuevas.
-
-## Límites y evolución
-
-El lanzador recorre cinco etapas: MON 1 prepara PGN/ZST; MON 2 crea/verifica el tokenizador; MON 3 entrena; MON 4 audita contra Stockfish; MON 5 ejecuta Bratko-Kopec. `--mon 2 --clean` inicia una nueva red usando el JSONL existente; `--mon 3` continúa desde pesos compatibles. `--clean` no limpia el JSONL: MON 1 siempre acumula datos. Se recomienda evitar repetir la preparación del mismo archivo sin intención expresa de sobreponderarlo. La cadena conserva el PyTorch del entorno activo y resuelve dependencias de Python si faltan. La conversión binpack de la cadena anterior no forma parte de la ruta SFT actual.
-
-
-<!-- ============================================================ -->
-<!-- CAP 21 - EVALUACION                                 -->
-<!-- ============================================================ -->
-
-<div class="chapter-cover">
-
-<div class="chapter-number">
-CAP 21
-</div>
-
-<hr class="chapter-rule">
-
-<h1 class="chapter-title" id="cap21">
-Evaluación
-</h1>
-
-<div class="chapter-description">
-¿Como evaluar la performance ajedrecistica de un motor?
-</div>
-
-<div class="chapter-image">
-<img src="images/CAP21.jpg" alt="Evaluación">
-</div>
-
-<div class="chapter-quote">
-"El proceso de puntuar a los jugadores puede compararse con medir la posición de un corcho que sube y baja en la superficie de un agua agitada, con una regla atada a una cuerda que se balancea con el viento." Arpad Elo (Chess Life, 1962)
-</div>
-
-
-<div class="chapter-author">
-Dr. Pedro E. Colla
-</div>
-
-<hr class="chapter-footer">
-
-</div>
-
-<!-- ============================================================ -->
-<!-- FIN PORTADA CAP 21 - EVALUACION                   -->
-<!-- ============================================================ -->
-# CAP 21 Evaluación
-
-Está claro que la plataforma *Sargón-NNUE* provee la flexibilidad necesaria para
-explorar y experimentar en las distintas etapas de formación de un jugador automatizado
-de ajedrez, probablemente como excusa de indole práctica para estudiar y comprender
-los modelos matemáticos que le subyacen.
-
-## Benchmark 
-
-Pero parte de los objetivos consiste en poder evaluar si una determinada estrategia
-de juego o evaluación de posición es o no efectiva en términos de su capacidad real
-de jugar ajedrez.
-
-Es relativamente facil medir la performance relativa entre dos diferentes estrategias
-de combinación *brain* (jugador+evaluador+parámetros), se plantea a "contrincantes"
-un conjunto de estados de juego y se le pide computar la performance relativa para 
-resolverlo, este proceso es implementado por el programa *sargon_benchmark.py*.
-
-La siguiente es una secuencia típica de comparación, se confrontan un motor formado por el player *Sargon-plus* (Sargón con optimizaciones) y una red neural NNUE nativa *npz* como evaluador contra un player y evaluador *Sargón clasico*. 
-
-<div>
-🧠 SARGON BENCHMARK v0.6.134 | mode=positions rounds=1 positions=6 warmup=1
-📁 C:\Users\pedro\github\Bobby\Akkad\Nurse \data\benchmark\bench_v0.6.134_20261104_133305_402798900
-
-[1/2] aegir (sargon-plus | npz | default)
-   Calentamiento: 1 jugada(s), no medidas
-    1 W f1b5      4623.99 ms nodes=17542 OK
-    2 W c4d5      4680.26 ms nodes=17700 OK
-    3 B g8f6      2085.72 ms nodes=8316 OK
-    4 W b1c3      3143.52 ms nodes=13060 OK
-    5 B d8h4      3171.59 ms nodes=13782 OK
-    6 W b1c3      4589.49 ms nodes=17587 OK
-
-[2/2] buddy (sargon | classic | default)
-   Calentamiento: 1 jugada(s), no medidas
-    1 W b1c3       351.45 ms nodes=862 OK
-    2 W c4d5       414.80 ms nodes=1016 OK
-    3 B g8f6       240.68 ms nodes=633 OK
-    4 W g1f3       291.31 ms nodes=713 OK
-    5 B b8c6       334.40 ms nodes=804 OK
-    6 W b1c3       341.80 ms nodes=866 OK
-
-📊 Resumen:
-🧠 (aegir) ⚙️ (npz)     [6/6] 📈[avg 3715.8 msec/P95 4680.3 msec] ⏳(0.3 msec/nodo)
-🧠 (buddy) ⚙️ (classic) [6/6] 📈[avg  329.1 msec/P95  414.8 msec] ⏳(0.4 msec/nodo)
-
-📊 Tiempo por nodo (menor es mejor):
-🧠 (aegir) ⚙️ (npz)     ⏳ ████████████████         0.3 msec/nodo
-🧠 (buddy) ⚙️ (classic) ⏳ ████████████████████████ 0.4 msec/nodo
-
-📊 Nodos por segundo (mayor es mejor):
-🧠 (aegir) ⚙️ (npz)     ⏳ ████████████████████████ 3,947.4 nps
-🧠 (buddy) ⚙️ (classic) ⏳ ████████████████         2,488.1 nps
-✅ CSV detalle: moves.csv
-✅ CSV resumen: summary.csv
-✅ Configuración: manifest.json
-</div>
-
-El sargón clásico se configura para una profundidad 2 (2 ply) típica de las implementaciones de la época mientras que el motor local *Sargón-Plus* se lo define como un algoritmo altamente optimizado con exploración de profundidad 4 y Quiesce 2 (qdepth), si bien los motores no compiten entre si es posible observar que la respuesta a algunas de las posiciones es la misma pero la cantidad de nodos evaluados en el mismo tiempo límite de 15 segundos es prácticamente dos ordenes de magnitud mas grande en la implementación optimizada.
-
-Esta medición sirve para comprender si un algoritmo es suficientemente eficiente en cuanto a la organización y uso de los recursos al margen de su potencia para el juego propiamente dicho
-
->El programa *sargon-benchmark.py* calcula el test de Bratko-Kopec indicando el perfil de cada motor evaluado
->y la comparación entre todos los participantes en el benchmark
-
-## Evaluación de las coincidencias
-
-La coincidencia entre las jugadas de dos motores no puede evaluarse correctamente suponiendo que todas las jugadas legales son equiprobables.
-
-Más aún, necesitamos distinguir dos fenómenos:
-
-1. Coincidencia de resultados: ambos motores eligen la misma jugada.
-2. Coincidencia de razonamiento: ambos motores llegan a ella mediante procesos de evaluación y búsqueda semejantes.
-
-Lo primero es observable. Lo segundo no puede deducirse directamente de lo primero.
-
-Tenemos 10 posiciones de ajedrez, $$P_1,\ldots,P_{10}$$, y dos motores A y B.
-
-Para cada posición:
-
-- Ambos reciben exactamente el mismo tablero.
-- Existen entre 5 y 30 movimientos legales.
-- Cada motor selecciona su mejor jugada.
-- Registramos si ambos seleccionaron el mismo movimiento.
-
-Definimos:
-
-$$X_i=\begin{cases} 1 & \text{si A y B eligen la misma jugada}\\ 0 & \text{en caso contrario} \end{cases}$$
-
-El número de coincidencias es:
-
-$$K=\sum_{i=1}^{10}X_i$$
-
-El problema es determinar:
-
-$$P(K\geq k\mid H_0)$$
-
-Donde $$H_0$$ debe representar un modelo razonable de motores que actúan independientemente, pero que están sujetos a las preferencias que naturalmente impone cada posición de ajedrez.
-
-La dificultad no es calcular esa probabilidad, sino construir una hipótesis nula válida.
-
-### ¿Por qué el número de jugadas legales no alcanza?
-
-Consideremos tres posiciones hipotéticas, todas con 20 movimientos legales.
-
-| Posición | Característica                            | Probabilidad hipotética de coincidencia |
-| -------- | ----------------------------------------- | --------------------------------------- |
-| A        | Mate en una jugada, fácilmente detectable | 98 %                                    |
-| B        | Una jugada claramente superior            | 80 %                                    |
-| C        | Varias continuaciones razonables          | 20 %                                    |
-
-En los tres casos tenemos 20 movimientos legales. Sin embargo, la probabilidad de que dos motores independientes seleccionen el mismo movimiento puede ser muy diferente.
-
-Esto se debe a que los motores no seleccionan movimientos al azar: intentan maximizar una función de evaluación, normalmente mediante algún procedimiento de búsqueda.
-
-Incluso motores con algoritmos completamente distintos pueden coincidir porque la posición tiene una respuesta objetivamente superior.
-
-Por eso, 10 coincidencias en posiciones triviales pueden aportar menos evidencia de similitud entre motores que 7 coincidencias en posiciones estratégicamente ambiguas.
-
-### Una formulación matemática más apropiada
-
-Supongamos que, para cada posición $$P_i$$, conocemos la distribución de elecciones de una población de motores independientes y suficientemente diversos.
-
-Denominemos:
-
-$$p_i(m)=P(\text{un motor elige }m\mid P_i)$$
-
-Si los dos motores se comportaran como extracciones independientes de esa población, la probabilidad de coincidencia sería:
-
-$$\boxed{q_i=\sum_{m\in M_i}p_i(m)^2}$$
-
-Donde $$M_i$$ es el conjunto de movimientos legales.
-
-La expresión mide la concentración de las preferencias colectivas de los motores.
-
-Cuando prácticamente todos prefieren el mismo movimiento, $$q_i$$ se acerca a 1.
-
-Cuando las preferencias están repartidas entre muchos movimientos, $$q_i$$ disminuye.
-
-Esto permite considerar la dificultad real de cada posición, no solamente su factor de ramificación.
-
-Es un modelo de referencia poblacional, Si A y B pertenecen a familias de motores con preferencias distintas, deberíamos usar sus respectivas distribuciones en lugar de una distribución común.
-
-### Diseño de Experimento (DoE)
-
-Se trata de construir un test de coincidencia ajustado por dificultad de posición.
-
-* Paso 1. Seleccionar las 10 posiciones
-
-Utilizar posiciones con distinta dificultad, evitando que predominen mates evidentes, jugadas forzadas o posiciones procedentes de libros de aperturas.
-
-* Paso 2. Construir una población de referencia
-
-Ejecutar diferentes motores de ajedrez, preferentemente de arquitecturas y evaluadores diversos, sobre esas mismas posiciones. Mantener condiciones de búsqueda comparables.
-
-* Paso 3. Estimar las probabilidades
-
-Calcular para cada posición la frecuencia con que los motores de referencia seleccionan cada movimiento. A partir de estas frecuencias, estimar $$q_i$$, incluyendo la incertidumbre por el tamaño limitado de la muestra.
-
-* Paso 4. Calcular la significación
-
-Comparar las coincidencias de los dos motores investigados contra las coincidencias esperadas entre motores de referencia independientes.
-
-Si podemos tratar las coincidencias en las diez posiciones como independientes, la distribución exacta se calcula mediante:
-
-$$G(z)=\prod_{i=1}^{10}\left[(1-q_i)+q_i z\right]$$
-
-El coeficiente de $$z^j$$ es la probabilidad de exactamente $$j$$ coincidencias. Sumando los coeficientes desde $$k$$$ hasta 10 obtenemos el valor p.
-
-Si hay dependencias entre posiciones o entre familias de motores, conviene utilizar simulaciones con pares completos de motores en lugar de esta factorización.
-
-Supongamos, solo para ilustrar, que las diez posiciones presentan una probabilidad aproximadamente constante de coincidencia entre motores independientes.
-
-Probabilidad de 10 coincidencias sobre 10 posiciones
-
-| Coincidencia por posición | 10 de 10            |
-| ------------------------- | ------------------- |
-| 5%                        | 0,0000000000097656% |
-| 20%                       | 0,00001024%         |
-| 50%                       | 0,097656%           |
-| 80%                       | 10,737%             |
-| 95%                       | 59,874%             |
-
-La diferencia con un 5 % de probabilidad por posición, diez coincidencias serían extraordinariamente raras. Pero si la coincidencia esperable es del 95 %, las diez coincidencias se producirían aproximadamente en el 60 % de los experimentos.
-
-Por tanto, sin una estimación de las preferencias, no se puede asignar un valor p (*p-value*) fiable a las diez coincidencias.
-
-Las coincidencias no necesariamente muestran que la evaluación fue la misma. Incluso si las coincidencias resultaran estadísticamente extraordinarias, eso demostraría una similitud de comportamiento difícil de explicar mediante el modelo nulo elegido, no que los motores realizaron el mismo análisis.
-
-Para investigar similitudes internas convendría registrar también:
-
-- Las principales variantes (principal variations, PV) de cada motor.
-- Las evaluaciones de las posiciones y sus cambios con la profundidad.
-- Las alternativas consideradas mediante MultiPV.
-- La estabilidad de la jugada elegida cuando aumenta la profundidad.
-- Las coincidencias de errores, especialmente cuando una jugada inferior es elegida por ambos motores.
-
-En particular, las coincidencias en errores poco frecuentes pueden resultar mucho más informativas que las coincidencias en jugadas óptimas.
-
-> La probabilidad resultante indica probabilidad que la $H_0$ sea cierta, es decir que los parecidos se traten de una cuestión de azar. Por lo tanto cuanto mas alta es esa probabilidad mas alta es la probabilidad que los motores elijan sus jugadas como resultado de una evaluación similar de la ventaja de una respuesta determinada. 
-
-## Match entre algoritmos
-
-El benchmark aporta parte de las respuestas, el jugador *random* es órdenes de 
-magnitud mas rápido que cualquier otro, pero su capacidad ajedrecistica es nula, hay
-otros algoritmos que son mas efectivos en elegir la jugada correcta en una determinada
-configuración del tablero, pero tardan demasiado en lograrlo.
-
-La restricción de tiempo es una manera explícita de establecer restricciones de 
-recursos. En las evaluaciones de los motores se utilizó 15000 mSecs por jugada como
-límite máximo. En las formas clásicas de juego se dispone de aproximadamente 30 minutos como tiempo máximo de partida, a 15 segundos por jugada eso dá espacio para 120 jugadas, quizás algo más si algunas posiciones se lograron resolver en menor tiempo que el máximo.
-
-El equilibrio es claro, todos los algoritmos pueden encontrar mas y mejores variantes con mas tiempo de evaluación, solo que el tiempo es un recurso escaso.
-
-Ese límite no es práctico para las modalidades como *blitz* o *bullet* porque no dan tiempo suficiente para desarrollar una partida y por lo tanto no importa que tan bueno sea el motor pierde siempre por tiempo.
-
-Esto puede ser evaluado haciendo competir en varias rondas dos *brain* entre si,
-hay un programa al efecto llamado *sargon_match.py* 
-
-
-```text
-🧠 SARGON MATCH v0.6.168
-🔄 Game(1) ⚪ (classic) ⚫ (aegir)   ♟️ -- ⏱️ --.-s (IN_PROGRESS)
-🔄 Game(1) ⚪ (classic) ⚫ (aegir)   ♟️  96 ⏱️  327.7s (1/2-1/2) (THREEFOLD_REPETITION) ⌛A(75) ⌛B(252)
-🔄 Game(2) ⚪ (aegir)   ⚫ (classic) ♟️ -- ⏱️ --.-s (IN_PROGRESS)
-🔄 Game(2) ⚪ (aegir)   ⚫ (classic) ♟️  52 ⏱️  178.1s (1/2-1/2) (THREEFOLD_REPETITION) ⌛A(47) ⌛B(130)
-📊 Final Games(2) Moves(148) (classic) (1.0 | 1.0) (aegir) ⏰(506.1 secs) ❌(0) ⌛A(122) ⌛B(383)
-```
-
-
-En ésta partida ejemplo un motor *Sargon-plus* con heuristica aumentada y 
-red neural NNUE de tipo npz muestra un juego equilibrado con un motor *Sargon* con
-evaluación clásica. Dos juegos son insuficientes para mostrar cualquier supremacía
-y de hecho en series mas largas hay, en promedio, cierta superioridad del motor
-mas reciente respecto al clásico.
-Este tipo de evaluación permite calibrar el poderío relativo entre motores con 
-cierta rigurosidad estadística.
-
-## Torneo entre algoritmos (rally)
-
-Las pruebas individuales uno contra uno pueden ocultar ciertas capacidades o evitar
-mostrar debilidades entre motores.
-
-Una forma de abordar un mecanismo posible de evaluar es generar *"torneos*" o rallies
-entre motores donde todos enfrentan a todos un número de veces, usualmente dos como
-en los torneos reales.
-
-En estos casos es útil tener implementado los algoritmos de referencia para comparar la performance relativa entre motores respecto a ellos. Al mismo tiempo es posible hacer participar jugadores especiales como el *random* o directamente motores externos 
-como *Stockfish*.
-
-```text
-🏆 Final INCOMPLETE 🏁 107 ⌛ 17755.6 secs
-🥇 #1  flash      19.0 pts  🏁 20 ✅ 18 🟰  2 ❌  0 ⏰(0)
-🥈 #2  sophie     17.0 pts  🏁 18 ✅ 16 🟰  2 ❌  0 ⏰(1)
-🥉 #3  beavys     13.5 pts  🏁 20 ✅ 13 🟰  1 ❌  6 ⏰(0)
-📜 #4  subzero    12.5 pts  🏁 17 ✅ 10 🟰  5 ❌  2 ⏰(2)
-📜 #5  butthead   11.5 pts  🏁 20 ✅  9 🟰  5 ❌  6 ⏰(0)
-📜 #6  aegir       8.0 pts  🏁 20 ✅  6 🟰  4 ❌ 10 ⏰(0)
-📜 #7  stockfish   8.0 pts  🏁 20 ✅  4 🟰  8 ❌  8 ⏰(0)
-📜 #8  buddy       6.5 pts  🏁 20 ✅  4 🟰  5 ❌ 11 ⏰(0)
-📜 #9  classic     6.5 pts  🏁 20 ✅  3 🟰  7 ❌ 10 ⏰(0)
-📜 #10 alien       4.5 pts  🏁 19 ✅  2 🟰  5 ❌ 12 ⏰(1)
-📜 #11 messy       0.0 pts  🏁 20 ✅  0 🟰  0 ❌ 20 ⏰(0)
-```
-
-
-Entre los distintos motores se encuentran algunos de referencia tales como *stockfish* (con su configuración ELO mas reducida), *buddy* (old Sargon) y *messy* (random), siendo el resto combinaciones de distinto tipo entre players/evaluadores/parámetros.
-
-Estas competencias pueden traducirse en términos de ELO a fortaleza relativa entre disintos *brain*, por ejemplo, tomando como base la performance de *buddy* (Sargón histórico) que debe tener aproximadamente un ELO de 1000 se puede calcular el 
-del resto en función de como fueron los resultados entre ellos y entre si.
-
-## Competencia
-
-Para realmente evaluar la performance es interesante la posibilidad de competir
-con otros *bot* en alguna plataforma abierta.
-Para tal evaluación elegí dos, *lichess.org* y *freeChess.org*, cada una presenta
-sus particularidades y atractivos.
-
-### lichess.org
-
-Es necesario abrir una cuenta, y declararla como *bot*, para lo que aplicarán restricciones a la cantidad de partidas que podrá jugar por día. La apertura y 
-disponibilidad de la cuenta es inmediata, el acceso en su versión básica no tiene costo.
-
-*lichess.org* ofrece un API basado en el protocolo *UCI* que puede ser aprovechado mediante un paquete denominado [*lichess-bot*](https://github.com/lichess-bot-devs/lichess-bot) que realiza la interfaz con el sitio web.
-
-En términos locales requiere un programa ejecutable en la plataforma en que se
-esté corriendo que sea capaz de recibir el stream de jugadas y realizar las respuestas ambas en protocolo UCI por medio de su entrada/salida estándar.
-
-Como la forma de comunicar con el motor *Nurse * es por TCP/IP, aunque en formato UCI* se implementa un adapter-proxy E/S estándar-TCP/IP denominado *sargon_bridge.py*.
-
-La configuración de lichess-bot es simple, se especifica la cuenta en el portal *lichess.org*, las credenciales de seguridad, la configuración del bridge y las modalidades de juego tales como tiempos, modalidades, timeouts, etc.
-
-Una vez establecida la conexión el *bot* lanza desafíos periodicamente con un máximo de 100 por día. 
-
-Luego de un período de calibración la plataforma comienza a calcular el ELO en función de los resultados obtenidos y del ELO de los oponentes.
-
-### freeChess.org (FICS)
-
-Una alternativa es el portal de juego de ajedrez *freeChess.org* quien alberga el que probablemente es el portal mas antiguo de Internet.
-
-Es relativamente facil abrir una cuenta para personas, no lo es tanto para *bot*. 
-
-Las cuentas para *bot* son adjudicadas a partir de un pedido específico y luego de un período de antiguedad de la cuenta que lo solicita, el que en principio es de un par de meses.
-
-Sin embargo se puede conectar un bot en forma inmediata a condición que se lo haga con una cuenta *guest* genérica, la misma permite competir con otros bots y personas pero el usuario varía de conexión en conexión (asigna un usuario tipo guest**xxxx** siendo **xxxx** un string aleatorio). En esas condiciones el bot no es elegible para acumular puntos ELO o participa en torneos.
-
-Sin embargo, es posible jugar con otros *bots* y sacar estadísticas de triunfos y derrotas que permite obtener una estimación del *ELO* relativo.
-
-Por ejemplo, la participación de un bot tipo *AlphaZero* produce las siguientes estadísticas. 
-
-
-```text
-ESTIMACION ELO - BLITZ (ELO propio de referencia: 1000)
-MOTOR                            RIVAL                     PJ  ELO RIVAL   ELO EST.     AJUSTE
-------------------------------------------------------------------------------------------
-amelie                           GriffySr                 252       1984     2943.9    +1943.9
-amelie                           GriffyJr                 176       1913     2713.0    +1713.0
-amelie                           marquisce                160       1764     2275.5    +1275.5
-amelia                           GriffyJr                  39       1919     2092.5    +1092.5
-amelie                           walpurti                  22       2306     2274.3    +1274.3
-amelia                           TheTroubleman              1       1608     2408.0    +1408.0
-amelie                           fiddlinggeorge             1       1106      306.0     -694.0
-amelie                           JoeO                       1       1680     2480.0    +1480.0
-amelie                           mmmmpppp                   1       1464     2264.0    +1264.0
-amelie                           MrSaint                    1       1274     2074.0    +1074.0
-amelie                           pomerol                    1       1635     2435.0    +1435.0
-amelie                           RomPiolho                  1       1311      511.0     -489.0
-amelie                           TheTroubleman              1       1608     2408.0    +1408.0
-------------------------------------------------------------------------------------------
-ELO propio estimado ponderado: 2633.1
-Ajuste ELO ponderado: +1633.1 (partidas con ELO: 657; excluidas: 199)
-```
-
-El protocolo que utiliza FICS (Free Internet Chess Server) en una sesión de telnet se conoce simplemente como el protocolo ICS (Internet Chess Server protocol). [1](https://github.com/freechessclub/icsgo)
-Este protocolo no está formalmente estandarizado, sino que funciona como una variante directa y simplificada sobre texto plano del protocolo estándar TELNET. A través de él, los comandos y movimientos se envían en notación algebraica de texto, y el servidor responde de la misma manera. [1](https://www.ibm.com/docs/es/aix/7.1.0?topic=protocols-telnet-protocol), [2](https://www.freechess.org/QuickGuide/), [3] (https://github.com/freechessclub/icsgo)
-Dentro de esta comunicación, existen elementos técnicos clave a destacar:
-
-* *Style 12 (Estilo 12)*:
-   Cuando juegas de forma nativa en telnet, el tablero se dibuja con caracteres ASCII. Sin embargo, si utilizas una interfaz gráfica (como BabasChess, WinBoard o Jin), dicha interfaz activa el comando set style 12 en la sesión de fondo. Este formato condensa toda la información de la partida en una sola línea de texto plano para que el programa cliente la procese y dibuje un tablero gráfico. [1](https://bbs.archlinux.org/viewtopic.php?id=95910), [2](https://en.wikipedia.org/wiki/Free_Internet_Chess_Server), [3](https://www.freechess.org/Help/HelpFiles/interfaces.html)
-* *Timeseal*:
-   No es un protocolo en sí, sino un mecanismo o software complementario muy utilizado en estas sesiones para ajustar el reloj de juego y compensar la latencia de la conexión a internet. [1] (https://translate.google.com/translate?u=https://en.wikipedia.org/wiki/Free_Internet_Chess_Server&hl=es&sl=en&tl=es&client=sge), [2] (https://www.freechess.org/Help/HelpFiles/interfaces.html)
-
-Ese protocolo es implementado por otro *adapter/proxy* denominado *fics-uci.py* quien configuración de la cuenta mediante establece la conexión *telnet* con el servidor e interactúa con una instancia accesible de un *brain* utilizando TCP/IP y protocolo UCI, hacia el servidor FICS se utiliza el protocolo *Style 12* que requiere.
-
-<!-- ============================================================ -->
-<!-- CAP 22 - PORTABILIDAD                              -->
-<!-- ============================================================ -->
-
-<div class="chapter-cover">
-
-<div class="chapter-number">
-CAP 22
-</div>
-
-<hr class="chapter-rule">
-
-<h1 class="chapter-title" id="cap22">
-Portabilidad
-</h1>
-
-<div class="chapter-description">
-Portabilidad de la plataforma de implementación.
-</div>
-
-<div class="chapter-image">
-<img src="images/CAP22.jpg" alt="Portabilidad">
-</div>
-
-<div class="chapter-quote">
-"Escríbelo una vez, ejecútalo en cualquier parte... depúralo en todos lados."
-— Broma clásica de la industria del software (parodia del lema de Sun Microsystems, 1995)
-</div>
-
-<div class="chapter-author">
-Dr. Pedro E. Colla
-</div>
-
-<hr class="chapter-footer">
-
-</div>
-
-<!-- ============================================================ -->
-<!-- FIN PORTADA CAP 22 - PORTABILIDAD                   -->
-<!-- ============================================================ -->
-# CAP 22 Portabilidad
-
-El ambiente *Nurse* opera como una *nursery* donde se evalúan algoritmos, principalmente en forma relativa entre si.
-
-El algoritmo *Sargón clásico* (histórico) es usado como referencia, para ser interesante un nuevo algoritmo debe, en promedio, batirlo consistentemente.
-
-También son motivo de estudio los parámetros de ejecución, en particular *depth*, *qdepth* y el tiempo máximo de jugada *timeout* entre otros.
-
-Sin embargo, la implementación en Python pone ciertos límites a la performance obtenible, la cual puede ser aceptable en una máquina potente pero no serlo tanto en en ambientes mas pequeños. Si bien Python está disponible para la placa Raspberry Pi y se dispone de una versión *microPython* para la placa Raspberry Pi Pico la performance de los mismos es relativamente limitada e inviable respectivamente.
-
-Para lograr niveles de performance aceptables la implementación es portada en una versión monolítica de alta performance escrita en C++.
-
-Las distintas versiones y los resultados obtenidos con las mismas se discute en las secciones siguientes.
+1. Se evalúa el algoritmo con una arquitectura jugador-evaluador operando en la plataforma nurse.
+   1. Evaluación de performance cruda mediante benchmark contra el set Bratko-Posek.
+   2. Evaluación de performance ajedrecistica contra motor de referencia.
+2. Se genera un proyecto separado de Nurse donde se crean los sources dedicados, las herramientas necesarias para entrenamiento, construcción y ejecución además de los archivos de configuración y **assets** (típicamente redes).
+3. Se genera una versión de alta performance, usualmente en C++, con jugador y evaluador integrado, esta versión sigue utilizando redes externas (igual que la versión nurse), usualmente se generan las versiones Windows, Linux  MacOS.
+4. Para el caso de Raspberry Pico la red puede integrarse dentro del código, en algunos casos previo un proceso de cuantización de pesos para pasar de fp32 a INT8, INT4 o incluso BIT. Esta versión se identifica usualmente con versión ARM.
 
 ## AlphaZero (C++)
 
-La implementación `Akkad/AlphaZero` es un motor de ajedrez autónomo escrito en C++17, que combina una búsqueda Monte Carlo Tree Search (MCTS), guiada mediante PUCT, con los mecanismos de inferencia neuronal de Leela Chess Zero (Lc0).
+La implementación `AlphaZero` es un motor de ajedrez autónomo escrito en C++17, que combina una búsqueda Monte Carlo Tree Search (MCTS), guiada mediante PUCT, con los mecanismos de inferencia neuronal de Leela Chess Zero (Lc0).
+
+Si bien el nombre es igual que el motor original de DeepMind no se basa estrictamente en el mismo para ser implementado, solo se trata de una razonable implementación de los algoritmos en base a información pública disponible.
 
 La característica arquitectónica más importante es que AlphaZero no utiliza `lc0.exe` como motor de juego. Reutiliza directamente componentes C++ de Lc0 para representar posiciones, generar movimientos legales y ejecutar las redes neuronales, pero implementa su propio algoritmo de búsqueda y su propio protocolo UCI.
 
@@ -17044,8 +15472,6 @@ La auditoría del código permite establecer cinco conclusiones:
 | Backend típico          | Depende del evaluador          | ONNX-DirectML         | Eigen/OpenBLAS           |
 | Aceleración             | Depende del evaluador          | GPU o CPU             | CPU                      |
 | Archivo de pesos        | Depende del evaluador          | LC0 `.pb.gz`          | LC0 `.pb.gz`             |
-
-La denominación `AlphaZero-X86` es histórica: el código del proyecto ya contempla una compilación nativa ARM64, aunque conserva ese nombre como identificador del player y del motor UCI.
 
 ### Arquitectura interna del programa C++
 
@@ -17248,577 +15674,34 @@ Los valores siguientes proceden de `AlphaZero/src/config.h` de la línea de base
 | `Timeout`        | 60000 ms                 | Techo de tiempo configurado              |
 | `Verbose`        | 1                        | Opción de verbosidad                     |
 
-Algunas observaciones son importantes.
+Algunas observaciones importantes.
 
-Primera: `go nodes N` se interpreta como presupuesto de simulaciones, no como cantidad de posiciones expandidas. Por ello, el campo `nodes` de la telemetría se corresponde con simulaciones realizadas. El número de nodos expandidos aparece por separado como `tree_nodes`.
+1.  `go nodes N` se interpreta como presupuesto de simulaciones, no como cantidad de posiciones expandidas. Por ello, el campo `nodes` de la telemetría se corresponde con simulaciones realizadas. El número de nodos expandidos aparece por separado como `tree_nodes`.
 
-Segunda: `go movetime N` modifica el presupuesto temporal de esa búsqueda. El código aplica después el límite `Timeout` si corresponde.
+2. `go movetime N` modifica el presupuesto temporal de esa búsqueda. El código aplica después el límite `Timeout` si corresponde.
 
-Tercera: el límite temporal no interrumpe una inferencia neuronal que ya se encuentra ejecutándose. Además, el código comprueba el tiempo entre simulaciones y permite que la primera termine.
+3. el límite temporal no interrumpe una inferencia neuronal que ya se encuentra ejecutándose. Además, el código comprueba el tiempo entre simulaciones y permite que la primera termine.
 
-Cuarta: `MaxTreeNodes` limita expansiones del árbol, pero no es una medición estricta del total de memoria consumida por la búsqueda. Es un control lógico de nodos, no un allocator con presupuesto exacto.
+4. `MaxTreeNodes` limita expansiones del árbol, pero no es una medición estricta del total de memoria consumida por la búsqueda. Es un control lógico de nodos, no un allocator con presupuesto exacto.
 
-Quinta: la clase `MCTS` es esencialmente secuencial. El hilo creado por `Engine` permite gestionar la comunicación UCI durante la búsqueda, pero no convierte la propia búsqueda en MCTS paralelo.
-
-| Capacidad                                          | AlphaZero C++ Akkad                     |
-| -------------------------------------------------- | --------------------------------------- |
-| Búsqueda PUCT                                      | Sí                                      |
-| Evaluación neuronal Lc0                            | Sí                                      |
-| Inferencia por lotes                               | API disponible, usada con lote unitario |
-| Reutilización del árbol entre jugadas              | No                                      |
-| Tabla propia de transposiciones                    | No                                      |
-| Búsqueda MCTS multihilo                            | No                                      |
-| Entrenamiento neuronal                             | No                                      |
-| Autojuego con generación de datos de entrenamiento | No implementado en este ejecutable      |
-| Ajustes avanzados del buscador moderno de Lc0      | No reproducidos íntegramente            |
+5. la clase `MCTS` es esencialmente secuencial. El hilo creado por `Engine` permite gestionar la comunicación UCI durante la búsqueda, pero no convierte la propia búsqueda en MCTS paralelo.
 
 Por tanto, el programa es un motor inspirado en AlphaZero que utiliza los evaluadores neuronales de Lc0, no una copia de la implementación integral de DeepMind ni del buscador completo de Leela Chess Zero.
 
-### Integración con Nurse : players y evaluadores permitidos
-
-Este punto requiere distinguir tres arquitecturas que pueden parecer similares desde `brains.json`, pero que tienen comportamientos muy distintos.
-
-### 5.1. Player `alphazero` (Python)
-
-El player *alphazero* en *Nurse * se implementa en:
-
-`Nurse /src/sargon_nnue/players/alphazero.py`
-
-Contiene su propia estructura `_Node`, el procedimiento PUCT, la simulación y la selección final.
-
-La búsqueda utiliza un evaluador Python que debe implementar el método:
-
-```
-evaluate_pv(board)
-```
-
-El factory restringe explícitamente los evaluadores permitidos a cuatro.
-
-| Player      | Evaluador   | Permitido por `factory.py` | Observación                             |
-| ----------- | ----------- | -------------------------- | --------------------------------------- |
-| `alphazero` | `lc0`       | Sí                         | Evaluación neuronal Lc0                 |
-| `alphazero` | `tinygyal`  | Sí                         | Evaluador específico de red pequeña     |
-| `alphazero` | `zclassic`  | Sí                         | Adaptador compatible con política/valor |
-| `alphazero` | `znpz`      | Sí                         | Adaptador de evaluación basado en NPZ   |
-| `alphazero` | `classic`   | No                         | Rechazado por factory                   |
-| `alphazero` | `grumpy`    | No                         | No autorizado directamente              |
-| `alphazero` | `stockfish` | No                         | No autorizado directamente              |
-| `alphazero` | `null`      | No                         | Requiere un evaluador funcional         |
-
-Esto no significa que `classic` o `grumpy` sean conceptualmente incapaces de participar en MCTS. Significa que la arquitectura actual exige un contrato de política y valor y que el factory solo admite las cuatro implementaciones indicadas.
-
-En particular, una función que únicamente devuelve una evaluación escalar $$v(s)$$ no proporciona por sí sola los priors $$P(s,a)$$.
-
-### 5.2. Player `AlphaZero-X86` (C++)
-
-El player *AlphaZero* se implementa mediante:
-
-`Nurse /src/sargon_nnue/players/alphazero_x86_uci.py`
-
-La clase `AlphaZeroX86UCIPlayer` hereda de `ExternalUCIPlayer`.
-
-Su función no es evaluar posiciones ni realizar MCTS. Es un adaptador que inicia el ejecutable C++, establece sus opciones, envía posiciones y recibe movimientos.
-
-Su única combinación admitida por el factory es:
-
-| Player          | Evaluador Nurse  | Válido |
-| --------------- | --------------------- | ------ |
-| `AlphaZero-X86` | `null`                | Sí     |
-| `AlphaZero-X86` | `lc0`                 | No     |
-| `AlphaZero-X86` | `tinygyal`            | No     |
-| `AlphaZero-X86` | `znpz`                | No     |
-| `AlphaZero-X86` | `zclassic`            | No     |
-
-La razón es arquitectónica: la evaluación neuronal ya está integrada en el proceso C++. Nurse  no debe crear un segundo evaluador Python para ese player.
-
-El adaptador utiliza, entre otros, estos campos:
-
-| Campo `brains.json`   | Destino                   |
-| --------------------- | ------------------------- |
-| `engine-path`         | Ejecutable externo        |
-| `lc0-weights`         | Archivo de pesos          |
-| `lc0-backend`         | Backend neuronal          |
-| `lc0-backend-options` | Configuración del backend |
-| `az-simulations`      | Simulaciones MCTS         |
-| `az-cpuct`            | Constante de exploración  |
-| `tmax`                | Tiempo de búsqueda        |
-| `timeout`             | Límite de espera          |
-
-El player *lc0* Es una tercera arquitectura: delega toda la búsqueda a `lc0.exe` mediante UCI.
-
-| Característica                                | `alphazero`            | `AlphaZero-X86` | `lc0`                                 |
-| --------------------------------------------- | ---------------------- | --------------- | ------------------------------------- |
-| MCTS                                          | Python propio          | C++ propio      | Lc0 oficial                           |
-| Inferencia                                    | Evaluador seleccionado | LC0 C++         | Integrada en lc0.exe                  |
-| Evaluador Sargon                              | Cuatro opciones        | `null`          | `null`                                |
-| Jugador externo                               | No                     | Sí              | Sí                                    |
-| Algoritmo de búsqueda idéntico al Lc0 oficial | No                     | No              | Sí, según la versión de Lc0 utilizada |
-
-Esta separación evita una confusión recurrente: usar las redes Lc0 no implica utilizar el algoritmo completo de búsqueda de Lc0.
-
-## Adaptación Windows x86-64
-
-Para la compilación el archivo responsable es:
-
-`AlphaZero/build.ps1`
-
-El script no compila un motor nuevo enlazando contra un `lc0.exe` previamente instalado. En su lugar:
-
-1. Obtiene una copia de los fuentes de Lc0.
-2. Sustituye `src/main.cc` de esa copia por `akkad_alphazero_main.cc`.
-3. Copia `AlphaZero/src/config.h`.
-4. Prepara las dependencias.
-5. Compila mediante Meson y el compilador MSVC.
-6. Copia el ejecutable resultante a `AlphaZero/build/AlphaZero.exe`.
-
-La copia de fuentes de Lc0 reside bajo:
-
-`AlphaZero/build/lc0-src/`
-
-Este procedimiento reutiliza el sistema de construcción y el registro de backends de Lc0, pero reemplaza su programa principal por el motor MCTS de Akkad.
-
-Un detalle relevante es que `AlphaZero/CMakeLists.txt` no constituye el sistema de construcción principal. Es un envoltorio que delega en `build.ps1`. La compilación efectiva de las bibliotecas de Lc0 continúa utilizando Meson.
-
-La configuración Windows predeterminada del script es:
-
-```
-.\build.ps1 -Backend onnx
-```
-
-El script configura:
-
-```
--Donnx=true
--Dblas=true
--Dopenblas=false
--Dmkl=false
--Ddnnl=false
-```
-
-Esto permite disponer del backend neuronal ONNX y también incorporar soporte CPU Eigen/BLAS en el ejecutable.
-
-La ruta habitual de inferencia acelerada es:
-
-LC0Inference
-
-Backend ONNX de Lc0
-
-ONNX Runtime + DirectML
-
-GPU de Windows
-
-El script incluye mecanismos para instalar o localizar:
-
-- ONNX Runtime con soporte DirectML.
-- DirectML.
-- Abseil C++.
-- Dependencias de compilación MSVC y Meson.
-
-Además, copia las DLL necesarias al directorio del ejecutable, incluidas las bibliotecas ONNX y `abseil_dll.dll`, cuyo faltante había motivado correcciones anteriores.
-
-El programa requiere Windows x64 y una toolchain MSVC funcional. El script configura el entorno de Visual Studio si los compiladores no están disponibles en el `PATH`.
-
-La disponibilidad de `onnx-dml` depende de que el ejecutable se haya compilado con ese backend y de que ONNX Runtime pueda utilizar el proveedor DirectML correspondiente.
-
-La opción:
-
-```
---backend-options gpu=0
-```
-
-selecciona el dispositivo con índice 0 según el orden de dispositivos del backend, no necesariamente una GPU determinada por su nombre comercial.
-
-Aspecto de reproducibilidad: el script Windows utiliza `LC0Ref = master` por defecto. Por lo tanto, dos compilaciones limpias realizadas en fechas distintas podrían incorporar revisiones diferentes de Lc0.
-
-Esto contrasta con Debian, cuyo script fija por defecto la versión `v0.32.1`.
-
-### Adaptación Debian ARM64 / Raspberry Pi
-
-En la línea de base analizada no aparece un segundo algoritmo de búsqueda para Raspberry Pi.
-
-Tanto Windows como Debian compilan:
-
-`AlphaZero/src/akkad_alphazero_main.cc`
-
-Por consiguiente, son comunes:
-
-- La representación lógica del árbol.
-- La función de selección PUCT.
-- La expansión y retropropagación.
-- Los parámetros de búsqueda.
-- El protocolo UCI.
-- La clase `LC0Inference`.
-- Las reglas de elección de movimientos.
-
-No encontré una implementación ARM especializada del algoritmo MCTS.
-
-El script unificado es:
-
-`AlphaZero/build.sh`
-
-Acepta:
-
-| Opción `--OS` | Entorno                                |
-| ------------- | -------------------------------------- |
-| `MacOS`       | Apple Silicon ARM64                    |
-| `Debian`      | Linux ARM64                            |
-| `Posix`       | Detección de macOS ARM64 o Linux ARM64 |
-| `RBPi`        | Raspberry Pi con Linux ARM64           |
-
-Para Raspberry Pi:
-
-```
-./build.sh --OS RBPi
-```
-
-El script comprueba expresamente la arquitectura `aarch64`. No está destinado a una instalación Debian de 32 bits.
-
-Utiliza Meson y Ninja, con GNU C++ y las bibliotecas nativas del sistema. En el caso de Raspberry Pi también puede instalar dependencias mediante `apt-get`, salvo que se configure `SKIP_APT=1`.
-
-Para construir el backend de inferencia la compilación Debian utiliza:
-
-```
--Donnx=false
--Dblas=true
--Dopenblas=true
--Ddnnl=false
-```
-
-Esto supone una diferencia importante frente a Windows.
-
-La red se evalúa mediante los componentes CPU de Lc0, utilizando Eigen y OpenBLAS para acelerar las operaciones de álgebra lineal.
-
-Para una capa densa:
-
-$$\mathbf y=\phi(W\mathbf x+\mathbf b)$$
-
-el cálculo se efectúa sobre CPU con las optimizaciones matemáticas disponibles para ARM64.
-
-Para una red convolucional, las operaciones pueden reducirse a multiplicaciones matriciales y otros kernels optimizados.
-
-El efecto de OpenBLAS depende de la arquitectura neuronal, la forma de sus tensores y las operaciones efectivamente utilizadas por el backend.
-
-El script Unix copia `config.h` al árbol de fuentes de Lc0 y modifica los valores:
-
-```
-kBackend = "onnx-dml"
-```
-
-por:
-
-```
-kBackend = "eigen"
-```
-
-También reemplaza:
-
-```
-kBackendOptions = "gpu=0"
-```
-
-por una cadena vacía.
-
-Este cambio ocurre en la copia de compilación, sin modificar el archivo fuente original de Akkad.
-
-Por tanto, aunque el código principal sea idéntico, el ejecutable Debian se genera con un backend predeterminado apropiado para CPU.
-
-El script Linux utiliza un valor predeterminado de dos trabajos de compilación, configurable mediante `BUILD_JOBS`.
-
-Esto está orientado a limitar la presión de memoria durante la compilación en Raspberry Pi.
-
-No debe confundirse con el paralelismo de inferencia ni con el paralelismo MCTS.
-
-En tiempo de ejecución, el uso de OpenBLAS puede incorporar sus propios hilos internos, pero la búsqueda MCTS de Akkad sigue siendo secuencial.
-
-En una Raspberry Pi de cuatro núcleos, utilizar cuatro hilos de OpenBLAS no garantiza mayor rendimiento. Para inferencias pequeñas, el coste de coordinación puede superar la ventaja de repartir el cálculo.
-
-### Comparación de las plataformas
-
-| Componente                   | Windows x86-64                                  | Debian/Raspberry Pi ARM64 |
-| ---------------------------- | ----------------------------------------------- | ------------------------- |
-| Fuente C++ principal         | Idéntica                                        | Idéntica                  |
-| Compilador                   | MSVC                                            | GCC                       |
-| Sistema de construcción real | Meson                                           | Meson/Ninja               |
-| Backend principal            | ONNX-DirectML                                   | Eigen/OpenBLAS            |
-| Backend CPU                  | Eigen disponible en la construcción configurada | Eigen                     |
-| GPU                          | DirectML                                        | Sin GPU configurada       |
-| BLAS                         | Sin OpenBLAS                                    | OpenBLAS                  |
-| LC0 por defecto              | `master`                                        | `v0.32.1`                 |
-| Ejecutable                   | `AlphaZero.exe`                                 | `AlphaZero`               |
-| Arquitectura                 | x86-64                                          | AArch64                   |
-| Modelo neuronal              | Pesos compatibles con Lc0                       | Pesos compatibles con Lc0 |
-| MCTS                         | Propio de Akkad                                 | Propio de Akkad           |
-
-## Redes neuronales utilizadas: ¿existen diferencias entre Windows y Raspberry Pi?
-
-Esta es la distinción más importante entre arquitectura neuronal, representación de los pesos y backend de ejecución.
-
-La arquitectura de una red especifica sus capas, dimensiones, conexiones y cabezas de salida.
-
-El backend determina cómo se ejecutan las operaciones matemáticas sobre un dispositivo concreto.
-
-En términos generales:
-
-$$f_\theta^{\text{Windows}}(s) \approx f_\theta^{\text{ARM64}}(s)$$
-
-cuando ambas plataformas cargan exactamente los mismos pesos y aplican el mismo esquema de entrada y salida.
-
-La igualdad matemática ideal no garantiza resultados bit a bit idénticos: las diferencias de orden de operaciones, precisión y kernels pueden producir pequeñas desviaciones.
-
-En `Nurse /etc/brains/brains.json` aparecen estas configuraciones relevantes:
-
-| Brain        | Player             | Red configurada                            | Backend    |
-| ------------ | ------------------ | ------------------------------------------ | ---------- |
-| `sophie`     | `alphazero` Python | `t1-256x10-distilled-swa-2432500.pb.gz`    | `onnx-dml` |
-| `emma`       | `AlphaZero-X86`    | `t1-256x10-distilled-swa-2432500.pb.gz`    | `onnx-dml` |
-| `amelie`     | `AlphaZero-X86`    | `t1-256x10-distilled-swa-2432500.pb.gz`    | `eigen`    |
-| `daphne`     | `AlphaZero-X86`    | `t1-512x15x8h-distilled-swa-3395000.pb.gz` | `onnx-dml` |
-| `alphie`     | `alphazero` Python | `t1-256x10-distilled-swa-2432500.pb.gz`    | `eigen`    |
-| `smallAlpha` | `alphazero` Python | `tinygyal-8.pb.gz`                         | `eigen`    |
-
-Las redes `T1-256x10` y `T1-512x15x8h` pertenecen a configuraciones neuronales diferentes. La nomenclatura identifica modelos y variantes arquitectónicas, pero no debe interpretarse como una especificación exhaustiva sin inspeccionar los metadatos de los archivos.
-
-Lo destacable es que `emma` y `amelie` referencian el mismo modelo T1-256x10, aunque con rutas físicas diferentes y backends diferentes.
-
-Por tanto, en este caso la diferencia entre Windows y Raspberry Pi no es una simplificación obligatoria de la red neuronal.
-
-| Familia de red         | AlphaZero C++ Windows        | AlphaZero C++ Debian ARM64   | Condición                              |
-| ---------------------- | ---------------------------- | ---------------------------- | -------------------------------------- |
-| Redes residuales LC0   | Potencialmente sí            | Potencialmente sí            | Soporte en Lc0/backend                 |
-| Residuales SE          | Potencialmente sí            | Potencialmente sí            | Soporte de arquitectura                |
-| Transformers LC0       | Potencialmente sí            | Potencialmente sí            | Compatibilidad con backend             |
-| Redes destiladas LC0   | Sí, si son compatibles       | Sí, si son compatibles       | Formato y operaciones                  |
-| TinyGyal / picoGyal    | No demostrada en el C++      | No demostrada en el C++      | Requiere validar parser y arquitectura |
-| Grumpy `.bin`          | No implementado directamente | No implementado directamente | Formato diferente                      |
-| Cerebrum `.npz`        | No implementado directamente | No implementado directamente | Requiere adaptador                     |
-| Modelos Keras `.keras` | No directamente              | No directamente              | Requiere conversión e integración      |
-| TFLite INT8 genérico   | No directamente              | No directamente              | Requiere otro backend                  |
-
-La compatibilidad de una red no depende solamente de que tenga una cabeza de política y otra de valor. Deben coincidir también el esquema de planos de entrada, la codificación de movimientos, la definición de las salidas y las operaciones soportadas por el backend.
-
-En particular, no es correcto afirmar que cualquier red LC0 que funcione en DirectML funcionará automáticamente en Eigen, ni viceversa. Eso debe comprobarse con la versión de Lc0 y los pesos concretos.
-
-### Coste computacional
-
-Para una operación matricial densa:
-
-$$Y=WX$$
-
-con $W\in\mathbb R^{m\times n}$, el coste aritmético aproximado por vector de entrada es:
-
-$$O(mn)$$
-
-En redes convolucionales el coste crece con el número de canales, las dimensiones espaciales y el tamaño de los kernels.
-
-En arquitecturas Transformer, la atención densa tiene un componente cuadrático respecto de la cantidad de tokens:
-
-$$O(T^2d)$$
-
-donde $T$ representa los tokens y $d$ su dimensión interna, aunque el coste total también incluye las proyecciones lineales y las capas de alimentación.
-
-La Raspberry Pi puede ejecutar una red grande siempre que la memoria, el backend y el tiempo de inferencia lo permitan. Sin embargo, al utilizar CPU y evaluaciones unitarias, puede resultar mucho más conveniente una red pequeña.
-
-Por ello debe diferenciarse:
-
-- Compatibilidad: una red puede cargarse y ejecutarse correctamente.
-- Viabilidad: puede producir inferencias dentro de un presupuesto razonable de memoria y tiempo.
-- Competitividad: puede permitir suficiente exploración MCTS para jugar con un rendimiento aceptable.
-
-Una red más grande no garantiza mayor fuerza si su latencia reduce excesivamente las simulaciones disponibles.
-
-## Diferencias y posibles defectos detectados en la integración
-
-La revisión revela algunos aspectos que conviene corregir antes de utilizar las variantes Windows y Raspberry Pi para un benchmark comparativo riguroso.
-
-El brain `emma` declara un `engine-path` diferenciado por plataforma:
-
-```
-"engine-path": {
-  "windows": "../../AlphaZero/build/AlphaZero.exe",
-  "debian": "/home/pi/chess/akkad/AlphaZero/build/AlphaZero"
-}
-```
-
-Pero su backend está fijado a:
-
-```
-"lc0-backend": "onnx-dml",
-"lc0-backend-options": "gpu=0"
-```
-
-Esto significa que, aunque Nurse  seleccione correctamente el ejecutable Debian, el adaptador puede seguir solicitando `onnx-dml`, que no está compilado en la variante ARM64.
-
-El brain `amelie` evita este problema al declarar explícitamente `eigen`.
-
-Conclusión: actualmente no se debe considerar `emma` plenamente portable entre ambas plataformas. El sistema de selección del ejecutable y el de selección del backend deben coordinarse.
-
-Encontré una discrepancia concreta entre el código C++ y su adaptador Python.
-
-El motor C++ calcula una puntuación \$cp\$ a partir del valor de la raíz y emite:
-
-```
-(root_black ? -cp : cp)
-```
-
-Esto convierte la puntuación a la perspectiva de las blancas.
-
-Sin embargo, el adaptador `AlphaZeroX86UCIPlayer` interpreta la puntuación recibida como si estuviera expresada desde la perspectiva del jugador que debe mover y vuelve a cambiarle el signo cuando juegan las negras.
-
-Consecuencia: el signo de la evaluación puede invertirse incorrectamente para posiciones donde deben mover las negras.
-
-No implica necesariamente que MCTS elija una jugada incorrecta, porque el motor calcula su decisión internamente. Pero sí puede afectar las evaluaciones que recibe Nurse , sus estadísticas o las comparaciones.
-
-Es un defecto verificable mediante inspección estática, pendiente de una prueba funcional.
-
-Windows utiliza por defecto una revisión de `master`, mientras Debian fija `v0.32.1`.
-
-Este detalle impide garantizar que dos ejecutables utilicen exactamente la misma implementación neuronal, aunque ambos indiquen el backend `eigen`.
-
-Una revisión posterior de Lc0 podría modificar el tratamiento de redes, operaciones, normalización o aspectos de la interfaz.
-
-Para comparaciones científicamente válidas deben mantenerse iguales:
-
-$$(\text{revisión Lc0},\theta,\text{posición}, \text{opciones de búsqueda})$$
-
-y variar únicamente la plataforma o el backend que se desea estudiar.
-
-El método de inferencia utiliza:
-
-```
-EvaluateBatch(..., 1)
-```
-
-Un MCTS con búsqueda paralela o evaluaciones agrupadas podría aprovechar mejor una GPU mediante lotes de tamaño $B>1$.
-
-Esto abre una oportunidad de optimización, especialmente para Windows, pero no es una modificación trivial: requiere controlar evaluaciones pendientes, nodos concurrentes y sincronización de estadísticas.
-
-Además, la memoria del árbol actualmente no se reutiliza entre movimientos.
-
-Para documentar la configuración vigente debe prevalecer el código, distinguiendo el default del ejecutable de los parámetros que un brain modifica al inicializarlo.
-
-No es posible comparar directamente la cantidad de nodos informada por AlphaZero contra los nodos de Stockfish o Sargon-Plus. Las unidades de trabajo son diferentes.
-
-Para AlphaZero, las principales magnitudes de interés son:
-
-| Métrica                            | Significado                            |
-| ---------------------------------- | -------------------------------------- |
-| Tiempo por inferencia              | Latencia del backend neuronal          |
-| Inferencias por segundo            | Rendimiento efectivo de la red         |
-| Simulaciones por segundo           | Rendimiento conjunto MCTS + inferencia |
-| Nodos expandidos                   | Tamaño efectivo del árbol              |
-| Visitas del movimiento elegido     | Concentración de la búsqueda           |
-| Memoria máxima                     | Coste de red, backend y árbol          |
-| Porcentaje de tiempo en inferencia | Cuello de botella neuronal             |
-| Resultado en partidas              | Calidad competitiva final              |
-
-La telemetría actual contiene simulaciones, tiempo, NPS calculado sobre simulaciones, nodos expandidos, visitas de la mejor jugada y valor $$q$$. No descompone el tiempo entre inferencia neuronal y lógica de búsqueda.
-
-Un benchmark controlado debería utilizar exactamente las mismas posiciones, pesos y presupuestos.
-
-La comparación más útil sería:
-
-| Experimento | Windows       | Raspberry Pi                       | Qué permite determinar                        |
-| ----------- | ------------- | ---------------------------------- | --------------------------------------------- |
-| A           | Eigen CPU     | Eigen/OpenBLAS CPU                 | Diferencias de rendimiento entre procesadores |
-| B           | ONNX-DirectML | Eigen/OpenBLAS CPU                 | Ventaja práctica de la aceleración GPU        |
-| C           | T1-256x10     | T1-256x10                          | Viabilidad del mismo modelo                   |
-| D           | T1-256x10     | Una red LC0 más pequeña compatible | Relación tamaño/fuerza/latencia               |
-
-En A deben controlarse también las diferencias de BLAS, compilador y revisión Lc0 antes de atribuir toda la variación al procesador.
-
-## Conclusiones y trabajo futuro
-
-La arquitectura actual permite conservar un mismo motor AlphaZero C++ y experimentar con distintas plataformas sin duplicar la implementación de MCTS.
-
-No obstante, hay una diferencia entre haber conseguido compilar el mismo código y haber demostrado equivalencia funcional y numérica.
-
-| Prioridad | Acción recomendada                                              | Motivo                                     |
-| --------- | --------------------------------------------------------------- | ------------------------------------------ |
-| Alta      | Corregir la interpretación del signo UCI entre C++ y Python     | Defecto de integración identificado        |
-| Alta      | Hacer que el backend se seleccione correctamente por plataforma | Evitar fallos de `emma` en ARM64           |
-| Alta      | Fijar la misma revisión Lc0 para Windows y Debian               | Reproducibilidad                           |
-| Media     | Sincronizar documentación y configuración real                  | Evitar resultados difíciles de interpretar |
-| Media     | Medir latencia neuronal separada del MCTS                       | Identificar el cuello de botella           |
-| Media     | Evaluar redes LC0 pequeñas en Raspberry Pi                      | Mejorar simulaciones por segundo           |
-| Posterior | Incorporar batching y reutilización de árboles                  | Optimización más compleja                  |
-
-### Trabajo en  arquitectura
-
-Mantendría la separación entre las tres alternativas actuales:
-
-- `alphazero`: laboratorio Python de algoritmos MCTS y evaluadores intercambiables.
-- `AlphaZero-X86`: implementación C++ autónoma de MCTS con inferencia neuronal LC0, portable a x86-64 y ARM64.
-- `lc0`: motor oficial de Leela Chess Zero, utilizado como referencia competitiva y experimental.
-
-Esta separación tiene valor porque permite comparar distintos algoritmos de búsqueda con una misma red y, cuando los formatos sean compatibles, distintas redes con un mismo algoritmo de búsqueda.
-
-La principal mejora inmediata no es incorporar otra red neuronal ni optimizar prematuramente el MCTS. Es asegurar que Windows y Raspberry Pi utilizan una configuración equivalente, corregir el contrato de evaluación UCI y medir de manera independiente el tiempo de inferencia.
-
-Siguiente paso más importante: construir una prueba reproducible que ejecute un conjunto fijo de posiciones con T1-256x10 en Windows y Raspberry Pi, registre la evaluación neuronal y las estadísticas MCTS, y compruebe explícitamente el signo de la puntuación tanto con blancas como con negras. Esa prueba establecería una base técnica confiable para todas las optimizaciones posteriores.
-
-### Performance ajedrecistica
-
-La versión Win64 bate en la comparación a todos las combinaciones de jugador y evaluador en la comparación interna
-corriendo con una red Leela Chess Zero de tamaño pequeño *t1-256x10-distilled-swa-2432500.pb.gz*, integrada en
-*lichess.org* bajo el nombre *bobby_pcolla* alcanza un ELO asignado por la plataforma que se estabiliza en el
-entorno de 2500.
-
-[lichess-AlphaZero](images/lichess-AlphaZero.jpg)
-
-Por su parte la versión debian corriendo en una plataforma Raspberry Pi con la misma red neural es integrada en la plataforma *Free Chess (FICS)*, si bien no tiene ELO asignado por no haber cumplido aún con las condiciones es posible estimar  un ELO de 2500 que alcanza en comparación con otros bots con los que compite aunque la muestra es menos representativa que en el caso de *lichess*.
-
-[fics_elo](images/fics_elo.png)
-
-
 ## picoSargon (C++)
 
-La implementación de `picoSargon` es un motor de ajedrez escrito en C++, concebido para combinar un algoritmo de búsqueda de la familia Sargon-Plus con una red neuronal compacta derivada de Grumpy.
+La implementación de `picoSargon` es un motor de ajedrez escrito en C++, concebido para combinar un algoritmo de búsqueda de la familia Sargon-Plus con una red neuronal compacta derivada de Grumpy/Bashful.
 
 A diferencia de AlphaZero, que utiliza MCTS y una red con salidas de política y valor, picoSargon utiliza búsqueda Negamax con poda alfa-beta, donde la red neuronal desempeña exclusivamente la función de evaluación estática.
 
 1. Las versiones Windows x86-64 y Debian ARM64 comparten prácticamente el mismo núcleo de búsqueda, representación del tablero y evaluación Grumpy.
 2. La versión para microcontroladores ARM incorpora modificaciones específicas de memoria, firmware, comunicación TCP/Wi-Fi y paralelismo.
-3. Las tres plataformas utilizan exactamente los mismos pesos Grumpy en la línea de base examinada. Verifiqué que los tres archivos `grumpy.bin` son idénticos mediante SHA-256.
+3. Las tres plataformas utilizan exactamente los mismos pesos Grumpy/Bashful en la línea de base examinada.
 4. La NNUE tiene 8 neuronas acumuladoras por perspectiva, características factorizadas por casilla y tipo de pieza, y 8 conjuntos de parámetros de salida seleccionados según la cantidad de piezas.
-5. La modalidad ARM `TWINS` reparte los movimientos de la raíz entre ambos núcleos y utiliza una cota alfa compartida para reducir búsquedas innecesarias. No realiza balanceo dinámico de tareas mediante una cola de trabajo.
+5. La modalidad ARM `TWINS` reparte los movimientos de la raíz entre ambos núcleos en el caso del procesador Raspberry Pico y utiliza una cota alfa compartida para reducir búsquedas innecesarias. No realiza balanceo dinámico de tareas mediante una cola de trabajo.
 6. Los pesos comprimidos están embebidos en Flash en ARM, pero la implementación actual descomprime cada red a 1.680 bytes de RAM. Por tanto, no cumple literalmente el objetivo de mantener todos los pesos exclusivamente en Flash.
 
-La última conclusión es especialmente importante: para documentar correctamente el uso de memoria debemos distinguir el almacenamiento persistente de los pesos de su representación operativa.
-
-| Característica          | Windows x86-64                             | Debian / Raspberry Pi | ARM / Pico 2 W                |
-| ----------------------- | ------------------------------------------ | --------------------- | ----------------------------- |
-| Procesador              | x86-64                                     | ARM64 / AArch64       | RP2350 Cortex-M33             |
-| Lenguaje                | C++17                                      | C++17                 | C++17                         |
-| Búsqueda                | Negamax alfa-beta                          | Negamax alfa-beta     | Negamax alfa-beta             |
-| Evaluación              | Grumpy                                     | Grumpy                | Grumpy                        |
-| Red comprimida          | 1.304 bytes                                | 1.304 bytes           | 1.304 bytes                   |
-| Pesos operativos        | RAM                                        | RAM                   | RAM, tras carga desde Flash   |
-| Carga de pesos          | Archivo `.bin`                             | Archivo `.bin`        | Cabecera C++ embebida         |
-| Quiescence              | Sí                                         | Sí                    | Sí                            |
-| Tablas de transposición | Sí                                         | Sí                    | Sí, independientes por núcleo |
-| `STEROIDS`              | Opcional, desactivado por defecto en CMake | Activado por defecto  | Activado por defecto          |
-| `TWINS`                 | No                                         | No                    | Sí, activado por defecto      |
-| Paralelismo MCTS        | No aplica                                  | No aplica             | No aplica                     |
-| Paralelismo alfa-beta   | No                                         | No                    | Dos núcleos en `TWINS`        |
-| Interfaz UCI            | stdin/stdout                               | stdin/stdout          | TCP/IP y trazas USB           |
-| Compilación             | CMake/MSVC                                 | CMake/GCC             | Pico SDK/CMake/Ninja          |
-| Salida                  | `.exe`                                     | Ejecutable Linux      | Firmware `.uf2`               |
-
-| Aspecto                         | Sargon-Plus / NPZ          | picoSargon / Grumpy                        |
-| ------------------------------- | -------------------------- | ------------------------------------------ |
-| Implementación                  | Python/NumPy               | C++ entero                                 |
-| Dimensión de entrada            | 781                        | 768 características de pieza, factorizadas |
-| Capa oculta                     | 64 neuronas                | 8 neuronas por perspectiva                 |
-| Salida                          | Escalar                    | Escalar con 8 buckets                      |
-| Cuantización                    | Pesos de punto flotante    | Parámetros de 6 bits                       |
-| Historial de medio movimiento   | Característica explícita   | No es entrada neuronal explícita           |
-| Derechos de enroque             | Características explícitas | No en la red                               |
-| Captura al paso                 | Características explícitas | No en la red                               |
-| Evaluación de material          | Aprendida en la red        | Término material adicional                 |
-| Entrenamiento                   | NPZ entrenable             | Pesos Grumpy preentrenados                 |
-| Portabilidad a microcontrolador | Costosa                    | Muy favorable                              |
-
-La red NNUE (Grumpy) utiliza una representación considerablemente más compacta, que examinaremos matemáticamente.
+La red NNUE utilizada utiliza una representación considerablemente más compacta, que examinaremos matemáticamente.
 
 El núcleo se organiza en tres clases principales: `Board`, `Grumpy` y `Engine`.
 
@@ -17911,7 +15794,7 @@ La red empleada es una función neuronal compacta de valoración de posiciones, 
 
 No es una NNUE convencional de gran dimensión como las empleadas por Stockfish moderno. Es una arquitectura NNUE-like reducida, optimizada para almacenamiento y cálculo en dispositivos con recursos limitados.
 
-El archivo `grumpy.bin` contiene 1.304 bytes.
+El archivo de la red propiamente dicha ( `grumpy.bin` o `bashful.bin`) contiene 1.304 bytes.
 
 Su distribución es:
 
@@ -17955,24 +15838,10 @@ Para una característica $f=(c,p,r,k)$, el peso que recibe la neurona $$j$$ se r
 
 $$w_{f,j}=w^{\text{fila}}_{c,p,r,j} +w^{\text{columna}}_{c,p,k,j}$$
 
-donde $$r$$ es la fila y $$k$$ la columna de la pieza.
-
-Cada combinación de color y tipo de pieza necesita $(8+8)\times8=128$ parámetros. 
-
-Como existen 12 combinaciones de color y tipo $12\times128=1536$
-
-Esta factorización reduce los 6.144 pesos de una matriz densa equivalente a 1.536 valores almacenados: una reducción del 75 %.
-
-La operación reconstruye los pesos cuando los necesita, evitando mantener una matriz densa en memoria.
-
-El evaluador construye dos vectores $\mathbf a,\mathbf c\in\mathbb Z^8$
-
-Uno corresponde a la disposición de piezas observada desde una perspectiva y el otro a su representación transformada.
-
-Para cada pieza ocupante se acumulan las contribuciones correspondientes:
+donde $$r$$ es la fila y $$k$$ la columna de la pieza. Cada combinación de color y tipo de pieza necesita $(8+8)\times8=128$ parámetros. Como existen 12 combinaciones de color y tipo $12\times128=1536$. Esta factorización reduce los 6.144 pesos de una matriz densa equivalente a 1.536 valores almacenados: una reducción del 75 %. La operación reconstruye los pesos cuando los necesita, evitando mantener una matriz densa en memoria. El evaluador construye dos vectores $\mathbf a,\mathbf c\in\mathbb Z^8$
+Uno corresponde a la disposición de piezas observada desde una perspectiva y el otro a su representación transformada. Para cada pieza ocupante se acumulan las contribuciones correspondientes:
 
 $$a_j=b_j+\sum_{f\in F(s)}w_{f,j}$$
-
 $$c_j=b_j+\sum_{f\in F'(s)}w_{f,j}$$
 
 La segunda perspectiva utiliza una transformación de orientación expresada en C++ mediante:
@@ -17981,31 +15850,15 @@ La segunda perspectiva utiliza una transformación de orientación expresada en 
 f1 = (...) ^ 56;
 ```
 
-En la numeración de casillas utilizada, el XOR con 56 invierte la orientación vertical del tablero.
-
-Se mantienen ocho neuronas para cada perspectiva, es decir, 16 valores disponibles para la salida.
-
-Aunque la representación permite una estrategia de actualización incremental, el código actual reconstruye los acumuladores recorriendo todas las piezas en cada llamada a `evaluate()`. No conserva acumuladores actualizados a través de `push()` y `pop()`.
-
-Esto es una diferencia importante frente a una NNUE incremental de mayor complejidad.
-
-La red utiliza una activación acotada:
+En la numeración de casillas utilizada, el XOR con 56 invierte la orientación vertical del tablero. Se mantienen ocho neuronas para cada perspectiva, es decir, 16 valores disponibles para la salida. Aunque la representación permite una estrategia de actualización incremental, el código actual reconstruye los acumuladores recorriendo todas las piezas en cada llamada a `evaluate()`. No conserva acumuladores actualizados a través de `push()` y `pop()`. Esto es una diferencia importante frente a una NNUE incremental de mayor complejidad. La red utiliza una activación acotada:
 
 $$\phi(x)=\min(32,\max(0,x))$$
 
-Es una variante de ReLU recortada.
-
-Su principal ventaja es que opera exclusivamente con enteros y limita las amplitudes utilizadas en la capa de salida.
-
-La arquitectura utiliza ocho grupos de pesos de salida (buckets).
-
-La selección depende del número total de piezas $$n$$:
+Es una variante de ReLU recortada. Su principal ventaja es que opera exclusivamente con enteros y limita las amplitudes utilizadas en la capa de salida. La arquitectura utiliza ocho grupos de pesos de salida (buckets). La selección depende del número total de piezas $$n$$: 
 
 $$b=\left\lfloor\frac{n-2}{4}\right\rfloor$$
 
-para el rango permitido por el evaluador.
-
-Por ejemplo:
+para el rango permitido por el evaluador. Por ejemplo:
 
 | Piezas en el tablero | Bucket |
 | :------------------: | :----: |
@@ -18018,9 +15871,7 @@ Por ejemplo:
 | 26–29                | 6      |
 | 30–32                | 7      |
 
-Esto permite utilizar distintos coeficientes de evaluación según la fase aproximada de la partida, sin tener que ejecutar ocho redes completas.
-
-Para el bucket \$b\$, el cálculo es:
+Esto permite utilizar distintos coeficientes de evaluación según la fase aproximada de la partida, sin tener que ejecutar ocho redes completas. Para el bucket \$b\$, el cálculo es:
 
 $$z_b = 8\beta_b+ \sum_{j=0}^{15}v_{b,j}\phi(h_j)$$
 
@@ -18030,11 +15881,7 @@ La salida neuronal se escala:
 
 $$E_{\text{NN}}= \text{trunc}\left(\frac{400z_b}{1024}\right)$$
 
-La división utiliza aritmética entera y truncamiento hacia cero.
-
-Grumpy no depende exclusivamente de su salida neuronal.
-
-El código agrega una evaluación material:
+La división utiliza aritmética entera y truncamiento hacia cero. Grumpy no depende exclusivamente de su salida neuronal. El código agrega una evaluación material:
 
 $$E(s)=E_{\text{NN}}(s)+E_{\text{material}}(s)$$
 
@@ -18048,17 +15895,8 @@ Para cada tipo de pieza se extrae un campo de 10 bits:
 
 $$m_p=(packed\gg 10p)\ \&\ 1023$$
 
-La combinación de evaluación neuronal y material proporciona una función escalar que `Engine` convierte a la perspectiva del jugador que mueve antes de usarla en Negamax.
-
-El evaluador NPZ de Nurse  incluye características de estado adicionales, como enroques, captura al paso y turno, mientras que Grumpy concentra la parte neuronal en la ubicación de las piezas y la perspectiva.
-
-Los derechos de enroque y otras condiciones siguen estando presentes en la representación del tablero y en las reglas de búsqueda de picoSargon, pero no forman parte de las características de entrada de Grumpy.
-
-La principal ventaja de esta arquitectura es el coste de almacenamiento. Su principal limitación es su capacidad de representación, considerablemente menor que la de redes densas y NNUE más grandes.
-
-La integración de Grumpy en memoria Flash es uno de los aspectos más importantes de la portación al RP2350.
-
-En Windows y Debian el programa carga `grumpy.bin` desde el sistema de archivos.
+La combinación de evaluación neuronal y material proporciona una función escalar que `Engine` convierte a la perspectiva del jugador que mueve antes de usarla en Negamax. El evaluador NPZ de Nurse  incluye características de estado adicionales, como enroques, captura al paso y turno, mientras que Grumpy concentra la parte neuronal en la ubicación de las piezas y la perspectiva. 
+Los derechos de enroque y otras condiciones siguen estando presentes en la representación del tablero y en las reglas de búsqueda de picoSargon, pero no forman parte de las características de entrada de Grumpy. La principal ventaja de esta arquitectura es el coste de almacenamiento. Su principal limitación es su capacidad de representación, considerablemente menor que la de redes densas y NNUE más grandes. La integración de Grumpy en memoria Flash es uno de los aspectos más importantes de la portación al RP2350. En Windows y Debian el programa carga `grumpy.bin` desde el sistema de archivos.
 
 En ARM se utiliza el script:
 
@@ -18079,61 +15917,7 @@ inline constexpr size_t GRUMPY_LENGTH =
     sizeof(GRUMPY_DATA);
 ```
 
-Al tratarse de datos constantes, el compilador puede ubicarlos en una sección de solo lectura del firmware, normalmente `.rodata`, enlazada en la región Flash de ejecución XIP (Execute In Place) del RP2350.
-
-En ese caso, la CPU puede acceder a los datos a través del espacio de direcciones mapeado a Flash, sin copiarlos previamente a SRAM.
-
-El origen de los pesos deja de ser un archivo externo: pasan a formar parte de la imagen del firmware.
-
-Flash
-
-Código del firmware
-
-Grumpy comprimida
-
-1.304 bytes por copia
-
-Datos inmutables, incorporados al firmware
-
-SRAM
-
-Grumpy descomprimida
-
-1.680 bytes por instancia
-
-Tablero, TT y stacks
-
-Estado mutable utilizado durante la búsqueda
-
-Descompresión durante el arranque
-
-La estructura de `Grumpy` contiene:
-
-```
-class Grumpy {
-    std::array<uint8_t,1680> raw_{};
-};
-```
-
-Y en el arranque del firmware se ejecuta:
-
-```
-neural.load_blob(GRUMPY_DATA, GRUMPY_LENGTH);
-```
-
-La función `load_blob()` descomprime los 1.680 parámetros a `raw_`.
-
-Como el objeto `neural` es global y contiene un arreglo mutable, ese arreglo ocupa SRAM.
-
-Por lo tanto, actualmente tenemos:
-
-| Configuración ARM | Datos comprimidos en Flash | Pesos descomprimidos en SRAM |
-| ----------------- | -------------------------- | ---------------------------- |
-| Sin TWINS         | 1.304 bytes                | 1.680 bytes                  |
-| Con TWINS         | 2 × 1.304 bytes            | 2 × 1.680 bytes              |
-
-Los valores representan los datos nominales de la red, no el tamaño completo de las secciones del ejecutable ni el consumo total de RAM.
-
+Al tratarse de datos constantes, el compilador puede ubicarlos en una sección de solo lectura del firmware, normalmente `.rodata`, enlazada en la región Flash de ejecución XIP (Execute In Place) del RP2350. En ese caso, la CPU puede acceder a los datos a través del espacio de direcciones mapeado a Flash, sin copiarlos previamente a SRAM. El origen de los pesos deja de ser un archivo externo: pasan a formar parte de la imagen del firmware.
 Además, el compilador y el enlazador pueden realizar optimizaciones de deduplicación sobre constantes. Para confirmar la ocupación física definitiva de Flash es necesario inspeccionar el archivo `.map` generado al enlazar.
 
 El archivo `twins_grumpy.hpp` declara dos arreglos constantes:
@@ -18152,13 +15936,7 @@ neural.load_blob(TWINS_GRUMPY_A, TWINS_GRUMPY_BYTES);
 twin_neural.load_blob(TWINS_GRUMPY_B, TWINS_GRUMPY_BYTES);
 ```
 
-Esto crea dos instancias independientes del evaluador.
-
-No se duplican los pesos porque cada núcleo necesite una red distinta. Se duplican porque la implementación organiza dos objetos de evaluación independientes, uno asociado a cada motor.
-
-La arquitectura de Grumpy ofrece una oportunidad interesante.
-
-Como los parámetros de entrada están cuantizados a seis bits y la red es pequeña, se podría modificar `Grumpy` para conservar únicamente un puntero a los datos comprimidos en Flash:
+Esto crea dos instancias independientes del evaluador.  No se duplican los pesos porque cada núcleo necesite una red distinta. Se duplican porque la implementación organiza dos objetos de evaluación independientes, uno asociado a cada motor. La arquitectura de Grumpy ofrece una oportunidad interesante. Como los parámetros de entrada están cuantizados a seis bits y la red es pequeña, se podría modificar `Grumpy` para conservar únicamente un puntero a los datos comprimidos en Flash:
 
 ```
 class Grumpy {
@@ -18166,25 +15944,13 @@ class Grumpy {
 };
 ```
 
-Después, cada peso se reconstruiría directamente desde Flash mediante una función de extracción de seis bits.
-
-Una segunda opción sería generar durante la compilación una tabla de 1.680 bytes ya descomprimida y declarada `const`, evitando la descompresión en el arranque.
+Después, cada peso se reconstruirá directamente desde Flash mediante una función de extracción de seis bits. Una segunda opción sería generar durante la compilación una tabla de 1.680 bytes ya descomprimida y declarada `const`, evitando la descompresión en el arranque.
 
 | Estrategia                                  | Flash por red | RAM de pesos       | Coste de evaluación                                   |
 | ------------------------------------------- | ------------- | ------------------ | ----------------------------------------------------- |
 | Actual: comprimida + descompresión a RAM    | 1.304 B       | 1.680 B            | Menor                                                 |
 | Lectura comprimida directamente desde Flash | 1.304 B       | Prácticamente cero | Mayor                                                 |
 | Tabla descomprimida `const` en Flash        | 1.680 B       | Prácticamente cero | Comparable al actual, con posible coste de acceso XIP |
-
-La segunda alternativa de la tabla anterior es la que presenta el compromiso más simple entre coste de ingeniería y memoria: sacrifica 376 bytes adicionales de Flash para evitar 1.680 bytes de SRAM por instancia, sin necesidad de extraer seis bits en cada acceso.
-
-En modo TWINS el ahorro potencial de RAM de los dos arreglos `raw_` sería:
-
-$$2\times1680=3360\text{ bytes}$$
-
-No incluye el resto del estado de los objetos `Grumpy`, pero sí sus matrices de parámetros.
-
-Esta es una optimización propuesta, no una característica ya implementada. Para garantizar que los pesos no se copien a RAM, debería verificarse el mapa de enlace, la ubicación de `.rodata` y que no exista una rutina de inicialización que reconstruya otra copia mutable.
 
 En TWINS, los pesos neuronales no son necesariamente el mayor consumidor de SRAM.
 
@@ -18217,7 +15983,7 @@ alignas(8) uint32_t twin_stack[4096];
 
 Esto explica por qué el análisis de SRAM debe considerar tanto los pesos de la red como el estado completo de búsqueda. Optimizar 3.360 bytes de parámetros es útil, pero no elimina los costes de duplicar el motor.
 
-## TWINS: algoritmo multinúcleo de picoSargon ARM
+### TWINS: algoritmo multinúcleo ARM
 
 El RP2350 dispone de dos núcleos Cortex-M33. La implementación `TWINS` aprovecha ambos para distribuir la búsqueda alfa-beta.
 
@@ -18227,11 +15993,7 @@ La arquitectura está implementada principalmente en:
 - `picoSargon/ARM/src/engine.cpp`
 - `picoSargon/ARM/include/engine.hpp`
 
-El punto central es que no se comparte un árbol de búsqueda mutable. Cada núcleo posee su propia instancia del motor, tablero, tabla de transposición y evaluador.
-
-Únicamente se comparte determinada información de coordinación.
-
-Posición inicial y movimientos legales
+El punto central es que no se comparte un árbol de búsqueda mutable. Cada núcleo posee su propia instancia del motor, tablero, tabla de transposición y evaluador. Únicamente se comparte determinada información de coordinación. Posición inicial y movimientos legales 
 
 Ordenación por mejor jugada de la profundidad anterior
 
@@ -18334,13 +16096,7 @@ value = -negamax(
 );
 ```
 
-En Negamax, la negación de los límites aparece porque la búsqueda pasa a la perspectiva del adversario.
-
-El scout busca establecer si una rama supera el valor conocido.
-
-Si no lo supera, puede descartarse como candidata a mejor movimiento global.
-
-Si potencialmente lo supera, debe realizarse una búsqueda de verificación con una ventana más amplia:
+En Negamax, la negación de los límites aparece porque la búsqueda pasa a la perspectiva del adversario. El scout busca establecer si una rama supera el valor conocido. Si no lo supera, puede descartarse como candidata a mejor movimiento global. Si potencialmente lo supera, debe realizarse una búsqueda de verificación con una ventana más amplia:
 
 ```
 value = -negamax(
@@ -18354,25 +16110,13 @@ value = -negamax(
 );
 ```
 
-Solamente después de esa verificación se publica el resultado en `twin_alpha`.
-
-Esta distinción es esencial: una búsqueda de ventana nula puede producir una cota, no necesariamente el valor exacto de la posición.
-
-Publicar indiscriminadamente una cota como si fuera una evaluación exacta puede ocasionar podas incorrectas.
-
-El código utiliza `compare_exchange_weak` para publicar una mejora.
-
-Conceptualmente implementa:
+Solamente después de esa verificación se publica el resultado en `twin_alpha`. Esta distinción es esencial: una búsqueda de ventana nula puede producir una cota, no necesariamente el valor exacto de la posición. Publicar indiscriminadamente una cota como si fuera una evaluación exacta puede ocasionar podas incorrectas. El código utiliza `compare_exchange_weak` para publicar una mejora. Conceptualmente implementa:
 
 $$\alpha_{\text{global}}\leftarrow \max(\alpha_{\text{global}},v_{\text{verificado}})$$
 
-La operación es atómica, de manera que ambos núcleos pueden intentar actualizar la cota sin perder una mejora concurrente.
+La operación es atómica, de manera que ambos núcleos pueden intentar actualizar la cota sin perder una mejora concurrente. La información compartida es pequeña: no hace falta copiar árboles ni sincronizar miles de posiciones. Conviene ser preciso: TWINS realiza distribución estática del trabajo con cooperación dinámica mediante alfa compartida. No implementa balanceo dinámico de carga por migración de tareas.
 
-La información compartida es pequeña: no hace falta copiar árboles ni sincronizar miles de posiciones.
-
-Conviene ser preciso: TWINS realiza distribución estática del trabajo con cooperación dinámica mediante alfa compartida. No implementa balanceo dinámico de carga por migración de tareas.
-
-| Mecanismo                                         | TWINS actual |
+| Mecanismo                                         | TWINS  |
 | ------------------------------------------------- | ------------ |
 | División de movimientos raíz                      | Sí           |
 | Reparto alternado entre núcleos                   | Sí           |
@@ -18385,11 +16129,7 @@ Conviene ser preciso: TWINS realiza distribución estática del trabajo con coop
 | Reparto por coste estimado                        | No           |
 | Reasignación del trabajo cuando un núcleo termina | No           |
 
-Esto tiene una consecuencia importante.
-
-Si el núcleo 0 termina en 25 ms y el núcleo 1 termina en 80 ms, el primero debe esperar al segundo antes de continuar a la siguiente profundidad.
-
-El tiempo de pared aproximado de una iteración es:
+Esto tiene una consecuencia importante. Si el núcleo 0 termina en 25 ms y el núcleo 1 termina en 80 ms, el primero debe esperar al segundo antes de continuar a la siguiente profundidad. El tiempo de pared aproximado de una iteración es:
 
 $$T_d\approx \max(T_{0,d},T_{1,d})+T_{\text{sincronización}}$$
 
@@ -18403,9 +16143,7 @@ Para dos núcleos, el speedup ideal es:
 
 $$S_2=\frac{T_1}{T_2}=2$$
 
-pero el tiempo real incluye trabajo secuencial, sincronización y desequilibrio.
-
-Una aproximación mediante la ley de Amdahl sería:
+pero el tiempo real incluye trabajo secuencial, sincronización y desequilibrio. Una aproximación mediante la ley de Amdahl sería:
 
 $$S_2\le \frac{1}{f+\frac{1-f}{2}}$$
 
@@ -18413,11 +16151,7 @@ donde $f$ representa la fracción del trabajo que no puede paralelizarse.
 
 En alfa-beta existe otra complicación: la cantidad de nodos explorados depende del orden en que se conocen los resultados y se actualizan las cotas.
 
-Dos ejecuciones paralelas pueden explorar más o menos nodos que la ejecución secuencial, incluso a la misma profundidad.
-
-Por eso el rendimiento no debe evaluarse únicamente contando nodos.
-
-El núcleo 0 espera a que `twin_job` indique que terminó el trabajo del núcleo 1:
+Dos ejecuciones paralelas pueden explorar más o menos nodos que la ejecución secuencial, incluso a la misma profundidad. Por eso el rendimiento no debe evaluarse únicamente contando nodos. El núcleo 0 espera a que `twin_job` indique que terminó el trabajo del núcleo 1:
 
 ```
 while (twin_job.load(std::memory_order_acquire) != 2) {
@@ -18431,11 +16165,7 @@ while (twin_job.load(std::memory_order_acquire) != 2) {
 }
 ```
 
-Durante esta espera se continúan atendiendo el watchdog, las tareas de Wi-Fi y el control del LED.
-
-La barrera es necesaria para comparar resultados consistentes.
-
-Sin embargo, también es una fuente de ineficiencia cuando las cargas asignadas a los núcleos están muy desequilibradas.
+Durante esta espera se continúan atendiendo el watchdog, las tareas de Wi-Fi y el control del LED. La barrera es necesaria para comparar resultados consistentes. Sin embargo, también es una fuente de ineficiencia cuando las cargas asignadas a los núcleos están muy desequilibradas.
 
 Cada instancia de `Engine` mantiene:
 
@@ -18447,18 +16177,7 @@ Cada instancia de `Engine` mantiene:
 
 Esta organización reduce la necesidad de bloqueos sobre estructuras complejas, a cambio de duplicar memoria.
 
-La separación es especialmente razonable en un microcontrolador de dos núcleos, donde los mutex y las estructuras compartidas pueden introducir contención.
-
-La variante TWINS agrega buffers reutilizables por nivel de recursión.
-
-En `engine.hpp` se definen 56 estructuras `TwinFrame`, cada una con vectores para movimientos legales, candidatos y movimientos ordenados.
-
-El código intenta reservar capacidad de forma anticipada, evitando que las llamadas recursivas realicen continuamente asignaciones y liberaciones de memoria.
-
-Para ordenar movimientos utiliza inserción estable en los casos configurados, en lugar de depender de `std::stable_sort` y sus posibles necesidades de memoria auxiliar.
-
-También reserva historial para 128 plies por tablero de búsqueda.
-
+La separación es especialmente razonable en un microcontrolador de dos núcleos, donde los mutex y las estructuras compartidas pueden introducir contención. La variante TWINS agrega buffers reutilizables por nivel de recursión. En `engine.hpp` se definen 56 estructuras `TwinFrame`, cada una con vectores para movimientos legales, candidatos y movimientos ordenados. El código intenta reservar capacidad de forma anticipada, evitando que las llamadas recursivas realicen continuamente asignaciones y liberaciones de memoria. Para ordenar movimientos utiliza inserción estable en los casos configurados, en lugar de depender de `std::stable_sort` y sus posibles necesidades de memoria auxiliar. También reserva historial para 128 plies por tablero de búsqueda.
 La telemetría informa las reservas o crecimientos instrumentados, pero no mide todas las operaciones de asignación que pueden ocurrir en el firmware.
 
 ### Adaptaciones específicas de cada plataforma
@@ -18548,50 +16267,8 @@ Asimismo, los valores visibles en `config.h` de la base examinada son:
 | `TWINS`      | ON por defecto en el script |
 | `STEROIDS`   | ON por defecto en el script |
 
-Esto importa porque los parámetros declarados por un brain de Nurse  para Windows o Debian no se transmiten automáticamente al firmware ARM.
-
-En ARM, la versión actual del servidor UCI no utiliza `go depth N` para modificar el límite compilado.
-
-
-La implementación ARM tiene diferencias respecto de Windows/Debian en el manejo de estados de tablas, buffers, paralelismo y algunas condiciones de búsqueda.
-
-La red neuronal, sin embargo, es la misma.
-
-Un aspecto adicional de validación es que el evaluador Python `GrumpyEvaluator` comprueba el hash SHA-256 interno del archivo comprimido, mientras el lector C++ comprueba tamaño, firma y contador, pero no verifica ese hash durante `load_blob()`.
-
-En ARM, donde los pesos se generan durante la construcción del firmware, la integridad puede verificarse en la etapa de generación. Sería conveniente hacer explícita esa verificación antes de compilar.
-
-### Implementación
-
-Windows y Debian comparten el núcleo C++ y sus pesos. ARM conserva el mismo evaluador, pero incorpora cambios propios en la búsqueda, especialmente con TWINS.
-
-Por tanto, sería incorrecto garantizar igualdad de nodos o jugadas entre ARM y x86 basándose únicamente en que utilizan el mismo `grumpy.bin`.
-
-La comparación debe realizarse con posiciones conocidas, profundidad fija, STEROIDS equivalente y TWINS desactivado inicialmente.
-
-La red utiliza una representación que facilita actualizaciones incrementales, pero `Grumpy::evaluate()` recorre todas las piezas en cada llamada.
-
-Una optimización posterior podría mantener los dos acumuladores de ocho componentes y actualizar únicamente las características afectadas por un movimiento.
-
-Esto reduciría trabajo de evaluación en determinadas búsquedas, pero exigiría manejar correctamente capturas, promociones, enroques y deshacer movimientos.
-
-La presencia de los pesos comprimidos en Flash es correcta, pero `raw_` crea una segunda representación en memoria.
-
-La estrategia más simple para eliminar esa copia consiste en generar una tabla constante descomprimida en Flash y leerla directamente.
-
-No recomendaría introducir simultáneamente esta modificación y una reestructuración del evaluador incremental: son dos optimizaciones diferentes y deben validarse de manera independiente.
-
-El algoritmo comparte información de poda, pero no transfiere movimientos pendientes al núcleo que termina primero.
-
-Un posible desarrollo sería implementar una cola compartida de movimientos raíz que permita work stealing.
-
-Sin embargo, esto modificaría el comportamiento temporal del alfa compartido, el orden de exploración y las condiciones de sincronización. Antes de introducirlo habría que medir cuántos milisegundos se pierden realmente en la barrera.
-
-Duplicar la tabla de historial, la TT, los buffers de búsqueda y mantener un stack adicional puede consumir bastante más SRAM que los pesos de Grumpy.
-
-La optimización de memoria debería medirse mediante el archivo de enlace `.map`, las secciones estáticas y las marcas máximas de stack y heap durante búsquedas representativas.
-
-La portación ARM conserva los parámetros neuronales utilizados en Windows y Debian, pero modifica sustancialmente la gestión de memoria y la ejecución paralela.
+Esto importa porque los parámetros declarados por un brain de Nurse  para Windows o Debian no se transmiten automáticamente al firmware ARM. En ARM, la versión actual del servidor UCI no utiliza `go depth N` para modificar el límite compilado.
+La implementación ARM tiene diferencias respecto de Windows/Debian en el manejo de estados de tablas, buffers, paralelismo y algunas condiciones de búsqueda. La red neuronal, sin embargo, es la misma. Un aspecto adicional de validación es que el evaluador Python `GrumpyEvaluator` comprueba el hash SHA-256 interno del archivo comprimido, mientras el lector C++ comprueba tamaño, firma y contador, pero no verifica ese hash durante `load_blob()`. En ARM, donde los pesos se generan durante la construcción del firmware, la integridad puede verificarse en la etapa de generación. Sería conveniente hacer explícita esa verificación antes de compilar.
 
 ### Performance ajedrecistica
 
@@ -18599,20 +16276,1162 @@ En comparación con otros motores locales el algoritmo Sargón corriendo en una 
 
 Puesto a competir en la plataforma *lichess.org* alcanza una performance promediando  1700-1800 en forma consistente.
 
-![lichess-picoSargon](images/lichess_picoSargon.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/lichess_picoSargon.png" alt="Performance lichess.org" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
-<div style="page-break-after: always;"></div>
+### Evaluación cooperativa (*picoPixie*)
 
-# CAP 23 Entrenamiento
+`picoPixie/ARM` es un firmware para **Raspberry Pi Pico 2 W** que expone un motor UCI sobre TCP y usa la conexión Wi-Fi para consultar una API HTTPS. La decisión central es **reutilizar el núcleo existente de picoSargon** y agregar un adaptador remoto específico.
+
+```text
+Cliente UCI (red TCP, puerto 6210)
+            |
+            v
+picoSargon/ARM/src/pico_main.cpp
+  - UCI, estado de sesión, tablero, Wi-Fi, mDNS
+  - hook PICOSARGON_CLOUD_HOOK
+            |
+            v
+picoPixie/ARM/src/picolichess_adapter.cpp
+  - FEN, movimiento legal, selección, fallback
+  - CloudPolicy: control global de cadencia
+            |
+            v
+picoPixie/ARM/src/cloud_https.cpp
+  - DNS / TLS / HTTPS / HTTP / JSON
+       |                       |
+       +--> Lichess GET         +--> Chess-API POST (predeterminado)
+
+Si hay fallback permitido:
+picoSargon/ARM/src/{board,engine,grumpy}.cpp
+  - NNUE local, búsqueda y TWINS en dos núcleos
+```
+
+La Pico funciona como **servidor TCP/UCI** y como **cliente HTTPS saliente**. Los dos enlaces son independientes. No hay conexión entrante desde Chess-API o Lichess al motor.
+
+El flujo de consulta es el siguiente
+
+1. El cliente envía `position` y `go`; el núcleo UCI reconstruye el tablero (incluidas jugadas posteriores a `startpos`).
+2. El hook llama a `cloud_evaluate`, con acceso a la posición, una marca de tiempo, intervalo de cadencia y callbacks de servicio/cancelación.
+3. Una instancia **estática** de `CloudPolicy` y otra de `CloudHttps` sobreviven a reconexiones TCP/UCI. Su persistencia está destinada a la **tasa de consultas**; no es una caché de evaluaciones.
+4. La función espera si la política de cadencia no habilita consultar; durante la espera sigue atendiendo Wi-Fi y cancelaciones.
+5. Se construye una copia de tablero para obtener movimientos legales. Se genera el FEN; en Chess-API se normaliza la casilla al paso cuando el motor la considera no capturable.
+6. `CloudHttps::start` comprueba elegibilidad, libera la conexión anterior, **limpia `received_`**, reinicializa `result_`, arma GET o POST, crea el contexto TLS, resuelve DNS y conecta al puerto 443.
+7. Los datos recibidos se acumulan mediante callback lwIP. El cliente especifica `Connection: close` y termina la recepción cuando el extremo remoto cierra. Acepta hasta **12.288 bytes** de respuesta completa (encabezados incluidos).
+8. Se interpreta el código HTTP, se separan encabezados y cuerpo, y se descodifica `Transfer-Encoding: chunked` cuando existe.
+9. En Lichess se analizan PV; en Chess-API se acepta exclusivamente un JSON cuyo `type` sea `bestmove` y cuyo `move` tenga sintaxis UCI.
+10. El adaptador filtra la respuesta contra las jugadas legales y elige candidata; si se cumplen las condiciones de fallback, activa la búsqueda local.
+11. La respuesta final al rival llega por TCP/UCI como `info ...` y `bestmove ...`.
+
+El parser que analiza las respuesta HTTP/JSON se implementa mediante búsquedas de campos en cadenas, no mediante un analizador JSON completo con validación de estructura y anidamientos. En consecuencia, el código no asegura una validación integral del documento JSON; un cuerpo malformado o varios objetos concatenados pueden generar errores de análisis. Tampoco se observa una comparación estricta del `fen` de respuesta con el FEN de solicitud cuando el proveedor lo incluye.
+
+Los motores de evaluación disponibles, con API pública, son particularmente vulnerables a los ataques informáticos del tipo [*Denial of Service (DoD)*](https://es.wikipedia.org/wiki/Ataque_de_denegaci%C3%B3n_de_servicio). Es natural que observen con atención frecuencias altas de uso provenientes de una misma locación. Se establece entonces un auto-control denominado *THROTTLE* que regula cual es el tiempo mínimo que debe transcurrir entre dos consultas sucesivas al motor.
+
+La regla funcional es que el temporizador que controla los límites de *THROTTLE* comienza **cuando termina la respuesta HTTP** tras lo cual continúa la partida envíando `bestmove`, esperando a continuación la acción del adversario y solo al disponer de otra posición considera emitir una nueva solicitud.
+
+Sean:
+
+- $$r_i$$: instante de finalización de la respuesta HTTP de la consulta $i$.
+- $$g_{i+1}$$: instante en que el siguiente `go` deja preparada la nueva posición.
+- $$T$$: `THROTTLE`, en milisegundos.
+- $$s_{i+1}$$: instante de inicio de la consulta siguiente.
+
+Entonces, si no hay un bloqueo de tasa adicional:
+
+$$s_{i+1}=\max\big(g_{i+1},\ r_i+T\big)$$
+
+El requisito regulatorio es $$s_{i+1}-r_i\ge T$$, es decir garantizar que no se realizará un nuevo pedido al motor externo hasta que hubiera transcurrido el tiempo estipulado, si la cadencia de la interacción con el oponente (humano o bot) es tal que se consume ese tiempo ser hará la jugada inmediatamente, pero si la cadencia es tal que al finalizar el ciclo de interacción con el oponente no hubiera transcurrido el tiempo mínimo indicado por *THROTTLE* entonces se esperará hasta que transcurra.
+
+**Ejemplo T = 2000 ms:** una consulta inicia en 0 ms, finaliza a los 900 ms, el adversario responde a los 2400 ms y la posición queda lista entonces; la próxima consulta empieza a los **2900 ms**. Si el adversario respondiera a los 4100 ms, la consulta podría arrancar a los **4100 ms**.
+
+`CloudPolicy` reconstruido contiene `last_response_`, `has_response_`, `in_flight_` y `blocked_until_`. Su método `finish(status, now)` registra el instante de respuesta cuando `status > 0`; un fallo de DNS/TLS sin estado HTTP (`status=0`) **no reinicia** el temporizador. La política evita consultas simultáneas.
+
+En el caso del motor *lichess* existe una política expresa que si el motor contesta con response 429 o 426 debe evitarse realizar una nueva consulta hasta transcurrido al menos un minuto (60000 msecs) y aún así no se garantiza que entonces el motor responda, para honrar ésta política la implementación calcula un bloqueo adicional de entre 60 y 180 segundos (pseudoaleatorio), respetando un `Retry-After` numérico mayor cuando está disponible. Por tanto:
+
+
+$$s_{i+1}\ge \max\big(g_{i+1},\ r_i+T,\ \texttt{blocked_until}\big).$$
+
+La cadencia es global para la placa incluso si se desconecta y vuelve a conectar un cliente UCI; no es un temporizador independiente por partida.
+
+De acuerdo a la plataforma consultada las respuestas pueden variar:
+
+* Lichess
+    El cliente conserva varias PV legales, las compara por puntuación desde el punto de vista del jugador que debe mover y sortea empates de puntuación. Para mate, el comparador `score()` prioriza victoria forzada sobre evaluación centipeón, mate más corto sobre mate más largo ganado y retraso del mate perdido sobre una derrota más rápida.
+
+* Chess-API
+  El cliente solo genera **una `CloudPV`** a partir del campo `move` de la respuesta final. Aunque pide `variants=5`, **no consume cinco alternativas para escoger entre ellas**: `variants` modifica el análisis remoto, pero la jugada usada es el `bestmove` que el servicio informa. El motor local comprueba legalidad y no recalcula el árbol remoto. `san` y `lan` son datos de contexto, no las fuentes de movimiento.
+
+La función `CloudOutcome` devuelve `move`, `cp` y `depth`. La ruta UCI vigente envía `score cp`, pero **no** `score mate`, aunque el parser puede detectar mate; tampoco propaga al rival todas las estadísticas del servidor. En el núcleo compartido inspeccionado la cadena `source=lichess-cloud` aparece **fija** incluso al utilizar Chess-API: esa etiqueta no refleja correctamente el proveedor predeterminado, y no debe usarse como evidencia independiente del modo ejecutado.
+
+LOs motores son seleccionados con una configuración específica
+
+| Parámetro | Valor |
+|---|---|
+| Motor | `stockfish` |
+| URL | `https://stockfish.online/api/s/v2.php` |
+| Profundidad | 15 |
+| `throttle` | 3.000 ms |
+| `timeguard` | 60.000 ms |
+| `thinking_time` | 1.000 (valor del catálogo, no enviado a esta API) |
+| Variantes | 1 |
+| Telemetría detallada | Activada |
+
+El servicio participa en una cadena de selección priorizada:
+
+```text
+chess-api
+    |
+    v
+stockfish
+    |
+    v
+lichess
+    |
+    v
+native (NNUE local)
+```
+
+Cada motor constituye un *slot* independiente.
+
+Si un servicio devuelve una respuesta inválida, falla la comunicación o no proporciona una jugada legal, picoPixie continúa con el siguiente motor.
+
+El `throttle` establece el intervalo mínimo entre solicitudes a un mismo motor.
+
+El `timeguard` inhibe temporalmente un motor después de un intento fallido.
+
+Estos controles son independientes para cada slot, evitando que un fallo de Stockfish bloquee permanentemente el funcionamiento de los demás motores.
+
+Se registran las solicitudes, respuestas y decisiones de selección de motores.
+
+Ejemplo representativo:
+
+```text
+REMOTE request slot=1 processor=stockfish method=GET ...
+REMOTE response slot=1 processor=stockfish http=200 depth=15 pvs=1 ...
+```
+
+Si la respuesta es satisfactoria, el adaptador convierte la información recibida a la representación interna del motor y emite la jugada mediante el protocolo UCI.
+
+El tiempo de búsqueda registrado corresponde al tiempo transcurrido en la transacción remota.
+
+En esta integración, Stockfish Online no suministra estadísticas de nodos explorados ni NPS mediante el formato de respuesta interpretado, por lo que picoPixie no debe inventar esos valores.
+
+Los errores de red, las respuestas JSON incorrectas y las jugadas ilegales se consideran fallos de evaluación y provocan el paso al siguiente motor configurado.
+
+
+La finalidad del fallback no es acelerar el motor de nube ante cualquier latencia, sino obtener una jugada cuando la evaluación remota es inadecuada en una condición reconocida o no hay respuesta (por ejemplo por pérdida de conectividad).
+
+| Situación observada por el adaptador | Acción actual del código reconstruido |
+|---|---|
+| HTTP 200 + `bestmove`/PV legal | Emite jugada remota; no activa NNUE |
+| HTTP 200 + `type=error` o sin jugada final | `fallback` a NNUE para **esa posición** |
+| HTTP 200 + jugada sintácticamente válida pero ilegal | Registra rechazo y activa NNUE |
+| HTTP 404 | Fallback NNUE para esa búsqueda |
+| HTTP 429 o 426 | Bloquea temporalmente la API y activa NNUE |
+| HTTP 5xx u otro estado no tratado | Registra y **reintenta**, no siempre hace fallback inmediato |
+| Error DNS/TLS, sin respuesta HTTP | Reintento; no representa respuesta del servidor |
+| `stop`, `quit`, desconexión o pérdida de Wi-Fi | Cancelación de la consulta según callback; no se interpreta como evaluación remota |
+| Espera normal de `THROTTLE` | **Espera**, no autoriza fallback por sí misma |
+
+Una vez establecido `outcome.fallback=true`, `pico_main.cpp` entra en el motor local. El presupuesto configurado es `TIMEOUT_MS=15000` ms, profundidad máxima configurada 32 y `QDEPTH=2`, con TWINS en dos núcleos y su NNUE de picoSargon. Al cumplirse el plazo, puede devolver la mejor jugada procedente del último nivel terminado, tal como muestran las trazas de búsqueda.
+
+Eventualmente puede recurrirse a un fallback, que es la evaluación mediante una red NNUE del tipo *Grumpy/Bashful*, este fallback solo opera como excepción cuando ningún otro medio de evaluación fue exitoso para asegurar que siempre exista una respuesta a un pedido de posición. En un `go` posterior el adaptador puede consultar de nuevo, sujeto a THROTTLE y a la política global de suspensión. Esto es distinto del comportamiento observado de 404 consecutivos en Lichess, que puede reflejar ausencia de entradas en su base.
+
+Ejemplos de líneas generadas por el código, sin implicar que esta secuencia completa se haya observado en hardware:
+
+```text
+CHESS_API request method=POST url=https://chess-api.com/v1 fen=... variants=5 depth=18 maxThinkingTime=100 searchmoves=empty throttle_ms=2000
+CLOUD response http=200 depth=18 pvs=1 elapsed_ms=...
+CHESS_API response http=200 type=bestmove depth=18 bestmoves=1
+CHESS_API json begin bytes=...
+{ ... }
+CHESS_API json end
+UCI >> info ply ... depth 18 score cp ... string source=lichess-cloud
+UCI >> bestmove ...
+```
+
+- `VERBOSE=true` imprime el **cuerpo JSON completo** de Chess-API, no una línea individual estructurada para cada campo; `false` suprime ese volcado completo, pero mantiene los resúmenes.
+- Ante HTTP distinto de 200 se escribe `CLOUD raw-response begin ... / end`, con los bytes HTTP capturados, incluidos encabezados y cuerpo.
+- Cuando `type=error` se registra `CHESS_API server-error` con código, mensaje y FEN.
+- Se diagnostican esperas por intervalo, limitaciones de tasa, ausencia de jugada o jugada ilegal, y la actividad del NNUE local.
+- El tiempo `elapsed_ms` informa duración de la transacción según el punto de medición del adaptador; no debe confundirse con `maxThinkingTime` ni con `THROTTLE`.
+
+La telemetría física por USB y la información UCI enviada por TCP tienen canales y destinatarios distintos; la presencia del texto `UCI >>` en consola USB indica el rastro de un mensaje transmitido por TCP.
+
+## Implementación de algoritmo genético
+
+La principal diferencia consiste en el el proceso de entrenamiento, la ejecución se hace tanto mediante sendos jugadores/evaluadores en el ambiente nurse como mediante código especializado de alta performance.
+
+La construcción opera en dos fases, la creación de un evaluador posicional y el de una red NNUE, ambos operan en forma exclusiva y no se usan simultaneamente.
+
+### Evaluador posicional (`genPST.py`)
+
+1. Abre la base en lectura y consulta posiciones con etiqueta Stockfish y `teacher_uci`.
+2. Opcionalmente realiza un muestreo de reservorio reproducible mediante `--max-positions`; el valor 0 significa **usar todas** las filas elegibles.
+3. Valida FEN, jugada objetivo y referencia numérica.
+4. Para cada tablero calcula el vector fijo y las 34 características $\phi(s)$.
+5. Para cada jugada legal prepara asimismo las características de la posición sucesora. Esta preparación permite reutilizar los mismos datos entre cromosomas.
+6. Genera la población aleatoria de 224 bits.
+7. Evalúa en cada generación el valor y el acierto de jugada de cada individuo; calcula fitness, selecciona, cruza y muta.
+8. Conserva el mejor cromosoma global y escribe el JSON especificado en `--out`.
+
+En PST, antes de comenzar la evolución se materializa una matriz de características para todas las jugadas legales de todas las posiciones seleccionadas. Con millones de posiciones puede consumir cantidades impracticables de memoria. Además, el costo de comparar elecciones por posición y cromosoma crece con el número total de sucesores. Una fase exploratoria con `--max-positions` es indispensable.
+
+### Evaluador de red NNUE (`genNNUE.py`)
+
+1. Lee posiciones que tengan valoración Stockfish.
+2. Valida FEN y convierte la referencia a centipeones desde blancas.
+3. Construye la matriz de índices activos `N×32` y sus máscaras.
+4. Inicializa $P$ genomas INT8 de 12.321 coordenadas.
+5. Para cada generación calcula la inferencia de cada genoma sobre todos los tableros y su MSE.
+6. Ordena por MSE, guarda la élite, elige padres del subconjunto superior, cruza cada gen al 50 % y muta al 2 % con desplazamientos enteros pequeños.
+7. Conserva el mejor genoma global, escribe el `.npy` e informa RMSE final.
+
+A diferencia de PST, la NNUE no utiliza las jugadas `teacher_uci` para su fitness: **sólo aproxima valores**. Tampoco existe optimización de probabilidad de jugadas ni aprendizaje por refuerzo en esta versión.
+
+### Integración en Nurse
+
+El parche Nurse v0.1.2 incorpora un evaluador `GENUS` configurable desde `brains.json`:
+
+```json
+{
+  "player": "sargon-plus",
+  "evaluator": {
+    "evaluator": "GENUS",
+    "tipo": "pst",
+    "coefficient": "../../../picoGenus/assets/genus_pst.json"
+  }
+}
+```
+
+O bien:
+
+```json
+{
+  "player": "sargon-plus",
+  "evaluator": {
+    "evaluator": "GENUS",
+    "tipo": "nnue",
+    "network": "../../../picoGenus/assets/genus_nnue.npy"
+  }
+}
+```
+
+El evaluador devuelve **centipeones con signo desde blancas** y se integra con la misma construcción de `Worker` que atiende `listen`, `match`, `rally` y `benchmark`. Esa integración permite comparar los dos predictores bajo el **mismo algoritmo de búsqueda** y separar mejor la contribución de los pesos de la contribución de la búsqueda. La compatibilidad funcional entre programas todavía requiere pruebas integrales con pesos reales y partidas completas.
+
+## Inventario de redes neuronales del proyecto Akkad
+
+Las principales topologías utilizadas se resumen en el siguiente cuadro
+
+| Programa | Red | Tipo | Arquitectura | Parámetros | Volumen | Origen |
+|---|---|---|---|---:|---|---|
+| picoSargon | Bashful | NNUE compacta | Dos perspectivas, 8 unidades por perspectiva, 8 buckets de salida | 1.680 | 1.304 B, 6 bits | GRMP0001; pesos incluidos |
+| picoSargon / Nurse | Grumpy | NNUE compacta | Igual a Bashful | 1.680 | 1.304 B, 6 bits | GRMP0001; pesos incluidos |
+| picoGen / Nurse | Grumpy FP32 | NNUE compacta | Equivalente a GRMP0001 | 1.680 | 6.720 B FP32 | Entrenamiento propio PGPE |
+| picoGen / Nurse | Genus-NNUE | NNUE simple | 768 → 16 → 1 | 12.321 | 49.284 B FP32 | Entrenamiento genético propio |
+| picoAlpha / Nurse MCTSE | Dalia / Dalma | NNUE de valor y política | 780 → 16 → (1 + 64 + 64) | 14.544 | 14.580 B binario INT8 | Desarrollo propio |
+| Nurse | Luminex | NNUE simple | 768 → 32 → 1 | 24.641 | 49.307 B binario INT16 | Hugging Face, changcheng967 |
+| Nurse | Nurse  NPZ | MLP de evaluación | 781 → 64 → 1, más coeficiente halfmove | 50.114 | 403.020 B FP64; 53.228 B INT8 | Entrenamiento propio, Stockfish como teacher |
+| picoBit | NNUE-FP32 | MLP con Batch Normalization | 781 → 64 → 64 → 1 | 54.401 | 217.604 B FP32 | Entrenamiento propio |
+| picoBit / Nurse | Bullet | NNUE de doble perspectiva | 2 × (768 → 128) → 256 → 1 | 98.689 | 394.756 B FP32 | Bullet; entrenamiento propio |
+| picoBit / Nurse | picoBit-BNN | CNN binarizada residual | 8×8×13 → Conv64 → Conv64 → Dense256 → 1 | ≈ 1,09 millones | Según representación y exportación | Desarrollo propio |
+| picoKeras / Nurse | Chess-ViT-Optimized | Vision Transformer | 64 tokens, dimensión 256, 4 cabezas, FFN 512, 5 bloques | 2.655.745 | 2.871.888 B TFLite cuantizado | Keras/TFLite; autor no confirmado |
+| AlphaZero / Hive / Nurse | T1-256x10-distilled | Transformer de política y valor | 256×10 según identificador | No verificado | .pb.gz externo | Leela Chess Zero |
+
+
+Lagunas redes adicionales también utilizadas en distintos experimentos
+
+| Programa | Red | Tipo | Arquitectura | Parámetros | Volumen | Origen |
+|---|---|---|---|---:|---|---|
+| Nurse | Cerebrum 1.1 | NNUE doble perspectiva | 2 × (768 → 128) → 32 → 2 | 106.722 | Variable; texto cuantizado | Cerebrum |
+| Nurse | Cerebrum 2.0 | NNUE doble perspectiva | 2 × (768 → 256) → 32 → 1 | 213.313 | 410.689 B INT16/INT8, sin padding | Cerebrum |
+| Nurse | TinyGyal-8 | CNN residual con Squeeze-and-Excitation | 112×8×8, 16 filtros, 2 bloques residuales, política y valor | No verificado | .pb.gz LINEAR16 | LCZero |
+| Nurse | Sargon-AZ histórico | MLP política y valor | 782 → 128 → 64 → (4.672 + 1) | 412.225 | 1.648.900 B teóricos FP32 | Nurse  propio |
+| Nurse | Keras genérico | Configurable | 8×8×12 → escalar | Variable | Variable | TensorFlow externo |
+| Nurse / motores UCI | Stockfish NNUE | NNUE configurable | Según versión | Variable | Externo o embebido | Stockfish |
+| Nurse / motores UCI | LCZero genérico | CNN residual o Transformer | Según modelo | Variable | .pb.gz externo | Leela Chess Zero |
+
+Los checkpoints con idéntica topología son instancias de una misma arquitectura. La presencia de un evaluador histórico no implica su utilización en los perfiles actuales.
+
+### Archivos neuronales (Assets)
+
+| Archivo | Localización | Volumen |
+|---|---|---:|
+| bashful.bin | `picoSargon/ARM/assets/` | 1.304 B |
+| grumpy.bin | `picoSargon/ARM/assets/` | 1.304 B |
+| model.tflite | `picoKeras/ARM/assets/` | 2.871.888 B |
+| best.npz | `nurse/assets/` | 403.020 B |
+
+<div align="center" style="break-inside: avoid;">
+  <img src="images/volumen_archivos.png" alt="Archivos neuronales" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
+
+### Correspondencia entre programas y arquitecturas
+
+| Programa | Redes | Función |
+|---|---|---|
+| picoSargon | Grumpy, Bashful | Evaluación en alfa-beta |
+| picoGen | Genus-NNUE, Grumpy FP32 e INT8 | Optimización genética, PGPE, exportación |
+| picoBit | BNN, NNUE-FP32, Bullet | Experimentación neuronal |
+| picoAlpha | Dalia / Dalma | Valor y política para MCTS |
+| picoKeras | Chess-ViT y TensorFlow compatibles | Evaluación de posiciones |
+| picoPixie | Grumpy/Bashful | Evaluación local, alternativa a motores remotos |
+| AlphaZero | Redes compatibles con LCZero | Política y valor para MCTS |
+| Nurse | Redes anteriores, Luminex y Cerebrum | Experimentación y evaluadores intercambiables |
+| Hive | Redes de motores subordinados | Distribución cooperativa, sin red propia |
+| Challenger | Redes de jugadores participantes | Comparación de motores |
+| FICS-UCI | Red del motor UCI conectado | Interfaz de juego, sin inferencia propia |
+
+### Aspectos técnicos relevantes
+
+La red tipo Grumpy/Bashful tiene tres representaciones posibles dependiendo del nivel de cuantización
+
+| Representación | Pesos | Formato completo |
+|---|---:|---:|
+| 6 bits empaquetados | 1.260 B | 1.304 B |
+| INT8 | 1.680 B | 1.840 B |
+| FP32 | 6.720 B | Según contenedor |
+
+El formato INT8 exportado por picoGen v0.1.59 tiene un contrato binario diferente del cargador GRMP0001 de picoSargon y escalas de cuantización por grupos. Reemplazar directamente `bashful.bin` por `best.int8.bin` no basta: se requiere adaptar el evaluador.
+
+### picoKeras: Transformer
+
+El inventario identifica `Chess-ViT-Optimized`, con entrada 8×8×12, 64 tokens, embedding 256, cuatro cabezas de atención de dimensión 64, cinco bloques, feed-forward 256 → 512 → 256, normalización por capas, Global Average Pooling y salida escalar. Pesos predominantemente INT8 y determinados biases INT32.
+
+### BNN y NNUE
+
+La BNN emplea convoluciones y pesos binarizados. NNUE-FP32 utiliza capas densas y ClippedReLU; Bullet usa acumuladores de doble perspectiva y SCReLU. `ResidualNNUE` aprende el residuo respecto de Sargon clásico, sin que ello implique conexiones residuales entre capas.
+
+## Arquitectura de colmena (hive)
+
+La idea de reunir varios motores de ajedrez adquiere un significado concreto cuando es necesario decidir cómo ponerlos en funcionamiento, cuánto trabajo confiar a cada uno y cómo transformar sus resultados en una sola jugada. Hive resuelve estas cuestiones mediante una arquitectura de coordinación escrita en Python. No incorpora una función propia de evaluación ajedrecística: su especialidad consiste en administrar recursos, distribuir problemas y reunir respuestas. Cada motor conserva la libertad de utilizar sus propios algoritmos, redes neuronales y estructuras de datos.
+
+La implementación que se describe aquí corresponde a Hive 0.2.23, desarrollado dentro del proyecto Akkad. Su organización se expresa mediante un archivo YAML, de modo que cambiar la composición de la colmena no requiere modificar el programa. Una misma instalación puede funcionar como motor individual compuesto por procesos locales o convertirse en parte de una organización distribuida que abarca varias computadoras.
+
+### La configuración de los motores
+
+Hive distingue tres clases de recursos: procesos locales (`uci`), motores accesibles por red (`tcp`) y equipos de evaluación conjunta (`team`). Los tres ocupan el mismo lugar en el mecanismo de asignación de trabajo, aunque internamente se comportan de manera diferente.
+
+Un proceso local se inicia a partir de un ejecutable. Hive establece canales de entrada y salida estándar, inicia el diálogo UCI y espera que el motor indique que está preparado. Un recurso TCP funciona de manera semejante, salvo que el proceso ya está ejecutándose en otro lugar y Hive establece una conexión con él. El equipo, en cambio, reúne dos o más motores para estudiar conjuntamente cada movimiento que recibe.
+
+<div align="center" style="break-inside: avoid;">
+  <img src="images/05-recursos.png" alt="Recursos de una colmena" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
+
+
+*Figura 5. Los procesos locales, los motores TCP y los equipos constituyen unidades de asignación de trabajo. Los miembros de un equipo no participan por separado en el reparto global.*
+
+El siguiente ejemplo combina una instancia de Stockfish y un picoSargon remoto. Las rutas y direcciones son ilustrativas y deben corresponder a la instalación donde se ejecute Hive.
+
+```yaml
+name: Hive-local
+master: false
+broadcast: 5
+tcp_port: 6250
+udp_port: 6251
+engines:
+  - name: SF_001
+    type: uci
+    path: C:/Chess/stockfish.exe
+    args: ''
+    core: 4
+    kmin: 0.20
+    kmax: 0.85
+    options:
+      Threads: 4
+      Hash: 128
+  - name: picoSargon-remoto
+    type: tcp
+    host: 192.168.1.50
+    port: 6210
+    kmin: 0.10
+    kmax: 0.60
+```
+
+El nombre identifica al recurso dentro de la colmena. Nada impide iniciar varias instancias del mismo ejecutable con nombres diferentes: SF_001 y SF_002 pueden ser dos procesos independientes de Stockfish, cada uno con su memoria y sus opciones. Esto permite comparar distintas configuraciones del mismo motor o repartir el trabajo entre varias instancias.
+
+La diferencia entre `args` y `options` es importante. Los argumentos se entregan al ejecutable en el momento de iniciarlo; las opciones se transmiten después mediante comandos UCI `setoption`. Por ejemplo, un AlphaZero local puede recibir en su línea de comandos la selección de backend, la red neuronal y el número de simulaciones. Stockfish, en cambio, suele recibir parámetros como Threads y Hash por UCI. Hive no impone un vocabulario común para los argumentos específicos de cada programa.
+
+```yaml
+  - name: AZ_001
+    type: uci
+    path: C:/Akkad/AlphaZero/X86/build/AlphaZero.exe
+    args: >-
+      --cores 4 --backend onnx-dml
+      --simulations 1200 --cpuct 1.5
+      --tmax 15000 --timeout 60000
+      --weights C:/Akkad/AlphaZero/assets/t1-256x10-distilled-swa-2432500.pb.gz
+    kmin: 0.30
+    kmax: 1.0
+```
+
+Este fragmento puede incorporarse a la lista `engines` del ejemplo anterior. En una máquina con GPU, AlphaZero puede efectuar la inferencia neuronal mediante su backend mientras otros procesos exploran posiciones utilizando CPU. Hive no necesita conocer el funcionamiento de la GPU ni de las redes involucradas.
+
+| Parámetro | Función |
+|---|---|
+| `name` | Identificación única dentro de la lista de recursos. |
+| `type` | `uci`, `tcp` o `team`. |
+| `path` | Ruta al ejecutable de un motor local. |
+| `args` | Cadena de argumentos de arranque; aplicable a procesos locales. |
+| `options` | Mapa de opciones UCI enviadas después de `uciok`; admite motores locales y TCP. |
+| `host`, `port` | Dirección y puerto de un motor TCP; `ip` es alias de `host`. |
+| `core` | Cantidad solicitada de procesadores lógicos para afinidad de un proceso local; por defecto 0, sin reserva. |
+| `kmin` | Fracción mínima del trabajo continuo; por defecto 0. |
+| `kmax` | Fracción máxima del trabajo continuo; por defecto 1. |
+| `members` | Lista de integrantes de un equipo. |
+| `fusion` | Método de integración de evaluaciones; actualmente `mean`. |
+| `reliability` | Peso de confianza de un integrante dentro de su equipo. |
+
+La afinidad de procesadores agrega otra dimensión al reparto. Con `core: 4`, Hive solicita cuatro procesadores lógicos para el proceso local y procura evitar superponer esa asignación con las reservas de otros procesos administrados por él. Esto no modifica automáticamente Threads ni `--cores`: conviene configurar ambos parámetros de manera coherente. Tampoco constituye aislamiento frente a otros programas del sistema operativo. En Windows y Linux se intenta aplicar afinidad; cuando no se dispone del mecanismo —como en macOS— o no existen recursos suficientes, Hive puede funcionar con asignación parcial o sin restricciones.
+
+La distribución de movimientos aprovecha la capacidad de cálculo de diferentes motores, pero no necesariamente su diversidad de juicio. Si Stockfish estudia una jugada y Leela estudia otra, cada movimiento tendrá una sola perspectiva. Para obtener una opinión conjunta es necesario que ambos examinen la misma alternativa. Esa es la función del equipo.
+
+La siguiente configuración representa un equipo que reúne Stockfish local y Leela mediante TCP. El conjunto recibe una participación mínima del 30 % en el reparto general. Dentro del conjunto, Stockfish aporta el 60 % de la evaluación y Leela el 40 %.
+
+```yaml
+  - name: SF-LC0
+    type: team
+    kmin: 0.30
+    kmax: 1.0
+    fusion: mean
+    members:
+      - name: stockfish
+        type: uci
+        path: C:/Chess/stockfish.exe
+        core: 4
+        reliability: 0.60
+        options:
+          Threads: 4
+      - name: leela
+        type: tcp
+        host: 192.168.1.60
+        port: 6200
+        reliability: 0.40
+```
+
+Los pesos `reliability` pertenecen exclusivamente a la combinación de evaluaciones. No representan tiempo, cantidad de procesadores ni porcentaje de movimientos. Deben ser números entre cero y uno cuya suma sea uno. El equipo necesita al menos dos miembros, todos de tipo UCI o TCP; no se admiten equipos anidados. Los límites Kmin y Kmax que determinan el reparto global son los del equipo, no los de sus integrantes.
+
+Cuando recibe una lista de movimientos, el equipo los estudia sucesivamente. Para cada uno, inicia en paralelo a todos sus miembros con la misma posición y una única jugada permitida mediante `searchmoves`. El tiempo restante se divide por el número de alternativas aún pendientes. De este modo se busca obtener una evaluación de cada perspectiva antes de pasar al movimiento siguiente.
+
+La fusión es una media ponderada. Si los motores proporcionan las evaluaciones $s_i$ y sus pesos son $r_i$, el resultado es:
+
+$$S(m)=\operatorname{round}\left(\sum_i r_i s_i(m)\right),\qquad \sum_i r_i=1.$$
+
+Supongamos que dos jugadas reciben las siguientes evaluaciones, expresadas en centipeones:
+
+| Jugada | Stockfish (0,60) | Leela (0,40) | Evaluación conjunta |
+|---|---:|---:|---:|
+| A | +80 | +20 | +56 |
+| B | +30 | +110 | +62 |
+
+Stockfish prefiere A, Leela prefiere B y el equipo, con los pesos establecidos, prefiere B. No se trata de una votación por mayoría: importa la magnitud de cada evaluación. Cambiar los pesos puede modificar la elección. La posibilidad de realizar estas experiencias convierte al equipo en una herramienta para investigar el valor relativo de diferentes formas de evaluar una posición.
+
+La combinación exige una puntuación exacta de todos los integrantes para una determinada jugada. Una cota de búsqueda no equivale a una evaluación puntual y, si falta una respuesta, no se calcula una media parcial. Si un integrante pierde su conexión, el equipo se retira como unidad y se restablece conjuntamente. Esto mantiene el significado de los pesos, a costa de reducir la disponibilidad del conjunto ante fallos individuales.
+
+También hay una diferencia entre combinar evaluaciones y combinar probabilidades de victoria. Hive opera sobre puntuaciones UCI: una indicación de mate se convierte internamente en un valor numérico próximo a ±100.000, mientras que la media resultante se expresa como centipeones, nunca como una afirmación de mate forzado. No hay todavía una normalización WDL ni un ajuste estadístico entre escalas de evaluación. Una red neuronal y un motor clásico pueden atribuir significados diferentes al mismo +100. Por ello, la elección de los pesos puede ser tan importante como la elección de los motores.
+
+### Calibración de capacidades 
+
+El proceso de calibración transforma una colección heterogénea de motores en un conjunto de recursos comparables desde la perspectiva operativa de Hive. Cuando se establece una conexión, el coordinador envía una posición testigo y solicita el análisis de una sola jugada. Por defecto se utiliza la posición inicial, el movimiento e2e4, profundidad 3, profundidad de quiescencia 2 y un presupuesto máximo de 3.000 milisegundos. Estos valores pueden reemplazarse en el YAML.
+
+```yaml
+test:
+  fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
+  move: e2e4
+  depth: 3
+  qdepth: 2
+  movetime_ms: 3000
+recalibration_min: 30
+recalibration_max: 60
+```
+
+La medida decisiva es el tiempo transcurrido desde Hive, `wall_test_ms`, obtenido con un reloj monotónico de alta resolución. Incluye el coste de comunicación y del tratamiento de la petición. El programa registra también el tiempo declarado por el motor, los nodos, NPS, evaluación y, cuando están disponibles, las simulaciones MCTS. Sin embargo, no utiliza NPS para ponderar capacidades: un nodo de Monte Carlo no equivale necesariamente a un nodo de una búsqueda alfa-beta.
+
+Un equipo realiza la misma prueba como unidad. Sus miembros estudian e2e4 concurrentemente y la medición comprende el tiempo de la operación conjunta. Así, el coste de exigir varias opiniones queda reflejado en el reparto de trabajo.
+
+Si $T_i$ representa el tiempo de la prueba del recurso i, su capacidad nominal es proporcional a $1/T_i$. Hive comienza asignando los mínimos configurados y distribuye el remanente entre todos los recursos que aún tienen margen hasta su máximo, proporcionalmente a esas capacidades. Cuando alguno alcanza su máximo, el excedente se distribuye de nuevo. El proceso termina cuando la suma de participaciones es uno.
+
+$$K_i\leftarrow K_{min,i},\qquad R=1-\sum_i K_i.$$
+
+$$K_i\leftarrow\min\left(K_{max,i}, K_i+R\frac{1/T_i}{\sum_{j\in A}1/T_j}\right)$$
+
+Aquí A es el conjunto de recursos que todavía pueden recibir trabajo. El remanente se recalcula en cada iteración. Para que exista solución deben cumplirse las siguientes condiciones:
+
+$$0\le K_{min,i}<K_{max,i}\le 1,\qquad \sum_i K_{min,i}\le 1\le\sum_i K_{max,i}.$$
+
+Consideremos tres recursos: A tarda 10 ms, B 20 ms y C 40 ms. A tiene un mínimo de 20 % y un máximo de 45 %; B tiene un mínimo de 10 % y C un mínimo de 10 %. El remanente inicial es 60 %. En una primera distribución se intenta repartir en proporción 4:2:1, pero A alcanza su límite de 45 %. El excedente pasa a B y C en proporción 2:1. El resultado final es A=45 %, B=33,33 % y C=21,67 %.
+
+Para treinta movimientos, las cuotas teóricas son 13,5, 10 y 6,5. Hive toma primero las partes enteras y entrega las jugadas restantes a los mayores residuos fraccionarios, utilizando el nombre del recurso como desempate determinista. Con los nombres A, B y C, el reparto queda en 14, 10 y 6. Esto explica por qué un límite porcentual continuo no siempre puede cumplirse exactamente cuando hay pocas alternativas legales. Incluso un recurso con participación positiva puede quedar sin una jugada.
+
+La prueba testigo es una aproximación a la capacidad, no una medida de fuerza ajedrecística. Un motor puede resolver rápidamente la posición inicial y ser menos eficaz ante una posición táctica compleja. Tampoco existe garantía de que los tiempos medidos por separado se mantengan al ejecutar todos los motores concurrentemente, especialmente si comparten memoria, CPU o GPU. Los límites configurables permiten compensar parcialmente estos efectos y reservar una participación a motores cuya perspectiva se considera valiosa.
+
+Una colmena puede cambiar mientras está funcionando. Un proceso puede terminar, un equipo remoto puede desconectarse y una computadora puede comenzar a ejecutar otras aplicaciones. Por eso Hive no considera que la medición de arranque sea permanente.
+
+Cuando cambia la composición de recursos, se conserva la medición de quienes permanecen conectados y se mide al que se incorpora o restablece su conexión. El reparto se calcula nuevamente. Una calibración periódica completa, en cambio, vuelve a medir los recursos locales y motores TCP ordinarios secuencialmente, sin interferir con búsquedas activas. Las colmenas remotas descubiertas aportan sus propias mediciones mediante sus anuncios.
+
+El intervalo `recalibration_min` determina cuándo puede comenzar una calibración voluntaria si no existe trabajo pendiente. Si llega una orden de búsqueda durante esa calibración, se cancela la prueba y se recuperan las mediciones anteriores de los recursos aún disponibles. El intervalo `recalibration_max` determina cuándo se debe impedir temporalmente el ingreso de nuevas búsquedas, esperar que concluyan las activas y efectuar una recalibración obligatoria. Con `recalibration_max: -1` solo se calibra durante períodos de inactividad. Los dos intervalos se expresan en minutos.
+
+Este mecanismo permite elegir entre mantener una capacidad estimada más reciente o evitar que las tareas de mantenimiento se interpongan en la utilización de la colmena. El instante de la última calibración completa se actualiza únicamente cuando esta ha finalizado satisfactoriamente.
+
+### Colmenas en cascada: una red de recursos de cálculo
+
+El protocolo UCI tiene una propiedad particularmente útil: una colmena completa puede presentarse ante otra como si fuera un motor convencional. Así, una instalación distribuida puede reunir recursos de distintas máquinas sin exigir que el coordinador principal conozca los ejecutables, pesos neuronales y opciones de todos ellos.
+
+En la versión descrita, la cascada se organiza en dos niveles de Hive: un maestro y uno o varios subordinados. Cada subordinado administra sus motores y equipos, pero no incorpora otras colmenas descubiertas ni reanuncia capacidades ajenas. No es una malla entre iguales ni una jerarquía arbitrariamente profunda. Esta restricción evita ciclos de delegación y el doble cómputo de recursos anunciados.
+
+<div align="center" style="break-inside: avoid;">
+  <img src="images/06-cascada.png" alt="Cascada de colmena" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
+
+*Figura 6. El maestro recibe la posición y distribuye trabajo entre sus recursos propios y los Hive subordinados. Cada subordinado subdivide independientemente los movimientos recibidos.*
+
+La configuración del maestro puede ser tan sencilla como la siguiente:
+
+```yaml
+name: Hive-principal
+node_id: '11111111111111111111111111111111'
+master: true
+listen_ip: '0.0.0.0'
+advertise_ip: '192.168.1.10'
+tcp_port: 6250
+udp_port: 6251
+broadcast: 5
+engines:
+  - name: SF-local
+    type: uci
+    path: C:/Chess/stockfish.exe
+    options:
+      Threads: 4
+    kmin: 0.30
+    kmax: 1.0
+```
+
+En otra computadora se configura un Hive subordinado:
+
+```yaml
+name: Hive-trabajador
+node_id: '22222222222222222222222222222222'
+master: false
+listen_ip: '0.0.0.0'
+advertise_ip: '192.168.1.20'
+tcp_port: 6250
+udp_port: 6251
+broadcast: 5
+engines:
+  - name: SF-remoto
+    type: uci
+    path: /usr/local/bin/stockfish
+    options:
+      Threads: 2
+    kmin: 0.10
+  - name: Sargon-remoto
+    type: tcp
+    host: 192.168.1.30
+    port: 6210
+```
+
+Son configuraciones independientes, no fragmentos que deban concatenarse. Los ejemplos utilizan identificadores ficticios; en una instalación real cada nodo debe tener un UUID hexadecimal único de 32 caracteres. Si se omite `node_id`, Hive genera uno al arrancar; conservarlo en el archivo permite identificar la misma instalación tras un reinicio. El puerto UDP debe coincidir en todos los participantes. El TCP puede coincidir en máquinas diferentes, pero debe ser distinto cuando dos procesos escuchan en la misma dirección de una misma computadora.
+
+El parámetro `advertise_ip` permite seleccionar explícitamente la dirección que los otros nodos deben utilizar para conectarse. Es especialmente útil en computadoras con varias interfaces de red. `listen_ip: 0.0.0.0` significa que Hive escucha en todas las interfaces locales. Debe existir exactamente un maestro por grupo de descubrimiento. Cada Hive debe poder formar una asignación válida con sus recursos configurados al arrancar: el maestro no puede iniciarse vacío confiando exclusivamente en el descubrimiento posterior.
+
+### El protocolo de descubrimiento
+
+La incorporación de una computadora comienza antes de que se le encomiende una jugada. Hive transmite datagramas UDP IPv4 a la dirección de difusión `255.255.255.255`, normalmente en el puerto 6251. Cada anuncio contiene un objeto JSON que identifica al nodo y describe sus recursos. Los anuncios se realizan al iniciar, cuando cambia la capacidad publicada y periódicamente, con un intervalo configurable mediante `broadcast` en minutos.
+
+Un anuncio simplificado de un trabajador tiene esta forma:
+
+```json
+{
+  "protocol": "HIVE",
+  "version": 1,
+  "event": "STARTUP",
+  "node_id": "22222222222222222222222222222222",
+  "boot_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "sequence": 1,
+  "name": "Hive-trabajador",
+  "ip": "192.168.1.20",
+  "tcp_port": 6250,
+  "master": false,
+  "engines": [
+    {"name": "SF-remoto", "effective_ms": 12.5},
+    {"name": "Sargon-remoto", "effective_ms": 50.0}
+  ]
+}
+```
+
+Además del identificador persistente del nodo, el anuncio contiene un identificador de arranque (`boot_id`) y un número de secuencia creciente. La pareja de identificadores permite reconocer una nueva ejecución y descartar anuncios duplicados o recibidos fuera de orden. Un nodo ignora sus propios anuncios.
+
+| Evento | Significado |
+|---|---|
+| `STARTUP` | El nodo ha iniciado su servicio y dispone de capacidad calibrada. |
+| `RESPONSE` | Respuesta de los otros nodos a un anuncio de inicio. |
+| `UPDATE` | Cambio en la capacidad publicada o liberación de una conexión de maestro. |
+| `HEARTBEAT` | Renovación periódica del anuncio. |
+| `SHUTDOWN` | Aviso de cierre, cuando puede transmitirse, con lista de capacidades vacía. |
+
+El anuncio UDP sirve para encontrar un recurso, no para enviarle búsquedas. Solamente el maestro inicia una conexión TCP con un subordinado descubierto. En lugar del saludo UCI ordinario, envía `uci (master)` como primer comando no vacío. El trabajador reserva esa sesión como su enlace de coordinación y devuelve las identificaciones UCI, entre ellas `HiveNodeID`, que el maestro compara con el identificador anunciado. Finalmente se intercambian `isready` y `readyok`.
+
+<div align="center" style="break-inside: avoid;">
+  <img src="images/07-descubrimiento.png" alt="Stockfish image" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
+
+*Figura 7. El descubrimiento usa UDP; la conexión, la identificación y las búsquedas utilizan TCP y comandos UCI.*
+
+Un subordinado rechaza un segundo enlace de maestro mientras mantiene uno activo. Los maestros no se incorporan entre sí, y los subordinados no toman la iniciativa de conectar con otros subordinados. Un conflicto de dos maestros se informa, pero el protocolo no elige automáticamente un líder. La exclusividad se refiere al enlace maestro: un cliente UCI ordinario puede seguir utilizando el servicio según la disponibilidad de sus recursos. Los enlaces entre Hive deben surgir del descubrimiento; la detección de `HiveNodeID` impide incorporarlos como motores TCP estáticos ordinarios.
+
+Los anuncios actualizan la capacidad de un nodo conocido sin obligar a abrir una nueva conexión. Si se pierde el TCP, su capacidad se retira del conjunto utilizable; un nuevo anuncio puede facilitar la reincorporación. El nombre anunciado se emplea en la telemetría, mientras que el identificador interno mantiene la identidad del recurso aunque cambie su nombre visible. El protocolo está pensado para redes locales de confianza: no incluye autenticación criptográfica y la difusión IPv4 normalmente no atraviesa routers. Los puertos correspondientes deben estar habilitados en los cortafuegos de la red local.
+
+### Cómo se anuncia la capacidad de una colmena
+
+La integración de recursos remotos no necesita repetir las pruebas de sus motores. Cada trabajador conoce los tiempos testigo y las participaciones que determinó su propio optimizador. A partir de ellos construye una representación compacta de su capacidad nominal.
+
+Sea $T_i$ el tiempo de calibración de un recurso del trabajador y $K_i$ su participación local, calculada con sus propios mínimos y máximos. Hive define:
+
+$$C=\sum_i\frac{1}{T_i},\qquad T_{ef,i}=\frac{1}{K_i C}.$$
+
+Los tiempos efectivos no son nuevos tiempos medidos. Son una transformación algebraica que incorpora la política de reparto local y conserva la suma de capacidades. Cuando $K_i=0$, se anuncia `null` y esa contribución se interpreta como capacidad nula. El maestro obtiene una sola capacidad para el trabajador:
+
+$$C_{remoto}=\sum_{i:K_i>0}\frac{1}{T_{ef,i}},\qquad T_{remoto}=\frac{1}{C_{remoto}}.$$
+
+Por ejemplo, si dos motores tardan 10 y 40 ms, su capacidad total nominal es 0,125 ms⁻¹. Si los límites locales establecen participaciones de 0,64 y 0,36, los tiempos efectivos serán 12,5 y aproximadamente 22,22 ms. El tiempo equivalente de la colmena será 8 ms. La suma de capacidades se conserva, aunque cambia la manera en que el trabajador reparte internamente los movimientos.
+
+El maestro incorpora ese nodo como un recurso único con Kmin=0 y Kmax=1. Sus límites locales continúan siendo respetados por el optimizador global. Si el maestro dispone de un motor propio cuyo tiempo testigo es 20 ms, sin otros límites el reparto sería aproximadamente 28,57 % para el motor local y 71,43 % para el trabajador. Si se exige al local un mínimo del 30 %, el algoritmo parte de ese 30 % y distribuye el 70 % restante proporcionalmente: el resultado pasa a 50 % y 50 %. El trabajador subdividirá las jugadas que reciba según sus propias participaciones.
+
+Esta representación no implica que el rendimiento físico sea exactamente aditivo. Es una medida nominal que permite integrar capacidades sin transmitir detalles de cada búsqueda ni realizar una segunda calibración sobre los recursos del subordinado. El tráfico de coordinación permanece pequeño frente al cálculo realizado en cada máquina.
+
+### El recorrido de una búsqueda completa
+
+Cuando el cliente envía `position`, Hive conserva la posición y verifica las alternativas legales mediante su representación del tablero. Una orden `go` inicia una sesión de búsqueda. El cliente también puede restringir explícitamente la lista mediante `searchmoves`, lo que permite que una colmena subordinada trabaje solamente sobre las alternativas asignadas por su maestro.
+
+La sesión reserva los recursos disponibles y obtiene sus participaciones. Si otra sesión tiene recursos ocupados, Hive puede calcular un reparto temporal sobre el subconjunto libre, siempre que los límites lo permitan. También puede crear instancias locales adicionales independientes cuando existe contención; esas instancias utilizan los límites por defecto y pasan por su propia calibración. No se mezclan comandos de búsquedas diferentes sobre una misma conexión UCI.
+
+El reparto entero se realiza por mayores residuos y las jugadas se intercalan entre los recursos según sus cuotas, en lugar de asignar bloques contiguos. Cada motor recibe su posición y un comando como:
+
+```text
+position startpos
+go depth 8 movetime 1500 searchmoves e2e4 g1f3
+```
+
+Si el destinatario es otro Hive, este repite el mismo procedimiento sobre las dos jugadas recibidas. Si el destinatario es un equipo, se efectúan dos evaluaciones conjuntas sucesivas. En todos los casos, las búsquedas de recursos independientes se ejecutan concurrentemente.
+
+Hive recoge las líneas `info` que contienen una evaluación, profundidad y variante principal. Conserva las evaluaciones utilizables de las jugadas asignadas y prefiere las puntuaciones exactas frente a las cotas de búsqueda. Cuando solo existen cotas, la selección es provisional. Elige el máximo de la puntuación numérica, considerando el punto de vista del bando al turno, y devuelve una línea `info` consolidada y `bestmove`. Los mates de un motor individual se ordenan mediante valores extremos, favoreciendo el mate favorable más corto y retrasando el desfavorable. La ponderación de `reliability` ocurre dentro de equipos; Hive no multiplica la puntuación de una jugada por la cuota computacional K del motor que la analizó.
+
+Hay un detalle importante: la lista de jugadas asignadas no garantiza que un motor convencional devuelva una evaluación separada para cada una. Depende de las líneas `info` que produzca, por ejemplo con MultiPV si se configura y el motor lo soporta. Hive compara las evaluaciones que efectivamente recibe. El equipo evita esta ambigüedad solicitando una única alternativa por operación.
+
+### El control del tiempo y la operación
+
+Una organización distribuida tiene que respetar el mismo reloj que un motor individual. Hive admite `go depth`, `go movetime`, `go searchmoves`, los campos `wtime`, `btime`, `winc`, `binc`, `movestogo` y la extensión `qdepth`. Esta última también puede configurarse mediante la opción UCI `QDepth` por sesión; solo se transmite a motores que anuncian esa capacidad. Los parámetros de profundidad y tiempo de una orden pueden reducir los límites establecidos en el archivo de configuración.
+
+Cuando recibe el tiempo restante del reloj, estima un presupuesto utilizando el horizonte de movimientos pendientes (30 si no se especifica) y tres cuartos del incremento. Si hay `movetime` explícito, utiliza ese presupuesto en vez de la estimación, siempre sujeto a los límites. Mantiene además una reserva de seguridad para transporte y entrega de la respuesta: entre 10 y 250 ms según el tiempo restante. La fecha límite asociada al reloj incluye la espera por recursos. Sin información de reloj, la espera por un motor TCP ocupado puede extenderse más allá del tiempo de búsqueda solicitado; el presupuesto comienza al adquirir el recurso.
+
+Ante `stop` o vencimiento de una búsqueda, se interrumpen los trabajadores pendientes y se intenta recuperar la respuesta mediante el diálogo `stop`, `bestmove`, `isready`, `readyok`. Si una transacción no puede resincronizarse, se descarta el transporte para impedir que una respuesta tardía se confunda con la jugada siguiente. Las evaluaciones ya recibidas pueden utilizarse; cuando ninguna es válida, Hive devuelve `bestmove 0000` en lugar de inventar una jugada analizada. La pérdida de un trabajador no provoca en esta versión una redistribución automática de todas sus ramas durante la misma búsqueda. La composición se actualiza para las siguientes asignaciones.
+
+Los principales controles generales del archivo YAML son:
+
+| Parámetro | Valor por defecto del código | Función |
+|---|---:|---|
+| `name` | Hive | Nombre anunciado por el nodo. |
+| `node_id` | UUID generado | Identidad persistente si se especifica. |
+| `master` | false | Habilita la incorporación de subordinados descubiertos. |
+| `listen_ip` | 0.0.0.0 | Interfaces donde escucha TCP. |
+| `tcp_port` | 6250 | Puerto UCI por TCP. |
+| `udp_port` | 6251 | Puerto común de descubrimiento; alias `broadcast_port`. |
+| `advertise_ip` | Automática | Dirección IPv4 publicada. |
+| `broadcast` | 5 | Intervalo de anuncios periódicos, en minutos; número positivo. |
+| `depth` | 8 | Profundidad máxima general. |
+| `qdepth` | 2 | Profundidad de quiescencia solicitada. |
+| `timeout_ms` | 15000 | Presupuesto máximo de búsqueda, en ms. |
+| `search_grace_s` | 1,5 | Margen de espera de respuestas, sujeto al reloj. |
+| `retry_seconds` | 5 | Intervalo de reintento de conexiones y mantenimiento. |
+| `connect_timeout_s` | 3 | Límite de establecimiento TCP, en segundos. |
+| `handshake_timeout_s` | 5 | Límite del diálogo inicial UCI, en segundos. |
+| `recalibration_min` | 30 | Intervalo mínimo de recalibración voluntaria, en minutos. |
+| `recalibration_max` | 60 | Umbral obligatorio, en minutos; -1 lo desactiva. |
+| `verbose` | 1 | Nivel de telemetría. |
+| `test` | Posición inicial, e2e4 | Parámetros de la prueba testigo. |
+| `engines` | Lista vacía | Recursos; debe configurarse un conjunto viable para arrancar. |
+
+Los valores presentes en un YAML particular pueden diferir de estos valores por defecto. Algunos campos de configuraciones antiguas, como `hive_network`, `broadcast_seconds` y `max_hive_probe_jobs`, permanecen reconocidos pero ya no gobiernan el descubrimiento ni la calibración de colmenas remotas. En particular, `broadcast` ya no es un booleano.
+
+Desde la raíz de Akkad, una instalación Python con las dependencias del proyecto permite iniciar el coordinador con:
+
+```bash
+python -m pip install -r hive/requirements.txt
+python hive/src/hive.py --hive hive/etc/hive_mombee.yml --verbose 1
+```
+
+Se deben adaptar los ejecutables, argumentos y direcciones del archivo a cada máquina. El programa ofrece simultáneamente UCI por entrada/salida estándar y un servicio TCP. Con `--verbose 0` se preserva la conversación UCI sin telemetría rutinaria; el nivel 1 proporciona resúmenes de conexiones, asignaciones y calibraciones, y el nivel 2 permite observar el detalle del protocolo, incluidos los anuncios JSON. Los símbolos 📡, ⚖️ y 🕛 permiten reconocer respectivamente anuncios, participaciones calculadas y recalibraciones. La telemetría ayuda a distinguir una colmena que dispone de pocos recursos de otra que los posee pero no consigue emplearlos eficazmente.
+
+### Una arquitectura para experimentar con la cooperación
+
+La implementación permite modificar por separado tres aspectos del sistema: qué recursos participan, qué fracción del problema se confía a cada uno y qué influencia tienen las opiniones cuando se decide estudiar una alternativa conjuntamente. El descubrimiento añade una cuarta dimensión: la composición de la organización puede cambiar sin reconstruir el motor.
+
+Esta separación convierte a Hive en un instrumento experimental. Se puede comparar una colmena homogénea de varios Stockfish con otra que incorpore redes neuronales y búsqueda de Monte Carlo; estudiar el efecto de reservar movimientos a un motor pequeño; variar la confianza de un equipo sin cambiar su participación global; o incorporar una computadora y medir cuánto contribuye realmente al rendimiento. El objetivo no es maximizar indiscriminadamente el número de motores, sino descubrir qué organización produce mejores decisiones bajo un presupuesto dado de tiempo y recursos.
+
+La contrapartida es que la arquitectura introduce costes nuevos: comunicación, esperas, competencia por hardware, sensibilidad a los parámetros de calibración y discrepancias en las escalas de evaluación. Estos costes no desaparecen al aumentar el número de participantes. Precisamente por ello los mecanismos de control son parte esencial del diseño. La inteligencia distribuida no consiste solamente en disponer de más capacidad, sino en decidir cuándo conviene repartirla, cuándo conviene reunirla y cómo interpretar sus resultados.
+
+## Large Language Models (nanoGPT)
+
+**nanoGPT** es una implementación compacta de un modelo de lenguaje autorregresivo basado en Transformers. En vez de construir una función de evaluación ajedrecística mediante reglas explícitas o entrenar una red para aproximar una puntuación de Stockfish, Akkad utiliza esta arquitectura para aprender una distribución de probabilidad de movimientos condicionada por la posición. El problema se convierte en una tarea de aprendizaje supervisado: dado un tablero, producir una jugada en notación UCI. La representación de entrada es una variante expandida de FEN y la salida consiste en dos coordenadas y, cuando corresponde, una pieza de promoción.
+
+Esta versión utiliza un Transformer denso de 12 capas, dimensión interna 768, ocho cabezas de atención, cuatro cabezas de claves y valores y un vocabulario fijo de 100 símbolos. Tiene 88.571.904 parámetros entrenables. Una capa simbólica externa enumera los movimientos legales; la red puntúa sus secuencias completas y el motor elige una de ellas. No realiza búsqueda minimax, MCTS ni evaluación neuronal del valor de la posición. La calidad de su juego se mide mediante validación independiente, el test Bratko-Kopec y comparaciones contra Stockfish.
+
+### Implementación y uso de GPU
+
+El entrenador utiliza PyTorch, con selección de CUDA, XPU, MPS o CPU. En el entorno de trabajo se confirmó PyTorch `2.14.0+xpu` e Intel Arc 140V con memoria informada de 16 GB. Para garantizar que no haya fallback a CPU se puede configurar `$Device = 'xpu'` en el lanzador. La memoria de esta GPU integrada es compartida con el sistema; no debe interpretarse como VRAM dedicada.
+
+La implementación documentada utiliza FP32. Una posible mejora es AMP BF16, previa verificación del soporte efectivo y comparación de precisión y velocidad; no está incorporada en v0.1.9. BF16 no equivale a cuantizar permanentemente los pesos. No se dispone todavía de una medición validada de throughput de la ejecución de producción.
+
+### Verificación ajedrecística
+
+La evaluación interna separa métricas de token y de movimiento. Sea $N$ la cantidad de posiciones de una muestra y $m_i$ la jugada objetivo:
+
+$$
+\text{TopK}=\frac1N\sum_{i=1}^{N}\mathbf 1[m_i\in R_i^{(K)}],
+$$
+
+siendo $R_i^{(K)}$ los K primeros movimientos legales ordenados por probabilidad. La tasa de movimientos legales de la red sin filtro se define:
+
+$$
+\text{LegalAcc}=\frac1N\sum_i\mathbf 1[\widehat m_i\in\mathcal A(s_i)].
+$$
+
+| Métrica | Qué comprueba |
+|---|---|
+| Loss VALID y PPL | Probabilidad de los tokens objetivo reservados. |
+| Token accuracy | Acierto de cada token supervisado, incluido EOS. |
+| TF-exact | Acierto de todos los tokens bajo teacher forcing. |
+| Move accuracy | Coincidencia exacta de la generación greedy libre con el movimiento registrado. |
+| Legal accuracy | Legalidad de la salida greedy libre antes del filtro. |
+| Top1/3/5 | Coincidencia del movimiento registrado con candidatos legales del ranking completo. |
+
+TF-exact no equivale a generar correctamente de forma autónoma, porque los contextos intermedios son reales. Las métricas autoregresivas se calculan sobre una muestra fija de VALID (128 registros por defecto), no sobre el corpus entero. La muestra puede contener posiciones repetidas. Tampoco una coincidencia exacta con una jugada humana es una evaluación objetiva de fuerza: varias jugadas pueden ser igualmente buenas y la etiqueta puede ser subóptima.
+
+<div align="center" style="break-inside: avoid;">
+  <img src="images/14-auditoria.png" alt="Verificación de potencia ajedrecistica" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
+
+*Figura 19. Evaluaciones complementarias: resolución de posiciones, calidad según un motor de referencia y resultados de partidas completas.*
+
+### Bratko-Kopec
+
+El test Bratko-Kopec, presentado en 1982 por Ivan Bratko y Danny Kopec, consta de 24 posiciones con soluciones de referencia. Doce se orientan a táctica y doce a jugadas posicionales asociadas a rupturas de peones (*pawn levers*). Fue concebido para comparar distintos aspectos del conocimiento humano y computacional, no como una escala Elo universal.
+
+El programa `src/uci-test.py` contiene las 24 posiciones en EPD (Extended Position Description), una extensión de la representación de posición que permite especificar operaciones como `bm` (*best move*). Algunas posiciones aceptan más de una solución. Para cada caso se configura el motor UCI, se envía el tablero y se recupera su jugada o sus alternativas. La nueva arquitectura sí recibe el FEN real de cada posición, a diferencia de la red anterior que solo veía BOS ante un FEN sin historial.
+
+El puntaje de primera elección es:
+
+$$
+BK_1=\sum_{i=1}^{24}\mathbf 1[\widehat m_i\in B_i],
+$$
+
+con $B_i$ conjunto de soluciones aceptadas. Se informa el total sobre 24 y los subtotales de táctica y levers sobre 12. Por ejemplo, 8 aciertos tácticos y 4 posicionales implicarían 12/24, no un Elo determinado.
+
+El programa también permite MultiPV de 1 a 4. Si una solución aparece en rango $r_i$, asigna un punto suplementario $1/r_i$; si no aparece, cero. Esta medida de rango recíproco es una extensión local, **no el resultado estándar de primera elección**. Una solución en segundo lugar vale 0,5 en la extensión, pero es un fallo de primera elección. Los JSON de salida preservan posiciones, respuestas, rango y tiempo para auditoría posterior.
+
+```powershell
+python src/uci-test.py --weights assets/checkpoints_sft/best.pt --tokenizer assets/chess_tokenizer --movetime 5000 --temperature 0 --multipv 1 --json data/bratko_kopec_sft.json
+```
+
+El tiempo concedido no necesariamente aumenta la calidad de MiniMind: actualmente no hay profundización iterativa. Para interpretar diferencias deben conservarse la misma versión del modelo, temperatura, conjunto de referencia y configuración. Como el test es pequeño y conocido, memorizar sus soluciones o ajustar continuamente contra él distorsiona su utilidad como benchmark.
+
+### Stockfish como evaluador de calidad
+
+Stockfish es un motor de ajedrez de código abierto con búsqueda y evaluación neuronal NNUE. En esta cadena no es un componente interno de la política MiniMind. Es una referencia externa utilizada después del entrenamiento. `audit.py` realiza primero una comparación de posiciones si dispone del JSONL y de una muestra configurada.
+
+Para una posición $s$ y un movimiento elegido $m$, el programa pide a Stockfish una evaluación sin restringir la jugada raíz y otra obligando a evaluar $m$ con `root_moves=[move]`, ambas a profundidad fija (12 por defecto). Se expresan desde la perspectiva del color que juega. La pérdida es:
+
+$$
+\Delta_{cp}(s,m)=\max(0,C_{SF}(s)-C_{SF}(s;m)).
+$$
+
+Por ejemplo, si la mejor evaluación es +90 cp y la jugada elegida recibe +20 cp, la pérdida es 70 cp. Si las búsquedas limitadas producen una diferencia negativa por efectos de profundidad o orden de búsqueda, el código la recorta a cero. El promedio utiliza solo resultados en CP y excluye los casos donde una de las dos evaluaciones es mate, informando su número.
+
+$$
+\operatorname{ACPL}=\frac{1}{N_{cp}}\sum_{i\in I_{cp}}\Delta_{cp}(s_i,m_i).
+$$
+
+La evaluación de Stockfish no es una verdad matemática. Depende de versión, profundidad, red NNUE y recursos. La escala CP de Stockfish moderno es normalizada y no debe identificarse sin más con el material exacto. Excluir mates evita asignarles centipeones arbitrarios, pero puede ocultar errores tácticos graves: conviene informar también cuántos mates se pierden o permiten. La ACPL se debe interpretar junto con la distribución de errores, no solo con el promedio.
+
+### Stockfish como adversario
+
+En la segunda fase, `audit.py` configura `UCI_LimitStrength=True` y `UCI_Elo`, si la versión del motor soporta el valor solicitado. El launcher utiliza 1350 por defecto, 20 partidas, 50 ms por jugada de Stockfish y temperatura MiniMind 0,2. MiniMind juega alternando colores y se guardan las partidas PGN. El tiempo de Stockfish y el coste de inferencia de MiniMind no constituyen necesariamente un control de reloj simétrico.
+
+Con $W$ victorias, $D$ tablas y $L$ derrotas, se calcula:
+
+$$
+r=\frac{W+0,5D}{W+D+L}.
+$$
+
+Bajo el modelo logístico habitual de Elo, $r\approx[1+10^{-(R_M-R_{SF})/400}]^{-1}$, por lo que:
+
+$$
+R_M\approx R_{SF}+400\log_{10}\frac{r}{1-r}.
+$$
+
+Ejemplo hipotético: 8 victorias, 4 tablas y 8 derrotas en 20 partidas producen $r=0,5$ y estimación relativa de 1350 si ese fue el Elo configurado de Stockfish. Si $r=0$ o $r=1$ no existe estimación finita mediante esta fórmula; el programa lo informa. El parámetro UCI_Elo es una fuerza calibrada por Stockfish bajo condiciones particulares, no un rating humano certificado. Veinte partidas tienen incertidumbre estadística alta, y repetir aperturas introduce correlación. Para estudios de fuerza se recomienda un número mayor, aperturas variadas y comparaciones emparejadas con colores invertidos.
+Una red útil debe reducir la pérdida VALID sin degradar evaluaciones independientes, aumentar el porcentaje de movimientos legales sin filtro, mejorar el ranking de soluciones de referencia y disminuir los errores contra Stockfish. Ninguna métrica aislada demuestra conocimiento completo. El objetivo final no es reproducir el máximo número de movimientos humanos, sino seleccionar decisiones de calidad en posiciones nuevas.
+
 
 <!-- ============================================================ -->
-<!-- CAP 23 - ENTRENAMIENTO                                 -->
+<!-- CAP 21 - EVALUACION                                 -->
 <!-- ============================================================ -->
 
 <div class="chapter-cover">
 
 <div class="chapter-number">
-CAP 23
+CAP 21
+</div>
+
+<hr class="chapter-rule">
+
+<h1 class="chapter-title" id="cap21">
+Evaluación
+</h1>
+
+<div class="chapter-description">
+¿Como evaluar la performance ajedrecistica de un motor?
+</div>
+
+<div class="chapter-image">
+<img src="images/CAP21.jpg" alt="Evaluación">
+</div>
+
+<div class="chapter-quote">
+"El proceso de puntuar a los jugadores puede compararse con medir la posición de un corcho que sube y baja en la superficie de un agua agitada, con una regla atada a una cuerda que se balancea con el viento." Arpad Elo (Chess Life, 1962)
+</div>
+
+<hr class="chapter-footer">
+
+</div>
+
+<!-- ============================================================ -->
+<!-- FIN PORTADA CAP 21 - EVALUACION                   -->
+<!-- ============================================================ -->
+# CAP 21 Evaluación
+
+Está claro que la plataforma *Akkad* provee la flexibilidad necesaria para explorar y experimentar en las distintas etapas de formación de un jugador automatizado de ajedrez, probablemente como excusa de indole práctica para estudiar y comprender
+los modelos matemáticos que le subyacen.
+
+Para lograr ese propósito hay que contar con herramientas de evaluación que permitan abordar en forma sistemática la performance un determinado algoritmo o mecanismo de evaluación.
+
+El problema es notoriamente intangible. ¿Cuando una plataforma es mejor que otra? ¿Cuando es **mucho** mejor? 
+
+Para tener una visión holística es necesario incorporar varios ingredientes:
+
+1. Que efectivamente el resultado contra una plataforma de referencia sea superior, consistentemente. La medición de ELO es un buen indicador al cabo de un número significativo de partidas para medir éste aspecto.
+2. Que las caracteristicas de juego sean adecuadas para un determinado enfoque ajedrecistico. ¿El comportamiento es táctico o estratégico? El test de *Bratko-Posek* es utilizado con éste propósito.
+3. La performance de la implementación no limita los horizontes que debe alcanzar en los tiempos razonables para el tipo de partida que se plantea como objetivo. A los efectos del cálculo se utiliza 15000 mSeg por movida en ajedrez clásico y 1500 mSeg por movida en un ajedrez *blitz*.
+
+
+La referencia utilizada es arbitraria pero el objetivo es obtener motores que sean competitivos respecto al algoritmo Sargón
+clásico, en las restricciones de tiempo de un modo de ajedrez y con un ELO por bit de procesamiento alto.
+
+
+## Benchmark 
+
+Pero parte de los objetivos consiste en poder evaluar si una determinada estrategia de juego o evaluación de posición es o no efectiva en términos de su capacidad real de jugar ajedrez.
+
+Es relativamente facil medir la performance relativa entre dos diferentes estrategias de combinación *brain* (jugador+evaluador+parámetros), se plantea a "contrincantes" un conjunto de estados de juego y se le pide computar la performance relativa para 
+resolverlo.
+
+La siguiente es una secuencia típica de comparación, se confrontan un motor formado por el player *Sargon-plus* (Sargón con optimizaciones) y una red neural NNUE nativa *npz* como evaluador contra un player y evaluador *Sargón clasico*. 
+
+<div>
+🧠 SARGON BENCHMARK v0.6.134 | mode=positions rounds=1 positions=6 warmup=1
+📁 C:\Users\pedro\github\Bobby\Akkad\Nurse \data\benchmark\bench_v0.6.134_20261104_133305_402798900
+
+[1/2] aegir (sargon-plus | npz | default)
+   Calentamiento: 1 jugada(s), no medidas
+    1 W f1b5      4623.99 ms nodes=17542 OK
+    2 W c4d5      4680.26 ms nodes=17700 OK
+    3 B g8f6      2085.72 ms nodes=8316 OK
+    4 W b1c3      3143.52 ms nodes=13060 OK
+    5 B d8h4      3171.59 ms nodes=13782 OK
+    6 W b1c3      4589.49 ms nodes=17587 OK
+
+[2/2] buddy (sargon | classic | default)
+   Calentamiento: 1 jugada(s), no medidas
+    1 W b1c3       351.45 ms nodes=862 OK
+    2 W c4d5       414.80 ms nodes=1016 OK
+    3 B g8f6       240.68 ms nodes=633 OK
+    4 W g1f3       291.31 ms nodes=713 OK
+    5 B b8c6       334.40 ms nodes=804 OK
+    6 W b1c3       341.80 ms nodes=866 OK
+
+📊 Resumen:
+🧠 (aegir) ⚙️ (npz)     [6/6] 📈[avg 3715.8 msec/P95 4680.3 msec] ⏳(0.3 msec/nodo)
+🧠 (buddy) ⚙️ (classic) [6/6] 📈[avg  329.1 msec/P95  414.8 msec] ⏳(0.4 msec/nodo)
+
+📊 Tiempo por nodo (menor es mejor):
+🧠 (aegir) ⚙️ (npz)     ⏳ ████████████████         0.3 msec/nodo
+🧠 (buddy) ⚙️ (classic) ⏳ ████████████████████████ 0.4 msec/nodo
+
+📊 Nodos por segundo (mayor es mejor):
+🧠 (aegir) ⚙️ (npz)     ⏳ ████████████████████████ 3,947.4 nps
+🧠 (buddy) ⚙️ (classic) ⏳ ████████████████         2,488.1 nps
+✅ CSV detalle: moves.csv
+✅ CSV resumen: summary.csv
+✅ Configuración: manifest.json
+</div>
+
+El sargón clásico se configura para una profundidad 2 (2 ply) típica de las implementaciones de la época mientras que el motor local *Sargón-Plus* se lo define como un algoritmo altamente optimizado con exploración de profundidad 4 y Quiesce 2 (qdepth), si bien los motores no compiten entre si es posible observar que la respuesta a algunas de las posiciones es la misma pero la cantidad de nodos evaluados en el mismo tiempo límite de 15 segundos es prácticamente dos ordenes de magnitud mas grande en la implementación optimizada.
+
+Esta medición sirve para comprender si un algoritmo es suficientemente eficiente en cuanto a la organización y uso de los recursos al margen de su potencia para el juego propiamente dicho
+
+>El programa *sargon-benchmark.py* calcula el test de Bratko-Kopec indicando el perfil de cada motor evaluado
+>y la comparación entre todos los participantes en el benchmark
+
+## Evaluación de las coincidencias
+
+La coincidencia entre las jugadas de dos motores no puede evaluarse correctamente suponiendo que todas las jugadas legales son equiprobables.
+
+Más aún, necesitamos distinguir dos fenómenos:
+
+1. Coincidencia de resultados: ambos motores eligen la misma jugada.
+2. Coincidencia de razonamiento: ambos motores llegan a ella mediante procesos de evaluación y búsqueda semejantes.
+
+Lo primero es observable. Lo segundo no puede deducirse directamente de lo primero.
+
+Tenemos 10 posiciones de ajedrez, $$P_1,\ldots,P_{10}$$, y dos motores A y B.
+
+Para cada posición:
+
+- Ambos reciben exactamente el mismo tablero.
+- Existen entre 5 y 30 movimientos legales.
+- Cada motor selecciona su mejor jugada.
+- Registramos si ambos seleccionaron el mismo movimiento.
+
+Definimos:
+
+$$X_i=\begin{cases} 1 & \text{si A y B eligen la misma jugada}\\ 0 & \text{en caso contrario} \end{cases}$$
+
+El número de coincidencias es:
+
+$$K=\sum_{i=1}^{10}X_i$$
+
+El problema es determinar:
+
+$$P(K\geq k\mid H_0)$$
+
+Donde $$H_0$$ debe representar un modelo razonable de motores que actúan independientemente, pero que están sujetos a las preferencias que naturalmente impone cada posición de ajedrez.
+
+La dificultad no es calcular esa probabilidad, sino construir una hipótesis nula válida.
+
+### Una formulación matemática más apropiada
+
+Supongamos que, para cada posición $$P_i$$, conocemos la distribución de elecciones de una población de motores independientes y suficientemente diversos.
+
+Denominemos:
+
+$$p_i(m)=P(\text{un motor elige }m\mid P_i)$$
+
+Si los dos motores se comportaran como extracciones independientes de esa población, la probabilidad de coincidencia sería:
+
+$$\boxed{q_i=\sum_{m\in M_i}p_i(m)^2}$$
+
+Donde $$M_i$$ es el conjunto de movimientos legales.
+
+La expresión mide la concentración de las preferencias colectivas de los motores.
+
+Cuando prácticamente todos prefieren el mismo movimiento, $$q_i$$ se acerca a 1.
+
+Cuando las preferencias están repartidas entre muchos movimientos, $$q_i$$ disminuye.
+
+Esto permite considerar la dificultad real de cada posición, no solamente su factor de ramificación.
+
+Es un modelo de referencia poblacional, Si A y B pertenecen a familias de motores con preferencias distintas, deberíamos usar sus respectivas distribuciones en lugar de una distribución común.
+
+### Diseño de Experimento (DoE)
+
+Se trata de construir un test de coincidencia ajustado por dificultad de posición.
+
+* Paso 1. Seleccionar las 10 posiciones
+
+Utilizar posiciones con distinta dificultad, evitando que predominen mates evidentes, jugadas forzadas o posiciones procedentes de libros de aperturas.
+
+* Paso 2. Construir una población de referencia
+
+Ejecutar diferentes motores de ajedrez, preferentemente de arquitecturas y evaluadores diversos, sobre esas mismas posiciones. Mantener condiciones de búsqueda comparables.
+
+* Paso 3. Estimar las probabilidades
+
+Calcular para cada posición la frecuencia con que los motores de referencia seleccionan cada movimiento. A partir de estas frecuencias, estimar $$q_i$$, incluyendo la incertidumbre por el tamaño limitado de la muestra.
+
+* Paso 4. Calcular la significación
+
+Comparar las coincidencias de los dos motores investigados contra las coincidencias esperadas entre motores de referencia independientes.
+
+Si podemos tratar las coincidencias en las diez posiciones como independientes, la distribución exacta se calcula mediante:
+
+$$G(z)=\prod_{i=1}^{10}\left[(1-q_i)+q_i z\right]$$
+
+El coeficiente de $$z^j$$ es la probabilidad de exactamente $$j$$ coincidencias. Sumando los coeficientes desde $$k$$$ hasta 10 obtenemos el valor p.
+
+Si hay dependencias entre posiciones o entre familias de motores, conviene utilizar simulaciones con pares completos de motores en lugar de esta factorización.
+
+Supongamos, solo para ilustrar, que las diez posiciones presentan una probabilidad aproximadamente constante de coincidencia entre motores independientes.
+
+Probabilidad de 10 coincidencias sobre 10 posiciones
+
+| Coincidencia por posición | 10 de 10            |
+| ------------------------- | ------------------- |
+| 5%                        | 0,0000000000097656% |
+| 20%                       | 0,00001024%         |
+| 50%                       | 0,097656%           |
+| 80%                       | 10,737%             |
+| 95%                       | 59,874%             |
+
+La diferencia con un 5 % de probabilidad por posición, diez coincidencias serían extraordinariamente raras. Pero si la coincidencia esperable es del 95 %, las diez coincidencias se producirían aproximadamente en el 60 % de los experimentos.
+
+Por tanto, sin una estimación de las preferencias, no se puede asignar un valor p (*p-value*) fiable a las diez coincidencias.
+
+Las coincidencias no necesariamente muestran que la evaluación fue la misma. Incluso si las coincidencias resultaran estadísticamente extraordinarias, eso demostraría una similitud de comportamiento difícil de explicar mediante el modelo nulo elegido, no que los motores realizaron el mismo análisis.
+
+> La probabilidad resultante indica probabilidad que la $H_0$ sea cierta, es decir que los parecidos se traten de una cuestión de azar. Por lo tanto cuanto mas alta es esa probabilidad mas alta es la probabilidad que los motores elijan sus jugadas como resultado de una evaluación similar de la ventaja de una respuesta determinada. 
+
+## Match entre algoritmos
+
+El benchmark aporta parte de las respuestas, el jugador *random* es órdenes de magnitud mas rápido que cualquier otro, pero su capacidad ajedrecistica es nula, hay otros algoritmos que son mas efectivos en elegir la jugada correcta en una determinada
+configuración del tablero, pero tardan demasiado en lograrlo.
+
+La restricción de tiempo es una manera explícita de establecer restricciones de recursos. En las evaluaciones de los motores se utilizó 15000 mSegs por jugada como límite máximo. En las formas clásicas de juego se dispone de aproximadamente 30 minutos como tiempo máximo de partida, a 15 segundos por jugada eso dá espacio para 120 jugadas, quizás algo más si algunas posiciones se lograron resolver en menor tiempo que el máximo.
+
+El equilibrio es claro, todos los algoritmos pueden encontrar mas y mejores variantes con mas tiempo de evaluación, solo que el tiempo es un recurso escaso.
+
+Ese límite no es práctico para las modalidades como *blitz* o *bullet* porque no dan tiempo suficiente para desarrollar una partida y por lo tanto no importa que tan bueno sea el motor pierde siempre por tiempo, es necesario realizar la evaluación con 
+restricciones de tiempo acordes (usualmente un 10% del tiempo asignado a la modalidad clásica).
+
+Esto puede ser evaluado haciendo competir en varias rondas dos *brain* entre si, hay un programa al efecto llamado *sargon_match.py* 
+
+
+```text
+🧠 SARGON MATCH v0.6.168
+🔄 Game(1) ⚪ (classic) ⚫ (aegir)   ♟️ -- ⏱️ --.-s (IN_PROGRESS)
+🔄 Game(1) ⚪ (classic) ⚫ (aegir)   ♟️  96 ⏱️  327.7s (1/2-1/2) (THREEFOLD_REPETITION) ⌛A(75) ⌛B(252)
+🔄 Game(2) ⚪ (aegir)   ⚫ (classic) ♟️ -- ⏱️ --.-s (IN_PROGRESS)
+🔄 Game(2) ⚪ (aegir)   ⚫ (classic) ♟️  52 ⏱️  178.1s (1/2-1/2) (THREEFOLD_REPETITION) ⌛A(47) ⌛B(130)
+📊 Final Games(2) Moves(148) (classic) (1.0 | 1.0) (aegir) ⏰(506.1 secs) ❌(0) ⌛A(122) ⌛B(383)
+```
+
+
+En ésta partida ejemplo un motor *Sargon-plus* con heuristica aumentada y red neural NNUE de tipo npz muestra un juego equilibrado con un motor *Sargon* conevaluación clásica. Dos juegos son insuficientes para mostrar cualquier supremacía
+y de hecho en series mas largas hay, en promedio, cierta superioridad del motor mas reciente respecto al clásico.Este tipo de evaluación permite calibrar el poderío relativo entre motores con cierta rigurosidad estadística.
+
+## Torneo entre algoritmos (rally)
+
+Las pruebas individuales uno contra uno pueden ocultar ciertas capacidades o evitar mostrar debilidades entre motores.
+
+Una forma de abordar un mecanismo posible de evaluar es generar *"torneos*" o rallies entre motores donde todos enfrentan a todos un número de veces, usualmente dos como en los torneos reales.
+
+En estos casos es útil tener implementado los algoritmos de referencia para comparar la performance relativa entre motores respecto a ellos. Al mismo tiempo es posible hacer participar jugadores especiales como el *random* o directamente motores externos 
+como *Stockfish*.
+
+```text
+🏆 Final INCOMPLETE 🏁 107 ⌛ 17755.6 secs
+🥇 #1  flash      19.0 pts  🏁 20 ✅ 18 🟰  2 ❌  0 ⏰(0)
+🥈 #2  sophie     17.0 pts  🏁 18 ✅ 16 🟰  2 ❌  0 ⏰(1)
+🥉 #3  beavys     13.5 pts  🏁 20 ✅ 13 🟰  1 ❌  6 ⏰(0)
+📜 #4  subzero    12.5 pts  🏁 17 ✅ 10 🟰  5 ❌  2 ⏰(2)
+📜 #5  butthead   11.5 pts  🏁 20 ✅  9 🟰  5 ❌  6 ⏰(0)
+📜 #6  aegir       8.0 pts  🏁 20 ✅  6 🟰  4 ❌ 10 ⏰(0)
+📜 #7  stockfish   8.0 pts  🏁 20 ✅  4 🟰  8 ❌  8 ⏰(0)
+📜 #8  buddy       6.5 pts  🏁 20 ✅  4 🟰  5 ❌ 11 ⏰(0)
+📜 #9  classic     6.5 pts  🏁 20 ✅  3 🟰  7 ❌ 10 ⏰(0)
+📜 #10 alien       4.5 pts  🏁 19 ✅  2 🟰  5 ❌ 12 ⏰(1)
+📜 #11 messy       0.0 pts  🏁 20 ✅  0 🟰  0 ❌ 20 ⏰(0)
+```
+
+Entre los distintos motores se encuentran algunos de referencia tales como *stockfish* (con su configuración ELO mas reducida), *buddy* (old Sargon) y *messy* (random), siendo el resto combinaciones de distinto tipo entre players/evaluadores/parámetros.
+
+Estas competencias pueden traducirse en términos de ELO a fortaleza relativa entre disintos *brain*, por ejemplo, tomando como base la performance de *buddy* (Sargón histórico) que debe tener aproximadamente un ELO de 1000 se puede calcular el 
+del resto en función de como fueron los resultados entre ellos y entre si.
+
+## Competencia abierta
+
+Para realmente evaluar la performance es interesante la posibilidad de competir con otros *bot* en alguna plataforma abierta.
+Para tal evaluación elegí dos, *lichess.org* y *freeChess.org*, cada una presenta sus particularidades y atractivos.
+
+### lichess.org
+
+Es necesario abrir una cuenta, y declararla como *bot*, para lo que aplicarán restricciones a la cantidad de partidas que podrá jugar por día. La apertura y 
+disponibilidad de la cuenta es inmediata, el acceso en su versión básica no tiene costo.
+
+*lichess.org* ofrece un API basado en el protocolo *UCI* que puede ser aprovechado mediante un paquete denominado [*lichess-bot*](https://github.com/lichess-bot-devs/lichess-bot) que realiza la interfaz con el sitio web.
+
+En términos locales requiere un programa ejecutable en la plataforma en que se
+esté corriendo que sea capaz de recibir el stream de jugadas y realizar las respuestas ambas en protocolo UCI por medio de su entrada/salida estándar.
+
+Como la forma de comunicar con el motor *Nurse * es por TCP/IP, aunque en formato UCI* se implementa un adapter-proxy E/S estándar-TCP/IP denominado *sargon_bridge.py*.
+
+La configuración de lichess-bot es simple, se especifica la cuenta en el portal *lichess.org*, las credenciales de seguridad, la configuración del bridge y las modalidades de juego tales como tiempos, modalidades, timeouts, etc.
+
+Una vez establecida la conexión el *bot* lanza desafíos periodicamente con un máximo de 100 por día. 
+
+Luego de un período de calibración la plataforma comienza a calcular el ELO en función de los resultados obtenidos y del ELO de los oponentes.
+
+### freeChess.org (FICS)
+
+Una alternativa es el portal de juego de ajedrez *freeChess.org* quien alberga el que probablemente es el portal mas antiguo de Internet.
+
+Es relativamente facil abrir una cuenta para personas, no lo es tanto para *bot*. 
+
+Las cuentas para *bot* son adjudicadas a partir de un pedido específico y luego de un período de antiguedad de la cuenta que lo solicita, el que en principio es de un par de meses.
+
+Sin embargo se puede conectar un bot en forma inmediata a condición que se lo haga con una cuenta *guest* genérica, la misma permite competir con otros bots y personas pero el usuario varía de conexión en conexión (asigna un usuario tipo guest**xxxx** siendo **xxxx** un string aleatorio). En esas condiciones el bot no es elegible para acumular puntos ELO o participa en torneos.
+
+Sin embargo, es posible jugar con otros *bots* y sacar estadísticas de triunfos y derrotas que permite obtener una estimación del *ELO* relativo.
+
+Por ejemplo, la participación de un bot tipo *AlphaZero* produce las siguientes estadísticas. 
+
+
+```text
+ESTIMACION ELO - BLITZ (ELO propio de referencia: 1000)
+MOTOR                            RIVAL                     PJ  ELO RIVAL   ELO EST.     AJUSTE
+------------------------------------------------------------------------------------------
+amelie                           GriffySr                 252       1984     2943.9    +1943.9
+amelie                           GriffyJr                 176       1913     2713.0    +1713.0
+amelie                           marquisce                160       1764     2275.5    +1275.5
+amelia                           GriffyJr                  39       1919     2092.5    +1092.5
+amelie                           walpurti                  22       2306     2274.3    +1274.3
+amelia                           TheTroubleman              1       1608     2408.0    +1408.0
+------------------------------------------------------------------------------------------
+ELO propio estimado ponderado: 2633.1
+Ajuste ELO ponderado: +1633.1 (partidas con ELO: 657; excluidas: 199)
+```
+
+El protocolo que utiliza FICS (Free Internet Chess Server) en una sesión de telnet se conoce simplemente como el protocolo ICS (Internet Chess Server protocol).
+
+[1](https://github.com/freechessclub/icsgo)
+
+Este protocolo no está formalmente estandarizado, sino que funciona como una variante directa y simplificada sobre texto plano del protocolo estándar TELNET. A través de él, los comandos y movimientos se envían en notación algebraica de texto, y el servidor responde de la misma manera. 
+[1](https://www.ibm.com/docs/es/aix/7.1.0?topic=protocols-telnet-protocol), 
+[2](https://www.freechess.org/QuickGuide/), 
+[3] (https://github.com/freechessclub/icsgo)
+
+Dentro de esta comunicación, existen elementos técnicos clave a destacar:
+
+* *Style 12 (Estilo 12)*:
+   Cuando juegas de forma nativa en telnet, el tablero se dibuja con caracteres ASCII. Sin embargo, si utilizas una interfaz gráfica (como BabasChess, WinBoard o Jin), dicha interfaz activa el comando set style 12 en la sesión de fondo. Este formato condensa toda la información de la partida en una sola línea de texto plano para que el programa cliente la procese y dibuje un tablero gráfico. [1](https://bbs.archlinux.org/viewtopic.php?id=95910), [2](https://en.wikipedia.org/wiki/Free_Internet_Chess_Server), [3](https://www.freechess.org/Help/HelpFiles/interfaces.html)
+* *Timeseal*:
+   No es un protocolo en sí, sino un mecanismo o software complementario muy utilizado en estas sesiones para ajustar el reloj de juego y compensar la latencia de la conexión a internet. [1] (https://translate.google.com/translate?u=https://en.wikipedia.org/wiki/Free_Internet_Chess_Server&hl=es&sl=en&tl=es&client=sge), [2] (https://www.freechess.org/Help/HelpFiles/interfaces.html)
+
+Ese protocolo es implementado por otro *adapter/proxy* denominado *fics-uci.py* quien configuración de la cuenta mediante establece la conexión *telnet* con el servidor e interactúa con una instancia accesible de un *brain* utilizando TCP/IP y protocolo UCI, hacia el servidor FICS se utiliza el protocolo *Style 12* que requiere.
+
+
+<div style="page-break-after: always;"></div>
+
+# CAP 22 Entrenamiento
+
+<!-- ============================================================ -->
+<!-- CAP 22 - ENTRENAMIENTO                                 -->
+<!-- ============================================================ -->
+
+<div class="chapter-cover">
+
+<div class="chapter-number">
+CAP 22
 </div>
 
 <hr class="chapter-rule">
@@ -18634,10 +17453,6 @@ Los mecanismos de entrenamiento, estrategias.
 — Demis Hassabis (sobre el autoentrenamiento de AlphaZero, 2017)
 </div>
 
-<div class="chapter-author">
-Dr. Pedro E. Colla
-</div>
-
 <hr class="chapter-footer">
 
 </div>
@@ -18645,172 +17460,11 @@ Dr. Pedro E. Colla
 <!-- ============================================================ -->
 <!-- FIN PORTADA CAP 23 - ENTRENAMIENTO                   -->
 <!-- ============================================================ -->
-# CAP 23 Entrenamiento
+# CAP 22 Entrenamiento
 
+Para el entrenamiento de los elementos a partir de algoritmos genéticos el mecanismo compartido ambos entrenadores utilizan `gen_dataset_split.py`: semilla predeterminada `42`, hasta todas las posiciones (`--max-positions 0`) y objetivo de validación del `20%`. La separación se realiza por `game_id` **sin repartir posiciones de una misma partida** entre entrenamiento y validación. Se emite un identificador SHA-256 `split_id` que incorpora registros, etiquetas y pertenencia a cada subconjunto.
 
-- **AlphaZero-X86:** ejecutable C++ del proyecto Akkad que recibe red y backend. El nombre es histórico: la configuración también contiene rutas Debian. No se debe suponer compatibilidad binaria entre plataformas.
-- **picoAlpha, picoSargon, picoKeras:** wrappers hacia **ejecutables locales UCI**. Los nombres `pico` no prueban ejecución física en una placa: los perfiles actuales apuntan mayoritariamente a binarios de escritorio o Raspberry Pi.
-
-
-## picoAlpha — Entrenamiento
-
-El objetivo es explorar la capacidad para producir una red pequeña y compactade política y valor para ajedrez que pueda ser utilizada con el algoritmo MCTS, a partir de posiciones procedentes de partidas PGN, supervisadas por Stockfish, entrenadas con PyTorch y exportadas a una representación INT8 compartida por C++ y Nurse.
-
-![Cadena de entrenamiento](images/01_cadena_genesis.png)
-
-### Paso 0. Crear la base
-
-El orquestador llama `create.py --out history.pb` y valida la base resultante mediante `verify_database.py`. Pese a la extensión **`.pb`**, el formato utilizado en esta cadena es una **base SQLite**, no un archivo de serialización Protobuf. La documentación de la implementación identifica tablas **`games`** y **`positions`**. El histórico permite mantener asociadas las posiciones y las partidas de origen. La creación inicial **sobrescribe** `history.pb`.
-
-Conceptualmente, cada posición puede describirse por un estado ajedrecístico `s`, una representación FEN y su ubicación dentro de una partida (`ply`). Se pretende aprender a partir de ejemplos de la forma:
-
-$$D=\{(s_i,\pi_i^*,v_i^*)\}_{i=1}^{N},$$
-
-donde `π*` y `v*` todavía no están disponibles en la creación: serán etiquetas generadas posteriormente. La definición exacta de las columnas y claves de SQLite debe comprobarse en `create.py` antes de usar esta descripción como esquema formal.
-
-### Paso 1. Importar partidas
-
-La invocación es `loader.py --in <patrón *.pgn> --out history.pb`. El módulo lee las partidas PGN e incorpora al histórico sus posiciones sucesivas. Un PGN contiene movimientos y metadatos; cada posición se obtiene aplicando legalmente las jugadas desde el tablero de partida:
-
-$$s_{t+1}=T(s_t,a_t),\qquad a_t\in A(s_t),$$
-
-donde `T` es la transición determinista del ajedrez y `A(s)` es el conjunto de jugadas legales. El diseño requiere **rechazar una secuencia defectuosa**, en lugar de atribuir posiciones imposibles a la partida. El verificador de SQLite comprueba la existencia de una base con al menos una partida importada.
-
-### Paso 2. Extraer muestra
-
-El orquestador ejecuta `sampler.py --in history.pb --out sample_history.pb --sample 20 --seed 42` con los valores predeterminados del script analizado. El parámetro `--sample` representa un **porcentaje de partidas**, no necesariamente de posiciones. La semilla sirve para reproducir la selección. Este paso sobrescribe `sample_history.pb`, preservando el histórico original.
-
-Si `G` es el número de partidas y `p` el porcentaje elegido, el tamaño objetivo de la muestra de partidas es aproximadamente:
-
-$$G_{muestra}\approx G\frac{p}{100}.$$
-
-La cantidad de posiciones resultante depende de la longitud de las partidas. Conviene conservar la identidad de la partida en la separación entre entrenamiento y validación para evitar fuga de información entre posiciones cercanas; no se afirma aquí que la implementación actual efectúe necesariamente esa separación por partida.
-
-### Paso 3. Etiquetar posiciones con Stockfish
-
-El `teacher.py` verificado recorre `positions` por identificador, construye el tablero desde `fen` y consulta Stockfish mediante UCI con límites configurables de **profundidad** (`--depth`, predeterminado 10) y, opcionalmente, **nodos** (`--nodes`). Guarda las columnas `teacher_uci`, `teacher_cp`, `teacher_mate`, `teacher_value`, `teacher_depth` y `teacher_at`.
-
-Stockfish devuelve la primera jugada de la variante principal como etiqueta de política, cuando está disponible. La puntuación se convierte a la perspectiva del **bando que mueve** y se normaliza para el valor:
-
-$$v_i^*=\tanh\left(\frac{cp_i}{400}\right),\quad cp_i\text{ en centipeones}.$$
-
-Un mate evaluado positivamente se transforma en `+1`, negativamente en `−1`. Una posición terminal de tablas recibe 0. El etiquetado, por tanto, produce **valor continuo y una jugada preferida**, no una probabilidad completa para cada movimiento legal.
-
-![Normalización de puntuaciones](images/03_tanh_stockfish.png)
-
-La implementación comprueba FEN y material imposible, descarta etiquetas defectuosas, admite `--resume`, registra cada éxito inmediatamente en SQLite y mantiene una tabla `teacher_quarantine` para posiciones que provocan fallos reiterados del motor. Un control sobre el tablero inicial distingue problemas sistemáticos de Stockfish de fallos de posiciones particulares.
-
-### Paso 4. Aprender la red con PyTorch
-
-El script `run_genesis.ps1` invoca `train.py` sobre `sample_history.pb` y guarda checkpoints en `picoAlpha/assets/checkpoints/`. Admite fracción de validación, épocas, tamaño de lote, semilla, dispositivo (`cpu`, `cuda`, `xpu`) y optimizador (`AdamW`, `Adam`, `SGD`, `RMSprop`). Sus valores predeterminados verificados incluyen **20 % de validación**, **20 épocas**, **lotes de 64**, **AdamW** y tasa de aprendizaje inicial **0,005** (mínima 0,0001).
-
-La arquitectura que el exportador exige del checkpoint consiste en **780 características**, **16 unidades ocultas**, una cabeza de valor de 1 salida y dos cabezas de política de 64 salidas cada una (`FROM`, `TO`). Las características se documentan como 768 para piezas/casillas, cuatro derechos de enroque y ocho posibilidades de captura al paso. La salida oculta utiliza ReLU, y la cabeza de valor emplea tanh.
-
-![Arquitectura de política y valor](images/02_arquitectura_nnue.png)
-
-Una representación matemática consistente con el contrato de inferencia es:
-
-
-$$h=\operatorname{ReLU}\left(\sum_{j\in F(s)} W_{in}[j,:]\right),\qquad
-\hat v=\tanh(W_vh),$$
-
-
-
-$$\ell(a)=W_{from}[\mathrm{origen}(a),:]h+W_{to}[\mathrm{destino}(a),:]h,
-\qquad
-\hat\pi(a\mid s)=\frac{e^{\ell(a)}}{\sum_{b\in A(s)}e^{\ell(b)}}.$$
-
-Para comprender el aprendizaje, una función objetivo combinada *posible* es
-
-$$\mathcal L=\mathcal L_{política}+\lambda\mathcal L_{valor},$$
-
-con `--value_weight 2.0` como peso predeterminado. **La definición exacta de las pérdidas, la codificación de etiquetas y el criterio de selección de `best.pt` no se verificaron en `train.py`**; no se debe interpretar esta fórmula genérica como transcripción del código. La salida utilizada por el paso siguiente es `best.pt` en precisión FP32.
-
-### Paso 5. Exportar la cuantización
-
-La invocación verificada utiliza las tres rutas obligatorias:
-
-```powershell
-python export.py --in best.pt --out picoalpha_nnue_weights.hpp --int8 best_int8.pt
-```
-
-El exportador cuantiza por **matriz**, simétricamente, cada peso FP32:
-
-$s_W=\max\left(\frac{\max|W|}{127},10^{-12}\right),\qquad
-Q_W=\text{clip}\left(\text{round}(W/s_W),-127,127\right).$
-
-| Matriz | Dimensiones INT8 | Bytes de pesos |
-| :----: | :--------------: | :-------------:|
-| `W_INPUT` | 780 × 16 | 12.480 |
-| `W_VALUE` | 1 × 16 | 16 |
-| `W_FROM` | 64 × 16 | 1.024 |
-| `W_TO` | 64 × 16 | 1.024 |
-| **Total** | | **14.544** |
-
-Se generan **el mismo conjunto de matrices INT8** en un header C++ (`.hpp` o `.h`) y en `best_int8.pt` (contenedor PyTorch con `format`, `config`, `weights` y `scales`). El archivo FP32 `best.pt` no se modifica. La suma de características y los productos matriciales usan acumuladores **INT32**; después se recuperan las escalas flotantes y se aplican `tanh` y `softmax` cuando corresponda. Esto permite comparar la inferencia C++ y Nurse con pesos idénticos.
-
-### Paso 6. Auditoría
-
-La auditoría comprende cuatro niveles:
-
-1. **Datos:** `verify_database.py` debe verificar SQLite y conteos mínimos; se comprueban partidas, posiciones y legalidad de estados. En el etiquetado se separan FEN inválidos, respuestas UCI defectuosas y fallos del proceso Stockfish.
-2. **Reproducibilidad:** registrar archivo origen, porcentaje y semilla de muestreo, profundidad/nodos Stockfish, configuración de entrenamiento, épocas y checkpoint elegido. `run_genesis.ps1` ejecuta cada paso con `MON` y solo incrementa el contador cuando termina sin errores.
-3. **Aprendizaje:** comparar pérdidas y métricas de entrenamiento frente a validación y evaluar el conjunto no visto. No basta observar que disminuye la pérdida de entrenamiento; se requiere verificar generalización.
-4. **Exportación e inferencia:** las pruebas `test_export_int8.py` comprueban **igualdad byte a byte** de las matrices entre `.pt` y `.hpp`, escalas, obligatoriedad de parámetros e inferencia desde Nurse. La documentación de v0.1.9 deja pendientes las comparaciones cuantitativas contra FP32 con redes reales y la validación en ARM.
-
-Una métrica recomendable para la auditoría de cuantización es:
-
-$$\mathrm{MAE}_v=\frac{1}{N}\sum_{i=1}^N|\hat v_{FP32}(s_i)-\hat v_{INT8}(s_i)|,$$
-
-complementada con la **coincidencia de mejor jugada** y pruebas UCI de partidas completas. Esta métrica es una propuesta de evaluación, no un resultado medido.
-
-### Conclusión
-
-La cadena separa responsabilidades: 
-
-* **PGN aporta estados** 
-* **Stockfish aporta supervisión**
-* **PyTorch ajusta parámetros**
-* **el exportador produce una representación compacta de inferencia**.
-  
-La consistencia se sostiene mediante controles de base, reanudación del etiquetado y verificación cruzada de pesos INT8. El riesgo principal pendiente no es la serialización de pesos: es demostrar con un conjunto de validación independiente que la red realmente aprende y que la aproximación `FROM + TO` y la cuantización preservan decisiones ajedrecísticas útiles.
-
-
-## picoGenus — Cadena de entrenamiento
-
-`picoGenus` aborda **optimización evolutiva de evaluadores ajedrecísticos** a partir de posiciones etiquetadas por Stockfish. Entrena dos familias distintas:
-
-- **PST / heurística:** evoluciona parámetros de una función de evaluación de posiciones.
-- **NNUE genética:** evoluciona directamente los pesos enteros de una red pequeña **sin backpropagation ni optimizador Adam**.
-
-La medida principal no es el porcentaje de movidas coincidentes, sino la **aproximación numérica en centipeones (cp)** al evaluador maestro.
-
-![Cadena picoGenus](images/01_cadena_picogenus.png)
-
-**Figura 1.** Secuencia del orquestador inspeccionado. *Precisión:* el paso `genSample.py` produce una muestra, pero en el script v0.1.30 las llamadas activas de `genPST.py` y `genNNUE.py` reciben `Bk.pb` (Bratko–Kopec); las llamadas que utilizarían `SampleDb` están comentadas.
-
-### Insumos, base de datos y etiquetas
-
-`picoGenus` reutiliza bases SQLite con extensión **`.pb`** elaboradas en la cadena de `picoAlpha`. La extensión no debe confundirse con un archivo binario Protocol Buffers: en los scripts inspeccionados el acceso es mediante `sqlite3`.
-
-La tabla `positions` contiene —entre otros campos consultados— `id`, `game_id`, `fen`, `teacher_cp`, `teacher_uci`, `teacher_mate`, `teacher_at` y referencias a jugadas. La tabla `games` registra procedencia, orden y metadatos. **Esta enumeración corresponde a los campos observados en las consultas SQL; no pretende ser el esquema DDL completo.**
-
-El archivo `history.pb` original puede provenir de partidas PGN; `genSample.py` extrae posiciones hacia la base de muestra. En paralelo, `genBP.py` importa el banco de pruebas **Bratko–Kopec** desde un archivo `.epd`, aplica la jugada `bm` indicada y solicita a Stockfish una evaluación de la posición **posterior** a esa jugada; el resultado se almacena en `Bk.pb`. La auditoría verifica que el FEN y la jugada almacenados correspondan al EPD de origen. No utiliza el campo `ce` del EPD como etiqueta docente.
-
-Para los entrenadores se admiten posiciones con `teacher_cp` no nulo, `teacher_mate IS NULL` y `teacher_at` no nulo. Se convierten las valoraciones de la perspectiva del bando al turno a la **perspectiva blanca**:
-
-
-$$y_i=\text{clip}(s_i\,cp_i,-2000,2000),\qquad s_i=\begin{cases}+1,&\text{juegan blancas}\\-1,&\text{juegan negras}\end{cases}.$$
-
-La variable `teacher_uci` puede conservar la jugada aconsejada, aunque **el fitness vigente de PST y NNUE es numérico, no una coincidencia de movidas**.
-
-### Separación entrenamiento / validación
-
-Desde el mecanismo compartido ambos entrenadores utilizan `gen_dataset_split.py`: semilla predeterminada `42`, hasta todas las posiciones (`--max-positions 0`) y objetivo de validación del `20%`. La separación se realiza por `game_id` **sin repartir posiciones de una misma partida** entre entrenamiento y validación. Se emite un identificador SHA-256 `split_id` que incorpora registros, etiquetas y pertenencia a cada subconjunto.
-
-**Control crítico:** PST y NNUE deben reportar el **mismo `split_id`** para que su comparación experimental sea defendible. La validación no participa en la selección genética de progenitores ni élites.
-
-### Muestreo y elaboración del banco EPD
+PST y NNUE deben reportar el **mismo `split_id`** para que su comparación experimental sea defendible. La validación no participa en la selección genética de progenitores ni élites.
 
 El orquestador ejecuta `genSample.py` (`--in`, `--out`, `--sample`) y también `genBP.py` para construir una base etiquetada desde `bratko_kopec.epd` con Stockfish (en el script revisado, profundidad 10). Sus artefactos pueden ser:
 
@@ -18822,11 +17476,11 @@ El orquestador ejecuta `genSample.py` (`--in`, `--out`, `--sample`) y también `
 
 No debe suponerse que una posición PGN y una posición EPD son intercambiables: el corpus determina el alcance de lo que aprenderán los modelos.
 
-### Entrenamiento genético PST
-
 La rama PST genera un archivo JSON como `assets/genus_pst.json`. El algoritmo inspeccionado representa sus parámetros como un cromosoma binario codificado en **Gray**; el diseño de 35 términos descrito en v0.1.15 mantiene un peón fijado en 100 cp, **34 coeficientes evolucionables** y **224 bits** de representación.
 
-![Cromosoma PST](images/02_cromosoma_pst.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/02_cromosoma_pst.png" alt="Cromosoma PST" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 **Figura 2.** Representación conceptual de los coeficientes; los rectángulos **no** representan una distribución exacta de bits por grupo.
 
@@ -18860,7 +17514,9 @@ Los estados de generación se almacenan en JSON; el formato de checkpoint PST re
 
 El archivo `genNNUE.py` evoluciona una red pequeña con arquitectura **768 → 16 → 1**. La representación de la posición consta de `12 × 64 = 768` indicadores binarios de presencia de pieza/color/casilla. No incluye explícitamente turno, derechos de enroque ni captura al paso.
 
-![Arquitectura NNUE](images/03_red_nnue_genetica.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/03_red_nnue_genética.png" alt="Red NNUE genética" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 **Figura 3.** NNUE con activaciones acotadas y salida en centipeones; los pesos aprendidos son enteros `int16`.
 
@@ -18871,7 +17527,6 @@ $$h_j(s)=\operatorname{clip}\!\left(b_j+\sum_{k\in I(s)}W_{kj},\,0,\,127\right),
 $$\boxed{\hat y_{\mathrm{NNUE}}(s)=b_o+\sum_{j=1}^{16}v_j h_j(s)}.$$
 
 Número de parámetros:
-
 
 $$768\cdot16+16+16+1=\boxed{12\,321}.$$
 
@@ -18905,7 +17560,9 @@ El proceso `genAudit.py` recibe PST, NNUE, archivo Bratko–Kopec EPD, la corres
 2. `NNUE` genética;
 3. `CLASSIC`, el evaluador canónico portado de Akkad, **no** la supuesta heurística histórica exacta de Sargon III.
 
-![Auditoría](images/04_auditoria.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/04_auditoria.png" alt="Auditoría" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 **Figura 4.** Los tres evaluadores se comparan contra **las mismas etiquetas de Stockfish**; además se mide el alejamiento respecto de CLASSIC.
 
@@ -18953,15 +17610,15 @@ El mecanismo general de entrenamiento es partir de un dominio de partidas cuyos 
 
 Los resultados de la ejecución analizada, 
 
-![Arquitectura de la red](images/arquitectura_grmp0001.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/arquitectura_grmp0001.png" alt="Arquitectura NNUE" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 La red tiene por propósito  reemplazar la función heurística de evaluación del motor picoSargon. Recibe una posición ajedrecística —piezas, color y casillas ocupadas, cantidad de piezas y jugador al turno— y devuelve **una evaluación escalar de la posición en centipeones desde la perspectiva de las blancas**. No es una red de política: no predice probabilidades de movimientos. La elección de jugadas corresponde al buscador de picoSargon y no al evaluador.
 
 Se conserva el término de material **fijo**, que se suma a la contribución neuronal. Esto significa que la red aprende principalmente una corrección posicional condicionada por las características y por la ocupación, en vez de aprender libremente todos los valores materiales.
 
 La denominación *NNUE* describe la familia conceptual de redes ligeras para evaluación ajedrecística, pero **esta implementación no debe confundirse con las arquitecturas HalfKP/Stockfish ni presuponer que dispone de actualización incremental de acumuladores**. La función inspeccionada en `picoSargon/x86/src/grumpy.cpp` construye los acumuladores al evaluar una posición; cualquier afirmación sobre actualización incremental necesita comprobar otra ruta de ejecución.
-
-### Arquitectura exacta
 
 Cada pieza aporta una característica codificada por: **color de la pieza, tipo de pieza y casilla**. Hay 2 colores × 6 tipos × 64 casillas = **768 características posibles**. Para cada característica se utilizan **dos pequeñas tablas aditivas**:
 
@@ -19065,10 +17722,7 @@ La barra `VERIFY` de la preparación significa verificar integridad de datos. El
 
 Los grupos se separan por **posición, no por partida**. Aunque no se reutiliza un mismo ID entre entrenamiento y validación, pueden existir posiciones muy correlacionadas procedentes de una misma partida en los dos conjuntos. Para una estimación de generalización más fiable debería prepararse una separación por `game_id`, conservando un conjunto TEST independiente.
 
-### Función de pérdida
-
 Se definió como métrica primaria el **MSE sobre el valor normalizado**, no MSE en centipeones cuadrados:
-
 
 $$\mathcal{L}_{\mathrm{value}}=\frac1N\sum_{i=1}^{N}
  \left[\tanh(\widehat{cp}_i/400)-\tanh(cp_i/400)\right]^2.$$
@@ -19100,10 +17754,6 @@ El forward FP32 conserva la suma de características, los acumuladores, las acti
 
 En cada epoch se realizan tres operaciones lógicamente separadas:
 
-
-
-
-
 1️⃣ **TRAIN (8.000 posiciones):** actualización de los parámetros tras cada lote. Su MSE es un promedio *online*, calculado mientras los pesos cambian, **no** es una evaluación de un modelo único congelado.
 2️⃣ **VERIFY (8.000 posiciones):** con los pesos finales del epoch ya fijos, se mide la misma muestra tanto con forward FP32 como con **evaluación entera INT6 exacta**.
 3️⃣ **VALID (2.000 posiciones):** se utiliza exclusivamente la muestra reservada; se miden FP32 e INT6 de nuevo. No se calculan gradientes con estas posiciones.
@@ -19130,10 +17780,13 @@ El archivo que debe exportarse es el que corresponde a los coeficientes cuantiza
 
 Los siguientes son ejemplos de entrenamiento, validación y posterior verificación.
 
-![Evolución de la validación FP32 e INT6](images/evolucion_validacion_fp32_int6.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/evolucion_validacion_fp32_int6.png" alt="Evolución de la validación FP32 e INT6" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
-![Verificación y validación](images/verificacion_validacion.png)
-
+<div align="center" style="break-inside: avoid;">
+  <img src="images/verificacion_validacion.png" alt="Verificación y validación" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 Los 15 epochs de la corrida adjunta presentan una mejora sostenida. Selección de puntos de control, todos en **MSE(value)**:
 
 | Epoch | VALID FP32 | VALID INT6 | Interpretación |
@@ -19164,7 +17817,9 @@ El paso `MON=3` ejecuta `Audit.py` con la red nueva , el manifiesto  y opcionalm
 
 Los errores de red entrenada y referencia se miden **contra Stockfish**, no uno directamente contra el otro. Una diferencia positiva  significa que la nueva red tiende a aproximarse mejor al objetivo etiquetado.
 
-![Resultado de auditoría (ejemplo)](images/audit_dopey_vs_grumpy.png)
+<div align="center" style="break-inside: avoid;">
+  <img src="images/audit_dopey_vs_grumpy.png" alt="Resultado de auditoría (ejemplo)" style="width: 400px; height: 300px; object-fit: contain;">
+</div>
 
 ## 11. Dificultades detectadas y soluciones implementadas
 
@@ -19234,7 +17889,6 @@ Dr. Pedro E. Colla
 <!-- ============================================================ -->
 # CAP 24 Infraestructura 
 
-
 ## Challenger
 
 ## Bridges UCI
@@ -19245,392 +17899,4 @@ Dr. Pedro E. Colla
 
 ### fics-uci
 ### fics-stat
-
-
-<!-- ============================================================ -->
-<!-- APENDICES                                 -->
-<!-- ============================================================ -->
-
-<div class="chapter-cover">
-
-<div class="chapter-number">
-APENDICE A
-</div>
-
-<hr class="chapter-rule">
-
-<h1 class="chapter-title" id="A-A">
-Plataforma Akkad
-</h1>
-
-<div class="chapter-description">
-Descripción del problema, la solución de batallas.
-</div>
-
-<div class="chapter-image">
-<img src="images/APPENDIX.jpg" alt="Appendix">
-</div>
-
-
-<div class="chapter-author">
-Dr. Pedro E. Colla
-</div>
-
-<hr class="chapter-footer">
-
-</div>
-
-<!-- ============================================================ -->
-<!-- FIN PORTADA CAP 01 - INTRODUCCION                   -->
-<!-- ============================================================ -->
-# APENDICE A Plataforma Akkad
-Descripción de arquitectura
-
-'''
-⬅️Akkad/
-├── .gitignore
-├── .vscode/
-├── createPackage.ps1
-├── excluidos.txt
-├── listZipFolders.ps1
-│
-├── AlphaZero/                           [NUEVO: migrado desde Nurse /x86/AlphaZero]
-│   ├── CMakeLists.txt
-│   ├── README.md
-│   ├── README_ARM64.md
-│   ├── README_CONFIG_v0.1.2.md
-│   ├── README_GPU_v0.1.1.md
-│   ├── README_DEBIAN_ARM64.md
-│   ├── brain_example.json
-│   ├── build.ps1                        [Windows]
-│   ├── build_debian.sh                  [Debian]
-│   ├── build_macos.sh
-│   ├── build_posix.sh
-│   ├── build_raspberrypi.sh
-│   ├── src/
-│   │   ├── akkad_alphazero_main.cc
-│   │   └── config.h
-│   ├── tests/
-│   │   └── uci_smoke.ps1
-│   └── tools/
-│       └── bash/
-│           ├── build.sh
-│           ├── run.sh
-│           ├── diagnostics.sh
-│           ├── uci_smoke.sh
-│           └── run_benchmark.sh
-│
-├── Nurse /                         [orquestador Python / benchmark / match / rally]
-│   ├── examples/
-│   │   ├── lc0/
-│   │   └── lc0_uci/
-│   ├── scripts/
-│   │   ├── crypt/
-│   │   ├── data/
-│   │   ├── legacy/
-│   │   ├── rally/
-│   │   ├── sargon_benchmark.py
-│   │   ├── sargon_match.py
-│   │   ├── sargon_listen.ps1
-│   │   └── ...
-│   ├── src/
-│   │   ├── sargon_nnue/
-│   │   │   ├── evaluators/
-│   │   │   ├── players/
-│   │   │   ├── brains.py
-│   │   │   ├── factory.py
-│   │   │   ├── sargon_listen.py
-│   │   │   ├── sargon_arbiter.py
-│   │   │   └── ...
-│   │   ├── sargon_nnue.egg-info/
-│   │   └── __pycache__/
-│   ├── tests/
-│   ├── data/                            [usado operativamente aunque no se vea completo en el ZIP]
-│   │   ├── brains/
-│   │   │   ├── brains.json
-│   │   │   ├── brains_amelia.json
-│   │   │   └── ...
-│   │   ├── runs/
-│   │   │   └── lc0/
-│   │   │       └── t1-256x10-distilled-swa-2432500.pb.gz
-│   │   ├── benchmark/
-│   │   ├── match/
-│   │   └── ...
-│   └── x86/                             [LEGADO / histórico]
-│       ├── AlphaZero/                   [origen anterior de AlphaZero]
-│       │   ├── src/
-│       │   └── tests/
-│       └── picoKeras/
-│           ├── build/
-│           ├── include/
-│           ├── scripts/
-│           ├── src/
-│           ├── tests/
-│           └── tools/
-│
-├── challenger/
-│   ├── data/
-│   ├── docs/
-│   │   ├── AlphaZero_Algorithm/
-│   │   ├── Sargon_Adaptativo/
-│   │   ├── Sargon_Algorithm/
-│   │   ├── Sargon_Learning_Algorithm/
-│   │   └── StockFish_Algorithm/
-│   ├── scripts/
-│   ├── src/
-│   │   └── challenger/
-│   └── tests/
-│
-├── fics-uci/
-│   ├── archive/
-│   ├── __pycache__/
-│   ├── fics_uci.py
-│   ├── fics_stats.py
-│   ├── config.yml
-│   └── tools/                           [AGREGADO operativamente]
-│       └── bash/
-│           ├── run_fics_uci.sh
-│           └── run_fics_uci_amelia.sh
-│
-├── picoAlpha/
-│   ├── ARM/
-│   │   ├── config/
-│   │   ├── include/
-│   │   ├── src/
-│   │   ├── tests/
-│   │   └── tools/
-│   └── x86/
-│       └── picoAlpha/
-│           ├── build/
-│           ├── include/
-│           ├── src/
-│           ├── tests/
-│           └── tools/
-│
-├── picoKeras/
-│   ├── ARM/                             [placeholder / port futuro a arquitectura Pico]
-│   │   ├── include/
-│   │   └── src/
-│   ├── x86/                             [motor válido de escritorio original]
-│   │   └── picoKeras/
-│   │       ├── build/
-│   │       ├── include/
-│   │       ├── src/
-│   │       └── third_party/
-│   ├── debian/                          [NUEVO: port Debian con TFLite]
-│   │   ├── CMakeLists.txt
-│   │   ├── model_tflite.cpp
-│   │   └── picoKeras/                   [salida/estructura de build del port]
-│   ├── scripts/
-│   ├── tools/
-│   │   └── bash/
-│   │       ├── build.sh
-│   │       ├── run.sh
-│   │       └── uci_smoke.sh
-│   └── README_DEBIAN.md
-│
-└── picoSargon/
-    ├── .vscode/
-    ├── ARM/
-    │   ├── assets/
-    │   ├── build/
-    │   ├── config/
-    │   ├── include/
-    │   ├── reference/
-    │   ├── scripts/
-    │   ├── src/
-    │   └── tests/
-    ├── x86/
-    │   └── picoSargon/
-    │       ├── assets/
-    │       ├── build/
-    │       ├── build-host-windows/
-    │       ├── host_build_source/
-    │       ├── include/
-    │       └── src/
-    ├── debian/                          [NUEVO: port Debian]
-    │   └── picoSargon/
-    │       ├── CMakeLists.txt
-    │       ├── assets/
-    │       │   └── grumpy.bin
-    │       ├── build/
-    │       └── ...
-    ├── tools/
-    │   ├── bash/
-    │   │   ├── build.sh
-    │   │   ├── run.sh
-    │   │   ├── run_brain.sh
-    │   │   ├── run_listen.sh
-    │   │   ├── run_match.sh
-    │   │   ├── run_benchmark.sh
-    │   │   ├── uci_smoke.sh
-    │   │   └── ...
-    │   └── uci_screen_gui/
-    └── README_PORT_DEBIAN_v0.2.21.md
-'''
-
-#===================================[ERRANDS & ARRIETE ]================================
-#===================================[ERRANDS & ARRIETE ]================================
-
-#===================================[ERRANDS & ARRIETE ]================================
-
-<!-- ============================================================ -->
-<!-- CAP 01 - INTRODUCCION                                 -->
-<!-- ============================================================ -->
-
-<div class="chapter-cover">
-
-<div class="chapter-number">
-APENDICE B
-</div>
-
-<hr class="chapter-rule">
-
-<h1 class="chapter-title" id="A-B">
-Brains & Engines
-</h1>
-
-<div class="chapter-description">
-Descripción del problema, la solución de batallas.
-</div>
-
-<div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
-</div>
-
-<div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
-</div>
-
-<div class="chapter-author">
-Dr. Pedro E. Colla
-</div>
-
-<hr class="chapter-footer">
-
-</div>
-
-<!-- ============================================================ -->
-<!-- FIN PORTADA CAP 01 - INTRODUCCION                   -->
-<!-- ============================================================ -->
-# APENDICE B Brains && Engines
-
-<!-- ============================================================ -->
-<!-- CAP 01 - INTRODUCCION                                 -->
-<!-- ============================================================ -->
-
-<div class="chapter-cover">
-
-<div class="chapter-number">
-APENDICE C
-</div>
-
-<hr class="chapter-rule">
-
-<h1 class="chapter-title" id="A-C">
-Competicion
-
-</h1>
-
-<div class="chapter-description">
-Descripción del problema, la solución de batallas.
-</div>
-
-<div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
-</div>
-
-<div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
-</div>
-
-<div class="chapter-author">
-Dr. Pedro E. Colla
-</div>
-
-<hr class="chapter-footer">
-
-</div>
-
-<!-- ============================================================ -->
-<!-- FIN PORTADA CAP 01 - INTRODUCCION                   -->
-<!-- ============================================================ -->
-# APENDICE C Competicion
-<!-- ============================================================ -->
-<!-- CAP 01 - INTRODUCCION                                 -->
-<!-- ============================================================ -->
-
-<div class="chapter-cover">
-
-<div class="chapter-number">
-APENDICE D
-</div>
-
-<hr class="chapter-rule">
-
-<h1 class="chapter-title" id="A-D">
-Tensor
-</h1>
-
-<div class="chapter-description">
-Descripción del problema, la solución de batallas.
-</div>
-
-<div class="chapter-image">
-<img src="images/algoritmos_geneticos.png" alt="Algoritmos genéticos">
-</div>
-
-<div class="chapter-quote">
-“Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”
-</div>
-
-<div class="chapter-author">
-Dr. Pedro E. Colla
-</div>
-
-<hr class="chapter-footer">
-
-</div>
-
-<!-- ============================================================ -->
-<!-- FIN PORTADA CAP 01 - INTRODUCCION                   -->
-<!-- ============================================================ -->
-# APENDICE D Tensor
-
-Un tensor es un objeto algebraico que generaliza los conceptos de escalar, vector y matriz, definido matemáticamente como una aplicación multilineal o como un elemento de un producto tensorial de espacios vectoriales.
-
-A continuación, se presentan las dos formulaciones matemáticas más comunes para definirlo:
-
-## Definición como Aplicación Multilineal (Enfoque Funcional)
-
-Un tensor $T$ de tipo $(r, s)$ sobre un espacio vectorial $V$ (de dimensión finita) y su espacio dual $V^{*}$ es una función que toma $r$ covectores y $s$ vectores, y devuelve un escalar de forma lineal en cada uno de sus argumentos:
-$T:\underbrace{V^{*}\times \dots \times V^{*}}_{r\text{\ veces}}\times \underbrace{V\times \dots \times V}_{s\text{\ veces}}\rightarrow \mathbb{R}$
-
-## Definición por Ley de Transformación (Enfoque de Componentes)
-
-Si se cambia de un sistema de coordenadas $x^{\mu }$ a uno nuevo $\={x}^{\alpha }$, las componentes de un tensor de tipo $(r,s)$ se transforman siguiendo la regla:
-$\={T}_{\beta _{1}\dots \beta _{s}}^{\alpha _{1}\dots \alpha _{r}}=\frac{\partial \={x}^{\alpha _{1}}}{\partial x^{\mu _{1}}}\dots \frac{\partial \={x}^{\alpha _{r}}}{\partial x^{\mu _{r}}}\frac{\partial x^{\nu _{1}}}{\partial \={x}^{\beta _{1}}}\dots \frac{\partial x^{\nu _{s}}}{\partial \={x}^{\beta _{s}}}T_{\nu _{1}\dots \nu _{s}}^{\mu _{1}\dots \mu _{r}}$
-
-Donde se utiliza la convención de suma de Einstein para los índices repetidos.
-
-## Contravariantes vs. Covariantes
-
-La diferencia fundamental radica en cómo reaccionan las componentes del objeto cuando cambias el tamaño de las unidades de medida (la base del espacio).
-
-### Índices Contravariantes (Se representan "arriba": $V^{\mu }$)
-
-Las componentes cambian de manera opuesta (contra-varían) al cambio de las unidades de medida.
-
-* La analogía: Piensa en la posición o la velocidad. Si mides una distancia en metros y decides cambiar la unidad a centímetros (la unidad se hace 100 veces más chica), el número que describe tu posición se hace 100 veces más grande ($1\text{ m} \to 100\text{ cm}$).
-* La regla: Unidad más chica $\rightarrow $ Número más grande. Van en direcciones opuestas.
-
-### Índices Covariantes (Se representan "abajo": $V_{\mu }$)
-
-Las componentes cambian de la misma manera (co-varían) que el cambio de las unidades de medida. También se les conoce como covectores o formas lineales.
-* La analogía: Piensa en el gradiente (la pendiente o densidad de algo). Si mides el cambio de temperatura por metro ($^{\circ}\text{C}/\text{m}$) y cambias la unidad a centímetros, el cambio por centímetro ($^{\circ}\text{C}/\text{cm}$) será 100 veces menor.
-* La regla: Unidad más chica $\rightarrow $ Número más chico. Van en la misma dirección.
-
 

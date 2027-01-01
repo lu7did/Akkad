@@ -1,1 +1,11 @@
-El archivo adjunto tiene un capítulo del libro Nunca fue Ajedrez (NFA) correspondiente al proyecto Akkad. Es necesario realizar una síntesis extrema del capítulo de tal manera que quede con una longitud máxima de dos páginas (cuatro carillas). Para hacerlo reduce al mínimo (solo un párrafo) cualquier explicación histórica, provee solo un outline de la arquitectura sin entrar en dealles, no proveas ejemplos, describe la estrategia de juego y los principales algoritmos y provee la bibliografía. Genera el resultante en markdown listo para realizar download, la integración en el documento la haré yo.
+El archivo adjunto tiene un capítulo del libro Nunca fue Ajedrez (NFA) correspondiente al proyecto Akkad.
+Es necesario realizar una síntesis extrema del capítulo de tal manera que quede con una longitud máxima de cuatro páginas (ocho carillas).
+Para hacerlo reduce al mínimo (solo un párrafo) cualquier explicación histórica, provee solo un outline de la arquitectura sin entrar en detalles, no proveas ejemplos, describe la estrategia de juego y en la medida de lo posible el algoritmo utilizado y los principales algoritmos, 
+pero no los describas si ya fueron descriptos en los capítulos de algoritmos del libro  y provee la bibliografía completa consolidada al final.
+Expresa fórmulas cuando se trate de algoritmos, heurísticas, métodos y constantes que sean propios de Leela Chess Zero, como por ejemplo la evaluación de material o de la posición, pero no repitas algoritmos ya expresados en capítulos previos del libro como minimax o poda alfa/beta
+Si hay alguna figura incluyela pero reducida en tamaño para que tenga la relación de aspecto adecuada pero su longitud máxima sea 400 píxeles.
+En este caso pon especial énfasis en la existencia de un API, en la naturaleza distribuida del proceso de creación de redes de pesos, en los
+múltiples derivados y en las características únicas que tiene respecto a los otros motores. Ten especial cuidado en mostrar que es una evaluación
+de código abierto de AlphaZero aunque luego recibió múltiples mejoras.
+Agrega al final un resumen de sus ventajas y limitaciones.
+Genera el resultante en markdown listo para realizar download, la integración en el documento la haré yo.
